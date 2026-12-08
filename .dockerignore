@@ -1,0 +1,13 @@
+.cache
+.git
+checkpoints
+data
+exp/logs
+exp/results
+exp/runs
+model/vendor
+weights
+**/__pycache__
+.*-venv
+.*312
+.deps-cosyvoice

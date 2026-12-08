@@ -1,0 +1,11 @@
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+nemo_toolkit[asr]==2.5.0
+numpy<2
+pyarrow==21.0.0
+huggingface-hub<1
+pyannote.core<6
+pyannote.metrics<4
+soundfile>=0.12,<1
+openai-whisper==20250625

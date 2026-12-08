@@ -1,0 +1,14 @@
+/.cache/
+/checkpoints/
+/.*-venv/
+/.*312/
+/.deps-cosyvoice/
+__pycache__/
+/data/*.jsonl
+/data/LibriSpeech
+/data/TEDLIUM_release-3
+/exp/logs/
+/exp/results/
+/exp/runs/
+/model/vendor/
+/weights/

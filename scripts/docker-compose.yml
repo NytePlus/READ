@@ -1,0 +1,41 @@
+x-read: &read
+  working_dir: /workspace/READ
+  volumes:
+    - ..:/workspace/READ
+    - /mnt/gpfs_dataset_hdd/sjtu/data/asr/rawdata:/mnt/gpfs_dataset_hdd/sjtu/data/asr/rawdata:ro
+  user: "${READ_UID:-1000}:${READ_GID:-1000}"
+  environment:
+    PYTHONPATH: /workspace/READ/model/vendor/CosyVoice
+    HF_HOME: /workspace/READ/.cache/huggingface
+    HF_ENDPOINT: "${READ_HF_ENDPOINT:-https://hf-mirror.com}"
+    HF_HUB_DISABLE_XET: "1"
+    NUMBA_CACHE_DIR: /tmp/read-numba
+    MPLCONFIGDIR: /tmp/read-matplotlib
+    OMP_NUM_THREADS: "${READ_THREADS:-2}"
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            device_ids: ["${READ_GPU:-1}"]
+            capabilities: [gpu]
+
+services:
+  core:
+    <<: *read
+    image: read-repro-core:local
+    build:
+      context: ..
+      dockerfile: scripts/Dockerfile
+      args:
+        READ_BACKEND: core
+        READ_PYPI_INDEX: "${READ_PYPI_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}"
+  nemo:
+    <<: *read
+    image: read-repro-nemo:local
+    build:
+      context: ..
+      dockerfile: scripts/Dockerfile
+      args:
+        READ_BACKEND: nemo
+        READ_PYPI_INDEX: "${READ_PYPI_INDEX:-https://mirrors.cloud.tencent.com/pypi/simple}"
