@@ -1,47 +1,89 @@
+"""x: text; y: audio. log_prob returns a scalar natural logarithm."""
+
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 
 from torch import Tensor, nn
-from torch.distributions import Distribution
+
+
+@dataclass(frozen=True)
+class Audio:
+    """A mono waveform and its sampling rate."""
+
+    waveform: Tensor
+    sample_rate: int
+
+    def __post_init__(self):
+        if self.waveform.ndim != 1 or self.waveform.numel() == 0:
+            raise ValueError("Expected a nonempty mono waveform")
+        if isinstance(self.sample_rate, bool) or not isinstance(self.sample_rate, int) or self.sample_rate <= 0:
+            raise ValueError("Expected a positive integer sample rate")
 
 
 class ASRModel(nn.Module, ABC):
     @abstractmethod
-    def asr(self, audio: Tensor, *, sample_rate: int, n_best: int = 1) -> list[str]:
-        """Return up to n_best transcriptions in the decoder's rank order."""
-        raise NotImplementedError
+    def asr(self, audio: Audio, *, n_best: int = 1) -> list[str]:
+        """Return up to n_best transcriptions in decoder rank order."""
+        ...
 
 
-class AudioGivenText(Distribution, ABC):
-    """Conditional distribution over mono audio waveforms given a transcription."""
-
-    arg_constraints = {}
+class TextGivenAudio(ABC):
+    """p(x | y)"""
 
     @abstractmethod
-    def log_prob(self, value: Tensor, *, text: str, sample_rate: int) -> Tensor:
-        """Return the scalar log likelihood of the whole observed waveform."""
-        raise NotImplementedError
+    def log_prob(self, text: str, *, audio: Audio) -> Tensor:
+        """log p(x | y), including the end of x."""
+        ...
 
 
-class TextGivenAudio:
-    """Compose an acoustic likelihood and a text prior using Bayes' rule."""
+class NextTokenGivenAudio(ABC):
+    """p(x_i | x_<i, y)"""
 
-    def __init__(
-        self,
-        audio_given_text: AudioGivenText,
-        text_prior: Distribution,
-        audio_prior: Distribution | None = None,
-    ):
-        self.audio_given_text = audio_given_text
-        self.text_prior = text_prior
-        self.audio_prior = audio_prior
+    @abstractmethod
+    def log_prob(self, value: int, *, text_prefix: Tensor, audio: Audio) -> Tensor:
+        """log p(x_i | x_<i, y); x_<i is a 1-D sequence of text IDs."""
+        ...
 
-    def log_prob(self, value: str, *, audio: Tensor, sample_rate: int) -> Tensor:
-        """Return log p(text | audio), or log p(audio, text) if evidence is absent."""
-        log_likelihood = self.audio_given_text.log_prob(
-            audio, text=value, sample_rate=sample_rate
-        )
-        log_joint = log_likelihood + self.text_prior.log_prob(value)
-        if self.audio_prior is None:
-            return log_joint
 
-        return log_joint - self.audio_prior.log_prob(audio)
+class TextPrior(ABC):
+    """p(x)"""
+
+    @abstractmethod
+    def log_prob(self, text: str) -> Tensor:
+        """log p(x), including the end of x."""
+        ...
+
+
+class NextTokenPrior(ABC):
+    """p(x_i | x_<i)"""
+
+    @abstractmethod
+    def log_prob(self, value: int, *, text_prefix: Tensor) -> Tensor:
+        """log p(x_i | x_<i); x_<i is a 1-D sequence of text IDs."""
+        ...
+
+
+class AudioGivenText(ABC):
+    """p(y | x), on the backend's declared audio representation."""
+
+    @abstractmethod
+    def log_prob(self, audio: Audio, *, text: str) -> Tensor:
+        """log p(y | x), including the end of y."""
+        ...
+
+
+class NextFrameGivenText(ABC):
+    """p(y_t | y_<t, x_<=kN), where (k-1)M < t <= kM.
+
+    N and M are text and audio chunk lengths. The caller supplies only
+    the available text prefix. Text IDs and audio frames form sequences
+    along dimension zero; a frame's representation is backend-specific.
+    End markers are explicit observations, not implied by prefix length.
+    """
+
+    @abstractmethod
+    def log_prob(
+        self, value: Tensor, *, audio_prefix: Tensor, text_prefix: Tensor
+    ) -> Tensor:
+        """log p(y_t | y_<t, x_<=kN)"""
+        ...

@@ -7,11 +7,15 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from model.models import AudioGivenText
+from model.models import Audio, AudioGivenText
 
 
 class CosyVoice2AudioGivenText(AudioGivenText):
-    """Teacher-forced likelihood of observed CosyVoice2 speech tokens."""
+    """p(encode(y), EOS | x), using CosyVoice2 full-text conditioning.
+
+    This is a distribution over speech IDs, not waveform samples.
+    The unistream backend does not implement the streaming NextFrameGivenText.
+    """
 
     def __init__(
         self,
@@ -20,7 +24,6 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         device: str = "cuda",
         alignment_heads: tuple[tuple[int, int], ...] = (),
     ):
-        super().__init__(validate_args=False)
         import onnxruntime
         from cosyvoice.llm.llm import Qwen2LM
         from cosyvoice.tokenizer.tokenizer import get_qwen_tokenizer
@@ -66,13 +69,12 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         )
         self._cached_audio = None
 
-    def _speech_tokens(self, audio: Tensor, sample_rate: int) -> Tensor:
+    def _speech_tokens(self, value: Audio) -> Tensor:
         import numpy as np
         import torchaudio.functional
         from whisper import log_mel_spectrogram
 
-        if audio.ndim != 1 or audio.numel() == 0 or sample_rate <= 0:
-            raise ValueError("CosyVoice2 requires a nonempty mono waveform and a positive sample rate.")
+        audio, sample_rate = value.waveform, value.sample_rate
 
         version = None if audio.is_inference() else audio._version
         if self._cached_audio is not None:
@@ -101,16 +103,27 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         self._cached_audio = (ref(audio), sample_rate, version, tokens)
         return tokens
 
-    def log_prob(self, value: Tensor, *, text: str, sample_rate: int) -> Tensor:
-        frames, _, _ = self.frame_scores(value, text=text, sample_rate=sample_rate)
-        return -frames.sum()
+    def log_prob(self, audio: Audio, *, text: str) -> Tensor:
+        """log p(encode(y), EOS | x)"""
+        return self.log_probs(audio, text=text).sum()
+
+    def log_probs(self, audio: Audio, *, text: str) -> Tensor:
+        """Per-step log probabilities, with EOS as the final entry."""
+        log_probs, _, _ = self._score(audio, text=text)
+        return log_probs
+
+    def frame_scores(
+        self, audio: Audio, *, text: str, align: bool = False
+    ) -> tuple[Tensor, Tensor | None, list[str]]:
+        """READ frame NLL (without EOS), attention, and text pieces."""
+        log_probs, attention, pieces = self._score(audio, text=text, align=align)
+        return -log_probs[:-1], attention, pieces
 
     @torch.inference_mode()
-    def frame_scores(
-        self, audio: Tensor, *, text: str, sample_rate: int, align: bool = False
+    def _score(
+        self, audio: Audio, *, text: str, align: bool = False
     ) -> tuple[Tensor, Tensor | None, list[str]]:
-        """Return frame NLL, optional speech-to-text attention, and optional text pieces."""
-        speech_ids = self._speech_tokens(audio, sample_rate)
+        speech_ids = self._speech_tokens(audio)
         encoding = self.tokenizer(
             text, return_tensors="pt", return_offsets_mapping=align
         )
@@ -136,13 +149,16 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         # The task token predicts the first observed speech token. The last
         # observed speech token predicts EOS, which is outside READ's frame sum.
         prediction_start = text_count + 1
-        hidden = output.last_hidden_state[:, prediction_start : prediction_start + speech_count]
+        hidden = output.last_hidden_state[:, prediction_start : prediction_start + speech_count + 1]
         logits = self.llm.llm_decoder(hidden).float()
-        nll = -logits.log_softmax(dim=-1).gather(-1, speech_ids.unsqueeze(-1)).reshape(-1)
+        targets = torch.cat((
+            speech_ids, speech_ids.new_full((1, 1), self.llm.speech_token_size)
+        ), dim=1)
+        log_probs = logits.log_softmax(dim=-1).gather(-1, targets.unsqueeze(-1)).reshape(-1)
         if not align:
-            return nll.cpu(), None, []
+            return log_probs.cpu(), None, []
         if not text_count:
-            return nll.cpu(), nll.new_empty((speech_count, 0), device="cpu"), []
+            return log_probs.cpu(), log_probs.new_empty((speech_count, 0), device="cpu"), []
 
         # Attention rows correspond to observed speech positions, one position
         # after their prediction logits. Columns cover text tokens only.
@@ -171,4 +187,4 @@ class CosyVoice2AudioGivenText(AudioGivenText):
             pieces.append(text[previous_end:end])
             previous_end = end
         pieces[-1] += text[previous_end:]
-        return nll.cpu(), attention.cpu(), pieces
+        return log_probs.cpu(), attention.cpu(), pieces

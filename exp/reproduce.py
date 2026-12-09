@@ -16,6 +16,7 @@ from data.corpora import CORPUS_SIZES, load_corpus
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
 from eval.wer import edits, wer, words
+from model.models import Audio
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)
@@ -85,7 +86,7 @@ def generate(args):
     for dataset in args.datasets:
         with prediction_writer(args.run_dir, dataset, args.system, args) as (seen, write):
             for utterance_id, audio, sample_rate, ref in corpus(dataset, args, seen):
-                texts = model.asr(audio, sample_rate=sample_rate, n_best=5 if args.system == "nbest" else 1)
+                texts = model.asr(Audio(audio, sample_rate), n_best=5 if args.system == "nbest" else 1)
                 if not texts:
                     raise RuntimeError(f"No transcription returned for {utterance_id}")
                 write({"id": utterance_id, "reference": ref, "texts": texts})
@@ -108,7 +109,7 @@ def score(args):
                 if args.stage == "table1":
                     texts = candidates[0]
                     scores = [
-                        float(scorer.score(audio, text=text, sample_rate=sample_rate))
+                        float(scorer.score(Audio(audio, sample_rate), text=text))
                         for text in texts
                     ]
                     best = texts[min(range(len(texts)), key=scores.__getitem__)]
@@ -118,7 +119,7 @@ def score(args):
                     totals = []
                     for texts in candidates:
                         nll, attention, pieces = model.frame_scores(
-                            audio, text=texts[0], sample_rate=sample_rate, align=True
+                            Audio(audio, sample_rate), text=texts[0], align=True
                         )
                         scored.append((nll, word_spans(pieces, attention) if pieces else []))
                         totals.append(float(nll.sum()))

@@ -9,10 +9,11 @@ from types import MethodType
 import torch
 from torch import Tensor
 
-from model.models import ASRModel
+from model.models import ASRModel, Audio
 
 
-def _audio_16k(audio: Tensor, sample_rate: int) -> Tensor:
+def _audio_16k(value: Audio) -> Tensor:
+    audio, sample_rate = value.waveform, value.sample_rate
     if audio.ndim != 1 or not audio.numel() or sample_rate <= 0:
         raise ValueError("Expected nonempty mono audio and a positive sample rate")
     audio = audio.detach().to(device="cpu", dtype=torch.float32).contiguous()
@@ -132,12 +133,12 @@ class WhisperASR(ASRModel):
         self.model.to(device).eval()
 
     @torch.inference_mode()
-    def asr(self, audio: Tensor, *, sample_rate: int, n_best: int = 1) -> list[str]:
+    def asr(self, audio: Audio, *, n_best: int = 1) -> list[str]:
         from whisper.audio import N_SAMPLES
 
         if not 1 <= n_best <= self.beam_size:
             raise ValueError("n_best must be between one and the Whisper beam size")
-        waveform = _audio_16k(audio, sample_rate)
+        waveform = _audio_16k(audio)
         if n_best == 1:
             result = self.model.transcribe(
                 waveform,
@@ -230,10 +231,10 @@ class NeMoASR(ASRModel):
         self.model.to("cuda" if self.fp16_encoder else device).eval()
 
     @torch.inference_mode()
-    def asr(self, audio: Tensor, *, sample_rate: int, n_best: int = 1) -> list[str]:
+    def asr(self, audio: Audio, *, n_best: int = 1) -> list[str]:
         if n_best != 1:
             raise ValueError("The NeMo adapter supports one transcript per utterance")
-        waveform = _audio_16k(audio, sample_rate).numpy()
+        waveform = _audio_16k(audio).numpy()
         with torch.autocast("cuda", dtype=torch.float16, enabled=self.fp16_encoder):
             transcript = self.model.transcribe(
                 [waveform], batch_size=1, num_workers=0, verbose=False
@@ -318,10 +319,10 @@ class QwenOmniASR(ASRModel):
         self.max_new_tokens = max_new_tokens
 
     @torch.inference_mode()
-    def asr(self, audio: Tensor, *, sample_rate: int, n_best: int = 1) -> list[str]:
+    def asr(self, audio: Audio, *, n_best: int = 1) -> list[str]:
         if n_best != 1:
             raise ValueError("The Qwen2.5-Omni adapter supports one transcript per utterance")
-        waveform = _audio_16k(audio, sample_rate).numpy()
+        waveform = _audio_16k(audio).numpy()
         inputs = self.processor(
             text=self.template,
             audio=[waveform],
