@@ -1,0 +1,7 @@
+
+=== LS-clean (n=118, <=30s, seed=42) ===
+  with_ts_en  : >=2= 99/118 ==5= 51/118 | 1st=1.62 2nd(has2)=4.55 2nd(fb)=4.00 2nd(raw)=1.70 oracle=1.05
+  no_ts_en    : >=2=118/118 ==5=116/118 | 1st=1.54 2nd(has2)=4.97 2nd(fb)=4.97 2nd(raw)=2.30 oracle=0.93
+  no_ts_auto  : >=2=118/118 ==5=116/118 | 1st=1.54 2nd(has2)=4.97 2nd(fb)=4.97 2nd(raw)=2.30 oracle=0.93
+
+=== TEDLIUM3-test (n=120, <=30s, seed=42) ===

@@ -1,0 +1,9 @@
+
+=== SWBD-test (n=80, <=30s, seed=42) ===
+  with_ts_en  : >=2=66/80 ==5=44/80 | 1st=17.74 2nd(has2)=17.53 2nd(fb)=16.21 2nd(raw)=14.90 ora(dedup)=11.83 ora(raw)=12.92
+  no_ts_en    : >=2=80/80 ==5=80/80 | 1st=16.54 2nd(has2)=21.14 2nd(fb)=21.14 2nd(raw)=18.40 ora(dedup)=11.06 ora(raw)=11.83
+  no_ts_auto  : >=2=80/80 ==5=80/80 | 1st=16.54 2nd(has2)=21.14 2nd(fb)=21.14 2nd(raw)=18.40 ora(dedup)=11.06 ora(raw)=11.83
+
+=== SPGI-val (n=80, <=30s, seed=42) ===
+  with_ts_en  : >=2=74/80 ==5=35/80 | 1st=3.15 2nd(has2)=5.19 2nd(fb)=4.75 2nd(raw)=3.30 ora(dedup)=1.65 ora(raw)=2.13
+  no_ts_en    : >=2=80/80 ==5=80/80 | 1st=2.96 2nd(has2)=4.99 2nd(fb)=4.99 2nd(raw)=3.01 ora(dedup)=1.45 ora(raw)=1.79
