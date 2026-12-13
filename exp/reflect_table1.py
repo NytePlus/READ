@@ -823,11 +823,16 @@ def run_evaluate_gated(args):
         )
 
     # Tau ablation at fixed gamma=0.05 and tuned alpha*
+    tau_dense = [
+        0.05 + (0.08 - 0.05) * i / 11
+        for i in range(1, 11)
+    ]
     tau_grid = [
         ("READ ($\\tau=0$)", 0.0),
         ("$\\tau=0.01$", 0.01),
         ("$\\tau=0.03$", 0.03),
         ("$\\tau=0.05$", 0.05),
+        *[(f"$\\tau={tv:.4f}$", tv) for tv in tau_dense],
         (f"$\\tau^*={best_tau:.4f}$", best_tau),
         ("$\\tau=0.08$", 0.08),
         ("$\\tau=0.10$", 0.10),
