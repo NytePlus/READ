@@ -16,7 +16,16 @@ from torch import Tensor
 
 SAMPLE_RATE = 16000
 LIBRISPEECH_SPLITS = {"LS-clean": "test-clean", "LS-other": "test-other"}
-CORPUS_SIZES = {"LS-clean": 2620, "LS-other": 2939, "TEDLIUM3-test": 1155}
+CORPUS_SIZES = {"LS-clean": 2620, "LS-other": 2939, "TEDLIUM3-test": 1155, "SWBD-test": 1766, "SPGI-val": 39341, "ASRU-test": 16152, "TALCS-test": 15000}
+DATASET_LANGUAGES = {
+    "LS-clean": "en",
+    "LS-other": "en",
+    "TEDLIUM3-test": "en",
+    "SWBD-test": "en",
+    "SPGI-val": "en",
+    "ASRU-test": "zh-en",
+    "TALCS-test": "zh-en",
+}
 
 
 def _relative_audio(path: Path, data_root: Path) -> str:
@@ -86,6 +95,17 @@ def prepare_corpora(data_root: Path, librispeech_root: Path, tedlium_root: Path)
 
 
 def _decode_audio(path: Path) -> Tensor:
+    if path.suffix.lower() == ".wav":
+        try:
+            import soundfile
+            from torchaudio.functional import resample
+
+            values, rate = soundfile.read(path, dtype="float32", always_2d=True)
+            if len(values) > 0:
+                mono = torch.from_numpy(values.mean(axis=1))
+                return mono if rate == SAMPLE_RATE else resample(mono, rate, SAMPLE_RATE)
+        except Exception:
+            pass
     if shutil.which("ffmpeg") is None:
         import soundfile
         from torchaudio.functional import resample
@@ -140,6 +160,8 @@ def load_corpus(
             if "start" in row:
                 start = round(row["start"] * SAMPLE_RATE)
                 end = round(row["end"] * SAMPLE_RATE)
+                if 0 < end - len(recording) <= 160:
+                    end = len(recording)
                 if not 0 <= start < end <= len(recording):
                     raise ValueError(f"{row['id']}: segment outside audio recording {path}")
                 audio = recording[start:end].clone()
