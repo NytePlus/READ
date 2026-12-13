@@ -1,0 +1,12 @@
+
+=== LS-other (n=100, seed=42) ===
+  saved_baseline : {'n': 100, 'has_ge2': 84, 'has_5': 63, '1st': '3.43', '2nd_has2': '10.76', '2nd_fb': '9.68', 'oracle': '2.14'}
+  with_ts_en dedup   : {'n': 100, 'has_ge2': 84, 'has_5': 63, '1st': '3.43', '2nd_has2': '10.76', '2nd_fb': '9.68', 'oracle': '2.14'}
+  with_ts_en raw_top5: {'n': 100, 'has_ge2': 100, 'has_5': 100, '1st': '3.43', '2nd_has2': '4.41', '2nd_fb': '4.41', 'oracle': '2.82'}
+  no_ts_en   dedup   : {'n': 100, 'has_ge2': 100, 'has_5': 99, '1st': '3.49', '2nd_has2': '7.41', '2nd_fb': '7.41', 'oracle': '2.14'}
+  no_ts_en   raw_top5: {'n': 100, 'has_ge2': 100, 'has_5': 100, '1st': '3.49', '2nd_has2': '4.47', '2nd_fb': '4.47', 'oracle': '2.39'}
+
+=== TEDLIUM3-test (n=100, seed=42) ===
+  saved_baseline : {'n': 100, 'has_ge2': 81, 'has_5': 38, '1st': '3.48', '2nd_has2': '7.52', '2nd_fb': '5.98', 'oracle': '2.49'}
+  with_ts_en dedup   : {'n': 100, 'has_ge2': 81, 'has_5': 38, '1st': '3.48', '2nd_has2': '7.52', '2nd_fb': '5.98', 'oracle': '2.49'}
+  with_ts_en raw_top5: {'n': 100, 'has_ge2': 100, 'has_5': 100, '1st': '3.48', '2nd_has2': '3.60', '2nd_fb': '3.60', 'oracle': '3.05'}
