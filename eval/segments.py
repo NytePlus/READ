@@ -14,6 +14,14 @@ class WordSpan:
     word: str
 
 
+@dataclass(frozen=True)
+class AlignedSegment:
+    start: int
+    end: int
+    reads: list[float]
+    texts: list[str]
+
+
 def monotonic_path(attention: np.ndarray) -> np.ndarray:
     """Maximize the attention sum with fixed endpoints and monotone text indices."""
     frames, tokens = attention.shape
@@ -58,12 +66,10 @@ def word_spans(pieces: list[str], attention: Tensor) -> list[WordSpan]:
     return spans
 
 
-def combine_segments(
+def extract_segments(
     candidates: list[tuple[Tensor, list[WordSpan]]],
-    base_index: int,
-    base_scale: float = 0.95,
-) -> str:
-    """Select the lowest READ within each disagreement and its trailing consensus."""
+) -> list[AlignedSegment]:
+    """Partition the shared acoustic timeline into disputed spans + trailing consensus."""
     frames = len(candidates[0][0])
     if any(len(nll) != frames for nll, _ in candidates):
         raise ValueError("Candidates must be scored on a shared acoustic time axis")
@@ -107,17 +113,32 @@ def combine_segments(
     if cuts[-1] != frames:
         cuts.append(frames)
 
-    output = []
+    segments = []
     for start, end in zip(cuts, cuts[1:]):
+        reads = [float(nll[start:end].sum()) for nll, _ in candidates]
+        texts = [
+            " ".join(span.word for span in spans if start <= span.start < end)
+            for _, spans in candidates
+        ]
+        segments.append(AlignedSegment(start=int(start), end=int(end), reads=reads, texts=texts))
+    return segments
+
+
+def combine_segments(
+    candidates: list[tuple[Tensor, list[WordSpan]]],
+    base_index: int,
+    base_scale: float = 0.95,
+) -> str:
+    """Select the lowest READ within each disagreement and its trailing consensus."""
+    output = []
+    for seg in extract_segments(candidates):
         selected = min(
-            range(len(candidates)),
+            range(len(seg.reads)),
             key=lambda index: (
-                float(candidates[index][0][start:end].sum())
-                * (base_scale if index == base_index else 1.0),
+                seg.reads[index] * (base_scale if index == base_index else 1.0),
                 index != base_index,
             ),
         )
-        output.extend(
-            span.word for span in candidates[selected][1] if start <= span.start < end
-        )
+        if seg.texts[selected]:
+            output.append(seg.texts[selected])
     return " ".join(output)

@@ -1,30 +1,10 @@
 """x: text; y: audio. log_prob returns a scalar natural logarithm."""
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
 
-from torch import Tensor, nn
+from torch import Tensor
 
-
-@dataclass(frozen=True)
-class Audio:
-    """A mono waveform and its sampling rate."""
-
-    waveform: Tensor
-    sample_rate: int
-
-    def __post_init__(self):
-        if self.waveform.ndim != 1 or self.waveform.numel() == 0:
-            raise ValueError("Expected a nonempty mono waveform")
-        if isinstance(self.sample_rate, bool) or not isinstance(self.sample_rate, int) or self.sample_rate <= 0:
-            raise ValueError("Expected a positive integer sample rate")
-
-
-class ASRModel(nn.Module, ABC):
-    @abstractmethod
-    def asr(self, audio: Audio, *, n_best: int = 1) -> list[str]:
-        """Return up to n_best transcriptions in decoder rank order."""
-        ...
+from model.audio import Audio
 
 
 class TextGivenAudio(ABC):

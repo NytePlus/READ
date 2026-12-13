@@ -1,0 +1,13 @@
+services:
+  homophones:
+    extends:
+      file: docker-compose.yml
+      service: core
+    image: read-homophones:local
+    build:
+      context: ..
+      network: host
+      dockerfile: scripts/Dockerfile.homophones
+    volumes:
+      - ${READ_ASSETS_ROOT:?Set READ_ASSETS_ROOT}/model/vendor:/workspace/READ/model/vendor:ro
+      - ${READ_ASSETS_ROOT:?Set READ_ASSETS_ROOT}/weights:/workspace/READ/weights:ro

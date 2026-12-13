@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from transformers import Qwen2Config, Qwen2Model
 
-from model.cosyvoice_streaming import CosyVoice2NextFrameGivenText
+from model.probability.cosyvoice import CosyVoice2NextFrameGivenText
 
 
 class StreamingTests(unittest.TestCase):

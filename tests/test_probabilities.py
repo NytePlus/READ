@@ -8,15 +8,15 @@ from torch import nn
 from transformers import Qwen2Config, Qwen2Model
 
 from eval.scoring import READScore
-from model.backends.asr import _audio_16k
-from model.cosyvoice_backend import CosyVoice2AudioGivenText
-from model.models import Audio
+from model.audio import audio_16k
+from model.probability.cosyvoice import CosyVoice2AudioGivenText
+from model.audio import Audio
 
 
 class AudioTests(unittest.TestCase):
     def test_resampling_preserves_duration(self):
         audio = Audio(torch.zeros(800, dtype=torch.float64), 8000)
-        waveform = _audio_16k(audio)
+        waveform = audio_16k(audio)
         self.assertEqual(waveform.shape, (1600,))
         self.assertEqual(waveform.dtype, torch.float32)
 
@@ -85,7 +85,7 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
 
     def test_read_excludes_only_eos(self):
         expected = -self.stepwise_reference()[:-1]
-        frames, attention, pieces = self.model.frame_scores(self.audio, text='a b', align=True)
+        frames, attention, pieces = READScore(self.model).frame_scores(self.audio, text='a b', align=True)
         torch.testing.assert_close(frames, expected)
         self.assertEqual(attention.shape, (3, 2))
         self.assertEqual(''.join(pieces), 'a b')
@@ -100,7 +100,7 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
 
     def test_empty_text_keeps_eos_and_audio_alignment(self):
         scores = self.model.log_probs(self.audio, text='')
-        frames, attention, pieces = self.model.frame_scores(self.audio, text='', align=True)
+        frames, attention, pieces = READScore(self.model).frame_scores(self.audio, text='', align=True)
         self.assertEqual(scores.shape, (4,))
         self.assertEqual(attention.shape, (3, 0))
         self.assertEqual(pieces, [])

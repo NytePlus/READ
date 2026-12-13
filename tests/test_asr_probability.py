@@ -6,8 +6,8 @@ import unittest
 import torch
 from whisper.model import ModelDimensions, Whisper
 
-from model.backends.whisper_probability import WhisperNextTokenGivenAudio, WhisperTextGivenAudio
-from model.models import Audio
+from model.probability.whisper import WhisperNextTokenGivenAudio, WhisperTextGivenAudio
+from model.audio import Audio
 
 
 class WhisperProbabilityTests(unittest.TestCase):

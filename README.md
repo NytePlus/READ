@@ -33,16 +33,31 @@ READ_GPU=1 ./scripts/run_reproduction.sh all
 
 ## 概率接口
 
-约定 $x$ 是文字，$y$ 是音频。`model/models.py` 中的六个抽象只声明概率接口，不包含模型加载、计分或 chunk 调度。
+```text
+model/
+├── audio.py
+├── backends/
+│   ├── models/__init__.py     # ASRModel
+│   ├── whisper.py
+│   ├── nemo.py
+│   └── qwen_omni.py
+└── probability/
+    ├── models/__init__.py     # 六个概率抽象
+    ├── whisper.py
+    ├── cosyvoice.py
+    └── qwen.py
+```
+
+约定 $x$ 是文字，$y$ 是音频。`model/probability/models/` 中的六个抽象只声明概率接口，不包含模型加载、计分或 chunk 调度。
 
 | 抽象 | 概率 | 实现 | 实现文件 |
 |---|---|---|---|
-| `TextGivenAudio` | $p(x \mid y)$ | `WhisperTextGivenAudio` | `model/backends/whisper_probability.py` |
-| `NextTokenGivenAudio` | $p(x_i \mid x_{<i},y)$ | `WhisperNextTokenGivenAudio` | `model/backends/whisper_probability.py` |
-| `TextPrior` | $p(x)$ | `CosyVoice2TextPrior` | `model/cosyvoice_prior.py` |
-| `NextTokenPrior` | $p(x_i \mid x_{<i})$ | `CosyVoice2NextTokenPrior` | `model/cosyvoice_prior.py` |
-| `AudioGivenText` | $p(y \mid x)$ | `CosyVoice2AudioGivenText` | `model/cosyvoice_backend.py` |
-| `NextFrameGivenText` | $p(y_t \mid y_{<t},x_{\le kN})$ | `CosyVoice2NextFrameGivenText` | `model/cosyvoice_streaming.py` |
+| `TextGivenAudio` | $p(x \mid y)$ | `WhisperTextGivenAudio` | `model/probability/whisper.py` |
+| `NextTokenGivenAudio` | $p(x_i \mid x_{<i},y)$ | `WhisperNextTokenGivenAudio` | `model/probability/whisper.py` |
+| `TextPrior` | $p(x)$ | `CosyVoice2TextPrior` | `model/probability/cosyvoice.py` |
+| `NextTokenPrior` | $p(x_i \mid x_{<i})$ | `CosyVoice2NextTokenPrior` | `model/probability/cosyvoice.py` |
+| `AudioGivenText` | $p(y \mid x)$ | `CosyVoice2AudioGivenText` | `model/probability/cosyvoice.py` |
+| `NextFrameGivenText` | $p(y_t \mid y_{<t},x_{\le kN})$ | `CosyVoice2NextFrameGivenText` | `model/probability/cosyvoice.py` |
 
 `log_prob` 返回标量 Tensor，使用自然对数。句级概率包括结束事件，对应逐步对数概率之和。
 `Audio(waveform, sample_rate)` 将采样率与单声道波形绑定。
@@ -55,9 +70,9 @@ Whisper 的两个实现共享已有 ASR 权重，直接对指定文字进行解�
 下一文字概率条件于同一段音频和已经给出的文字历史。
 
 ```python
-from model.backends.asr import WhisperASR
-from model.backends.whisper_probability import WhisperNextTokenGivenAudio, WhisperTextGivenAudio
-from model.models import Audio
+from model.backends.whisper import WhisperASR
+from model.probability.whisper import WhisperNextTokenGivenAudio, WhisperTextGivenAudio
+from model.audio import Audio
 
 asr = WhisperASR("medium", device="cuda", language="en", download_root="weights/whisper")
 next_text = WhisperNextTokenGivenAudio(asr)
@@ -79,7 +94,7 @@ $N$、$M$ 分别是文字和音频 chunk 长度，$(k-1)M<t\le kM$；默认取 C
 文字结束标记可见时，改为 task 标记后接剩余音频历史。
 
 ```python
-from model.cosyvoice_streaming import CosyVoice2NextFrameGivenText
+from model.probability.cosyvoice import CosyVoice2NextFrameGivenText
 
 next_frame = CosyVoice2NextFrameGivenText(
     tts, text_chunk_size=N, audio_chunk_size=M,
@@ -100,7 +115,7 @@ EOS 必须在序列末尾，未看到文字结束时，音频 EOS 的概率为�
 
 ### READ 分数与验证
 
-`eval/scoring.py` 中的 `READScore` 累加 `CosyVoice2AudioGivenText.frame_scores` 返回的逐帧 NLL，按论文排除 EOS。
+`eval/scoring.py` 中的 `READScore.frame_scores` 将模型的逐步对数概率转为逐帧 NLL，并排除 EOS；`READScore.score` 累加这些分数。
 `CosyVoice2AudioGivenText.log_probs` 包含 EOS，`log_prob` 返回这些项的总和。
 
 测试使用小型 Whisper、Qwen 网络检查原生解码器概率、句级与逐步等价、结束事件和 chunk 因果性，不下载权重：
@@ -112,7 +127,7 @@ docker compose -f scripts/docker-compose.yml run --rm --no-deps -T core \
 
 ### CosyVoice2 文字先验
 
-`model/cosyvoice_prior.py` 提供两个实现，共用 CosyVoice2 检查点 `llm.pt` 中的 Qwen 文字语言模型：
+`model/probability/cosyvoice.py` 提供两个实现，共用 CosyVoice2 检查点 `llm.pt` 中的 Qwen 文字语言模型：
 
 - `CosyVoice2NextTokenPrior`：$\log p(x_i \mid x_{<i})$。
 - `CosyVoice2TextPrior`：$\log p(x)=\sum_i\log p(x_i\mid x_{<i})$，包括 EOS。
@@ -120,10 +135,11 @@ docker compose -f scripts/docker-compose.yml run --rm --no-deps -T core \
 使用文字输出层 `llm.model.lm_head`，不使用音频输出层 `llm_decoder`。
 文字前固定加入配置中的 BOS；EOS 使用 CosyVoice 官方分词器定义的 `<|endoftext|>`，而不是配置文件中的 `<|im_end|>`。
 BOS 只是固定上下文，不计分；空文本只计算 EOS 的概率。输入文字不套用聊天模板。
-这是 CosyVoice2 微调后的 Qwen 权重所定义的文字先验，不另行下载 Qwen 基座权重。
+这是 CosyVoice2 `llm.pt` 中经过语音任务训练的 Qwen2 权重所定义的文字先验，并非原始 Qwen base。
+`model/probability/qwen.py` 的 `Qwen2BaseTextPrior` 使用架构完全相同的官方 `Qwen/Qwen2-0.5B` base 权重；两者均为 24 层、hidden size 896、14 个注意力头和 2 个 KV 头。
 
 ```python
-from model.cosyvoice_prior import CosyVoice2NextTokenPrior, CosyVoice2TextPrior
+from model.probability.cosyvoice import CosyVoice2NextTokenPrior, CosyVoice2TextPrior
 
 next_prior = CosyVoice2NextTokenPrior(
     "weights/CosyVoice2-0.5B", device="cuda"
@@ -150,3 +166,30 @@ prior = CosyVoice2TextPrior(next_prior)
 两个先验类共享同一个模型，不复制权重；独立加载先验时也不加载音频 tokenizer 或音频生成组件。
 逐步接口的 `text_prefix` 是一维整数 Tensor，不含自动加入的 BOS，也不能包含已经结束序列的 EOS。
 返回结果均为 CPU 上的标量或一维 Tensor，使用自然对数。
+
+## 同音词局部 READ 实验
+
+`eval/tongyinci.py` 保留提供的 `get_tongyinci` / `tongyin_freq` 接口；
+补充组合后的词级读音检查、轻声编码和有限数值检查。
+可选词表放在 `eval/lexicons/`；未提供时使用 pypinyin、wordfreq 和 jieba 自带词表。
+`eval/homophones.py` 的 `make_homophone_pairs(text, start, end)` 做等长替换并复核整句声调。
+
+`exp/homophone_read.py` 从 LibriSpeech test-clean 人工转录中固定选择 5 条，不运行 ASR。
+每条替换一个词，并从 CMU 发音词典选择 5 个音素完全一致的候选。
+只在 GT 对齐出的同一局部区间计算六个 READ 分数，报告样本 CV：`std(READ) / mean(READ)`。
+注意力边界及罕见人名、拼写变体仍需人工复核。
+
+```bash
+export READ_ASSETS_ROOT=/mnt/cloudstorfs/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ
+docker compose -f scripts/docker-compose.homophones.yml --progress plain build homophones
+docker compose -f scripts/docker-compose.homophones.yml run --rm --no-deps -T homophones \
+  python -c 'from exp.homophone_read import main; main([])'
+```
+
+输出目录为 `exp/results/homophone-local-read-librispeech/`：`cases.json`、`results.jsonl` 和按 5 条 GT 分节的 `report.md`。
+
+## REFLECT 分数
+
+`eval/scoring.py` 的 `REFLECTScore` 计算逐帧 `READ - lambda log p(x_i | C, x_<i)`。Qwen token 的语言 NLL 先按字符跨度映射到 CosyVoice 文字 token，再按单调注意力路径分配到音频帧；映射保持语言 NLL 总和不变。`C` 是同一 LibriSpeech chapter 中目标音频之前的连续人工转录。
+
+`exp/reflect_smoke.py` 在 5 条同音替换样本上搜索 lambda，并将结果写入 `exp/results/reflect-smoke/`。该 smoke 实验在同一数据上调参与评估，只验证方法是否能修正构造候选，不估计独立测试集泛化能力。

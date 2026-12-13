@@ -5,8 +5,9 @@ from weakref import ref
 import torch
 from torch import Tensor
 
-from model.backends.asr import WhisperASR, _audio_16k
-from model.models import Audio, NextTokenGivenAudio, TextGivenAudio
+from model.audio import Audio, audio_16k
+from model.backends.whisper import WhisperASR
+from model.probability.models import NextTokenGivenAudio, TextGivenAudio
 
 
 class WhisperNextTokenGivenAudio(NextTokenGivenAudio):
@@ -35,7 +36,7 @@ class WhisperNextTokenGivenAudio(NextTokenGivenAudio):
             previous, rate, previous_version, features = self._cached_audio
             if version is not None and previous() is waveform and rate == audio.sample_rate and version == previous_version:
                 return features
-        resampled = _audio_16k(audio)
+        resampled = audio_16k(audio)
         if resampled.numel() > N_SAMPLES:
             raise ValueError('Whisper probability scoring supports at most 30 seconds; split audio explicitly')
         mel = log_mel_spectrogram(pad_or_trim(resampled), n_mels=self.model.dims.n_mels)

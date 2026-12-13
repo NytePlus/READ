@@ -16,7 +16,7 @@ from data.corpora import CORPUS_SIZES, load_corpus
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
 from eval.wer import edits, wer, words
-from model.models import Audio
+from model.audio import Audio
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)
@@ -66,7 +66,9 @@ def corpus(dataset, args, seen):
 
 
 def asr_model(args):
-    from model.backends.asr import NeMoASR, QwenOmniASR, WhisperASR
+    from model.backends.nemo import NeMoASR
+    from model.backends.qwen_omni import QwenOmniASR
+    from model.backends.whisper import WhisperASR
 
     if args.system == "nemo":
         return NeMoASR(args.nemo_model, device=args.device)
@@ -94,7 +96,7 @@ def generate(args):
 
 
 def score(args):
-    from model.cosyvoice_backend import CosyVoice2AudioGivenText
+    from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
     scorer = READScore(model)
@@ -118,7 +120,7 @@ def score(args):
                     scored = []
                     totals = []
                     for texts in candidates:
-                        nll, attention, pieces = model.frame_scores(
+                        nll, attention, pieces = scorer.frame_scores(
                             Audio(audio, sample_rate), text=texts[0], align=True
                         )
                         scored.append((nll, word_spans(pieces, attention) if pieces else []))
