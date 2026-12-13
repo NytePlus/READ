@@ -1,0 +1,4 @@
+FROM read-repro-core:local
+ARG READ_PYPI_INDEX=https://mirrors.cloud.tencent.com/pypi/simple
+COPY scripts/requirements-homophones.txt /tmp/read/requirements-homophones.txt
+RUN uv pip install --system --index-url "$READ_PYPI_INDEX" -r /tmp/read/requirements-homophones.txt

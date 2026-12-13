@@ -17,6 +17,7 @@ from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
 from eval.table1 import TOP1_WEIGHT, normalize_candidate, select_candidate
 from eval.wer import edits, wer, words
+from model.audio import Audio
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)
@@ -69,15 +70,26 @@ def corpus(dataset, args, seen):
     )
 
 
+def batches(items, size):
+    batch = []
+    for item in items:
+        batch.append(item)
+        if len(batch) == size:
+            yield batch
+            batch = []
+    if batch:
+        yield batch
+
+
 def asr_model(args, language: str = "en"):
-    from model.backends.asr import (
+    from model.backends.nemo import NeMoASR
+    from model.backends.qwen_omni import (
         OMNI_ASR_SYSTEM_PROMPT,
         OMNI_CHINESE_ASR_PROMPT,
         OMNI_ENGLISH_ASR_PROMPT,
-        NeMoASR,
         QwenOmniASR,
-        WhisperASR,
     )
+    from model.backends.whisper import WhisperASR
 
     if args.system == "nemo":
         return NeMoASR(args.nemo_model, device=args.device)
@@ -89,7 +101,6 @@ def asr_model(args, language: str = "en"):
             system_prompt=OMNI_ASR_SYSTEM_PROMPT, prompt=prompt,
         )
     whisper_lang = "zh" if language == "zh-en" else language
-    # 锚定 Whisper <|zh|> 输出简体中文，避免中英混语数据飘向繁体字（不改动 eval 口径）
     whisper_prompt = "以下是普通话的句子。" if language in ("zh", "zh-en") else None
     return WhisperASR(
         "large-v3" if args.system == "nbest" else args.system,
@@ -113,44 +124,28 @@ def generate(args):
             if hasattr(model, "language"):
                 model.language = "zh" if lang == "zh-en" else lang
             if hasattr(model, "initial_prompt"):
-                # 同上：切到 zh / zh-en 数据集时同步设置简体中文 initial_prompt
                 model.initial_prompt = "以下是普通话的句子。" if lang in ("zh", "zh-en") else None
-            if hasattr(model, "prompt"):
-                from model.backends.asr import OMNI_CHINESE_ASR_PROMPT, OMNI_ENGLISH_ASR_PROMPT
-                model.prompt = OMNI_ENGLISH_ASR_PROMPT if lang == "en" else OMNI_CHINESE_ASR_PROMPT
+            if hasattr(model, "set_prompt"):
+                from model.backends.qwen_omni import OMNI_CHINESE_ASR_PROMPT, OMNI_ENGLISH_ASR_PROMPT
+                model.set_prompt(OMNI_ENGLISH_ASR_PROMPT if lang == "en" else OMNI_CHINESE_ASR_PROMPT)
             loaded_lang = lang
         n_best = 5 if args.system == "nbest" else 1
         batch_size = max(1, getattr(args, "batch_size", 1))
-        use_batch = batch_size > 1 and hasattr(model, "asr_batch")
         with prediction_writer(args.run_dir, dataset, args.system, args) as (seen, write):
-            if not use_batch:
-                for utterance_id, audio, sample_rate, ref in corpus(dataset, args, seen):
-                    texts = model.asr(audio, sample_rate=sample_rate, n_best=n_best)
+            for batch in batches(corpus(dataset, args, seen), batch_size):
+                outputs = model.asr_batch(
+                    [Audio(audio, sample_rate) for _, audio, sample_rate, _ in batch],
+                    n_best=n_best,
+                )
+                for (utterance_id, _, _, ref), texts in zip(batch, outputs, strict=True):
                     if not texts:
                         raise RuntimeError(f"Empty transcription for {dataset}/{utterance_id}")
                     write({"id": utterance_id, "reference": ref, "texts": texts})
-            else:
-                buf = []
-                for item in corpus(dataset, args, seen):
-                    buf.append(item)
-                    if len(buf) >= batch_size:
-                        batch_texts = model.asr_batch([(a, sr) for _, a, sr, _ in buf], n_best=n_best)
-                        for (utterance_id, _, _, ref), texts in zip(buf, batch_texts, strict=True):
-                            if not texts:
-                                raise RuntimeError(f"Empty transcription for {dataset}/{utterance_id}")
-                            write({"id": utterance_id, "reference": ref, "texts": texts})
-                        buf.clear()
-                if buf:
-                    batch_texts = model.asr_batch([(a, sr) for _, a, sr, _ in buf], n_best=n_best)
-                    for (utterance_id, _, _, ref), texts in zip(buf, batch_texts, strict=True):
-                        if not texts:
-                            raise RuntimeError(f"Empty transcription for {dataset}/{utterance_id}")
-                        write({"id": utterance_id, "reference": ref, "texts": texts})
         print(f"{dataset}: {args.system} complete for this shard")
 
 
 def score(args):
-    from model.cosyvoice_backend import CosyVoice2AudioGivenText
+    from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
     scorer = READScore(model)
@@ -164,9 +159,10 @@ def score(args):
                 candidates = [stage[utterance_id]["texts"] for stage in source]
                 if args.stage == "table1":
                     texts = candidates[0]
-                    scoring_texts = [normalize_candidate(text, DATASET_LANGUAGES.get(dataset, "en")) for text in texts]
+                    lang = DATASET_LANGUAGES.get(dataset, "en")
+                    scoring_texts = [normalize_candidate(text, lang) for text in texts]
                     scores_by_text = {
-                        text: float(scorer.score(audio, text=text, sample_rate=sample_rate))
+                        text: float(scorer.score(Audio(audio, sample_rate), text=text))
                         for text in dict.fromkeys(scoring_texts)
                     }
                     scores = [scores_by_text[text] for text in scoring_texts]
@@ -179,8 +175,8 @@ def score(args):
                     scored = []
                     totals = []
                     for texts in candidates:
-                        nll, attention, pieces = model.frame_scores(
-                            audio, text=texts[0], sample_rate=sample_rate, align=True
+                        nll, attention, pieces = scorer.frame_scores(
+                            Audio(audio, sample_rate), text=texts[0], align=True
                         )
                         scored.append((nll, word_spans(pieces, attention) if pieces else []))
                         totals.append(float(nll.sum()))
@@ -302,4 +298,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
