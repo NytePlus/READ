@@ -398,10 +398,7 @@ def _decode_utterance(
     for m, seg in enumerate(segs):
         reads = seg["reads"]
         r_base_adj = (1.0 - gamma) * reads[base_idx]
-        best_k = min(range(len(reads)), key=lambda i: (reads[i], i != base_idx))
-        if best_k != base_idx and reads[best_k] < r_base_adj:
-            chosen = best_k
-        elif str(m) not in seg_scores:
+        if str(m) not in seg_scores:
             chosen = base_idx
         else:
             thr = r_base_adj * (1.0 + tau)

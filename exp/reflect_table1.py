@@ -652,18 +652,12 @@ def run_ablate_context(args):
 def _pick_independent_gated(item: dict, *, gamma: float, tau: float, alpha: float) -> int:
     """Fixed gamma=0.05 independent acoustic gate + LM length scaling alpha.
 
-    1. Acoustic bypass: if any non-top1 candidate beats top-1 on raw READ by > gamma
-       (i.e. R_k < (1 - gamma) * R_0), trust acoustic READ directly without invoking the LM.
-    2. Otherwise, top-1 is the minimum under the paper's 0.95x READ prior (r_0 = (1 - gamma) * R_0).
-       Form the acoustically indistinguishable set
-       S_tau = {0} U {k >= 1 : R_k <= (1 + tau) * (1 - gamma) * R_0}
-       and pick argmin_{k in S_tau} LM_k / L_k^alpha.
+    Form the acoustically admissible set
+    S_tau = {0} U {k >= 1 : R_k <= (1 + tau) * (1 - gamma) * R_0}
+    and pick argmin_{k in S_tau} LM_k / L_k^alpha.
     """
     raw_read = item["read"]
     r0_adj = (1.0 - gamma) * raw_read[0]
-    best_k = min(range(len(raw_read)), key=lambda k: raw_read[k])
-    if best_k != 0 and raw_read[best_k] < r0_adj:
-        return best_k
     threshold = r0_adj * (1.0 + tau)
     admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= threshold]
     if len(admissible) == 1:
@@ -672,17 +666,12 @@ def _pick_independent_gated(item: dict, *, gamma: float, tau: float, alpha: floa
 
 
 def _tune_gated_dev(dev_items: list[dict], *, gamma: float) -> tuple[float, float, float]:
-    bypass_err = 0
     gated_dev = []
     for x in dev_items:
         raw_read = x["read"]
         r0_adj = (1.0 - gamma) * raw_read[0]
-        best_k = min(range(len(raw_read)), key=lambda k: raw_read[k])
-        if best_k != 0 and raw_read[best_k] < r0_adj:
-            bypass_err += x["edits"][best_k]
-        else:
-            ratios = [0.0] + [raw_read[k] / r0_adj for k in range(1, len(raw_read))]
-            gated_dev.append((ratios, x["lm"], x["lens"], x["edits"]))
+        ratios = [0.0] + [raw_read[k] / r0_adj for k in range(1, len(raw_read))]
+        gated_dev.append((ratios, x["lm"], x["lens"], x["edits"]))
 
     taus = np.linspace(0.0, 0.08, 161).tolist()
     alphas = np.linspace(0.0, 1.2, 25).tolist()
@@ -697,7 +686,7 @@ def _tune_gated_dev(dev_items: list[dict], *, gamma: float) -> tuple[float, floa
         ]
         for tau in taus:
             thr = 1.0 + tau
-            err = bypass_err
+            err = 0
             for ratios, lm_s, edits in scaled:
                 best_i = 0
                 best_v = lm_s[0]

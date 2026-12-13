@@ -1,6 +1,6 @@
 """Standalone set-partition REFLECT evaluation: A = {top1} U {k : R_k <= R_top1}.
 
-Fixed paper acoustic bypass margin gamma = 0.05 (0.95x READ top-1 bias).
+Fixed paper acoustic margin gamma = 0.05 (0.95x READ top-1 bias).
 Only length-scaling exponent alpha is tuned on merged dev.
 """
 
@@ -25,9 +25,6 @@ DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/RE
 
 def pick_set_partition(item: dict, *, gamma: float = 0.05, alpha: float = 0.40) -> int:
     raw_read = item["read"]
-    best_k = min(range(len(raw_read)), key=lambda k: raw_read[k])
-    if best_k != 0 and raw_read[best_k] < (1.0 - gamma) * raw_read[0]:
-        return best_k
     admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= raw_read[0]]
     if len(admissible) == 1:
         return 0

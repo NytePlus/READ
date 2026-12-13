@@ -4,8 +4,7 @@ For utterances where REFLECT does not select an oracle-WER candidate, decomposes
 the missed utterances and WER gap into three mutually exclusive categories:
   - A (语言分支): gate activated (|admissible| >= 2) and an oracle candidate is
     inside the admissible set, but the LM picked a worse candidate.
-  - B (声学分支): acoustic bypass triggered (R_best < (1 - gamma) * R_0) and missed
-    oracle, OR gate activated but no oracle candidate is in the admissible set.
+  - B (声学分支): the acoustic gate excludes every oracle candidate.
   - C (门控未激活): gate not activated (admissible == {top1}, so top-1 was kept),
     while the oracle candidate is a non-top1 hypothesis.
 
@@ -33,54 +32,43 @@ DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"
 
 
-def _get_gate_state(item: dict, *, gamma: float, tau: float | None, mode: str) -> tuple[bool, int | None, list[int]]:
-    """Return (bypassed, bypass_idx, admissible_indices)."""
+def _get_gate_state(item: dict, *, gamma: float, tau: float | None, mode: str) -> list[int]:
+    """Return the candidates admitted by the acoustic gate."""
     raw_read = item["read"]
     r0_adj = (1.0 - gamma) * raw_read[0]
-    best_k = min(range(len(raw_read)), key=lambda k: raw_read[k])
-    if best_k != 0 and raw_read[best_k] < r0_adj:
-        return True, best_k, [best_k]
     if mode == "set-partition":
         admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= raw_read[0]]
     else:
         assert tau is not None
         thr = r0_adj * (1.0 + tau)
         admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= thr]
-    return False, None, admissible
+    return admissible
 
 
-def _pick_idx(item: dict, *, gamma: float, tau: float | None, alpha: float, mode: str) -> tuple[int, bool, list[int]]:
-    bypassed, bypass_k, admissible = _get_gate_state(item, gamma=gamma, tau=tau, mode=mode)
-    if bypassed:
-        assert bypass_k is not None
-        return bypass_k, True, admissible
+def _pick_idx(item: dict, *, gamma: float, tau: float | None, alpha: float, mode: str) -> tuple[int, list[int]]:
+    admissible = _get_gate_state(item, gamma=gamma, tau=tau, mode=mode)
     if len(admissible) == 1:
-        return 0, False, admissible
+        return 0, admissible
     chosen = min(admissible, key=lambda k: item["lm"][k] / (item["lens"][k] ** alpha))
-    return chosen, False, admissible
+    return chosen, admissible
 
 
 def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float | None, float, float]:
     total_dev_words = sum(x["ref_len"] for x in dev_items)
     alphas = np.linspace(0.0, 1.2, 25).tolist()
 
-    bypass_err = 0
     gated_dev = []
     for x in dev_items:
         raw_read = x["read"]
         r0_adj = (1.0 - gamma) * raw_read[0]
-        best_k = min(range(len(raw_read)), key=lambda k: raw_read[k])
-        if best_k != 0 and raw_read[best_k] < r0_adj:
-            bypass_err += x["edits"][best_k]
-        else:
-            ratios = [0.0] + [raw_read[k] / r0_adj for k in range(1, len(raw_read))]
-            gated_dev.append((ratios, raw_read, x["lm"], x["lens"], x["edits"]))
+        ratios = [0.0] + [raw_read[k] / r0_adj for k in range(1, len(raw_read))]
+        gated_dev.append((ratios, raw_read, x["lm"], x["lens"], x["edits"]))
 
     if mode == "set-partition":
         best_err = None
         best_alpha = 0.0
         for alpha in alphas:
-            err = bypass_err
+            err = 0
             for _, raw_read, lm, lens, edits in gated_dev:
                 best_i = 0
                 best_v = lm[0] / (lens[0] ** alpha)
@@ -109,7 +97,7 @@ def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float 
         ]
         for tau in taus:
             thr = 1.0 + tau
-            err = bypass_err
+            err = 0
             for ratios, lm_s, edits in scaled:
                 best_i = 0
                 best_v = lm_s[0]
@@ -143,12 +131,12 @@ def _analyze_bundle(items: list[dict], *, gamma: float, tau: float | None, alpha
         ora_e = min(edits)
         oracle_err += ora_e
 
-        chosen, bypassed, admissible = _pick_idx(x, gamma=gamma, tau=tau, alpha=alpha, mode=mode)
+        chosen, admissible = _pick_idx(x, gamma=gamma, tau=tau, alpha=alpha, mode=mode)
         ref_e = edits[chosen]
         reflect_err += ref_e
 
         # LM Oracle: best possible choice inside the fixed acoustic gate
-        if bypassed or len(admissible) == 1:
+        if len(admissible) == 1:
             lm_oracle_err += ref_e
         else:
             lm_oracle_err += min(edits[k] for k in admissible)
@@ -156,10 +144,10 @@ def _analyze_bundle(items: list[dict], *, gamma: float, tau: float | None, alpha
         if ref_e > ora_e:
             miss_n += 1
             gap = ref_e - ora_e
-            if not bypassed and len(admissible) == 1:
+            if len(admissible) == 1:
                 c_n += 1
                 c_gap += gap
-            elif not bypassed and min(edits[k] for k in admissible) == ora_e:
+            elif min(edits[k] for k in admissible) == ora_e:
                 a_n += 1
                 a_gap += gap
             else:
