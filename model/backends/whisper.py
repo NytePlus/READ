@@ -96,6 +96,7 @@ class WhisperASR(ASRModel):
         *,
         device: str = "cuda",
         language: str | None = "en",
+        initial_prompt: str | None = None,
         beam_size: int = 60,
         top1_beam_size: int = 5,
         download_root: str | Path | None = None,
@@ -107,6 +108,7 @@ class WhisperASR(ASRModel):
         if beam_size < 1 or top1_beam_size < 1:
             raise ValueError("Whisper beam sizes must be positive")
         self.language = language
+        self.initial_prompt = initial_prompt
         self.beam_size = beam_size
         self.top1_beam_size = top1_beam_size
         self.fp16 = torch.device(device).type == "cuda"
@@ -129,6 +131,7 @@ class WhisperASR(ASRModel):
             result = self.model.transcribe(
                 waveform,
                 language=self.language,
+                initial_prompt=self.initial_prompt,
                 task="transcribe",
                 fp16=self.fp16,
                 beam_size=self.top1_beam_size,
@@ -157,6 +160,7 @@ class WhisperASR(ASRModel):
         mel = mel.to(self.model.device)
         options = DecodingOptions(
             language=self.language,
+            prompt=self.initial_prompt,
             task="transcribe",
             fp16=self.fp16,
             temperature=0.0,
