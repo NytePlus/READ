@@ -7,3 +7,6 @@
 === SPGI-val (n=80, <=30s, seed=42) ===
   with_ts_en  : >=2=74/80 ==5=35/80 | 1st=3.15 2nd(has2)=5.19 2nd(fb)=4.75 2nd(raw)=3.30 ora(dedup)=1.65 ora(raw)=2.13
   no_ts_en    : >=2=80/80 ==5=80/80 | 1st=2.96 2nd(has2)=4.99 2nd(fb)=4.99 2nd(raw)=3.01 ora(dedup)=1.45 ora(raw)=1.79
+  no_ts_auto  : >=2=80/80 ==5=80/80 | 1st=2.96 2nd(has2)=4.99 2nd(fb)=4.99 2nd(raw)=3.01 ora(dedup)=1.45 ora(raw)=1.79
+
+Saved: /hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp1b_swbd_spgi_nbest.json

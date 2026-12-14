@@ -1,0 +1,26 @@
+[SPGI-val] scored 50/300
+[SPGI-val] scored 100/300
+[SPGI-val] scored 150/300
+[SPGI-val] scored 200/300
+[SPGI-val] scored 250/300
+[SPGI-val] scored 300/300
+
+=== SPGI-val (n=300, seed=42) ===
+  Single WER: {'large-v3': '2.84', 'medium': '3.59', 'nemo': '4.17', 'omni': '2.36'}
+  raw           : mean_NLL={'large-v3': 1057.59, 'medium': 1058.32, 'nemo': 1041.89, 'omni': 1047.47}  -> chosen_base=nemo
+  lower_nopunct : mean_NLL={'large-v3': 1047.43, 'medium': 1047.17, 'nemo': 1041.89, 'omni': 1046.53}  -> chosen_base=nemo
+  whisper_norm  : mean_NLL={'large-v3': 1050.7, 'medium': 1050.39, 'nemo': 1048.48, 'omni': 1049.07}  -> chosen_base=nemo
+[LS-other] scored 50/300
+[LS-other] scored 100/300
+[LS-other] scored 150/300
+[LS-other] scored 200/300
+[LS-other] scored 250/300
+[LS-other] scored 300/300
+
+=== LS-other (n=300, seed=42) ===
+  Single WER: {'large-v3': '6.08', 'medium': '5.38', 'nemo': '3.25', 'omni': '3.92'}
+  raw           : mean_NLL={'large-v3': 667.66, 'medium': 665.58, 'nemo': 671.28, 'omni': 672.04}  -> chosen_base=medium
+  lower_nopunct : mean_NLL={'large-v3': 671.5, 'medium': 672.91, 'nemo': 671.28, 'omni': 672.04}  -> chosen_base=nemo
+  whisper_norm  : mean_NLL={'large-v3': 673.95, 'medium': 674.73, 'nemo': 673.8, 'omni': 673.72}  -> chosen_base=omni
+
+Saved: /hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp2_prenorm_base.json
