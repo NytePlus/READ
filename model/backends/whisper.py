@@ -95,17 +95,17 @@ class WhisperASR(ASRModel):
         model_name: str = "large-v3",
         *,
         device: str = "cuda",
-        language: str | None = "en",
+        language: str | None = None,
         initial_prompt: str | None = None,
         beam_size: int = 60,
-        top1_beam_size: int = 5,
+        top1_beam_size: int | None = None,
         download_root: str | Path | None = None,
     ):
         super().__init__()
         import whisper
         from whisper.model import LayerNorm
 
-        if beam_size < 1 or top1_beam_size < 1:
+        if beam_size < 1 or (top1_beam_size is not None and top1_beam_size < 1):
             raise ValueError("Whisper beam sizes must be positive")
         self.language = language
         self.initial_prompt = initial_prompt
@@ -149,7 +149,8 @@ class WhisperASR(ASRModel):
                 for score, prefix in candidates
                 for chunk_score, text in decoded
             ]
-            candidates = _unique_ranked(combined, self.beam_size)
+            combined.sort(key=lambda candidate: candidate[0], reverse=True)
+            candidates = combined[: self.beam_size]
         return [text for _, text in candidates[:n_best]]
 
     def _beam_candidates(self, waveform: Tensor) -> list[tuple[float, str]]:
@@ -165,6 +166,7 @@ class WhisperASR(ASRModel):
             fp16=self.fp16,
             temperature=0.0,
             beam_size=self.beam_size,
+            without_timestamps=True,
         )
         task = DecodingTask(self.model, options)
         task.decoder.update = MethodType(_update_whisper_beams, task.decoder)
@@ -199,4 +201,5 @@ class WhisperASR(ASRModel):
         finally:
             for hook in hooks:
                 hook.remove()
-        return _unique_ranked(candidates, self.beam_size)
+        candidates.sort(key=lambda candidate: candidate[0], reverse=True)
+        return candidates[: self.beam_size]
