@@ -1,0 +1,8 @@
+{
+  "dataset": "LS-other",
+  "n": 2939,
+  "wer": {
+    "greedy_auto": "6.92",
+    "decode_auto": "8.65"
+  }
+}

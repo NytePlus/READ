@@ -1,0 +1,11 @@
+{
+  "dataset": "TEDLIUM3-test",
+  "n": 1155,
+  "wer": {
+    "greedy_auto": "4.32",
+    "greedy_t0_auto": "7.76",
+    "no_ts_auto": "4.08",
+    "decode_auto": "5.69",
+    "decode_en": "5.67"
+  }
+}

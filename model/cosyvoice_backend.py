@@ -8,6 +8,11 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from model.models import Audio, AudioGivenText
+from model.text_normalize import (
+    CosyVoiceTextFrontend,
+    TextNormalizer,
+    identity_normalizer,
+)
 
 
 class CosyVoice2AudioGivenText(AudioGivenText):
@@ -23,6 +28,8 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         *,
         device: str = "cuda",
         alignment_heads: tuple[tuple[int, int], ...] = (),
+        text_frontend: bool = True,
+        text_normalizer: TextNormalizer | None = None,
     ):
         import onnxruntime
         from cosyvoice.llm.llm import Qwen2LM
@@ -32,6 +39,9 @@ class CosyVoice2AudioGivenText(AudioGivenText):
 
         self.device = torch.device(device)
         self.alignment_heads = tuple(alignment_heads)
+        self.text_frontend = bool(text_frontend)
+        self.text_normalizer: TextNormalizer = text_normalizer or identity_normalizer
+        self._text_frontend = CosyVoiceTextFrontend() if self.text_frontend else None
         model_dir = Path(model_dir)
         qwen_dir = model_dir / "CosyVoice-BlankEN"
         config = Qwen2Config.from_pretrained(qwen_dir)
@@ -119,10 +129,18 @@ class CosyVoice2AudioGivenText(AudioGivenText):
         log_probs, attention, pieces = self._score(audio, text=text, align=align)
         return -log_probs[:-1], attention, pieces
 
+    def prepare_text(self, text: str) -> str:
+        """Run pre-normalizer hook (`*_prenormed`) followed by CosyVoice2 text_frontend."""
+        text = self.text_normalizer(text)
+        if self.text_frontend and self._text_frontend is not None:
+            text = self._text_frontend.normalize(text)
+        return text
+
     @torch.inference_mode()
     def _score(
         self, audio: Audio, *, text: str, align: bool = False
     ) -> tuple[Tensor, Tensor | None, list[str]]:
+        text = self.prepare_text(text)
         speech_ids = self._speech_tokens(audio)
         encoding = self.tokenizer(
             text, return_tensors="pt", return_offsets_mapping=align
