@@ -109,16 +109,16 @@ class WhisperASR(ASRModel):
         model_name: str = "large-v3",
         *,
         device: str = "cuda",
-        language: str | None = "en",
+        language: str | None = None,
         beam_size: int = 60,
-        top1_beam_size: int = 5,
+        top1_beam_size: int | None = None,
         download_root: str | Path | None = None,
     ):
         super().__init__()
         import whisper
         from whisper.model import LayerNorm
 
-        if beam_size < 1 or top1_beam_size < 1:
+        if beam_size < 1 or (top1_beam_size is not None and top1_beam_size < 1):
             raise ValueError("Whisper beam sizes must be positive")
         self.language = language
         self.beam_size = beam_size
