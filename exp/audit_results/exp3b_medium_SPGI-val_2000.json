@@ -1,8 +1,0 @@
-{
-  "dataset": "SPGI-val",
-  "n": 2000,
-  "wer": {
-    "greedy_auto": "6.07",
-    "decode_auto": "10.12"
-  }
-}
