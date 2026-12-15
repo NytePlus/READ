@@ -8,6 +8,6 @@ huggingface-hub<1
 accelerate>=1.5,<2
 onnxruntime>=1.20,<2
 soundfile>=0.12,<1
-num2words>=0.5,<1
+num2words==0.5.14
 inflect>=7,<8
 librosa==0.11.0

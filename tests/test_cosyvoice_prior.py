@@ -10,7 +10,7 @@ from unittest.mock import patch
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
 
-from model.cosyvoice_prior import CosyVoice2NextTokenPrior, CosyVoice2TextPrior
+from model.probability.cosyvoice import CosyVoice2NextTokenPrior, CosyVoice2TextPrior
 
 
 class Tokenizer:

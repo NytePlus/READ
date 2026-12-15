@@ -1,6 +1,6 @@
 import unittest
 
-from model.cosyvoice_backend import CosyVoice2AudioGivenText
+from model.probability.cosyvoice import CosyVoice2AudioGivenText
 from model.text_normalize import CosyVoiceTextFrontend, identity_normalizer
 
 
