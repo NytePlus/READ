@@ -3,8 +3,9 @@
 Strictly controls variables with Table 2 (READ Seg.):
 - Same 4 ASR systems: large-v3, medium, nemo, omni
 - Same CosyVoice2 frame-level NLL + monotonic attention alignment + segment boundaries
-- Same reference-free corpus-level base system selection (min corpus READ NLL)
-- Fixed paper acoustic margin gamma = 0.05 (0.95x bias toward base system)
+- Same corpus-level base system selection (min corpus READ NLL)
+- LM default scores p(x|c), with c constructed identically to Table 1
+- --no-context provides the p(x) context ablation
 - Canonical eval/wer.py scoring (en / zh-en)
 - Hyperparameters tuned ONLY on merged dev sets (LS-dev-clean, LS-dev-other, TEDLIUM3-dev)
 """
@@ -35,6 +36,7 @@ from exp.reflect_table1 import (
     iter_corpus,
     load_manifest,
     rows_at,
+    build_contexts,
 )
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
@@ -267,25 +269,21 @@ def run_lm(args):
             continue
         base_idx = _select_base_system(seg_rows)
 
-        # Build causal recording/chapter context from preceding READ Seg. utterances (100% reference-free)
+        # Match Table 1 context construction exactly. Context is the concatenation
+        # of earlier reference transcripts in the same chapter/conversation. The
+        # no-context run keeps the same candidate scoring path with c = empty.
         groups: dict[str, list[tuple[tuple, str]]] = defaultdict(list)
         for uid in seg_rows:
             gk, sk = _group_and_sort_key(dataset, uid)
             groups[gk].append((sk, uid))
         ordered_uids = []
-        context_by_uid: dict[str, str] = {}
         for gk in sorted(groups):
-            uids = [uid for _, uid in sorted(groups[gk], key=lambda x: x[0])]
-            hist: list[str] = []
-            for uid in uids:
-                ordered_uids.append(uid)
-                if args.no_context:
-                    context_by_uid[uid] = ""
-                else:
-                    ctx_text = "\n".join(hist[-args.max_context_utts:]) if args.max_context_utts > 0 else "\n".join(hist)
-                    context_by_uid[uid] = ctx_text
-                draft_txt = _read_seg_text(seg_rows[uid], base_idx)
-                hist.append(draft_txt if use_raw else _normalize_for_lm(draft_txt, lang))
+            ordered_uids.extend(uid for _, uid in sorted(groups[gk], key=lambda x: x[0]))
+        if args.no_context:
+            context_by_uid = {uid: "" for uid in ordered_uids}
+        else:
+            manifest_contexts = build_contexts(dataset, args.data)
+            context_by_uid = {uid: manifest_contexts.get(uid, "") for uid in ordered_uids}
 
         out_path, seen = _stage_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards)
         done = 0
@@ -358,10 +356,16 @@ def run_lm(args):
                         "nll_from_seg": [by_norm[cn]["nll_from_seg"] for cn in cand_norm],
                         "len_from_seg": [by_norm[cn]["len_from_seg"] for cn in cand_norm],
                         "nll_seg": [by_norm[cn]["nll_seg"] for cn in cand_norm],
-                        "len_seg": [by_norm[cn]["len_seg"] for cn in cand_norm],
+                    "len_seg": [by_norm[cn]["len_seg"] for cn in cand_norm],
+                    "context": ctx,
                     }
 
-                fh.write(json.dumps({"id": uid, "base": base_idx, "seg_scores": seg_scores}, ensure_ascii=False) + "\n")
+                fh.write(json.dumps({
+                    "id": uid,
+                    "base": base_idx,
+                    "context_mode": "none" if args.no_context else "table1_prior_transcripts",
+                    "seg_scores": seg_scores,
+                }, ensure_ascii=False) + "\n")
                 done += 1
                 if done % 100 == 0:
                     fh.flush()
