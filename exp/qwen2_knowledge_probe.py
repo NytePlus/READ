@@ -40,7 +40,7 @@ def main() -> None:
             elif args.template == "dictionary":
                 prompt = f"Dictionary entry definition: {q['prefix']} Headword:"
             else:
-                prompt = f"Choose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
+                prompt = f"Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\nExample: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\nChoose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
             batch = tok(prompt, return_tensors="pt").to(device)
             with torch.inference_mode():
                 out = model.generate(**batch, do_sample=False, max_new_tokens=args.max_new_tokens, pad_token_id=tok.eos_token_id)
