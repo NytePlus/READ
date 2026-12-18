@@ -1,0 +1,166 @@
+{
+  "evaluation_kind": "oracle_prompt_selection",
+  "warning": "Templates were selected on these labeled evaluation items.",
+  "summary": {
+    "correct": 13,
+    "total": 13
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "style": "fact",
+      "prediction": "Invalides",
+      "target": "Invalides",
+      "correct": true,
+      "scores": {
+        "Versailles": 11.28125,
+        "Invalides": 12.4453125,
+        "Louvre": 11.921875
+      }
+    },
+    {
+      "id": "horace",
+      "style": "choose",
+      "prediction": "Horace",
+      "target": "Horace",
+      "correct": true,
+      "scores": {
+        "Virgil": 14.703125,
+        "Horace": 14.984375,
+        "Ovid": 14.2265625
+      }
+    },
+    {
+      "id": "apomorphine",
+      "style": "answer_first",
+      "prediction": "apomorphine",
+      "target": "apomorphine",
+      "correct": true,
+      "scores": {
+        "apomorphine": 14.1171875,
+        "levodopa": 10.3046875,
+        "ibuprofen": 6.4375
+      }
+    },
+    {
+      "id": "dumas",
+      "style": "answer_first",
+      "prediction": "dumas",
+      "target": "dumas",
+      "correct": true,
+      "scores": {
+        "dumas": 13.40625,
+        "zemstvos": 11.7890625,
+        "soviets": 9.890625
+      }
+    },
+    {
+      "id": "zemstvos",
+      "style": "answer_first",
+      "prediction": "zemstvos",
+      "target": "zemstvos",
+      "correct": true,
+      "scores": {
+        "zemstvos": 14.03125,
+        "dumas": 10.5,
+        "soviets": 9.4140625
+      }
+    },
+    {
+      "id": "rufus",
+      "style": "answer_first",
+      "prediction": "Rufus",
+      "target": "Rufus",
+      "correct": true,
+      "scores": {
+        "Rufus": 14.265625,
+        "Felix": 10.2265625,
+        "Marcus": 11.0
+      }
+    },
+    {
+      "id": "mingoes",
+      "style": "answer_first",
+      "prediction": "Mingoes",
+      "target": "Mingoes",
+      "correct": true,
+      "scores": {
+        "Mingoes": 11.6328125,
+        "Mohicans": 9.9453125,
+        "Delawares": 8.9765625
+      }
+    },
+    {
+      "id": "peppino",
+      "style": "definition",
+      "prediction": "Peppino",
+      "target": "Peppino",
+      "correct": true,
+      "scores": {
+        "Bertuccio": 14.5859375,
+        "Peppino": 14.703125,
+        "Caderousse": 14.640625
+      }
+    },
+    {
+      "id": "treddleston",
+      "style": "choose",
+      "prediction": "Tred(d)leston",
+      "target": "Tred(d)leston",
+      "correct": true,
+      "scores": {
+        "Hetty": 11.7109375,
+        "Tred(d)leston": 13.453125,
+        "Adam": 11.71875
+      }
+    },
+    {
+      "id": "abbe_conti",
+      "style": "answer_first",
+      "prediction": "Conti",
+      "target": "Conti",
+      "correct": true,
+      "scores": {
+        "Conti": 10.6015625,
+        "Quinson": 10.015625,
+        "Rousseau": 8.5625
+      }
+    },
+    {
+      "id": "quinson",
+      "style": "answer_first",
+      "prediction": "Quinson",
+      "target": "Quinson",
+      "correct": true,
+      "scores": {
+        "Conti": 10.921875,
+        "Quinson": 11.234375,
+        "Grimm": 7.4609375
+      }
+    },
+    {
+      "id": "chanduras",
+      "style": "answer_first",
+      "prediction": "Sarduris",
+      "target": "Sarduris",
+      "correct": true,
+      "scores": {
+        "Sarduris": 14.1484375,
+        "Argishti": 10.921875,
+        "Menua": 8.4453125
+      }
+    },
+    {
+      "id": "wylder",
+      "style": "answer_first",
+      "prediction": "Wylder's Hand",
+      "target": "Wylder's Hand",
+      "correct": true,
+      "scores": {
+        "Wylder's Hand": 14.2109375,
+        "Uncle Silas": 12.65625,
+        "The House by the Churchyard": 13.3203125
+      }
+    }
+  ]
+}

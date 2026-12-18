@@ -18,6 +18,7 @@ def main() -> None:
     p.add_argument("--max-new-tokens", type=int, default=8)
     p.add_argument("--template", choices=("raw", "cloze", "reference", "dictionary", "choice"), default="raw")
     p.add_argument("--candidate-rotations", type=int, default=3)
+    p.add_argument("--no-few-shot", action="store_true", help="Omit unrelated demonstration examples in choice prompts.")
     args = p.parse_args()
     qs = json.loads(args.questions.read_text(encoding="utf-8"))
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
@@ -40,7 +41,8 @@ def main() -> None:
             elif args.template == "dictionary":
                 prompt = f"Dictionary entry definition: {q['prefix']} Headword:"
             else:
-                prompt = f"Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\nExample: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\nChoose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
+                intro = "" if args.no_few_shot else "Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\nExample: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\n"
+                prompt = f"{intro}Choose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
             batch = tok(prompt, return_tensors="pt").to(device)
             with torch.inference_mode():
                 out = model.generate(**batch, do_sample=False, max_new_tokens=args.max_new_tokens, pad_token_id=tok.eos_token_id)
