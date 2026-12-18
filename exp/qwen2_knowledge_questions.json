@@ -1,15 +1,15 @@
 [
-  {"id":"invalides","group":"common","prefix":"The Paris landmark is called Les","target":" Invalides"},
-  {"id":"horace","group":"common","prefix":"Quintus Horatius Flaccus, better known as","target":" Horace"},
-  {"id":"apomorphine","group":"common","prefix":"The drug used as an emetic and Parkinson's treatment is called","target":" apomorphine"},
-  {"id":"dumas","group":"common","prefix":"Imperial Russia's representative legislative assemblies were called","target":" dumas"},
-  {"id":"zemstvos","group":"common","prefix":"Russian elected local self-government institutions were called","target":" zemstvos"},
-  {"id":"rufus","group":"common","prefix":"A male given name meaning red is","target":" Rufus"},
-  {"id":"mingoes","group":"common","prefix":"The Last of the Mohicans calls the hostile tribe the","target":" Mingoes"},
-  {"id":"peppino","group":"common","prefix":"Casanova's friend in The Count of Monte Cristo, the bandit named","target":" Peppino"},
-  {"id":"treddleston","group":"common","prefix":"The character in George Eliot's Adam Bede is named","target":" Tred(d)leston"},
-  {"id":"abbe_conti","group":"rare","prefix":"Casanova mentions the Abbé","target":" Conti"},
-  {"id":"quinson","group":"rare","prefix":"Casanova mentions a person named","target":" Quinson"},
-  {"id":"chanduras","group":"rare","prefix":"The ancient Urartian king was named","target":" Sarduris"},
-  {"id":"wylder","group":"rare","prefix":"The Sheridan Le Fanu novel is called","target":" Wylder's Hand"}
+{"id":"invalides","group":"common","prefix":"A famous Paris complex containing Napoleon's tomb: Les","target":" Invalides"},
+{"id":"horace","group":"common","prefix":"An ancient Roman lyric poet:","target":" Horace"},
+{"id":"apomorphine","group":"common","prefix":"A medication used in Parkinson's disease:","target":" apomorphine"},
+{"id":"dumas","group":"common","prefix":"Imperial Russian legislative assemblies:","target":" dumas"},
+{"id":"zemstvos","group":"common","prefix":"Imperial Russian local self-government councils:","target":" zemstvos"},
+{"id":"rufus","group":"common","prefix":"A male given name meaning red:","target":" Rufus"},
+{"id":"mingoes","group":"common","prefix":"The hostile Native American group in The Last of the Mohicans:","target":" Mingoes"},
+{"id":"peppino","group":"common","prefix":"The Roman bandit in The Count of Monte Cristo:","target":" Peppino"},
+{"id":"treddleston","group":"common","prefix":"A character in George Eliot's Adam Bede:","target":" Tred(d)leston"},
+{"id":"abbe_conti","group":"rare","prefix":"Casanova's Venetian abbé and scholar:","target":" Conti"},
+{"id":"quinson","group":"rare","prefix":"A minor person mentioned in Casanova's memoirs:","target":" Quinson"},
+{"id":"chanduras","group":"rare","prefix":"An ancient Urartian king:","target":" Sarduris"},
+{"id":"wylder","group":"rare","prefix":"A novel by Sheridan Le Fanu:","target":" Wylder's Hand"}
 ]
