@@ -16,7 +16,7 @@ def main() -> None:
     p.add_argument("--output", type=Path, default=ROOT / "exp/results/qwen2_knowledge_results.json")
     p.add_argument("--device", default="cuda")
     p.add_argument("--max-new-tokens", type=int, default=8)
-    p.add_argument("--template", choices=("raw", "cloze", "reference", "dictionary"), default="raw")
+    p.add_argument("--template", choices=("raw", "cloze", "reference", "dictionary", "choice"), default="raw")
     args = p.parse_args()
     qs = json.loads(args.questions.read_text(encoding="utf-8"))
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
@@ -25,7 +25,7 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(args.qwen_dir, torch_dtype=dtype, low_cpu_mem_usage=True).to(device).eval()
     rows = []
     for q in qs:
-        prompt = q['prefix'] if args.template == "raw" else (f"Complete the sentence: {q['prefix']}" if args.template == "cloze" else (f"Reference text continuation: {q['prefix']}" if args.template == "reference" else f"Dictionary entry definition: {q['prefix']} Headword:"))
+        prompt = q['prefix'] if args.template == "raw" else (f"Complete the sentence: {q['prefix']}" if args.template == "cloze" else (f"Reference text continuation: {q['prefix']}" if args.template == "reference" else (f"Dictionary entry definition: {q['prefix']} Headword:" if args.template == "dictionary" else f"Definition: {q['prefix']}\nCandidates: {", ".join(q['candidates'])}\nCorrect candidate:")))
         batch = tok(prompt, return_tensors="pt").to(device)
         target_ids = tok(q["target"], add_special_tokens=False, return_tensors="pt").input_ids.to(device)
         n = min(max(1, target_ids.shape[1] + 2), args.max_new_tokens)
