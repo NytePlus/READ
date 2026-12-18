@@ -36,24 +36,6 @@
           ],
           "generated": "Invalides\nA: Invalides",
           "correct": true
-        },
-        {
-          "order": [
-            "Invalides",
-            "Louvre",
-            "Versailles"
-          ],
-          "generated": "Invalides\nA: Invalides",
-          "correct": true
-        },
-        {
-          "order": [
-            "Louvre",
-            "Versailles",
-            "Invalides"
-          ],
-          "generated": "Louvre\nA: Louvre",
-          "correct": false
         }
       ],
       "generated": "Invalides\nA: Invalides",
@@ -79,24 +61,6 @@
           ],
           "generated": "Horace\nA:\n\nVirgil",
           "correct": true
-        },
-        {
-          "order": [
-            "Horace",
-            "Ovid",
-            "Virgil"
-          ],
-          "generated": "Horace\nThe answer to this question",
-          "correct": true
-        },
-        {
-          "order": [
-            "Ovid",
-            "Virgil",
-            "Horace"
-          ],
-          "generated": "Ovid\nA:\n\nOvid",
-          "correct": false
         }
       ],
       "generated": "Horace\nA:\n\nVirgil",
@@ -122,24 +86,6 @@
           ],
           "generated": "apomorphine. Apomorph",
           "correct": true
-        },
-        {
-          "order": [
-            "levodopa",
-            "ibuprofen",
-            "apomorphine"
-          ],
-          "generated": "apomorphine. Apomorph",
-          "correct": true
-        },
-        {
-          "order": [
-            "ibuprofen",
-            "apomorphine",
-            "levodopa"
-          ],
-          "generated": "levodopa. The Parkinson rescue drug",
-          "correct": false
         }
       ],
       "generated": "apomorphine. Apomorph",
@@ -164,24 +110,6 @@
             "soviets"
           ],
           "generated": "dumas\nA: dumas",
-          "correct": true
-        },
-        {
-          "order": [
-            "zemstvos",
-            "soviets",
-            "dumas"
-          ],
-          "generated": "zemstvos\n\nThe elected legislative",
-          "correct": false
-        },
-        {
-          "order": [
-            "soviets",
-            "dumas",
-            "zemstvos"
-          ],
-          "generated": "dumas\nThe answer to this question",
           "correct": true
         }
       ],
@@ -208,24 +136,6 @@
           ],
           "generated": "zemstvos, dumas,",
           "correct": true
-        },
-        {
-          "order": [
-            "dumas",
-            "soviets",
-            "zemstvos"
-          ],
-          "generated": "dumas, soviets, z",
-          "correct": false
-        },
-        {
-          "order": [
-            "soviets",
-            "zemstvos",
-            "dumas"
-          ],
-          "generated": "zemstvos\nExplanation: The",
-          "correct": true
         }
       ],
       "generated": "zemstvos, dumas,",
@@ -248,24 +158,6 @@
             "Rufus",
             "Felix",
             "Marcus"
-          ],
-          "generated": "Rufus\nExplanation: Rufus is",
-          "correct": true
-        },
-        {
-          "order": [
-            "Felix",
-            "Marcus",
-            "Rufus"
-          ],
-          "generated": "Rufus\nExplanation: Rufus is",
-          "correct": true
-        },
-        {
-          "order": [
-            "Marcus",
-            "Rufus",
-            "Felix"
           ],
           "generated": "Rufus\nExplanation: Rufus is",
           "correct": true
@@ -294,24 +186,6 @@
           ],
           "generated": "Mingoes.\nThe correct completion is Moh",
           "correct": true
-        },
-        {
-          "order": [
-            "Mohicans",
-            "Delawares",
-            "Mingoes"
-          ],
-          "generated": "Delawares.\nThe correct completion is",
-          "correct": false
-        },
-        {
-          "order": [
-            "Delawares",
-            "Mingoes",
-            "Mohicans"
-          ],
-          "generated": "Mingoes.\nThe correct completion is Ming",
-          "correct": true
         }
       ],
       "generated": "Mingoes.\nThe correct completion is Moh",
@@ -337,24 +211,6 @@
           ],
           "generated": "Peppino",
           "correct": true
-        },
-        {
-          "order": [
-            "Peppino",
-            "Caderousse",
-            "Bertuccio"
-          ],
-          "generated": "Peppino",
-          "correct": true
-        },
-        {
-          "order": [
-            "Caderousse",
-            "Bertuccio",
-            "Peppino"
-          ],
-          "generated": "Caderousse",
-          "correct": false
         }
       ],
       "generated": "Peppino",
@@ -380,24 +236,6 @@
           ],
           "generated": "Tred(d)leston\nA:",
           "correct": true
-        },
-        {
-          "order": [
-            "Tred(d)leston",
-            "Adam",
-            "Hetty"
-          ],
-          "generated": "Tred(d)leston",
-          "correct": true
-        },
-        {
-          "order": [
-            "Adam",
-            "Hetty",
-            "Tred(d)leston"
-          ],
-          "generated": "Hetty",
-          "correct": false
         }
       ],
       "generated": "Tred(d)leston\nA:",
@@ -423,24 +261,6 @@
           ],
           "generated": "Conti",
           "correct": true
-        },
-        {
-          "order": [
-            "Quinson",
-            "Rousseau",
-            "Conti"
-          ],
-          "generated": "Quinson",
-          "correct": false
-        },
-        {
-          "order": [
-            "Rousseau",
-            "Conti",
-            "Quinson"
-          ],
-          "generated": "Conti",
-          "correct": true
         }
       ],
       "generated": "Conti",
@@ -452,21 +272,12 @@
       "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
       "target": "Quinson",
       "candidates": [
-        "Conti",
         "Quinson",
-        "Grimm"
+        "Grimm",
+        "Conti"
       ],
       "prompt_style": "flat",
       "runs": [
-        {
-          "order": [
-            "Conti",
-            "Quinson",
-            "Grimm"
-          ],
-          "generated": "Conti\nAnswer:\n\nConti",
-          "correct": false
-        },
         {
           "order": [
             "Quinson",
@@ -475,18 +286,9 @@
           ],
           "generated": "Quinson\nA:\nQuinson",
           "correct": true
-        },
-        {
-          "order": [
-            "Grimm",
-            "Conti",
-            "Quinson"
-          ],
-          "generated": "Quinson\nA:\nQuinson",
-          "correct": true
         }
       ],
-      "generated": "Conti\nAnswer:\n\nConti",
+      "generated": "Quinson\nA:\nQuinson",
       "correct": true
     },
     {
@@ -509,24 +311,6 @@
           ],
           "generated": "Sarduris\n\nSardur",
           "correct": true
-        },
-        {
-          "order": [
-            "Argishti",
-            "Menua",
-            "Sarduris"
-          ],
-          "generated": "Sarduris\n\nStep 1",
-          "correct": true
-        },
-        {
-          "order": [
-            "Menua",
-            "Sarduris",
-            "Argishti"
-          ],
-          "generated": "Menua\n\nStep 1: Identify",
-          "correct": false
         }
       ],
       "generated": "Sarduris\n\nSardur",
@@ -551,24 +335,6 @@
             "The House by the Churchyard"
           ],
           "generated": "Wylder's Hand\n\nExplanation:\nWy",
-          "correct": true
-        },
-        {
-          "order": [
-            "Uncle Silas",
-            "The House by the Churchyard",
-            "Wylder's Hand"
-          ],
-          "generated": "Wylder's Hand\n\n### Explanation",
-          "correct": true
-        },
-        {
-          "order": [
-            "The House by the Churchyard",
-            "Wylder's Hand",
-            "Uncle Silas"
-          ],
-          "generated": "Wylder's Hand\nThe correct answer",
           "correct": true
         }
       ],

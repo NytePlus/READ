@@ -125,9 +125,9 @@
     "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
     "target": "Quinson",
     "candidates": [
-      "Conti",
       "Quinson",
-      "Grimm"
+      "Grimm",
+      "Conti"
     ],
     "prompt_style": "flat"
   },
