@@ -103,7 +103,7 @@
     {
       "id": "apomorphine",
       "group": "common",
-      "prefix": "A medication used in Parkinson's disease",
+      "prefix": "A subcutaneous dopamine agonist medication for Parkinson's disease is",
       "target": "apomorphine",
       "candidates": [
         "levodopa",
@@ -126,8 +126,8 @@
             "ibuprofen",
             "levodopa"
           ],
-          "generated": "levodopa",
-          "correct": false
+          "generated": "apomorphine",
+          "correct": true
         },
         {
           "order": [
@@ -145,7 +145,7 @@
     {
       "id": "dumas",
       "group": "common",
-      "prefix": "Imperial Russian legislative assemblies",
+      "prefix": "The elected legislative assemblies of the Russian Empire, unlike local zemstvos, were called",
       "target": "dumas",
       "candidates": [
         "dumas",
@@ -187,7 +187,7 @@
     {
       "id": "zemstvos",
       "group": "common",
-      "prefix": "Imperial Russian local self-government councils",
+      "prefix": "The elected local self-government councils of the Russian Empire, unlike the national dumas, were called",
       "target": "zemstvos",
       "candidates": [
         "dumas",
@@ -219,7 +219,7 @@
             "dumas",
             "zemstvos"
           ],
-          "generated": "dumas",
+          "generated": "soviets",
           "correct": false
         }
       ],
@@ -229,7 +229,7 @@
     {
       "id": "rufus",
       "group": "common",
-      "prefix": "A male given name meaning red",
+      "prefix": "The Latin male given name meaning red, rather than Marcus or Felix, is",
       "target": "Rufus",
       "candidates": [
         "Rufus",
@@ -252,7 +252,7 @@
             "Marcus",
             "Rufus"
           ],
-          "generated": "Felix",
+          "generated": "Marcus",
           "correct": false
         },
         {
@@ -313,7 +313,7 @@
     {
       "id": "peppino",
       "group": "common",
-      "prefix": "The Roman bandit in The Count of Monte Cristo",
+      "prefix": "The Roman bandit who helps the Count in Dumas's novel was named",
       "target": "Peppino",
       "candidates": [
         "Bertuccio",
@@ -397,7 +397,7 @@
     {
       "id": "abbe_conti",
       "group": "rare",
-      "prefix": "Casanova's Venetian abbé and scholar",
+      "prefix": "The Venetian scholar who was Casanova's acquaintance was Abbé",
       "target": "Conti",
       "candidates": [
         "Conti",
@@ -420,8 +420,8 @@
             "Rousseau",
             "Conti"
           ],
-          "generated": "Conti",
-          "correct": true
+          "generated": "Quinson",
+          "correct": false
         },
         {
           "order": [
@@ -439,7 +439,7 @@
     {
       "id": "quinson",
       "group": "rare",
-      "prefix": "A minor person mentioned in Casanova's memoirs",
+      "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
       "target": "Quinson",
       "candidates": [
         "Conti",
@@ -462,8 +462,8 @@
             "Grimm",
             "Conti"
           ],
-          "generated": "Conti",
-          "correct": false
+          "generated": "Quinson",
+          "correct": true
         },
         {
           "order": [
@@ -481,7 +481,7 @@
     {
       "id": "chanduras",
       "group": "rare",
-      "prefix": "An ancient Urartian king",
+      "prefix": "The Urartian king who ruled before Argishti was named",
       "target": "Sarduris",
       "candidates": [
         "Sarduris",
@@ -495,8 +495,8 @@
             "Argishti",
             "Menua"
           ],
-          "generated": "Menua",
-          "correct": false
+          "generated": "Sarduris",
+          "correct": true
         },
         {
           "order": [
@@ -517,13 +517,13 @@
           "correct": false
         }
       ],
-      "generated": "Menua",
+      "generated": "Sarduris",
       "correct": false
     },
     {
       "id": "wylder",
       "group": "rare",
-      "prefix": "A novel by Sheridan Le Fanu",
+      "prefix": "The 1864 Sheridan Le Fanu novel, distinct from Uncle Silas, is titled",
       "target": "Wylder's Hand",
       "candidates": [
         "Uncle Silas",
