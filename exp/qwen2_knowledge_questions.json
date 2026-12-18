@@ -1,15 +1,15 @@
 [
-  {"id":"invalides","group":"common","prefix":"The Hôtel national des","target":" Invalides"},
-  {"id":"horace","group":"common","prefix":"The ancient Roman lyric poet Quintus Horatius Flaccus was known as","target":" Horace"},
-  {"id":"apomorphine","group":"common","prefix":"A medication used in Parkinson's disease treatment is","target":" apomorphine"},
-  {"id":"dumas","group":"common","prefix":"In imperial Russia, representative legislative assemblies were called the","target":" dumas"},
-  {"id":"zemstvos","group":"common","prefix":"In imperial Russia, elected local self-government bodies were called","target":" zemstvos"},
-  {"id":"rufus","group":"common","prefix":"A Roman male given name meaning red is","target":" Rufus"},
-  {"id":"mingoes","group":"common","prefix":"In The Last of the Mohicans, the hostile group is called the","target":" Mingoes"},
-  {"id":"peppino","group":"common","prefix":"In The Count of Monte Cristo, the Roman bandit is named","target":" Peppino"},
-  {"id":"treddleston","group":"common","prefix":"In George Eliot's Adam Bede, the character is named","target":" Tred(d)leston"},
-  {"id":"abbe_conti","group":"rare","prefix":"In Casanova's memoirs, the Abbé is named","target":" Conti"},
-  {"id":"quinson","group":"rare","prefix":"In Casanova's memoirs, another person is named","target":" Quinson"},
+  {"id":"invalides","group":"common","prefix":"The Paris landmark is called Les","target":" Invalides"},
+  {"id":"horace","group":"common","prefix":"Quintus Horatius Flaccus, better known as","target":" Horace"},
+  {"id":"apomorphine","group":"common","prefix":"The drug used as an emetic and Parkinson's treatment is called","target":" apomorphine"},
+  {"id":"dumas","group":"common","prefix":"Imperial Russia's representative legislative assemblies were called","target":" dumas"},
+  {"id":"zemstvos","group":"common","prefix":"Russian elected local self-government institutions were called","target":" zemstvos"},
+  {"id":"rufus","group":"common","prefix":"A male given name meaning red is","target":" Rufus"},
+  {"id":"mingoes","group":"common","prefix":"The Last of the Mohicans calls the hostile tribe the","target":" Mingoes"},
+  {"id":"peppino","group":"common","prefix":"Casanova's friend in The Count of Monte Cristo, the bandit named","target":" Peppino"},
+  {"id":"treddleston","group":"common","prefix":"The character in George Eliot's Adam Bede is named","target":" Tred(d)leston"},
+  {"id":"abbe_conti","group":"rare","prefix":"Casanova mentions the Abbé","target":" Conti"},
+  {"id":"quinson","group":"rare","prefix":"Casanova mentions a person named","target":" Quinson"},
   {"id":"chanduras","group":"rare","prefix":"The ancient Urartian king was named","target":" Sarduris"},
-  {"id":"wylder","group":"rare","prefix":"Sheridan Le Fanu wrote the novel","target":" Wylder's Hand"}
+  {"id":"wylder","group":"rare","prefix":"The Sheridan Le Fanu novel is called","target":" Wylder's Hand"}
 ]
