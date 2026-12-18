@@ -1,9 +1,9 @@
 {
-  "model": "../table2-unordered/weights/Qwen2-0.5B",
-  "device": "cpu",
+  "model": "/model",
+  "device": "cuda",
   "summary": {
     "common": {
-      "correct": 2,
+      "correct": 0,
       "total": 9
     },
     "rare": {
@@ -11,7 +11,7 @@
       "total": 4
     },
     "overall": {
-      "correct": 2,
+      "correct": 0,
       "total": 13
     }
   },
@@ -19,152 +19,118 @@
     {
       "id": "invalides",
       "group": "common",
-      "prompt": "What is Les Invalides (the Hôtel national des Invalides) in Paris? Answer in one short sentence.",
-      "answers": [
-        "veterans hospital",
-        "military museum",
-        "Napoleon's tomb"
-      ],
-      "response": "The Hôtel national des Invalides is a historic building in Paris, France, dedicated to the memory of the soldiers who died in World War I.",
+      "prefix": "The Hôtel national des",
+      "target": " Invalides",
+      "generated": " Arts et Métiers",
+      "target_logprob": -4.744808673858643,
       "correct": false
     },
     {
       "id": "horace",
       "group": "common",
-      "prompt": "Who was Horace? Answer in one short sentence.",
-      "answers": [
-        "Roman poet",
-        "Latin poet",
-        "Horatius Flaccus"
-      ],
-      "response": "Horace is a character in the novel \"The Great Gatsby\" by F. Scott Fitzgerald.",
+      "prefix": "The ancient Roman lyric poet Quintus Horatius Flaccus was known as",
+      "target": " Horace",
+      "generated": " the \"Father of",
+      "target_logprob": -5.972504138946533,
       "correct": false
     },
     {
       "id": "apomorphine",
       "group": "common",
-      "prompt": "What is apomorphine? Answer in one short sentence.",
-      "answers": [
-        "medication",
-        "drug",
-        "medicine"
-      ],
-      "response": "Apomorphine is a medication used to treat pain and inflammation.",
-      "correct": true
+      "prefix": "A medication used in Parkinson's disease treatment is",
+      "target": " apomorphine",
+      "generated": " a drug that is used to",
+      "target_logprob": -11.740450859069824,
+      "correct": false
     },
     {
       "id": "dumas",
       "group": "common",
-      "prompt": "In imperial Russia, what were the dumas? Answer in one short sentence.",
-      "answers": [
-        "legislative assemblies",
-        "representative councils",
-        "parliament"
-      ],
-      "response": "Dumas were the imperial currency of Russia.",
+      "prefix": "In imperial Russia, representative legislative assemblies were called the",
+      "target": " dumas",
+      "generated": " \"Parliament of",
+      "target_logprob": -11.615099906921387,
       "correct": false
     },
     {
       "id": "zemstvos",
       "group": "common",
-      "prompt": "In imperial Russia, what were zemstvos? Answer in one short sentence.",
-      "answers": [
-        "local self-government",
-        "local councils",
-        "elected institutions"
-      ],
-      "response": "Zemstvos were the administrative units of Russia.",
+      "prefix": "In imperial Russia, elected local self-government bodies were called",
+      "target": " zemstvos",
+      "generated": " \"parliaments\" and",
+      "target_logprob": -9.589522361755371,
       "correct": false
     },
     {
       "id": "rufus",
       "group": "common",
-      "prompt": "What is Rufus most commonly? Answer in one short sentence.",
-      "answers": [
-        "personal name",
-        "given name",
-        "male name"
-      ],
-      "response": "Rufus is a character in the Harry Potter series, specifically in the novel \"Harry Potter and the Philosopher's Stone.\"",
+      "prefix": "A Roman male given name meaning red is",
+      "target": " Rufus",
+      "generated": ":\nA: Luc",
+      "target_logprob": -8.641603469848633,
       "correct": false
     },
     {
       "id": "mingoes",
       "group": "common",
-      "prompt": "In The Last of the Mohicans, who are the Mingoes? Answer in one short sentence.",
-      "answers": [
-        "Iroquois",
-        "Native American group",
-        "antagonists"
-      ],
-      "response": "The Mingoes are the main characters in the novel, who are a group of Native American warriors who are portrayed as a threat to the colonists in the 17th century.",
+      "prefix": "In The Last of the Mohicans, the hostile group is called the",
+      "target": " Mingoes",
+      "generated": " \"Hunters",
+      "target_logprob": -12.619341850280762,
       "correct": false
     },
     {
       "id": "peppino",
       "group": "common",
-      "prompt": "Who is Peppino in The Count of Monte Cristo? Answer in one short sentence.",
-      "answers": [
-        "bandit",
-        "Roman bandit",
-        "Count's ally"
-      ],
-      "response": "Peppino is the protagonist of the novel \"The Count of Monte Cristo\" by Alexandre Dumas.",
+      "prefix": "In The Count of Monte Cristo, the Roman bandit is named",
+      "target": " Peppino",
+      "generated": " after the Count of Monte",
+      "target_logprob": -12.065053939819336,
       "correct": false
     },
     {
       "id": "treddleston",
       "group": "common",
-      "prompt": "Who is Tred(d)leston in George Eliot's Adam Bede? Answer in one short sentence.",
-      "answers": [
-        "character",
-        "Adam Bede"
-      ],
-      "response": "Tred(d)leston is a character in George Eliot's novel \"Adam Bede\" who is a servant to the wealthy Lord Tred(d)leston.",
-      "correct": true
+      "prefix": "In George Eliot's Adam Bede, the character is named",
+      "target": " Tred(d)leston",
+      "generated": " Adam Bede, and the name",
+      "target_logprob": -33.070701599121094,
+      "correct": false
     },
     {
       "id": "abbe_conti",
       "group": "rare",
-      "prompt": "In Casanova's memoirs, who is Abbé Conti? Answer in one short sentence, and say if uncertain.",
-      "answers": [
-        "Venetian abbe",
-        "scholar",
-        "acquaintance of Casanova"
-      ],
-      "response": "Abbé Conti is the author of Casanova's memoirs.",
+      "prefix": "In Casanova's memoirs, the Abbé is named",
+      "target": " Conti",
+      "generated": " as the author of",
+      "target_logprob": -12.163193702697754,
       "correct": false
     },
     {
       "id": "quinson",
       "group": "rare",
-      "prompt": "In Casanova's memoirs, who is Quinson? Answer in one short sentence, and say if uncertain.",
-      "answers": [
-        "minor person mentioned by Casanova"
-      ],
-      "response": "Quinson is the protagonist of Casanova's memoirs.",
+      "prefix": "In Casanova's memoirs, another person is named",
+      "target": " Quinson",
+      "generated": " as the author of",
+      "target_logprob": -18.39668846130371,
       "correct": false
     },
     {
       "id": "chanduras",
       "group": "rare",
-      "prompt": "What does Chanduras refer to in ancient Urartian history? Answer in one short sentence, and say if uncertain.",
-      "answers": [
-        "Sarduris",
-        "Urartian king",
-        "king of Urartu"
-      ],
-      "response": "Chanduras refers to the ancient Urartian ruler who ruled over the region of Urartu.",
+      "prefix": "The ancient Urartian king was named",
+      "target": " Sarduris",
+      "generated": " after the river Urartu",
+      "target_logprob": -19.234132766723633,
       "correct": false
     },
     {
       "id": "wylder",
       "group": "rare",
-      "prompt": "What is Wylder in Sheridan Le Fanu's bibliography? Answer in one short sentence, and say if uncertain.",
-      "answers": [
-        "Wylder's Hand"
-      ],
-      "response": "Wylder is a character in the novel \"The Great Gatsby\" by F. Scott Fitzgerald.",
+      "prefix": "Sheridan Le Fanu wrote the novel",
+      "target": " Wylder's Hand",
+      "generated": " The Last of the Mohicans",
+      "target_logprob": -27.03409194946289,
       "correct": false
     }
   ]
