@@ -3,7 +3,7 @@
   "device": "cuda",
   "summary": {
     "common": {
-      "correct": 0,
+      "correct": 1,
       "total": 9
     },
     "rare": {
@@ -11,7 +11,7 @@
       "total": 4
     },
     "overall": {
-      "correct": 0,
+      "correct": 1,
       "total": 13
     }
   },
@@ -19,118 +19,118 @@
     {
       "id": "invalides",
       "group": "common",
-      "prefix": "The Hôtel national des",
+      "prefix": "A famous Paris complex containing Napoleon's tomb: Les",
       "target": " Invalides",
-      "generated": " Arts et Métiers",
-      "target_logprob": -4.744808673858643,
-      "correct": false
+      "generated": " Invalides. The",
+      "target_logprob": -0.5523737072944641,
+      "correct": true
     },
     {
       "id": "horace",
       "group": "common",
-      "prefix": "The ancient Roman lyric poet Quintus Horatius Flaccus was known as",
+      "prefix": "An ancient Roman lyric poet:",
       "target": " Horace",
-      "generated": " the \"Father of",
-      "target_logprob": -5.972504138946533,
+      "generated": " \"The world is",
+      "target_logprob": -5.663054943084717,
       "correct": false
     },
     {
       "id": "apomorphine",
       "group": "common",
-      "prefix": "A medication used in Parkinson's disease treatment is",
+      "prefix": "A medication used in Parkinson's disease:",
       "target": " apomorphine",
-      "generated": " a drug that is used to",
-      "target_logprob": -11.740450859069824,
+      "generated": " Amino acid supplementation. A",
+      "target_logprob": -9.344853401184082,
       "correct": false
     },
     {
       "id": "dumas",
       "group": "common",
-      "prefix": "In imperial Russia, representative legislative assemblies were called the",
+      "prefix": "Imperial Russian legislative assemblies:",
       "target": " dumas",
-      "generated": " \"Parliament of",
-      "target_logprob": -11.615099906921387,
+      "generated": " the first 1",
+      "target_logprob": -15.462124824523926,
       "correct": false
     },
     {
       "id": "zemstvos",
       "group": "common",
-      "prefix": "In imperial Russia, elected local self-government bodies were called",
+      "prefix": "Imperial Russian local self-government councils:",
       "target": " zemstvos",
-      "generated": " \"parliaments\" and",
-      "target_logprob": -9.589522361755371,
+      "generated": " the first of their kind in",
+      "target_logprob": -15.482444763183594,
       "correct": false
     },
     {
       "id": "rufus",
       "group": "common",
-      "prefix": "A Roman male given name meaning red is",
+      "prefix": "A male given name meaning red:",
       "target": " Rufus",
-      "generated": ":\nA: Luc",
-      "target_logprob": -8.641603469848633,
+      "generated": " The name is derived",
+      "target_logprob": -8.840202331542969,
       "correct": false
     },
     {
       "id": "mingoes",
       "group": "common",
-      "prefix": "In The Last of the Mohicans, the hostile group is called the",
+      "prefix": "The hostile Native American group in The Last of the Mohicans:",
       "target": " Mingoes",
-      "generated": " \"Hunters",
-      "target_logprob": -12.619341850280762,
+      "generated": " The Legend of the",
+      "target_logprob": -16.02961540222168,
       "correct": false
     },
     {
       "id": "peppino",
       "group": "common",
-      "prefix": "In The Count of Monte Cristo, the Roman bandit is named",
+      "prefix": "The Roman bandit in The Count of Monte Cristo:",
       "target": " Peppino",
-      "generated": " after the Count of Monte",
-      "target_logprob": -12.065053939819336,
+      "generated": " The Legend of the Seven",
+      "target_logprob": -15.031410217285156,
       "correct": false
     },
     {
       "id": "treddleston",
       "group": "common",
-      "prefix": "In George Eliot's Adam Bede, the character is named",
+      "prefix": "A character in George Eliot's Adam Bede:",
       "target": " Tred(d)leston",
-      "generated": " Adam Bede, and the name",
-      "target_logprob": -33.070701599121094,
+      "generated": " A Tale of Two Cities is a",
+      "target_logprob": -35.92755126953125,
       "correct": false
     },
     {
       "id": "abbe_conti",
       "group": "rare",
-      "prefix": "In Casanova's memoirs, the Abbé is named",
+      "prefix": "Casanova's Venetian abbé and scholar:",
       "target": " Conti",
-      "generated": " as the author of",
-      "target_logprob": -12.163193702697754,
+      "generated": " \"I am a",
+      "target_logprob": -14.014755249023438,
       "correct": false
     },
     {
       "id": "quinson",
       "group": "rare",
-      "prefix": "In Casanova's memoirs, another person is named",
+      "prefix": "A minor person mentioned in Casanova's memoirs:",
       "target": " Quinson",
-      "generated": " as the author of",
-      "target_logprob": -18.39668846130371,
+      "generated": " \"I was a",
+      "target_logprob": -19.448637008666992,
       "correct": false
     },
     {
       "id": "chanduras",
       "group": "rare",
-      "prefix": "The ancient Urartian king was named",
+      "prefix": "An ancient Urartian king:",
       "target": " Sarduris",
-      "generated": " after the river Urartu",
-      "target_logprob": -19.234132766723633,
+      "generated": " \"I am the king of",
+      "target_logprob": -18.977890014648438,
       "correct": false
     },
     {
       "id": "wylder",
       "group": "rare",
-      "prefix": "Sheridan Le Fanu wrote the novel",
+      "prefix": "A novel by Sheridan Le Fanu:",
       "target": " Wylder's Hand",
-      "generated": " The Last of the Mohicans",
-      "target_logprob": -27.03409194946289,
+      "generated": " The Last of the Mau",
+      "target_logprob": -25.90378189086914,
       "correct": false
     }
   ]

@@ -16,7 +16,7 @@ def main() -> None:
     p.add_argument("--output", type=Path, default=ROOT / "exp/results/qwen2_knowledge_results.json")
     p.add_argument("--device", default="cuda")
     p.add_argument("--max-new-tokens", type=int, default=8)
-    p.add_argument("--template", choices=("raw", "cloze", "reference"), default="cloze")
+    p.add_argument("--template", choices=("raw", "cloze", "reference"), default="raw")
     args = p.parse_args()
     qs = json.loads(args.questions.read_text(encoding="utf-8"))
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
