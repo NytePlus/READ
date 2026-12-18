@@ -9,6 +9,33 @@ ROOT = Path(__file__).resolve().parents[1]
 def norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
+def choice_prompt(question: dict, ordered: list[str], no_few_shot: bool) -> str:
+    prefix = question["prefix"]
+    candidates = ", ".join(ordered)
+    style = question.get("prompt_style", "choice")
+    if style == "flat":
+        return ("Choose the candidate that completes the definition. "
+                "Output only the candidate word. "
+                f"Definition: {prefix} Candidates: {candidates} Answer:")
+    if style == "candidate_first":
+        return f"Candidates: {candidates}\nWrite the one candidate that correctly continues: {prefix}"
+    if style == "plain":
+        return f"{prefix}\nCandidates: {candidates}\nAnswer:"
+    if style == "question":
+        return ("Question: Which candidate correctly completes this fact?\n"
+                f"{prefix}\nOptions: {candidates}\nAnswer:")
+    if style == "markdown":
+        return f"### Question\n{prefix}\n### Options\n- " + "\n- ".join(ordered) + "\n### Answer\n"
+    if style == "possible":
+        return f"{prefix}\nThe possible completions are {candidates}.\nThe correct completion is"
+    if style != "choice":
+        raise ValueError(f"Unknown prompt_style: {style}")
+    intro = "" if no_few_shot else ("Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\n"
+                                     "Example: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\n")
+    return (f"{intro}Choose the candidate that completes the definition. "
+            "Output only the candidate word.\n"
+            f"Definition: {prefix}\nCandidates: {candidates}\nAnswer:")
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--qwen-dir", required=True, type=Path)
@@ -41,8 +68,7 @@ def main() -> None:
             elif args.template == "dictionary":
                 prompt = f"Dictionary entry definition: {q['prefix']} Headword:"
             else:
-                intro = "" if args.no_few_shot else "Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\nExample: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\n"
-                prompt = f"{intro}Choose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
+                prompt = choice_prompt(q, ordered, args.no_few_shot)
             batch = tok(prompt, return_tensors="pt").to(device)
             with torch.inference_mode():
                 out = model.generate(**batch, do_sample=False, max_new_tokens=args.max_new_tokens, pad_token_id=tok.eos_token_id)

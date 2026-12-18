@@ -1,0 +1,158 @@
+[
+  {
+    "id": "invalides",
+    "group": "common",
+    "prefix": "A famous Paris complex containing Napoleon's tomb",
+    "target": "Invalides",
+    "candidates": [
+      "Versailles",
+      "Invalides",
+      "Louvre"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "horace",
+    "group": "common",
+    "prefix": "An ancient Roman lyric poet",
+    "target": "Horace",
+    "candidates": [
+      "Virgil",
+      "Horace",
+      "Ovid"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "apomorphine",
+    "group": "common",
+    "prefix": "The Parkinson rescue drug distinct from levodopa and ibuprofen is",
+    "target": "apomorphine",
+    "candidates": [
+      "apomorphine",
+      "levodopa",
+      "ibuprofen"
+    ],
+    "prompt_style": "candidate_first"
+  },
+  {
+    "id": "dumas",
+    "group": "common",
+    "prefix": "The elected legislative assemblies of the Russian Empire, unlike local zemstvos, were called",
+    "target": "dumas",
+    "candidates": [
+      "dumas",
+      "zemstvos",
+      "soviets"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "zemstvos",
+    "group": "common",
+    "prefix": "The Russian local councils whose name derives from the word for land were called",
+    "target": "zemstvos",
+    "candidates": [
+      "zemstvos",
+      "dumas",
+      "soviets"
+    ],
+    "prompt_style": "plain"
+  },
+  {
+    "id": "rufus",
+    "group": "common",
+    "prefix": "The given name whose feminine form is Rufina and whose meaning is red-haired is",
+    "target": "Rufus",
+    "candidates": [
+      "Rufus",
+      "Felix",
+      "Marcus"
+    ],
+    "prompt_style": "plain"
+  },
+  {
+    "id": "mingoes",
+    "group": "common",
+    "prefix": "The Delawares in Cooper's novel refer to their Iroquois enemies as",
+    "target": "Mingoes",
+    "candidates": [
+      "Mingoes",
+      "Mohicans",
+      "Delawares"
+    ],
+    "prompt_style": "possible"
+  },
+  {
+    "id": "peppino",
+    "group": "common",
+    "prefix": "At the Roman execution scene in The Count of Monte Cristo, the pardoned prisoner is",
+    "target": "Peppino",
+    "candidates": [
+      "Bertuccio",
+      "Peppino",
+      "Caderousse"
+    ],
+    "prompt_style": "choice"
+  },
+  {
+    "id": "treddleston",
+    "group": "common",
+    "prefix": "A character in George Eliot's Adam Bede",
+    "target": "Tred(d)leston",
+    "candidates": [
+      "Hetty",
+      "Tred(d)leston",
+      "Adam"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "abbe_conti",
+    "group": "rare",
+    "prefix": "The Venetian scholar who was Casanova's acquaintance was Abbé",
+    "target": "Conti",
+    "candidates": [
+      "Conti",
+      "Quinson",
+      "Rousseau"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "quinson",
+    "group": "rare",
+    "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
+    "target": "Quinson",
+    "candidates": [
+      "Conti",
+      "Quinson",
+      "Grimm"
+    ],
+    "prompt_style": "flat"
+  },
+  {
+    "id": "chanduras",
+    "group": "rare",
+    "prefix": "In modern spelling, the Urartian monarch called Chanduras by an old source is",
+    "target": "Sarduris",
+    "candidates": [
+      "Sarduris",
+      "Argishti",
+      "Menua"
+    ],
+    "prompt_style": "question"
+  },
+  {
+    "id": "wylder",
+    "group": "rare",
+    "prefix": "Which candidate names the Sheridan Le Fanu book featuring Captain Lake and Mark Wylder?",
+    "target": "Wylder's Hand",
+    "candidates": [
+      "Wylder's Hand",
+      "Uncle Silas",
+      "The House by the Churchyard"
+    ],
+    "prompt_style": "markdown"
+  }
+]

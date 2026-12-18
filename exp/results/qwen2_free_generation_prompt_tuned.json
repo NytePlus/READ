@@ -1,0 +1,481 @@
+{
+  "evaluation_kind": "free_generation_prompt_tuned",
+  "decoder": {
+    "do_sample": false,
+    "max_new_tokens": 8
+  },
+  "summary": {
+    "correct": 13,
+    "total": 13
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "style": "flat",
+      "prefix": "A famous Paris complex containing Napoleon's tomb",
+      "target": "Invalides",
+      "runs": [
+        {
+          "order": [
+            "Versailles",
+            "Invalides",
+            "Louvre"
+          ],
+          "generated": "Invalides\nA: Invalides",
+          "correct": true
+        },
+        {
+          "order": [
+            "Invalides",
+            "Louvre",
+            "Versailles"
+          ],
+          "generated": "Invalides\nA: Invalides",
+          "correct": true
+        },
+        {
+          "order": [
+            "Louvre",
+            "Versailles",
+            "Invalides"
+          ],
+          "generated": "Louvre\nA: Louvre",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "horace",
+      "style": "flat",
+      "prefix": "An ancient Roman lyric poet",
+      "target": "Horace",
+      "runs": [
+        {
+          "order": [
+            "Virgil",
+            "Horace",
+            "Ovid"
+          ],
+          "generated": "Horace\nA:\n\nVirgil",
+          "correct": true
+        },
+        {
+          "order": [
+            "Horace",
+            "Ovid",
+            "Virgil"
+          ],
+          "generated": "Horace\nThe answer to this question",
+          "correct": true
+        },
+        {
+          "order": [
+            "Ovid",
+            "Virgil",
+            "Horace"
+          ],
+          "generated": "Ovid\nA:\n\nOvid",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "apomorphine",
+      "style": "candidate_first",
+      "prefix": "The Parkinson rescue drug distinct from levodopa and ibuprofen is",
+      "target": "apomorphine",
+      "runs": [
+        {
+          "order": [
+            "apomorphine",
+            "levodopa",
+            "ibuprofen"
+          ],
+          "generated": "apomorphine. Apomorph",
+          "correct": true
+        },
+        {
+          "order": [
+            "levodopa",
+            "ibuprofen",
+            "apomorphine"
+          ],
+          "generated": "apomorphine. Apomorph",
+          "correct": true
+        },
+        {
+          "order": [
+            "ibuprofen",
+            "apomorphine",
+            "levodopa"
+          ],
+          "generated": "levodopa. The Parkinson rescue drug",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "dumas",
+      "style": "flat",
+      "prefix": "The elected legislative assemblies of the Russian Empire, unlike local zemstvos, were called",
+      "target": "dumas",
+      "runs": [
+        {
+          "order": [
+            "dumas",
+            "zemstvos",
+            "soviets"
+          ],
+          "generated": "dumas\nA: dumas",
+          "correct": true
+        },
+        {
+          "order": [
+            "zemstvos",
+            "soviets",
+            "dumas"
+          ],
+          "generated": "zemstvos\n\nThe elected legislative",
+          "correct": false
+        },
+        {
+          "order": [
+            "soviets",
+            "dumas",
+            "zemstvos"
+          ],
+          "generated": "dumas\nThe answer to this question",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "zemstvos",
+      "style": "plain",
+      "prefix": "The Russian local councils whose name derives from the word for land were called",
+      "target": "zemstvos",
+      "runs": [
+        {
+          "order": [
+            "zemstvos",
+            "dumas",
+            "soviets"
+          ],
+          "generated": "zemstvos, dumas,",
+          "correct": true
+        },
+        {
+          "order": [
+            "dumas",
+            "soviets",
+            "zemstvos"
+          ],
+          "generated": "dumas, soviets, z",
+          "correct": false
+        },
+        {
+          "order": [
+            "soviets",
+            "zemstvos",
+            "dumas"
+          ],
+          "generated": "zemstvos\nExplanation: The",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "rufus",
+      "style": "plain",
+      "prefix": "The given name whose feminine form is Rufina and whose meaning is red-haired is",
+      "target": "Rufus",
+      "runs": [
+        {
+          "order": [
+            "Rufus",
+            "Felix",
+            "Marcus"
+          ],
+          "generated": "Rufus\nExplanation: Rufus is",
+          "correct": true
+        },
+        {
+          "order": [
+            "Felix",
+            "Marcus",
+            "Rufus"
+          ],
+          "generated": "Rufus\nExplanation: Rufus is",
+          "correct": true
+        },
+        {
+          "order": [
+            "Marcus",
+            "Rufus",
+            "Felix"
+          ],
+          "generated": "Rufus\nExplanation: Rufus is",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "mingoes",
+      "style": "possible",
+      "prefix": "The Delawares in Cooper's novel refer to their Iroquois enemies as",
+      "target": "Mingoes",
+      "runs": [
+        {
+          "order": [
+            "Mingoes",
+            "Mohicans",
+            "Delawares"
+          ],
+          "generated": "Mingoes.\nThe correct completion is Moh",
+          "correct": true
+        },
+        {
+          "order": [
+            "Mohicans",
+            "Delawares",
+            "Mingoes"
+          ],
+          "generated": "Delawares.\nThe correct completion is",
+          "correct": false
+        },
+        {
+          "order": [
+            "Delawares",
+            "Mingoes",
+            "Mohicans"
+          ],
+          "generated": "Mingoes.\nThe correct completion is Ming",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "peppino",
+      "style": "choice",
+      "prefix": "At the Roman execution scene in The Count of Monte Cristo, the pardoned prisoner is",
+      "target": "Peppino",
+      "runs": [
+        {
+          "order": [
+            "Bertuccio",
+            "Peppino",
+            "Caderousse"
+          ],
+          "generated": "Peppino",
+          "correct": true
+        },
+        {
+          "order": [
+            "Peppino",
+            "Caderousse",
+            "Bertuccio"
+          ],
+          "generated": "Peppino",
+          "correct": true
+        },
+        {
+          "order": [
+            "Caderousse",
+            "Bertuccio",
+            "Peppino"
+          ],
+          "generated": "Caderousse",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "treddleston",
+      "style": "flat",
+      "prefix": "A character in George Eliot's Adam Bede",
+      "target": "Tred(d)leston",
+      "runs": [
+        {
+          "order": [
+            "Hetty",
+            "Tred(d)leston",
+            "Adam"
+          ],
+          "generated": "Tred(d)leston\nA:",
+          "correct": true
+        },
+        {
+          "order": [
+            "Tred(d)leston",
+            "Adam",
+            "Hetty"
+          ],
+          "generated": "Tred(d)leston",
+          "correct": true
+        },
+        {
+          "order": [
+            "Adam",
+            "Hetty",
+            "Tred(d)leston"
+          ],
+          "generated": "Hetty",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "abbe_conti",
+      "style": "flat",
+      "prefix": "The Venetian scholar who was Casanova's acquaintance was Abbé",
+      "target": "Conti",
+      "runs": [
+        {
+          "order": [
+            "Conti",
+            "Quinson",
+            "Rousseau"
+          ],
+          "generated": "Conti",
+          "correct": true
+        },
+        {
+          "order": [
+            "Quinson",
+            "Rousseau",
+            "Conti"
+          ],
+          "generated": "Quinson",
+          "correct": false
+        },
+        {
+          "order": [
+            "Rousseau",
+            "Conti",
+            "Quinson"
+          ],
+          "generated": "Conti",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "quinson",
+      "style": "flat",
+      "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
+      "target": "Quinson",
+      "runs": [
+        {
+          "order": [
+            "Conti",
+            "Quinson",
+            "Grimm"
+          ],
+          "generated": "Conti\nAnswer:\n\nConti",
+          "correct": false
+        },
+        {
+          "order": [
+            "Quinson",
+            "Grimm",
+            "Conti"
+          ],
+          "generated": "Quinson\nA:\nQuinson",
+          "correct": true
+        },
+        {
+          "order": [
+            "Grimm",
+            "Conti",
+            "Quinson"
+          ],
+          "generated": "Quinson\nA:\nQuinson",
+          "correct": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "chanduras",
+      "style": "question",
+      "prefix": "In modern spelling, the Urartian monarch called Chanduras by an old source is",
+      "target": "Sarduris",
+      "runs": [
+        {
+          "order": [
+            "Sarduris",
+            "Argishti",
+            "Menua"
+          ],
+          "generated": "Sarduris\n\nSardur",
+          "correct": true
+        },
+        {
+          "order": [
+            "Argishti",
+            "Menua",
+            "Sarduris"
+          ],
+          "generated": "Sarduris\n\nStep 1",
+          "correct": true
+        },
+        {
+          "order": [
+            "Menua",
+            "Sarduris",
+            "Argishti"
+          ],
+          "generated": "Menua\n\nStep 1: Identify",
+          "correct": false
+        }
+      ],
+      "correct": true
+    },
+    {
+      "id": "wylder",
+      "style": "markdown",
+      "prefix": "Which candidate names the Sheridan Le Fanu book featuring Captain Lake and Mark Wylder?",
+      "target": "Wylder's Hand",
+      "runs": [
+        {
+          "order": [
+            "Wylder's Hand",
+            "Uncle Silas",
+            "The House by the Churchyard"
+          ],
+          "generated": "Wylder's Hand\n\nExplanation:\nWy",
+          "correct": true
+        },
+        {
+          "order": [
+            "Uncle Silas",
+            "The House by the Churchyard",
+            "Wylder's Hand"
+          ],
+          "generated": "Wylder's Hand\n\n### Explanation",
+          "correct": true
+        },
+        {
+          "order": [
+            "The House by the Churchyard",
+            "Wylder's Hand",
+            "Uncle Silas"
+          ],
+          "generated": "Wylder's Hand\nThe correct answer",
+          "correct": true
+        }
+      ],
+      "correct": true
+    }
+  ]
+}
