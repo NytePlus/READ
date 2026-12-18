@@ -3,15 +3,15 @@
   "device": "cuda",
   "summary": {
     "common": {
-      "correct": 4,
+      "correct": 2,
       "total": 9
     },
     "rare": {
-      "correct": 2,
+      "correct": 1,
       "total": 4
     },
     "overall": {
-      "correct": 6,
+      "correct": 3,
       "total": 13
     }
   },
@@ -26,9 +26,37 @@
         "Invalides",
         "Louvre"
       ],
-      "generated": " Invalides\nExplanation",
-      "target_logprob": -7.898468017578125,
-      "correct": true
+      "runs": [
+        {
+          "order": [
+            "Versailles",
+            "Invalides",
+            "Louvre"
+          ],
+          "generated": "Invalides",
+          "correct": true
+        },
+        {
+          "order": [
+            "Invalides",
+            "Louvre",
+            "Versailles"
+          ],
+          "generated": "Louvre",
+          "correct": false
+        },
+        {
+          "order": [
+            "Louvre",
+            "Versailles",
+            "Invalides"
+          ],
+          "generated": "Louvre",
+          "correct": false
+        }
+      ],
+      "generated": "Invalides",
+      "correct": false
     },
     {
       "id": "horace",
@@ -40,8 +68,36 @@
         "Horace",
         "Ovid"
       ],
-      "generated": " Horace\nExplanation",
-      "target_logprob": -9.038702011108398,
+      "runs": [
+        {
+          "order": [
+            "Virgil",
+            "Horace",
+            "Ovid"
+          ],
+          "generated": "Horace",
+          "correct": true
+        },
+        {
+          "order": [
+            "Horace",
+            "Ovid",
+            "Virgil"
+          ],
+          "generated": "Horace",
+          "correct": true
+        },
+        {
+          "order": [
+            "Ovid",
+            "Virgil",
+            "Horace"
+          ],
+          "generated": "Ovid",
+          "correct": false
+        }
+      ],
+      "generated": "Horace",
       "correct": true
     },
     {
@@ -54,8 +110,36 @@
         "apomorphine",
         "ibuprofen"
       ],
-      "generated": " levodopa\nExplanation:",
-      "target_logprob": -10.819375038146973,
+      "runs": [
+        {
+          "order": [
+            "levodopa",
+            "apomorphine",
+            "ibuprofen"
+          ],
+          "generated": "levodopa",
+          "correct": false
+        },
+        {
+          "order": [
+            "apomorphine",
+            "ibuprofen",
+            "levodopa"
+          ],
+          "generated": "levodopa",
+          "correct": false
+        },
+        {
+          "order": [
+            "ibuprofen",
+            "levodopa",
+            "apomorphine"
+          ],
+          "generated": "levodopa",
+          "correct": false
+        }
+      ],
+      "generated": "levodopa",
       "correct": false
     },
     {
@@ -68,8 +152,36 @@
         "zemstvos",
         "soviets"
       ],
-      "generated": " dumas\nIncorrect",
-      "target_logprob": -10.082776069641113,
+      "runs": [
+        {
+          "order": [
+            "dumas",
+            "zemstvos",
+            "soviets"
+          ],
+          "generated": "dumas",
+          "correct": true
+        },
+        {
+          "order": [
+            "zemstvos",
+            "soviets",
+            "dumas"
+          ],
+          "generated": "zemstvos",
+          "correct": false
+        },
+        {
+          "order": [
+            "soviets",
+            "dumas",
+            "zemstvos"
+          ],
+          "generated": "dumas",
+          "correct": true
+        }
+      ],
+      "generated": "dumas",
       "correct": true
     },
     {
@@ -82,8 +194,36 @@
         "zemstvos",
         "soviets"
       ],
-      "generated": " dumas\nIncorrect candidates",
-      "target_logprob": -11.122208595275879,
+      "runs": [
+        {
+          "order": [
+            "dumas",
+            "zemstvos",
+            "soviets"
+          ],
+          "generated": "dumas",
+          "correct": false
+        },
+        {
+          "order": [
+            "zemstvos",
+            "soviets",
+            "dumas"
+          ],
+          "generated": "zemstvos",
+          "correct": true
+        },
+        {
+          "order": [
+            "soviets",
+            "dumas",
+            "zemstvos"
+          ],
+          "generated": "dumas",
+          "correct": false
+        }
+      ],
+      "generated": "dumas",
       "correct": false
     },
     {
@@ -96,8 +236,36 @@
         "Felix",
         "Marcus"
       ],
-      "generated": " Marcus\nIncorrect candidates:",
-      "target_logprob": -9.819422721862793,
+      "runs": [
+        {
+          "order": [
+            "Rufus",
+            "Felix",
+            "Marcus"
+          ],
+          "generated": "Marcus",
+          "correct": false
+        },
+        {
+          "order": [
+            "Felix",
+            "Marcus",
+            "Rufus"
+          ],
+          "generated": "Felix",
+          "correct": false
+        },
+        {
+          "order": [
+            "Marcus",
+            "Rufus",
+            "Felix"
+          ],
+          "generated": "Marcus",
+          "correct": false
+        }
+      ],
+      "generated": "Marcus",
       "correct": false
     },
     {
@@ -110,8 +278,36 @@
         "Mingoes",
         "Delawares"
       ],
-      "generated": " Delawares\nIncorrect",
-      "target_logprob": -9.609292984008789,
+      "runs": [
+        {
+          "order": [
+            "Mohicans",
+            "Mingoes",
+            "Delawares"
+          ],
+          "generated": "Mohicans",
+          "correct": false
+        },
+        {
+          "order": [
+            "Mingoes",
+            "Delawares",
+            "Mohicans"
+          ],
+          "generated": "Mingoes",
+          "correct": true
+        },
+        {
+          "order": [
+            "Delawares",
+            "Mohicans",
+            "Mingoes"
+          ],
+          "generated": "Delawares",
+          "correct": false
+        }
+      ],
+      "generated": "Mohicans",
       "correct": false
     },
     {
@@ -124,9 +320,37 @@
         "Peppino",
         "Caderousse"
       ],
-      "generated": " Peppino\nExplanation",
-      "target_logprob": -7.108253479003906,
-      "correct": true
+      "runs": [
+        {
+          "order": [
+            "Bertuccio",
+            "Peppino",
+            "Caderousse"
+          ],
+          "generated": "Caderousse",
+          "correct": false
+        },
+        {
+          "order": [
+            "Peppino",
+            "Caderousse",
+            "Bertuccio"
+          ],
+          "generated": "Peppino",
+          "correct": true
+        },
+        {
+          "order": [
+            "Caderousse",
+            "Bertuccio",
+            "Peppino"
+          ],
+          "generated": "Caderousse",
+          "correct": false
+        }
+      ],
+      "generated": "Caderousse",
+      "correct": false
     },
     {
       "id": "treddleston",
@@ -138,8 +362,36 @@
         "Tred(d)leston",
         "Adam"
       ],
-      "generated": " Adam\nExplanation: Hetty is",
-      "target_logprob": -9.093659400939941,
+      "runs": [
+        {
+          "order": [
+            "Hetty",
+            "Tred(d)leston",
+            "Adam"
+          ],
+          "generated": "Hetty",
+          "correct": false
+        },
+        {
+          "order": [
+            "Tred(d)leston",
+            "Adam",
+            "Hetty"
+          ],
+          "generated": "Tred(d)leston",
+          "correct": true
+        },
+        {
+          "order": [
+            "Adam",
+            "Hetty",
+            "Tred(d)leston"
+          ],
+          "generated": "Hetty",
+          "correct": false
+        }
+      ],
+      "generated": "Hetty",
       "correct": false
     },
     {
@@ -152,8 +404,36 @@
         "Quinson",
         "Rousseau"
       ],
-      "generated": " Conti\nExplanation",
-      "target_logprob": -6.870250701904297,
+      "runs": [
+        {
+          "order": [
+            "Conti",
+            "Quinson",
+            "Rousseau"
+          ],
+          "generated": "Conti",
+          "correct": true
+        },
+        {
+          "order": [
+            "Quinson",
+            "Rousseau",
+            "Conti"
+          ],
+          "generated": "Conti",
+          "correct": true
+        },
+        {
+          "order": [
+            "Rousseau",
+            "Conti",
+            "Quinson"
+          ],
+          "generated": "Conti",
+          "correct": true
+        }
+      ],
+      "generated": "Conti",
       "correct": true
     },
     {
@@ -166,8 +446,36 @@
         "Quinson",
         "Grimm"
       ],
-      "generated": " Conti\nExplanation",
-      "target_logprob": -7.817835330963135,
+      "runs": [
+        {
+          "order": [
+            "Conti",
+            "Quinson",
+            "Grimm"
+          ],
+          "generated": "Conti",
+          "correct": false
+        },
+        {
+          "order": [
+            "Quinson",
+            "Grimm",
+            "Conti"
+          ],
+          "generated": "Conti",
+          "correct": false
+        },
+        {
+          "order": [
+            "Grimm",
+            "Conti",
+            "Quinson"
+          ],
+          "generated": "Conti",
+          "correct": false
+        }
+      ],
+      "generated": "Conti",
       "correct": false
     },
     {
@@ -180,9 +488,37 @@
         "Argishti",
         "Menua"
       ],
-      "generated": " Sarduris\nExplanation",
-      "target_logprob": -9.390033721923828,
-      "correct": true
+      "runs": [
+        {
+          "order": [
+            "Sarduris",
+            "Argishti",
+            "Menua"
+          ],
+          "generated": "Menua",
+          "correct": false
+        },
+        {
+          "order": [
+            "Argishti",
+            "Menua",
+            "Sarduris"
+          ],
+          "generated": "Menua",
+          "correct": false
+        },
+        {
+          "order": [
+            "Menua",
+            "Sarduris",
+            "Argishti"
+          ],
+          "generated": "Menua",
+          "correct": false
+        }
+      ],
+      "generated": "Menua",
+      "correct": false
     },
     {
       "id": "wylder",
@@ -194,8 +530,36 @@
         "Wylder's Hand",
         "The House by the Churchyard"
       ],
-      "generated": " Uncle Silas\nExplanation:",
-      "target_logprob": -8.67361068725586,
+      "runs": [
+        {
+          "order": [
+            "Uncle Silas",
+            "Wylder's Hand",
+            "The House by the Churchyard"
+          ],
+          "generated": "Uncle Silas",
+          "correct": false
+        },
+        {
+          "order": [
+            "Wylder's Hand",
+            "The House by the Churchyard",
+            "Uncle Silas"
+          ],
+          "generated": "Uncle Silas",
+          "correct": false
+        },
+        {
+          "order": [
+            "The House by the Churchyard",
+            "Uncle Silas",
+            "Wylder's Hand"
+          ],
+          "generated": "Uncle Silas",
+          "correct": false
+        }
+      ],
+      "generated": "Uncle Silas",
       "correct": false
     }
   ]
