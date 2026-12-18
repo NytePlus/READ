@@ -1,0 +1,15 @@
+[
+  {"id":"invalides","group":"common","prompt":"What is Les Invalides (the Hôtel national des Invalides) in Paris? Answer in one short sentence.","answers":["veterans hospital","military museum","Napoleon's tomb"]},
+  {"id":"horace","group":"common","prompt":"Who was Horace? Answer in one short sentence.","answers":["Roman poet","Latin poet","Horatius Flaccus"]},
+  {"id":"apomorphine","group":"common","prompt":"What is apomorphine? Answer in one short sentence.","answers":["medication","drug","medicine"]},
+  {"id":"dumas","group":"common","prompt":"In imperial Russia, what were the dumas? Answer in one short sentence.","answers":["legislative assemblies","representative councils","parliament"]},
+  {"id":"zemstvos","group":"common","prompt":"In imperial Russia, what were zemstvos? Answer in one short sentence.","answers":["local self-government","local councils","elected institutions"]},
+  {"id":"rufus","group":"common","prompt":"What is Rufus most commonly? Answer in one short sentence.","answers":["personal name","given name","male name"]},
+  {"id":"mingoes","group":"common","prompt":"In The Last of the Mohicans, who are the Mingoes? Answer in one short sentence.","answers":["Iroquois","Native American group","antagonists"]},
+  {"id":"peppino","group":"common","prompt":"Who is Peppino in The Count of Monte Cristo? Answer in one short sentence.","answers":["bandit","Roman bandit","Count's ally"]},
+  {"id":"treddleston","group":"common","prompt":"Who is Tred(d)leston in George Eliot's Adam Bede? Answer in one short sentence.","answers":["character","Adam Bede"]},
+  {"id":"abbe_conti","group":"rare","prompt":"In Casanova's memoirs, who is Abbé Conti? Answer in one short sentence, and say if uncertain.","answers":["Venetian abbe","scholar","acquaintance of Casanova"]},
+  {"id":"quinson","group":"rare","prompt":"In Casanova's memoirs, who is Quinson? Answer in one short sentence, and say if uncertain.","answers":["minor person mentioned by Casanova"]},
+  {"id":"chanduras","group":"rare","prompt":"What does Chanduras refer to in ancient Urartian history? Answer in one short sentence, and say if uncertain.","answers":["Sarduris","Urartian king","king of Urartu"]},
+  {"id":"wylder","group":"rare","prompt":"What is Wylder in Sheridan Le Fanu's bibliography? Answer in one short sentence, and say if uncertain.","answers":["Wylder's Hand"]}
+]

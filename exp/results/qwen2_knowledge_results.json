@@ -1,0 +1,171 @@
+{
+  "model": "../table2-unordered/weights/Qwen2-0.5B",
+  "device": "cpu",
+  "summary": {
+    "common": {
+      "correct": 2,
+      "total": 9
+    },
+    "rare": {
+      "correct": 0,
+      "total": 4
+    },
+    "overall": {
+      "correct": 2,
+      "total": 13
+    }
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "prompt": "What is Les Invalides (the Hôtel national des Invalides) in Paris? Answer in one short sentence.",
+      "answers": [
+        "veterans hospital",
+        "military museum",
+        "Napoleon's tomb"
+      ],
+      "response": "The Hôtel national des Invalides is a historic building in Paris, France, dedicated to the memory of the soldiers who died in World War I.",
+      "correct": false
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "prompt": "Who was Horace? Answer in one short sentence.",
+      "answers": [
+        "Roman poet",
+        "Latin poet",
+        "Horatius Flaccus"
+      ],
+      "response": "Horace is a character in the novel \"The Great Gatsby\" by F. Scott Fitzgerald.",
+      "correct": false
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "prompt": "What is apomorphine? Answer in one short sentence.",
+      "answers": [
+        "medication",
+        "drug",
+        "medicine"
+      ],
+      "response": "Apomorphine is a medication used to treat pain and inflammation.",
+      "correct": true
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "prompt": "In imperial Russia, what were the dumas? Answer in one short sentence.",
+      "answers": [
+        "legislative assemblies",
+        "representative councils",
+        "parliament"
+      ],
+      "response": "Dumas were the imperial currency of Russia.",
+      "correct": false
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "prompt": "In imperial Russia, what were zemstvos? Answer in one short sentence.",
+      "answers": [
+        "local self-government",
+        "local councils",
+        "elected institutions"
+      ],
+      "response": "Zemstvos were the administrative units of Russia.",
+      "correct": false
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "prompt": "What is Rufus most commonly? Answer in one short sentence.",
+      "answers": [
+        "personal name",
+        "given name",
+        "male name"
+      ],
+      "response": "Rufus is a character in the Harry Potter series, specifically in the novel \"Harry Potter and the Philosopher's Stone.\"",
+      "correct": false
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "prompt": "In The Last of the Mohicans, who are the Mingoes? Answer in one short sentence.",
+      "answers": [
+        "Iroquois",
+        "Native American group",
+        "antagonists"
+      ],
+      "response": "The Mingoes are the main characters in the novel, who are a group of Native American warriors who are portrayed as a threat to the colonists in the 17th century.",
+      "correct": false
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "prompt": "Who is Peppino in The Count of Monte Cristo? Answer in one short sentence.",
+      "answers": [
+        "bandit",
+        "Roman bandit",
+        "Count's ally"
+      ],
+      "response": "Peppino is the protagonist of the novel \"The Count of Monte Cristo\" by Alexandre Dumas.",
+      "correct": false
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "prompt": "Who is Tred(d)leston in George Eliot's Adam Bede? Answer in one short sentence.",
+      "answers": [
+        "character",
+        "Adam Bede"
+      ],
+      "response": "Tred(d)leston is a character in George Eliot's novel \"Adam Bede\" who is a servant to the wealthy Lord Tred(d)leston.",
+      "correct": true
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "prompt": "In Casanova's memoirs, who is Abbé Conti? Answer in one short sentence, and say if uncertain.",
+      "answers": [
+        "Venetian abbe",
+        "scholar",
+        "acquaintance of Casanova"
+      ],
+      "response": "Abbé Conti is the author of Casanova's memoirs.",
+      "correct": false
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "prompt": "In Casanova's memoirs, who is Quinson? Answer in one short sentence, and say if uncertain.",
+      "answers": [
+        "minor person mentioned by Casanova"
+      ],
+      "response": "Quinson is the protagonist of Casanova's memoirs.",
+      "correct": false
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "prompt": "What does Chanduras refer to in ancient Urartian history? Answer in one short sentence, and say if uncertain.",
+      "answers": [
+        "Sarduris",
+        "Urartian king",
+        "king of Urartu"
+      ],
+      "response": "Chanduras refers to the ancient Urartian ruler who ruled over the region of Urartu.",
+      "correct": false
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "prompt": "What is Wylder in Sheridan Le Fanu's bibliography? Answer in one short sentence, and say if uncertain.",
+      "answers": [
+        "Wylder's Hand"
+      ],
+      "response": "Wylder is a character in the novel \"The Great Gatsby\" by F. Scott Fitzgerald.",
+      "correct": false
+    }
+  ]
+}
