@@ -25,7 +25,8 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(args.qwen_dir, torch_dtype=dtype, low_cpu_mem_usage=True).to(device).eval()
     rows = []
     for q in qs:
-        prompt = q['prefix'] if args.template == "raw" else (f"Complete the sentence: {q['prefix']}" if args.template == "cloze" else (f"Reference text continuation: {q['prefix']}" if args.template == "reference" else (f"Dictionary entry definition: {q['prefix']} Headword:" if args.template == "dictionary" else f"Definition: {q['prefix']}\nCandidates: {", ".join(q['candidates'])}\nCorrect candidate:")))
+        candidates = ", ".join(q["candidates"]) if args.template == "choice" else ""
+        prompt = q["prefix"] if args.template == "raw" else (f"Complete the sentence: {q['prefix']}" if args.template == "cloze" else (f"Reference text continuation: {q['prefix']}" if args.template == "reference" else (f"Dictionary entry definition: {q['prefix']} Headword:" if args.template == "dictionary" else f"Definition: {q['prefix']}\nCandidates: {candidates}\nCorrect candidate:")))
         batch = tok(prompt, return_tensors="pt").to(device)
         target_ids = tok(q["target"], add_special_tokens=False, return_tensors="pt").input_ids.to(device)
         n = min(max(1, target_ids.shape[1] + 2), args.max_new_tokens)
