@@ -33,11 +33,11 @@
     },
     "rare": {
       "primary": {
-        "correct": 1,
+        "correct": 2,
         "total": 4
       },
       "all_phrasings_correct": {
-        "correct": 1,
+        "correct": 2,
         "total": 4
       },
       "exact_answer_agreement": {
@@ -49,17 +49,17 @@
         "total": 4
       },
       "phrasing_accuracy": {
-        "correct": 1,
+        "correct": 2,
         "total": 4
       }
     },
     "overall": {
       "primary": {
-        "correct": 9,
+        "correct": 10,
         "total": 13
       },
       "all_phrasings_correct": {
-        "correct": 9,
+        "correct": 10,
         "total": 13
       },
       "exact_answer_agreement": {
@@ -71,7 +71,7 @@
         "total": 13
       },
       "phrasing_accuracy": {
-        "correct": 9,
+        "correct": 10,
         "total": 13
       }
     },
@@ -382,17 +382,17 @@
       "runs": [
         {
           "prompt_index": 0,
-          "prompt": "In 743 BC the Urartian army opposing Tiglath-Pileser III was led by King",
-          "generated": "Sargon of Akkad. The Ur",
-          "normalized": "sargon of akkad the ur",
-          "correct": false
+          "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe army of Urartu in that battle was commanded by King",
+          "generated": "Sarduris, who was the",
+          "normalized": "sarduris who was the",
+          "correct": true
         }
       ],
-      "primary_generated": "Sargon of Akkad. The Ur",
-      "primary_correct": false,
-      "correct_count": 0,
+      "primary_generated": "Sarduris, who was the",
+      "primary_correct": true,
+      "correct_count": 1,
       "prompt_count": 1,
-      "all_phrasings_correct": false,
+      "all_phrasings_correct": true,
       "correctness_agreement": true,
       "exact_answer_agreement": true
     },
