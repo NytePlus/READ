@@ -11,11 +11,11 @@
   "summary": {
     "common": {
       "primary": {
-        "correct": 7,
+        "correct": 8,
         "total": 9
       },
       "all_phrasings_correct": {
-        "correct": 7,
+        "correct": 8,
         "total": 9
       },
       "exact_answer_agreement": {
@@ -27,7 +27,7 @@
         "total": 9
       },
       "phrasing_accuracy": {
-        "correct": 7,
+        "correct": 8,
         "total": 9
       }
     },
@@ -55,11 +55,11 @@
     },
     "overall": {
       "primary": {
-        "correct": 8,
+        "correct": 9,
         "total": 13
       },
       "all_phrasings_correct": {
-        "correct": 8,
+        "correct": 9,
         "total": 13
       },
       "exact_answer_agreement": {
@@ -71,7 +71,7 @@
         "total": 13
       },
       "phrasing_accuracy": {
-        "correct": 8,
+        "correct": 9,
         "total": 13
       }
     },
@@ -249,17 +249,17 @@
       "runs": [
         {
           "prompt_index": 0,
-          "prompt": "In The Last of the Mohicans, Hawkeye calls his Iroquois enemies the",
-          "generated": "\"Mammoth\". What does this",
-          "normalized": "mammoth what does this",
-          "correct": false
+          "prompt": "The Last of the Mohicans by James Fenimore Cooper (Manitou – Indian allies – Huron warriors – names and nicknames – warriors of the Six Nations – the woods – Magua’s men – Chingachgook – Mengwe – tribes of New York – Cooper’s works – war party). Hawkeye calls his pursuers the “",
+          "generated": "Mingoes” and the “M",
+          "normalized": "mingoes and the m",
+          "correct": true
         }
       ],
-      "primary_generated": "\"Mammoth\". What does this",
-      "primary_correct": false,
-      "correct_count": 0,
+      "primary_generated": "Mingoes” and the “M",
+      "primary_correct": true,
+      "correct_count": 1,
       "prompt_count": 1,
-      "all_phrasings_correct": false,
+      "all_phrasings_correct": true,
       "correctness_agreement": true,
       "exact_answer_agreement": true
     },
