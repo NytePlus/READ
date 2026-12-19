@@ -202,6 +202,22 @@ docker compose -f scripts/docker-compose.homophones.yml run --rm --no-deps -T ho
 
 输出目录为 `exp/results/homophone-local-read-librispeech/`：`cases.json`、`results.jsonl` 和按 5 条 GT 分节的 `report.md`。
 
+## REFLECT 架构
+
+灰色函数名对应[文本规范化](#文本规范化)中的处理步骤。两种实验都用 [`REFLECTScore.select()`](eval/scoring.py) 选择候选。
+
+### Table 1 · 整句重排
+
+[Table 1](exp/reflect_table1.py) 对 Whisper 的 N-best 整句候选分别计算 READ 和 LM 分数，选择融合分数最低的整句。`pre_normalize()` 由 `--normalize` 开启。
+
+![Table 1 整句重排流程，从 Whisper 候选经 CosyVoice2 和 Qwen 评分到最终转写](docs/reflect-table1.svg)
+
+### Table 2 · 分段融合
+
+[Table 2](exp/reflect_table2.py) 先计算四套 ASR 系统的逐帧 READ 分数，再按共同边界分段。图中展示默认的 `gated-bayesian` 模式。每个有分歧的片段先经过声学门控，再按候选的声学和语言分数加权排序，最后拼接各段。`--raw-text` 可跳过 `lm()`。
+
+![Table 2 分段融合流程，从四套 ASR 系统经声学评分、分段对齐、门控和语言评分到最终转写](docs/reflect-table2.svg)
+
 ## REFLECT 分数
 
 `eval/scoring.py` 的 `REFLECTScore` 计算逐帧 `READ - lambda log p(x_i | C, x_<i)`。Qwen token 的语言 NLL 先按字符跨度映射到 CosyVoice 文字 token，再按单调注意力路径分配到音频帧；映射保持语言 NLL 总和不变。`C` 是同一 LibriSpeech chapter 中目标音频之前的连续人工转录。

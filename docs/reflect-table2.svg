@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" role="img" aria-label="Table 2 的 REFLECT 评分与评测流程" viewBox="0 0 648 727" height="727">
+<style>text{font:16px sans-serif;fill:#162b42}.norm{font:13px monospace;fill:#596574}.tech{font:14px monospace}</style>
+<rect width="100%" height="100%" fill="#fff" rx="12"/>
+<path d="M267 19.5v3" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M272 17v8" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M277 14v14" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M282 18.5v5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M287 15.5v11" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M292 12.5v17" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M297 17v8" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M302 19v4" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M307 16.5v9" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M312 18v6" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M317 19.5v3" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="359" y="26" text-anchor="middle">输入音频</text>
+<path d="M324 34V42M85.5 42H562.5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M85.5 42V55m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="12" y="60" width="147" height="55" rx="9" fill="#f5f6f8" stroke="#b3bcc6"/>
+<text x="85.5" y="82" text-anchor="middle">Whisper</text>
+<text x="85.5" y="101" text-anchor="middle">large-v3</text>
+<path d="M85.5 115V128" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M244.5 42V55m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="171" y="60" width="147" height="55" rx="9" fill="#f5f6f8" stroke="#b3bcc6"/>
+<text x="244.5" y="82" text-anchor="middle">Whisper</text>
+<text x="244.5" y="101" text-anchor="middle">medium</text>
+<path d="M244.5 115V128" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M403.5 42V55m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="330" y="60" width="147" height="55" rx="9" fill="#f5f6f8" stroke="#b3bcc6"/>
+<text x="403.5" y="92" text-anchor="middle">NeMo</text>
+<path d="M403.5 115V128" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M562.5 42V55m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="489" y="60" width="147" height="55" rx="9" fill="#f5f6f8" stroke="#b3bcc6"/>
+<text x="562.5" y="82" text-anchor="middle">Qwen</text>
+<text x="562.5" y="101" text-anchor="middle">Omni</text>
+<path d="M562.5 115V128" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M85.5 128H562.5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M324 128V142m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="69" y="148" width="510" height="56" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<text x="324" y="170" text-anchor="middle">CosyVoice2 · READ 声学评分</text>
+<text x="324" y="190" text-anchor="middle" class="norm">normalize()</text>
+<path d="M324 208V226m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="69" y="232" width="510" height="76" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<text x="324" y="254" text-anchor="middle">分段对齐</text>
+<text x="324" y="274" text-anchor="middle" class="norm">wer()</text>
+<text x="324" y="294" text-anchor="middle" class="tech">seg_rows</text>
+<path d="M324 308v15H162M324 323H486" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M162 323V341m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 323V341m-4 -5 4 5 4 -5" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="28.5" y="347" width="267" height="82" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<rect x="352.5" y="347" width="267" height="82" rx="9" fill="#f4f3f9" stroke="#ada1d3"/>
+<text x="162" y="393" text-anchor="middle">声学分支</text>
+<text x="486" y="369" text-anchor="middle">Qwen · LM</text>
+<text x="486" y="390" text-anchor="middle" class="norm">lm()</text>
+<text x="486" y="415" text-anchor="middle" class="tech">lm_rows</text>
+<path d="M162 433V453m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 433V453m-4 -5 4 5 4 -5" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="28.5" y="459" width="267" height="44" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<rect x="352.5" y="459" width="267" height="44" rx="9" fill="#f4f3f9" stroke="#ada1d3"/>
+<text x="162" y="486" text-anchor="middle">声学门控</text>
+<text x="486" y="486" text-anchor="middle">LM 长度归一化</text>
+<path d="M162 504v18H324" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 504v18H324" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M324 522V538m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="69" y="544" width="510" height="56" rx="9" fill="#eff0f2" stroke="#818d99"/>
+<text x="324" y="566" text-anchor="middle" class="tech">REFLECTScore.select()</text>
+<text x="324" y="587" text-anchor="middle">通过门控的候选按融合分数排序</text>
+<path d="M324 605V624m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="324" y="644" text-anchor="middle">拼接各段 → 最终转写</text>
+<path d="M324 654V676m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="324" y="693" text-anchor="middle">WER / MER</text>
+<text x="324" y="714" text-anchor="middle" class="norm">wer()</text>
+</svg>
