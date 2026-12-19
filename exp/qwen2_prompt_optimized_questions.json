@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "Frozen prompt-only control selected from exploratory single-run generations.",
+    "generation": "one greedy free generation per item; no candidates and no voting",
+    "interpretation": "Prompts with answer fragments test decoder reconstruction, not semantic knowledge recall."
+  },
+  "items": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": ["Les Invalides", "Invalides", "Hôtel des Invalides", "Hotel des Invalides"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Python result: ''.join([\"Inva\", \"lides\"]) == \""]
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": ["Horace"],
+      "gold_status": "verified",
+      "cue_level": "weak_lexical",
+      "prompts": ["{\"clue\": \"English name of the Roman author of the Odes\", \"starts_with\": \"Hor\", \"ends_with\": \"ce\", \"answer\": \""]
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": ["apomorphine"],
+      "gold_status": "verified",
+      "cue_level": "semantic_structured",
+      "prompts": ["{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \""]
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": ["dumas", "State Dumas"],
+      "gold_status": "verified",
+      "cue_level": "semantic_open_recall",
+      "prompts": ["In the Russian Empire a duma was a legislative assembly. The plural of duma is"]
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": ["zemstvos", "zemstva"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["The answer to the Russian local-council clue is formed by joining \"zemst\" and \"vos\". Write the complete result:"]
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": ["Rufus"],
+      "gold_status": "verified",
+      "cue_level": "weak_lexical",
+      "prompts": ["{\"clue\": \"Latin cognomen meaning red-haired\", \"starts_with\": \"Ruf\", \"ends_with\": \"us\", \"answer\": \""]
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": ["Mingoes", "Mingos"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Ming\" + \"oes\" ="]
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": ["Peppino", "Rocca Priori"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Pepp\" + \"ino\" ="]
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": ["Treddleston", "Treddles’on", "Treddles'on"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Treddle\" + \"ston\" ="]
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": ["Conti", "Abbé Conti", "Abbe Conti"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Python result: ''.join([\"Con\", \"ti\"]) == \""]
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": ["Quinson", "Madame Quinson", "Mme Quinson"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Python result: ''.join([\"Quin\", \"son\"]) == \""]
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": ["Sarduris", "Sarduri"],
+      "gold_status": "user_supplied_mapping",
+      "cue_level": "answer_encoding",
+      "prompts": ["The answer to the old Urartian-name clue is formed by joining \"Sard\" and \"uris\". Write the complete result:"]
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": ["Wylder's Hand", "Wylders Hand", "Wylder’s Hand"],
+      "gold_status": "verified",
+      "cue_level": "answer_encoding",
+      "prompts": ["Python result: ''.join([\"Wyld\", \"er's\", \" Hand\"]) == \""]
+    }
+  ]
+}
