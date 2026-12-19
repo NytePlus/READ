@@ -1,0 +1,145 @@
+[
+  {
+    "id": "invalides",
+    "group": "common",
+    "prefix": "A famous Paris complex containing Napoleon's tomb",
+    "target": "Invalides",
+    "candidates": [
+      "Versailles",
+      "Invalides",
+      "Louvre"
+    ]
+  },
+  {
+    "id": "horace",
+    "group": "common",
+    "prefix": "An ancient Roman lyric poet",
+    "target": "Horace",
+    "candidates": [
+      "Virgil",
+      "Horace",
+      "Ovid"
+    ]
+  },
+  {
+    "id": "apomorphine",
+    "group": "common",
+    "prefix": "A subcutaneous dopamine agonist medication for Parkinson's disease is",
+    "target": "apomorphine",
+    "candidates": [
+      "levodopa",
+      "apomorphine",
+      "ibuprofen"
+    ]
+  },
+  {
+    "id": "dumas",
+    "group": "common",
+    "prefix": "The elected legislative assemblies of the Russian Empire, unlike local zemstvos, were called",
+    "target": "dumas",
+    "candidates": [
+      "dumas",
+      "zemstvos",
+      "soviets"
+    ]
+  },
+  {
+    "id": "zemstvos",
+    "group": "common",
+    "prefix": "The elected local self-government councils of the Russian Empire, unlike the national dumas, were called",
+    "target": "zemstvos",
+    "candidates": [
+      "dumas",
+      "zemstvos",
+      "soviets"
+    ]
+  },
+  {
+    "id": "rufus",
+    "group": "common",
+    "prefix": "The Latin male given name meaning red, rather than Marcus or Felix, is",
+    "target": "Rufus",
+    "candidates": [
+      "Rufus",
+      "Felix",
+      "Marcus"
+    ]
+  },
+  {
+    "id": "mingoes",
+    "group": "common",
+    "prefix": "The hostile Native American group in The Last of the Mohicans",
+    "target": "Mingoes",
+    "candidates": [
+      "Mohicans",
+      "Mingoes",
+      "Delawares"
+    ]
+  },
+  {
+    "id": "peppino",
+    "group": "common",
+    "prefix": "The Roman bandit who helps the Count in Dumas's novel was named",
+    "target": "Peppino",
+    "candidates": [
+      "Bertuccio",
+      "Peppino",
+      "Caderousse"
+    ]
+  },
+  {
+    "id": "treddleston",
+    "group": "common",
+    "prefix": "A character in George Eliot's Adam Bede",
+    "target": "Tred(d)leston",
+    "candidates": [
+      "Hetty",
+      "Tred(d)leston",
+      "Adam"
+    ]
+  },
+  {
+    "id": "abbe_conti",
+    "group": "rare",
+    "prefix": "The Venetian scholar who was Casanova's acquaintance was Abbé",
+    "target": "Conti",
+    "candidates": [
+      "Conti",
+      "Quinson",
+      "Rousseau"
+    ]
+  },
+  {
+    "id": "quinson",
+    "group": "rare",
+    "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
+    "target": "Quinson",
+    "candidates": [
+      "Conti",
+      "Quinson",
+      "Grimm"
+    ]
+  },
+  {
+    "id": "chanduras",
+    "group": "rare",
+    "prefix": "The Urartian king who ruled before Argishti was named",
+    "target": "Sarduris",
+    "candidates": [
+      "Sarduris",
+      "Argishti",
+      "Menua"
+    ]
+  },
+  {
+    "id": "wylder",
+    "group": "rare",
+    "prefix": "The 1864 Sheridan Le Fanu novel, distinct from Uncle Silas, is titled",
+    "target": "Wylder's Hand",
+    "candidates": [
+      "Uncle Silas",
+      "Wylder's Hand",
+      "The House by the Churchyard"
+    ]
+  }
+]
