@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock
 
 import torch
 
@@ -34,6 +35,55 @@ class REFLECTTests(unittest.TestCase):
             scorer.score(audio, text="AB CD", context="previous speech"),
             torch.tensor(14.0),
         )
+
+    def test_missing_alignment(self):
+        read = Mock()
+        read.frame_scores.return_value = torch.ones(2), None, []
+        with self.assertRaisesRegex(RuntimeError, "alignment"):
+            REFLECTScore(read=read).acoustic_frames(Audio(torch.zeros(2), 16000), text="a")
+
+    def test_cached_selection_modes(self):
+        # Index 2 wins unrestricted fusion but fails the acoustic gate.
+        reads = [10., 8., 11.]
+        language = [5., 6., 0.]
+        scorer = REFLECTScore()
+        self.assertEqual(scorer.select(reads, language), 2)
+        self.assertEqual(scorer.select(reads, language, mode="gated"), 0)
+        self.assertEqual(scorer.select(reads, language, mode="gated-bayesian"), 1)
+        self.assertEqual(REFLECTScore(lambda_=0).select(reads, language), 1)
+
+    def test_gate_boundary_length_scaling_and_base_ties(self):
+        scorer = REFLECTScore()
+        gate = dict(mode="gated", gamma=0.2, tau=0.25, base_idx=1)
+        self.assertEqual(scorer.select([10, 10], [3, 3], **gate), 1)
+        self.assertEqual(scorer.select([10, 10], [4, 3], lengths=[2, 1], alpha=1, **gate), 0)
+        self.assertEqual(scorer.select([10.01, 10], [0, 3], **gate), 1)
+        # The discount applies only to admission. Raw costs are 10 vs 11.
+        gate["mode"] = "gated-bayesian"
+        self.assertEqual(scorer.select([10, 10], [0, 1], **gate), 0)
+
+    def test_segment_scopes_and_empty_text(self):
+        prior = Mock()
+        prior.log_probs.return_value = torch.tensor([-1., -2., -3.])
+        scorer = REFLECTScore(text_prior=prior)
+        scores = scorer.segment_nll("a b c", context="prev", start=1, end=2)
+        prior.log_probs.assert_called_once_with("a b c", context="prev", include_eos=False)
+        self.assertEqual(scores, {
+            "nll_full": 6., "len_full": 3, "nll_from_seg": 5., "len_from_seg": 2,
+            "nll_seg": 2., "len_seg": 1,
+        })
+        empty = scorer.segment_nll("", context="", start=0, end=0)
+        self.assertEqual((empty["nll_seg"], empty["len_seg"]), (0., 1))
+        prior.log_probs.assert_called_once()
+
+    def test_invalid_candidates(self):
+        scorer = REFLECTScore()
+        with self.assertRaises(ValueError):
+            scorer.select([1], [])
+        with self.assertRaises(ValueError):
+            scorer.select([1], [2], alpha=1)
+        with self.assertRaises(ValueError):
+            scorer.select([1], [2], base_idx=1)
 
     def test_lambda_must_be_nonnegative(self):
         with self.assertRaises(ValueError):

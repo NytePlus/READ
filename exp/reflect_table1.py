@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from eval.scoring import READScore, REFLECTScore
 from exp.reflect import config
 from exp.reflect.corpus import iter_corpus, load_manifest, prepare_dev_manifests
 from exp.reflect.nbest import load_nbest_bundle
@@ -98,13 +99,13 @@ def run_nbest(args):
 
 @torch.inference_mode()
 def run_read(args):
-    from eval.scoring import READScore
     from eval.table1 import normalize_candidate
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     use_norm = getattr(args, "normalize", False)
     stage = config.aligned_read_stage("read_norm" if use_norm else "read")
-    scorer = READScore(CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device))
+    model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
+    scorer = REFLECTScore(read=READScore(model))
     for dataset in args.datasets:
         nbest = rows_at(args.run_dir, dataset, "nbest")
         if not nbest:
@@ -123,7 +124,7 @@ def run_read(args):
                 scores = []
                 for t in scoring_texts:
                     if t not in cache:
-                        frames, _, _ = scorer.frame_scores(audio, text=t, align=True)
+                        frames, _, _ = scorer.acoustic_frames(audio, text=t)
                         cache[t] = float(frames.sum())
                     scores.append(cache[t])
                 write({"id": uid, "scores": scores})
@@ -140,6 +141,7 @@ def run_lm(args):
     os.environ["HF_HUB_OFFLINE"] = "1"
     prior_cls = Qwen3BaseTextPrior if args.model_family == "qwen3" else Qwen2BaseTextPrior
     prior = prior_cls(model_name=args.qwen_dir, device=args.device)
+    scorer = REFLECTScore(text_prior=prior)
     no_context = getattr(args, "no_context", False)
     stage = getattr(args, "lm_stage", None) or ("lm_nocontext" if no_context else "lm")
     for dataset in args.datasets:
@@ -162,11 +164,7 @@ def run_lm(args):
                 nlls = []
                 for t in texts:
                     if t not in cache:
-                        if not t:
-                            cache[t] = 0.0
-                        else:
-                            lp = prior.log_probs(t, context=ctx, include_eos=False)
-                            cache[t] = float(-lp.sum())
+                        cache[t] = float(scorer.token_nll(t, context=ctx).sum())
                     nlls.append(cache[t])
                 write({"id": uid, "context_text_nll": nlls})
                 count += 1
@@ -184,10 +182,11 @@ def _eval_bundle(items: list[dict], lam: float) -> dict:
     oracle_err = sum(min(x["edits"]) for x in items)
     read_err = 0
     reflect_err = 0
+    scorer = REFLECTScore(lambda_=lam)
     for x in items:
         r_idx = min(range(len(x["texts"])), key=lambda k: x["read"][k])
         read_err += x["edits"][r_idx]
-        f_idx = min(range(len(x["texts"])), key=lambda k: x["read"][k] + lam * x["lm"][k])
+        f_idx = scorer.select(x["read"], x["lm"])
         reflect_err += x["edits"][f_idx]
     return {
         "utterances": len(items),
@@ -224,7 +223,10 @@ def run_evaluate(args):
             return bundle
         _attach_token_lens(bundle, tok)
         for x in bundle:
-            x["lm"] = [x["lm"][k] / (x["lens"][k] ** length_alpha) for k in range(len(x["lm"]))]
+            x["lm"] = [
+                REFLECTScore.scale_language(nll, length, length_alpha)
+                for nll, length in zip(x["lm"], x["lens"], strict=True)
+            ]
         return bundle
 
     dev_items = []
@@ -236,20 +238,7 @@ def run_evaluate(args):
         dev_by_ds[ds] = bundle
         dev_items.extend(bundle)
 
-    grid = [0.0, *np.geomspace(1e-3, 100.0, 1001).tolist()]
-    total_dev_words = sum(x["ref_len"] for x in dev_items)
-    best_err = None
-    best_lam = 0.0
-    for lam in grid:
-        err = 0
-        for x in dev_items:
-            idx = min(range(len(x["texts"])), key=lambda k: x["read"][k] + lam * x["lm"][k])
-            err += x["edits"][idx]
-        if best_err is None or err < best_err:
-            best_err = err
-            best_lam = lam
-
-    dev_merged_wer = 100.0 * best_err / total_dev_words
+    best_lam, dev_merged_wer = _tune_lambda(dev_items)
     dev_results = {ds: _eval_bundle(dev_by_ds[ds], best_lam) for ds in config.DEV_DATASETS}
     test_bundles = {
         ds: _maybe_scale_lm(
@@ -272,12 +261,7 @@ def run_evaluate(args):
         ablation_results[label] = {
             ds: _eval_bundle(test_bundles[ds], lam_val)["reflect"] for ds in TEST_DATASETS
         }
-    lm_only_results = {}
-    for ds in TEST_DATASETS:
-        items = test_bundles[ds]
-        total_w = sum(x["ref_len"] for x in items)
-        lm_err = sum(x["edits"][min(range(len(x["texts"])), key=lambda k: x["lm"][k])] for x in items)
-        lm_only_results[ds] = f"{100 * lm_err / total_w:.2f}"
+    lm_only_results = {ds: _lm_only_wer(test_bundles[ds]) for ds in TEST_DATASETS}
 
     summary = {
         "best_lambda": best_lam,
@@ -338,9 +322,10 @@ def _tune_lambda(dev_items: list[dict]) -> tuple[float, float]:
     best_err = None
     best_lam = 0.0
     for lam in grid:
+        scorer = REFLECTScore(lambda_=lam)
         err = 0
         for x in dev_items:
-            idx = min(range(len(x["texts"])), key=lambda k: x["read"][k] + lam * x["lm"][k])
+            idx = scorer.select(x["read"], x["lm"])
             err += x["edits"][idx]
         if best_err is None or err < best_err:
             best_err = err
@@ -371,8 +356,9 @@ def run_ablate_context(args):
     lam_ctx, dev_wer_ctx = _tune_lambda(ctx_dev_all)
     lam_noctx, dev_wer_noctx = _tune_lambda(noctx_dev_all)
     # Also compute w/o context dev WER at lam_ctx
+    context_scorer = REFLECTScore(lambda_=lam_ctx)
     noctx_dev_at_ctx_err = sum(
-        x["edits"][min(range(len(x["texts"])), key=lambda k: x["read"][k] + lam_ctx * x["lm"][k])]
+        x["edits"][context_scorer.select(x["read"], x["lm"])]
         for x in noctx_dev_all
     )
     dev_wer_noctx_at_ctx = 100.0 * noctx_dev_at_ctx_err / sum(x["ref_len"] for x in noctx_dev_all)
@@ -495,30 +481,19 @@ def run_ablate_context(args):
     print(out_path.read_text(encoding="utf-8"))
 
 
-def _pick_independent_gated(item: dict, *, gamma: float, tau: float, alpha: float) -> int:
-    """Fixed gamma=0.05 independent acoustic gate + LM length scaling alpha.
-
-    Form the acoustically admissible set
-    S_tau = {0} U {k >= 1 : R_k <= (1 + tau) * (1 - gamma) * R_0}
-    and pick argmin_{k in S_tau} LM_k / L_k^alpha.
-    """
-    raw_read = item["read"]
-    r0_adj = (1.0 - gamma) * raw_read[0]
-    threshold = r0_adj * (1.0 + tau)
-    admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= threshold]
-    if len(admissible) == 1:
-        return 0
-    return min(admissible, key=lambda k: item["lm"][k] / (item["lens"][k] ** alpha))
+def _gated_errors(items: list[dict], *, gamma: float, tau: float, alpha: float) -> int:
+    scorer = REFLECTScore()
+    errors = 0
+    for item in items:
+        idx = scorer.select(
+            item["read"], item["lm"], lengths=item["lens"], mode="gated",
+            gamma=gamma, tau=tau, alpha=alpha,
+        )
+        errors += item["edits"][idx]
+    return errors
 
 
 def _tune_gated_dev(dev_items: list[dict], *, gamma: float) -> tuple[float, float, float]:
-    gated_dev = []
-    for x in dev_items:
-        raw_read = x["read"]
-        r0_adj = (1.0 - gamma) * raw_read[0]
-        ratios = [0.0] + [raw_read[k] / r0_adj for k in range(1, len(raw_read))]
-        gated_dev.append((ratios, x["lm"], x["lens"], x["edits"]))
-
     taus = np.linspace(0.0, 0.08, 161).tolist()
     alphas = np.linspace(0.0, 1.2, 25).tolist()
     total_dev_words = sum(x["ref_len"] for x in dev_items)
@@ -526,21 +501,16 @@ def _tune_gated_dev(dev_items: list[dict], *, gamma: float) -> tuple[float, floa
     best_tau = 0.0
     best_alpha = 0.0
     for alpha in alphas:
+        # Reuse length-scaled scores across the entire threshold sweep.
         scaled = [
-            (ratios, [lm[k] / (lens[k] ** alpha) for k in range(len(lm))], edits)
-            for ratios, lm, lens, edits in gated_dev
+            {**item, "lm": [
+                REFLECTScore.scale_language(nll, length, alpha)
+                for nll, length in zip(item["lm"], item["lens"], strict=True)
+            ]}
+            for item in dev_items
         ]
         for tau in taus:
-            thr = 1.0 + tau
-            err = 0
-            for ratios, lm_s, edits in scaled:
-                best_i = 0
-                best_v = lm_s[0]
-                for k in range(1, len(ratios)):
-                    if ratios[k] <= thr and lm_s[k] < best_v:
-                        best_v = lm_s[k]
-                        best_i = k
-                err += edits[best_i]
+            err = _gated_errors(scaled, gamma=gamma, tau=tau, alpha=0.0)
             if best_err is None or err < best_err:
                 best_err = err
                 best_tau = tau
@@ -606,9 +576,9 @@ def run_ablate_context_gated(args):
             x["edits"][min(range(len(x["read"])), key=lambda k: x["read"][k] * (1.0 - gamma if k == 0 else 1.0))]
             for x in b_c
         )
-        e_c = sum(x["edits"][_pick_independent_gated(x, gamma=gamma, tau=tau_c, alpha=alpha_c)] for x in b_c)
-        e_n = sum(x["edits"][_pick_independent_gated(x, gamma=gamma, tau=tau_n, alpha=alpha_n)] for x in b_n)
-        e_p = sum(x["edits"][_pick_independent_gated(x, gamma=gamma, tau=tau_p, alpha=alpha_p)] for x in b_p)
+        e_c = _gated_errors(b_c, gamma=gamma, tau=tau_c, alpha=alpha_c)
+        e_n = _gated_errors(b_n, gamma=gamma, tau=tau_n, alpha=alpha_n)
+        e_p = _gated_errors(b_p, gamma=gamma, tau=tau_p, alpha=alpha_p)
         lines.append(
             f"| {ds} | {100*e_1st/tw:.2f} | {100*e_read/tw:.2f} | {100*e_c/tw:.2f} | {100*e_n/tw:.2f} | {100*e_p/tw:.2f} | {100*e_ora/tw:.2f} |"
         )
@@ -663,7 +633,7 @@ def run_evaluate_gated(args):
             x["edits"][min(range(len(x["read"])), key=lambda k: x["read"][k] * (1.0 - gamma if k == 0 else 1.0))]
             for x in bundle
         )
-        ref_err = sum(x["edits"][_pick_independent_gated(x, gamma=gamma, tau=best_tau, alpha=best_alpha)] for x in bundle)
+        ref_err = _gated_errors(bundle, gamma=gamma, tau=best_tau, alpha=best_alpha)
         lines.append(
             f"| {ds} | {100*first_err/total_w:.2f} | {100*sec_err/sec_w:.2f} | {100*read_err/total_w:.2f} | {100*ref_err/total_w:.2f} | {100*ora_err/total_w:.2f} |"
         )
@@ -696,7 +666,7 @@ def run_evaluate_gated(args):
         total_w = sum(x["ref_len"] for x in bundle)
         vals = []
         for _, tv in tau_grid:
-            err = sum(x["edits"][_pick_independent_gated(x, gamma=gamma, tau=tv, alpha=best_alpha)] for x in bundle)
+            err = _gated_errors(bundle, gamma=gamma, tau=tv, alpha=best_alpha)
             vals.append(f"{100*err/total_w:.2f}")
         lines.append(f"| {ds} | " + " | ".join(vals) + " |")
 

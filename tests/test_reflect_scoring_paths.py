@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import torch
 
-from exp import reflect_table1, reflect_table2
+from exp import reflect_smoke, reflect_table1, reflect_table2
 from exp.reflect.results import rows_at, shard_writer
 
 
@@ -33,6 +33,31 @@ class ScoringPathTests(unittest.TestCase):
     def row(self, stage):
         return rows_at(self.root, self.dataset, stage)[self.uid]
 
+    def test_equal_inputs_give_equal_decisions_across_experiments(self):
+        texts = ["base", "other", "third"]
+        reads = [10., 9., 11.]
+        lm = [2., 5., 0.]
+        candidates = [
+            {"text": text, "read": read, "context_text_nll": nll}
+            for text, read, nll in zip(texts, reads, lm, strict=True)
+        ]
+        # Distinct edit counts identify the selected index in Table 1's summary.
+        item = {"texts": texts, "read": reads, "lm": lm, "edits": [0, 1, 2], "ref_len": 2}
+        row = {"segments": [{"texts": texts, "reads": reads}]}
+        scores = {"seg_scores": {"0": {"nll_seg": lm, "len_seg": [1, 1, 1]}}}
+        for lam, expected in [(0., 1), (0.4, 0), (1., 2)]:
+            with self.subTest(lam=lam):
+                smoke = reflect_smoke.select([{"candidates": candidates}], lam)
+                table1 = reflect_table1._eval_bundle([item], lam)
+                # A single segment with all candidates admitted reduces to linear fusion.
+                table2 = reflect_table2._decode_utterance(
+                    row, scores, base_idx=0, gamma=0., tau=0.2, alpha=0.,
+                    scope="seg", mode="gated-bayesian", lam=lam,
+                )
+                self.assertEqual(smoke, [texts[expected]])
+                self.assertEqual(table1["reflect_err"], expected)
+                self.assertEqual(table2, texts[expected])
+
     def test_table1_sums_aligned_frames_and_ignores_legacy_cache(self):
         self.write("nbest", texts=["one"])
         self.write("read", scores=[99])
@@ -42,7 +67,7 @@ class ScoringPathTests(unittest.TestCase):
             patch.object(reflect_table1, "iter_corpus", return_value=[(self.uid, audio, "")]),
             patch("eval.scoring.READScore.frame_scores") as frames,
         ):
-            frames.return_value = torch.tensor([2., 3.]), None, []
+            frames.return_value = torch.tensor([2., 3.]), torch.ones(2, 1), ["one"]
             reflect_table1.run_read(self.args)
             frames.assert_called_once_with(audio, text="one", align=True)
         self.assertEqual(self.row("read_aligned")["scores"], [5.])

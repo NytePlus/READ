@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 from data.corpora import DATASET_LANGUAGES, load_corpus
-from eval.scoring import READScore
+from eval.scoring import READScore, REFLECTScore
 from eval.segments import extract_segments, word_spans
 from eval.wer import edits, wer, words
 from exp.reflect import config
@@ -186,7 +186,7 @@ def run_segments(args):
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
-    scorer = READScore(model)
+    scorer = REFLECTScore(read=READScore(model))
     for dataset in args.datasets:
         sources = _load_asr_rows(args.run_dir, args.pred_dir, dataset)
         out_path, seen = _stage_writer(args.run_dir, dataset, "segments", args.shard_index, args.num_shards)
@@ -200,7 +200,7 @@ def run_segments(args):
                 totals = []
                 for src in sources:
                     hyp = src[uid]["texts"][0]
-                    nll, attention, pieces = scorer.frame_scores(audio_obj, text=hyp, align=True)
+                    nll, attention, pieces = scorer.acoustic_frames(audio_obj, text=hyp)
                     scored.append((nll, word_spans(pieces, attention) if pieces else []))
                     totals.append(float(nll.sum()))
                 segs = extract_segments(scored)
@@ -243,6 +243,7 @@ def run_lm(args):
     from model.probability.qwen import Qwen2BaseTextPrior
 
     prior = Qwen2BaseTextPrior(model_name=args.qwen_dir, device=args.device)
+    scorer = REFLECTScore(text_prior=prior)
     lm_stage = config.table2_lm_stage(args.lm_stage)
     use_raw = args.raw_text
 
@@ -304,47 +305,18 @@ def run_lm(args):
                     for cn in uniq_norm:
                         parts = [p for p in (prefix_str, cn, suffix_str) if p]
                         full_str = " ".join(parts)
-                        if not full_str:
-                            by_norm[cn] = {
-                                "nll_full": 0.0, "len_full": 1,
-                                "nll_from_seg": 0.0, "len_from_seg": 1,
-                                "nll_seg": 0.0, "len_seg": 1,
-                            }
-                            continue
-                        lp = prior.log_probs(full_str, context=ctx, include_eos=False)
-                        nll_vec = (-lp).tolist()
-                        total_toks = len(nll_vec)
-                        nll_full = float(sum(nll_vec))
-
-                        p_end = min(prefix_tok_len, total_toks)
                         seg_with_prefix = " ".join(p for p in (prefix_str, cn) if p)
-                        seg_end = min(len(prior._ids(seg_with_prefix)) if seg_with_prefix else 0, total_toks)
-                        if seg_end < p_end:
-                            seg_end = p_end
+                        seg_end = len(prior._ids(seg_with_prefix)) if seg_with_prefix else 0
+                        by_norm[cn] = scorer.segment_nll(
+                            full_str, context=ctx, start=prefix_tok_len, end=seg_end,
+                        )
+                        if full_str:
+                            scored_cands += 1
 
-                        nll_from_seg = float(sum(nll_vec[p_end:]))
-                        len_from_seg = max(1, total_toks - p_end)
-                        nll_seg = float(sum(nll_vec[p_end:seg_end]))
-                        len_seg = max(1, seg_end - p_end)
-
-                        by_norm[cn] = {
-                            "nll_full": nll_full,
-                            "len_full": max(1, total_toks),
-                            "nll_from_seg": nll_from_seg,
-                            "len_from_seg": len_from_seg,
-                            "nll_seg": nll_seg,
-                            "len_seg": len_seg,
-                        }
-                        scored_cands += 1
-
-                    # Map back to 4 system indices
+                    # Restore system order, including duplicate normalized texts.
                     seg_scores[str(m)] = {
-                        "nll_full": [by_norm[cn]["nll_full"] for cn in cand_norm],
-                        "len_full": [by_norm[cn]["len_full"] for cn in cand_norm],
-                        "nll_from_seg": [by_norm[cn]["nll_from_seg"] for cn in cand_norm],
-                        "len_from_seg": [by_norm[cn]["len_from_seg"] for cn in cand_norm],
-                        "nll_seg": [by_norm[cn]["nll_seg"] for cn in cand_norm],
-                        "len_seg": [by_norm[cn]["len_seg"] for cn in cand_norm],
+                        key: [by_norm[cn][key] for cn in cand_norm]
+                        for key in by_norm[uniq_norm[0]]
                     }
 
                 fh.write(json.dumps({"id": uid, "base": base_idx, "seg_scores": seg_scores}, ensure_ascii=False) + "\n")
@@ -356,14 +328,6 @@ def run_lm(args):
             f"[lm/{lm_stage}] {dataset} shard {args.shard_index}/{args.num_shards}: wrote {done} utts ({scored_cands} seg cands)",
             flush=True,
         )
-
-
-def _lm_metric(sc: dict, idx: int, scope: str, alpha: float) -> float:
-    if scope == "full":
-        return sc["nll_full"][idx] / (max(1, sc["len_full"][idx]) ** alpha)
-    if scope == "seg":
-        return sc["nll_seg"][idx] / (max(1, sc["len_seg"][idx]) ** alpha)
-    return sc["nll_from_seg"][idx] / (max(1, sc["len_from_seg"][idx]) ** alpha)
 
 
 def _decode_utterance(
@@ -378,36 +342,17 @@ def _decode_utterance(
     mode: str,
     lam: float,
 ) -> str:
-    segs = row["segments"]
-    seg_scores = lm_row["seg_scores"]
+    scorer = REFLECTScore(lambda_=lam)
     parts = []
-    for m, seg in enumerate(segs):
-        reads = seg["reads"]
-        r_base_adj = (1.0 - gamma) * reads[base_idx]
-        if str(m) not in seg_scores:
+    for m, seg in enumerate(row["segments"]):
+        scores = lm_row["seg_scores"].get(str(m))
+        if scores is None:
             chosen = base_idx
         else:
-            thr = r_base_adj * (1.0 + tau)
-            admissible = [base_idx] + [i for i in range(len(reads)) if i != base_idx and reads[i] <= thr]
-            if len(admissible) == 1:
-                chosen = base_idx
-            else:
-                sc = seg_scores[str(m)]
-                if mode == "gated-bayesian":
-                    # True Bayesian log-posterior in matched nat units:
-                    # -log P(y_seg | x_i) + lambda * (-log P(w_i, suffix | C, prefix) / L^alpha)
-                    chosen = min(
-                        admissible,
-                        key=lambda i: (
-                            reads[i] + lam * _lm_metric(sc, i, scope, alpha),
-                            i != base_idx,
-                        ),
-                    )
-                else:
-                    chosen = min(
-                        admissible,
-                        key=lambda i: (_lm_metric(sc, i, scope, alpha), i != base_idx),
-                    )
+            chosen = scorer.select(
+                seg["reads"], scores[f"nll_{scope}"], lengths=scores[f"len_{scope}"],
+                base_idx=base_idx, mode=mode, gamma=gamma, tau=tau, alpha=alpha,
+            )
         if seg["texts"][chosen]:
             parts.append(seg["texts"][chosen])
     return " ".join(parts)

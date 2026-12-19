@@ -92,14 +92,16 @@ def score_candidates(
 
 
 def select(rows: list[dict], lambda_: float) -> list[str]:
-    return [
-        min(
-            row["candidates"],
-            key=lambda candidate: candidate["read"]
-            + lambda_ * candidate["context_text_nll"],
-        )["text"]
-        for row in rows
-    ]
+    scorer = REFLECTScore(lambda_=lambda_)
+    selected = []
+    for row in rows:
+        candidates = row["candidates"]
+        index = scorer.select(
+            [c["read"] for c in candidates],
+            [c["context_text_nll"] for c in candidates],
+        )
+        selected.append(candidates[index]["text"])
+    return selected
 
 
 def evaluate(cases: list[dict], nbest: list[list[str]], rows: list[dict], output: Path):
