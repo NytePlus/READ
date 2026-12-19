@@ -163,6 +163,7 @@ def main() -> None:
     parser.add_argument("--passes", type=int, default=12)
     parser.add_argument("--top-k", type=int, default=48)
     parser.add_argument("--replacement-batch-size", type=int, default=16)
+    parser.add_argument("--objective", choices=("full", "first"), default="full")
     args = parser.parse_args()
 
     items = json.loads(args.questions.read_text(encoding="utf-8"))["items"]
@@ -190,6 +191,8 @@ def main() -> None:
         for target_text in target_variants(aliases):
             target_ids = tokenizer.encode(target_text, add_special_tokens=False)
             if target_ids:
+                if args.objective == "first":
+                    target_ids = target_ids[:1]
                 target_options.append((target_text, target_ids))
 
         initial_suffix = "\nAnswer: the proper name is"
@@ -303,6 +306,7 @@ def main() -> None:
             "passes": args.passes,
             "top_k": args.top_k,
             "replacement_batch_size": args.replacement_batch_size,
+            "objective": args.objective,
         },
         "items_with_hit": sum(row["hit"] is not None for row in rows),
         "total_items": len(rows),
