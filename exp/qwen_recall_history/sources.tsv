@@ -383,6 +383,13 @@ git:e6f3a23/exp/qwen2_strict_open_recall_search.json	78	78
 git:e81c603/exp/qwen2_prompt_search_questions.json	156	156
 git:fa67720/exp/qwen2_strict_prompts.json	13	13
 git:fa67720/exp/results/qwen2_strict_results.json	13	13
+recovered/discovery_wylder	30030	30030
+recovered/mark_wylder	21115	21115
+recovered/palmistry_wylder	23746	23746
+recovered/sayce_chanduras	3105	3105
+recovered/sleeve_wylder	21300	21300
+recovered/warm2_abbe_conti	1380	1380
+recovered/warm6_mingoes	2200	2200
 score_only/suffix	26476	26382
 score_only/suffix_v2	116384	114627
 seed_batch/antiquity_chanduras	420	420

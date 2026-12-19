@@ -3,8 +3,8 @@
 This archive keeps both successes and failures for 13 lexical targets. A question is one
 target ID and one exact input string. Case, whitespace, punctuation, line breaks and
 trailing spaces are significant. A UID is the first 24 hex characters of SHA-256 of
-the UTF-8 encoding of `id + "\0" + prompt`. All 359,868 UIDs and all 359,868 prompt
-strings are distinct. The 407,582 source records include repeated snapshots.
+the UTF-8 encoding of `id + "\0" + prompt`. All 457,540 UIDs and all 457,540 prompt
+strings are distinct. The 510,458 source records include repeated snapshots.
 
 ## Frozen 39-input check
 
@@ -34,10 +34,11 @@ and host RAM. Checkpoint file hashes are in [models.sha256](models.sha256).
 | `expanded` | 74,724 | More saved traces, recovered grids and semantic clues |
 | `additional` | 90,101 | Additional deterministic grids and initial search batches |
 | `legacy` | 193 | Other distinct inputs recovered from earlier experiment logs and scripts |
-| **Recovered history** | **239,385** | **Main comparison across the same questions** |
+| `recovered` | 97,673 | Seven reconstructed runs and six reviewed Le Fanu inputs |
+| **Recovered history** | **337,058** | **Main comparison across the same questions** |
 | `rank` | 116,676 | Separate diagnostic for text variants previously scored with supplied completions |
-| `archive_only` | 3,807 | Historical controls or incompatible prompts, excluded from generation |
-| **Total preserved** | **359,868** | **356,061 eligible inputs** |
+| `archive_only` | 3,806 | Historical controls or incompatible prompts, excluded from generation |
+| **Total preserved** | **457,540** | **453,734 eligible inputs** |
 
 The search used gold labels and prior model outputs to find prompts for 0.5B.
 This archive measures elicitation on the recovered history. Its description of each
@@ -60,6 +61,41 @@ beam at every depth and the piece lists at `dead04b` and `7f050fe`. It excludes
 anything already in the recovered pool. No supplied completion is passed to the
 new generation run. Unlogged HotFlip token proposals are outside the recorded
 free-generation traces.
+
+## Recovering later rounds from saved rankings
+
+Seven searches retained enough of their final ranking to recreate every round without
+running a model. At a given round, the leading prompts among inputs seen so far
+can be read from the final sorted list when enough of those prompts survived.
+The original search used a fixed score for each prompt. Each time a later round
+needed the best prompts, we checked that the saved subset contained at least that
+many from the earlier rounds. We regenerated the next inputs from these prompts,
+the original seeds and the original template code. Two searches also needed a
+batch-specific selection. Both had enough scores strictly above the final cutoff.
+
+| Search | Rounds | Inputs | Retained rows | Logged counts checked |
+| --- | ---: | ---: | ---: | ---: |
+| `mark_wylder` | 63 | 21,115 | 150 | 5 |
+| `sayce_chanduras` | 9 | 3,105 | 150 | 6 |
+| `warm2_abbe_conti` | 3 | 1,380 | 200 | 3 |
+| `warm6_mingoes` | 5 | 2,200 | 200 | 5 |
+| `discovery_wylder` | 78 | 30,030 | 150 | 11 |
+| `palmistry_wylder` | 62 | 23,746 | 150 | 26 |
+| `sleeve_wylder` | 15 | 21,300 | 150 | 15 |
+| **Total** | **235** | **102,876** | **1,150** | **71** |
+
+[Recovery checks](recovery.json) include batch sizes, overlap with each retained
+ranking and the rounds with printed counts. The report verifies the hashes of the
+retained prompt lists in rank order and checks the overlap after each round.
+All 1,150 retained prompts are present. The reconstructed runs contain 102,736
+unique inputs, 5,064 of which were already available. We also reviewed a filter
+that flagged the phrase *the last letter* in six lists of book topics. It supplies
+no character of the answer. Five were new and one was already in the archive as a
+control. All six are eligible. No missing historical generation was synthesized.
+
+**Weighting matters.** Of 337,058 recovered inputs, 156,898 concern Le Fanu's title.
+The per-prompt accuracy therefore weights that title heavily. The mean of the 13
+target accuracies gives every target the same weight.
 
 ## Earlier runs
 
@@ -101,7 +137,7 @@ python exp/tmp/audit_qwen_history_report.py --show-source earlier/no_candidates_
   source occurrences. Multiple sources can describe the same input. `history` is
   `hit`, `miss`, `mixed` or `unknown` according to the available original labels.
   The eligible history includes 71,469 recorded misses, 863 recorded hits, 4 inputs
-  with conflicting historical labels, and 167,049 without a label. These tags never
+  with conflicting historical labels, and 264,722 without a label. These tags never
   determine whether an input is scored.
 
 The archive-only split contains prompts with an answer, a direct answer fragment,
@@ -133,7 +169,7 @@ Set `MODEL` to a base checkpoint directory and `OUT` to a new directory for that
 Use the same directory to resume an interrupted run with the same checkpoint.
 
 ```sh
-for part in fixed39 saved expanded additional legacy rank
+for part in fixed39 saved expanded additional legacy recovered rank
 do
     python exp/tmp/audit_qwen_history.py --model "$MODEL" --split "$part" \
         --output "$OUT/$part.jsonl" --batch-size 192 --budget 12288

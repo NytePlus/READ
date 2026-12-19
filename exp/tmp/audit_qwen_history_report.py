@@ -99,6 +99,10 @@ def verify_sources(bank):
     """Check ownership of each observation and the inventory before scoring any outputs."""
     inv = json.loads((bank / "inventory.json").read_text())
     owners = []
+    recovery_path = bank / "recovery.json"
+    audits = json.loads(recovery_path.read_text())["ranked_subset"] if recovery_path.is_file() else {}
+    record_order = {key: [] for tag in audits
+                    for key in (f"recovered/{tag}", f"exploration/{tag}.json")}
     marks = defaultdict(int)
     counts = Counter()
     distinct = defaultdict(set)
@@ -107,6 +111,8 @@ def verify_sources(bank):
         counts[source] += 1
         distinct[source].add(key)
         owners.append(key)
+        if source in record_order:
+            record_order[source].append(key)
         if "reported_correct" in obs:
             require(type(obs["reported_correct"]) is bool, f"Bad label for {key}")
             marks[key] |= 2 if obs["reported_correct"] else 1
@@ -118,10 +124,14 @@ def verify_sources(bank):
     expected = [f"{name}\t{counts[name]}\t{len(distinct[name])}" for name in sorted(counts)]
     require(expected == lines[1:], "Mismatch between sources.tsv and observations")
     del distinct
+    rank_strings = {key: None for src, keys in record_order.items() if src.startswith("exploration/")
+                    for key in keys}
     categories = ("unknown", "miss", "hit", "mixed")
     labels, flags, items = Counter(), Counter(), Counter()
     for q in read_jsonl(bank / "questions.jsonl.gz"):
         key = q["uid"]
+        if key in rank_strings:
+            rank_strings[key] = q["prompt"]
         require(q["refs"], f"No source for {key}")
         for idx in q["refs"]:
             require(type(idx) is int and 0 <= idx < len(owners) and owners[idx] == key,
@@ -137,6 +147,27 @@ def verify_sources(bank):
                 and q["global_clean"] == (not tags), f"Flag disagreement for {key}")
         if not q["eligible"]:
             flags.update(tags)
+
+    for tag, proof in audits.items():
+        inputs = record_order[f"recovered/{tag}"]
+        ranks = record_order[f"exploration/{tag}.json"]
+        require(len(inputs) == len(set(inputs)) == proof["seen"], f"Bad recovered set {tag}")
+        require(len(ranks) == proof["covered"] == proof["retained"] and set(ranks) <= set(inputs),
+                f"Missing retained prompts in {tag}")
+        seq = [rank_strings[k] for k in ranks]
+        encoded = json.dumps(seq, ensure_ascii=False, separators=(",", ":")).encode()
+        require(hashlib.sha256(encoded).hexdigest() == proof["ordered_strings_sha256"],
+                f"Original input order changed in {tag}")
+        offset, hits = 0, 0
+        ranked = set(ranks)
+        history = []
+        for size in proof["batch_sizes"]:
+            require(size > 0, f"Empty round in {tag}")
+            hits += sum(uid in ranked for uid in inputs[offset:offset + size])
+            offset += size
+            history.append(hits)
+        require(offset == len(inputs) and history == proof["intersections"]
+                and min(history) >= proof["frontier"], f"Insufficient ranking coverage in {tag}")
     require(not any(owners), "Unreferenced observations")
     require(dict(flags) == inv["excluded_tags_nonexclusive"], "Incorrect exclusion counts")
     require(inv["historical_correctness"] == {
