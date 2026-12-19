@@ -105,6 +105,7 @@ class ScoringPathTests(unittest.TestCase):
             self.write(system, texts=[text])
         self.write("segments", segments=[])
         self.write("lm_noeos", seg_scores={})
+        self.write("lm_noeos_mer", seg_scores={})
         with (
             patch("model.probability.cosyvoice.CosyVoice2AudioGivenText"),
             patch.object(reflect_table2, "_iter_audio", return_value=[(self.uid, torch.ones(8), 16000, "")]),
@@ -120,6 +121,6 @@ class ScoringPathTests(unittest.TestCase):
             prior._ids.side_effect = list
             prior.log_probs.side_effect = lambda text, **kwargs: -torch.ones(len(text))
             reflect_table2.run_lm(self.args)
-            self.assertEqual(set(self.row("lm_noeos_mer")["seg_scores"]), {"0", "1"})
+            self.assertEqual(set(self.row("lm_noeos_mer_isolated")["seg_scores"]), {"0", "1"})
             self.assertEqual(self.row("segments")["segments"], [])
             self.assertEqual(self.row("lm_noeos")["seg_scores"], {})

@@ -16,6 +16,7 @@ from data.corpora import (
     _tedlium_rows,
 )
 from eval.wer import edits
+from exp import config
 from utils import normalizer
 from model.audio import Audio
 
@@ -134,7 +135,7 @@ def load_nbest_bundle(
     read_rows = rows_at(run_dir, dataset, read_stage)
     if not read_rows and read_stage == "read":
         read_rows = rows_at(run_dir, dataset, "table1")
-    lm_rows = rows_at(run_dir, dataset, lm_stage)
+    lm_rows = rows_at(run_dir, dataset, config.context_lm_stage(dataset, lm_stage))
     expected = len(manifest)
     if len(nbest) != expected or len(read_rows) != expected or len(lm_rows) != expected:
         raise RuntimeError(

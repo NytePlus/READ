@@ -216,6 +216,10 @@ docker compose -f scripts/docker-compose.homophones.yml run --rm --no-deps -T ho
 
 [Table 2](exp/reflect_table2.py) 先计算四套 ASR 系统的逐帧 READ 分数，再按共同边界分段。图中展示默认的 `gated-bayesian` 模式。每个有分歧的片段先经过声学门控，再按候选的声学和语言分数加权排序，最后拼接各段。`--raw-text` 可跳过 `lm()`。
 
+Table 2 的 `lm` 默认使用 `weights/Qwen2.5-7B`，与 `evaluate` 共用 `lm_qwen25_7b` 阶段名。切换模型时，两步指定相同的 `--lm-stage`，并在 `lm` 阶段用 `--qwen-dir` 指定权重路径。
+
+ASRU-test 的编号不包含会话信息，Table 1 和 Table 2 均按独立音频处理，不使用上一条音频的文本。ASRU 的 LM 缓存名增加 `_isolated` 后缀，需重跑 LM 评分和评测，已有分段可复用。
+
 中英混合语料按汉字和英文词对齐。每个单元的帧区间由覆盖它的 CosyVoice 文本 token 决定，同一个 token 内的多个汉字共享帧区间。为避免复用旧分段，混合语料的 `segments` 和 LM 缓存阶段名增加 `_mer` 后缀。已有 ASR 结果可复用，需依次重跑 `segments`、`lm` 和 `evaluate`。
 
 ![Table 2 分段融合流程，从四套 ASR 系统经声学评分、分段对齐、门控和语言评分到最终转写](docs/reflect-table2.svg)

@@ -35,6 +35,34 @@ class ReflectDataTests(unittest.TestCase):
                 reflect_table1.main()
                 self.assertEqual(evaluate.call_args.args[0].datasets, expected)
 
+    def test_asru_has_no_cross_utterance_history(self):
+        ids = ["ASRU-CS-TEST-00001", "ASRU-CS-TEST-00002"]
+        dataset = "ASRU-test"
+        (self.root / f"{dataset}.jsonl").write_text(
+            "".join(json.dumps({"id": uid, "text": "first"}) + "\n" for uid in ids)
+        )
+        self.assertEqual(reflect_table1.build_contexts(dataset, self.root), dict.fromkeys(ids, ""))
+        group = reflect_table2._group_and_sort_key
+        self.assertNotEqual(group(dataset, ids[0])[0], group(dataset, ids[1])[0])
+        self.assertEqual(group("TALCS-test", "210_10987_1")[0], group("TALCS-test", "210_10987_2")[0])
+
+    def test_table2_default_lm_matches_evaluation(self):
+        def parse(command, *flags):
+            with patch("sys.argv", ["table2", command, *flags]), patch.object(
+                reflect_table2, f"run_{command}"
+            ) as run:
+                reflect_table2.main()
+                return run.call_args.args[0]
+
+        lm = parse("lm")
+        self.assertEqual(lm.lm_stage, parse("evaluate").lm_stage)
+        self.assertEqual(lm.lm_stage, "lm_qwen25_7b")
+        self.assertEqual(Path(lm.qwen_dir).name, "Qwen2.5-7B")
+        small = parse("lm", "--lm-stage", "lm_qwen2_05b")
+        self.assertEqual(Path(small.qwen_dir).name, "Qwen2-0.5B")
+        custom = parse("lm", "--lm-stage", "custom", "--qwen-dir", "/weights/custom")
+        self.assertEqual(custom.qwen_dir, "/weights/custom")
+
     def test_mixed_language_context_and_edits(self):
         dataset = "TALCS-test"
         uid = "210_10987_1"

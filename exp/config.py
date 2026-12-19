@@ -19,6 +19,11 @@ DEFAULT_QWEN_DIR = (
 
 DEFAULT_PRED_DIR = _ROOT / "exp/results/predictions-selected"
 TABLE2_RUN_DIR = _ROOT / "exp/results/reflect-table2"
+DEFAULT_TABLE2_LM_STAGE = "lm_qwen25_7b"
+TABLE2_LM_DIRS = {
+    DEFAULT_TABLE2_LM_STAGE: _ROOT / "weights/Qwen2.5-7B",
+    "lm_qwen2_05b": _ROOT / "weights/Qwen2-0.5B",
+}
 NEMO_CHECKPOINT = str(_ROOT / "weights/nemo/stt_en_fastconformer_transducer_large.nemo")
 OMNI_CHECKPOINT = str(_ROOT / "weights/qwen-omni-7b")
 
@@ -26,6 +31,11 @@ OMNI_CHECKPOINT = str(_ROOT / "weights/qwen-omni-7b")
 def aligned_read_stage(stage: str) -> str:
     """Keep aligned READ scores separate from legacy SDPA shards."""
     return {"read": "read_aligned", "read_norm": "read_norm_aligned"}.get(stage, stage)
+
+
+def context_lm_stage(dataset: str, stage: str) -> str:
+    """Keep ASRU scores separate from the old corpus-wide history."""
+    return f"{stage}_isolated" if dataset == "ASRU-test" else stage
 
 
 def table2_lm_stage(stage: str) -> str:

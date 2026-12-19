@@ -49,7 +49,10 @@ def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
     if dataset.startswith("TEDLIUM3"):
         grp = uid.rsplit("-", 1)[0] if "-" in uid else uid
         return grp, (uid,)
-    if dataset.startswith("ASRU") or dataset.startswith("TALCS"):
+    if dataset == "ASRU-test":
+        # ASRU-CS-TEST is common to all files and carries no session information.
+        return uid, (uid,)
+    if dataset.startswith("TALCS"):
         # Group by speaker / recording prefix if separated by '_' or '-'
         parts = re.split(r"[_-]", uid)
         grp = "_".join(parts[:2]) if len(parts) >= 3 else parts[0]
@@ -91,6 +94,10 @@ def _load_asr_rows(run_dir: Path, pred_dir: Path, dataset: str) -> list[dict[str
 def _aligned_stage(dataset: str, stage: str) -> str:
     """Keep mixed-language segments and dependent LM scores apart from whitespace-only runs."""
     return stage if DATASET_LANGUAGES[dataset] == "en" else f"{stage}_mer"
+
+
+def _lm_stage(dataset: str, stage: str) -> str:
+    return config.context_lm_stage(dataset, _aligned_stage(dataset, stage))
 
 
 def _stage_writer(run_dir: Path, dataset: str, stage: str, shard_index: int, num_shards: int):
@@ -260,7 +267,7 @@ def run_lm(args):
                 hist.append(draft_txt if use_raw else normalizer.lm(draft_txt, lang))
 
         out_path, seen = _stage_writer(
-            args.run_dir, dataset, _aligned_stage(dataset, lm_stage), args.shard_index, args.num_shards
+            args.run_dir, dataset, _lm_stage(dataset, lm_stage), args.shard_index, args.num_shards
         )
         done = 0
         scored_cands = 0
@@ -384,7 +391,7 @@ def run_evaluate(args):
     dev_bundles = []
     for ds in DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, "segments"))
-        lm_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, lm_stage))
+        lm_rows = rows_at(args.run_dir, ds, _lm_stage(ds, lm_stage))
         if not seg_rows or not lm_rows:
             raise FileNotFoundError(f"Missing dev segments or {lm_stage} for {ds}")
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
@@ -456,7 +463,7 @@ def run_evaluate(args):
     eval_ds = tuple(args.datasets) if args.datasets else TEST_DATASETS
     for ds in eval_ds:
         seg_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, "segments"))
-        lm_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, lm_stage))
+        lm_rows = rows_at(args.run_dir, ds, _lm_stage(ds, lm_stage))
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue
@@ -496,14 +503,14 @@ def main():
     p_seg.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
 
     p_lm = sub.add_parser("lm")
-    p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
-    p_lm.add_argument("--lm-stage", default="lm_qwen2_05b")
+    p_lm.add_argument("--qwen-dir", help="Override the checkpoint for the selected LM stage")
+    p_lm.add_argument("--lm-stage", default=config.DEFAULT_TABLE2_LM_STAGE)
     p_lm.add_argument("--no-context", action="store_true")
     p_lm.add_argument("--max-context-utts", type=int, default=0, help="0 = all preceding utterances in group")
     p_lm.add_argument("--raw-text", action="store_true", help="Do not style-normalize ASR text before LM")
 
     p_ev = sub.add_parser("evaluate")
-    p_ev.add_argument("--lm-stage", default="lm_qwen25_7b")
+    p_ev.add_argument("--lm-stage", default=config.DEFAULT_TABLE2_LM_STAGE)
     p_ev.add_argument("--gamma", type=float, default=0.05)
     p_ev.add_argument("--scope", choices=("from_seg", "full", "seg"), default="from_seg")
     p_ev.add_argument("--mode", choices=("gated", "gated-bayesian"), default="gated-bayesian")
@@ -516,6 +523,11 @@ def main():
     elif args.command == "segments":
         run_segments(args)
     elif args.command == "lm":
+        if args.qwen_dir is None:
+            stage = args.lm_stage.removesuffix("_noeos")
+            if stage not in config.TABLE2_LM_DIRS:
+                parser.error("Specify --qwen-dir for a custom --lm-stage")
+            args.qwen_dir = str(config.TABLE2_LM_DIRS[stage])
         run_lm(args)
     elif args.command == "evaluate":
         run_evaluate(args)

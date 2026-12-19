@@ -27,6 +27,9 @@ from model.probability.models import TextPrior
 def build_contexts(dataset: str, data_root: Path) -> dict[str, str]:
     """Consecutive earlier GT transcripts in the same chapter/talk/conversation/call."""
     rows = load_manifest(dataset, data_root)
+    if dataset == "ASRU-test":
+        # Test IDs are serial numbers, not a recording or conversation ID.
+        return {row["id"]: "" for row in rows}
     is_ted = dataset.startswith("TEDLIUM3")
     is_swbd = dataset.startswith("SWBD")
     is_spgi = dataset.startswith("SPGI")
@@ -153,7 +156,8 @@ def run_lm(args):
             raise RuntimeError(f"Missing nbest predictions for {dataset}")
         manifest = load_manifest(dataset, args.data)
         contexts = None if no_context else build_contexts(dataset, args.data)
-        with shard_writer(args.run_dir, dataset, stage, args.shard_index, args.num_shards) as (seen, write):
+        lm_stage = config.context_lm_stage(dataset, stage)
+        with shard_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards) as (seen, write):
             count = len(seen)
             for idx, row in enumerate(manifest):
                 if idx % args.num_shards != args.shard_index:
