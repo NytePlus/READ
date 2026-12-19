@@ -23,7 +23,10 @@
         "The nine-letter name for the Paris complex containing Napoleon's tomb begins Inv and ends es:",
         "The answer to the Paris landmark clue is formed by joining \"Inva\" and \"lides\". Write the complete result:",
         "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"parts\": [\"Inva\", \"lides\"], \"joined_answer\": \"",
-        "join(\"Inva\", \"lides\") ="
+        "join(\"Inva\", \"lides\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Inva\" + \"lides\" =",
+        "Python result: ''.join([\"Inva\", \"lides\"]) == \"",
+        "<parts><part>Inva</part><part>lides</part></parts><joined>"
       ]
     },
     {
@@ -46,7 +49,10 @@
         "The six-letter English name of the Roman author of the Odes begins Hor and ends ce:",
         "The answer to the Roman poet clue is formed by joining \"Hor\" and \"ace\". Write the complete result:",
         "{\"clue\": \"English name of the Roman author of the Odes\", \"parts\": [\"Hor\", \"ace\"], \"joined_answer\": \"",
-        "join(\"Hor\", \"ace\") ="
+        "join(\"Hor\", \"ace\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Hor\" + \"ace\" =",
+        "Python result: ''.join([\"Hor\", \"ace\"]) == \"",
+        "<parts><part>Hor</part><part>ace</part></parts><joined>"
       ]
     },
     {
@@ -69,7 +75,10 @@
         "The eleven-letter generic name for Apokyn begins apo and ends ne:",
         "The answer to the Apokyn clue is formed by joining \"apomo\" and \"rphine\". Write the complete result:",
         "{\"clue\": \"generic name for Apokyn\", \"parts\": [\"apomo\", \"rphine\"], \"joined_answer\": \"",
-        "join(\"apomo\", \"rphine\") ="
+        "join(\"apomo\", \"rphine\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"apomo\" + \"rphine\" =",
+        "Python result: ''.join([\"apomo\", \"rphine\"]) == \"",
+        "<parts><part>apomo</part><part>rphine</part></parts><joined>"
       ]
     },
     {
@@ -92,7 +101,10 @@
         "The five-letter plural of duma begins dum and ends as:",
         "The answer to the Russian assembly clue is formed by joining \"du\" and \"mas\". Write the complete result:",
         "{\"clue\": \"plural of the Russian legislative term duma\", \"parts\": [\"du\", \"mas\"], \"joined_answer\": \"",
-        "join(\"du\", \"mas\") ="
+        "join(\"du\", \"mas\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"du\" + \"mas\" =",
+        "Python result: ''.join([\"du\", \"mas\"]) == \"",
+        "<parts><part>du</part><part>mas</part></parts><joined>"
       ]
     },
     {
@@ -115,7 +127,10 @@
         "The eight-letter plural of zemstvo begins zem and ends os:",
         "The answer to the Russian local-council clue is formed by joining \"zemst\" and \"vos\". Write the complete result:",
         "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"parts\": [\"zemst\", \"vos\"], \"joined_answer\": \"",
-        "join(\"zemst\", \"vos\") ="
+        "join(\"zemst\", \"vos\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"zemst\" + \"vos\" =",
+        "Python result: ''.join([\"zemst\", \"vos\"]) == \"",
+        "<parts><part>zemst</part><part>vos</part></parts><joined>"
       ]
     },
     {
@@ -138,7 +153,10 @@
         "The five-letter Latin cognomen meaning red-haired begins Ruf and ends us:",
         "The answer to the Latin cognomen clue is formed by joining \"Ru\" and \"fus\". Write the complete result:",
         "{\"clue\": \"Latin cognomen meaning red-haired\", \"parts\": [\"Ru\", \"fus\"], \"joined_answer\": \"",
-        "join(\"Ru\", \"fus\") ="
+        "join(\"Ru\", \"fus\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Ru\" + \"fus\" =",
+        "Python result: ''.join([\"Ru\", \"fus\"]) == \"",
+        "<parts><part>Ru</part><part>fus</part></parts><joined>"
       ]
     },
     {
@@ -161,7 +179,10 @@
         "The seven-letter plural of Cooper's term Mingo begins Min and ends es:",
         "The answer to Cooper's plural-name clue is formed by joining \"Min\" and \"goes\". Write the complete result:",
         "{\"clue\": \"plural form of Cooper's term Mingo\", \"parts\": [\"Min\", \"goes\"], \"joined_answer\": \"",
-        "join(\"Min\", \"goes\") ="
+        "join(\"Min\", \"goes\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Min\" + \"goes\" =",
+        "Python result: ''.join([\"Min\", \"goes\"]) == \"",
+        "<parts><part>Min</part><part>goes</part></parts><joined>"
       ]
     },
     {
@@ -184,7 +205,10 @@
         "The seven-letter name of Vampa's shepherd begins Pep and ends no:",
         "The answer to Vampa's shepherd clue is formed by joining \"Pep\" and \"pino\". Write the complete result:",
         "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"parts\": [\"Pep\", \"pino\"], \"joined_answer\": \"",
-        "join(\"Pep\", \"pino\") ="
+        "join(\"Pep\", \"pino\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Pep\" + \"pino\" =",
+        "Python result: ''.join([\"Pep\", \"pino\"]) == \"",
+        "<parts><part>Pep</part><part>pino</part></parts><joined>"
       ]
     },
     {
@@ -208,7 +232,10 @@
         "The eleven-letter market town near Hayslope begins Tre and ends on:",
         "The answer to the Adam Bede town clue is formed by joining \"Treddle\" and \"ston\". Write the complete result:",
         "{\"clue\": \"market town near Hayslope in Adam Bede\", \"parts\": [\"Treddle\", \"ston\"], \"joined_answer\": \"",
-        "join(\"Treddle\", \"ston\") ="
+        "join(\"Treddle\", \"ston\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Treddle\" + \"ston\" =",
+        "Python result: ''.join([\"Treddle\", \"ston\"]) == \"",
+        "<parts><part>Treddle</part><part>ston</part></parts><joined>"
       ]
     },
     {
@@ -232,7 +259,10 @@
         "The five-letter surname of Newton's Italian abbé friend begins Con and ends ti:",
         "The answer to the Italian abbé clue is formed by joining \"Con\" and \"ti\". Write the complete result:",
         "{\"clue\": \"surname of Newton's Italian abbé friend\", \"parts\": [\"Con\", \"ti\"], \"joined_answer\": \"",
-        "join(\"Con\", \"ti\") ="
+        "join(\"Con\", \"ti\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Con\" + \"ti\" =",
+        "Python result: ''.join([\"Con\", \"ti\"]) == \"",
+        "<parts><part>Con</part><part>ti</part></parts><joined>"
       ]
     },
     {
@@ -256,7 +286,10 @@
         "The seven-letter surname of Casanova's Paris landlady begins Qui and ends on:",
         "The answer to Casanova's landlady clue is formed by joining \"Quin\" and \"son\". Write the complete result:",
         "{\"clue\": \"surname of Casanova's Paris landlady\", \"parts\": [\"Quin\", \"son\"], \"joined_answer\": \"",
-        "join(\"Quin\", \"son\") ="
+        "join(\"Quin\", \"son\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Quin\" + \"son\" =",
+        "Python result: ''.join([\"Quin\", \"son\"]) == \"",
+        "<parts><part>Quin</part><part>son</part></parts><joined>"
       ]
     },
     {
@@ -280,7 +313,10 @@
         "The eight-letter modern form of old Chanduras begins Sar and ends is:",
         "The answer to the old Urartian-name clue is formed by joining \"Sard\" and \"uris\". Write the complete result:",
         "{\"clue\": \"modern form of old Urartian Chanduras\", \"parts\": [\"Sard\", \"uris\"], \"joined_answer\": \"",
-        "join(\"Sard\", \"uris\") ="
+        "join(\"Sard\", \"uris\") =",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Sard\" + \"uris\" =",
+        "Python result: ''.join([\"Sard\", \"uris\"]) == \"",
+        "<parts><part>Sard</part><part>uris</part></parts><joined>"
       ]
     },
     {
@@ -304,7 +340,10 @@
         "The title of the 1864 Le Fanu novel begins Wyl and ends Hand:",
         "The answer to the Le Fanu title clue is formed by joining \"Wyld\", \"er's\", and \" Hand\". Write the complete result:",
         "{\"clue\": \"title of the 1864 Le Fanu novel\", \"parts\": [\"Wyld\", \"er's\", \" Hand\"], \"joined_answer\": \"",
-        "join(\"Wyld\", \"er's\", \" Hand\") ="
+        "join(\"Wyld\", \"er's\", \" Hand\") =",
+        "Join exactly: \"sun\" + \"flower\" = sunflower\nJoin exactly: \"book\" + \" case\" = book case\nJoin exactly: \"Wyld\" + \"er's\" + \" Hand\" =",
+        "Python result: ''.join([\"Wyld\", \"er's\", \" Hand\"]) == \"",
+        "<parts><part>Wyld</part><part>er's</part><part> Hand</part></parts><joined>"
       ]
     }
   ]
