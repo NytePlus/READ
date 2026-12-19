@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
 from eval.wer import wer, edits
-from utils.normalizer import words
+from utils import normalizer
 from model.backends.asr import _audio_16k, _update_whisper_beams, _unique_ranked
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 from model.models import Audio
@@ -121,8 +121,8 @@ def main():
 
                 w1 = wer((r, h[0]) for r, h in zip(refs, hyps_list))
                 w2 = wer((r, h[1] if len(h) > 1 else h[0]) for r, h in zip(refs, hyps_list))
-                ora_e = sum(min(edits(words(r), words(t)) for t in h) for r, h in zip(refs, hyps_list))
-                tot_w = sum(len(words(r)) for r in refs)
+                ora_e = sum(min(edits(normalizer.wer(r), normalizer.wer(t)) for t in h) for r, h in zip(refs, hyps_list))
+                tot_w = sum(len(normalizer.wer(r)) for r in refs)
                 ora = f"{100*ora_e/tot_w:.2f}"
                 read_str = []
                 for w in (1.00, 0.99, 0.98, 0.95):

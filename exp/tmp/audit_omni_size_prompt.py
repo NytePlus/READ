@@ -32,7 +32,7 @@ from pathlib import Path
 
 from data.corpora import CORPUS_SIZES, load_corpus
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from exp.reproduce import prediction_writer, rows_at
 from model.backends.asr import QwenOmniASR
 
@@ -116,7 +116,7 @@ def summarize(args):
             ids = ids & results[size].keys()
         summary = {"dataset": dataset, "coverage": coverage, "paired": len(ids), "target": len(selected)}
         if ids:
-            references = {uid: words(selected[uid]) for uid in ids}
+            references = {uid: normalizer.wer(selected[uid]) for uid in ids}
             total = sum(map(len, references.values()))
             summary["reference_words"] = total
             cells = {}
@@ -126,7 +126,7 @@ def summarize(args):
                         if results[size][uid]["reference"] != selected[uid]:
                             raise ValueError(f"{dataset} reference mismatch for {uid}")
                     errors = sum(
-                        edits(references[uid], words(results[size][uid]["predictions"][prompt]))
+                        edits(references[uid], normalizer.wer(results[size][uid]["predictions"][prompt]))
                         for uid in ids
                     )
                     cells[f"{size}/{prompt}"] = {"errors": errors, "wer": 100 * errors / total}

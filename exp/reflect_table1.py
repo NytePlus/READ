@@ -101,7 +101,7 @@ def run_nbest(args):
 
 @torch.inference_mode()
 def run_read(args):
-    from utils.normalizer import normalize_candidate
+    from utils.normalizer import CosyVoiceTextFrontend
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     use_norm = getattr(args, "normalize", False)
@@ -121,7 +121,7 @@ def run_read(args):
                 if uid not in nbest:
                     continue
                 texts = nbest[uid]["texts"]
-                scoring_texts = [normalize_candidate(t, DATASET_LANGUAGES[dataset]) for t in texts] if use_norm else texts
+                scoring_texts = [CosyVoiceTextFrontend.pre_normalize(t, DATASET_LANGUAGES[dataset]) for t in texts] if use_norm else texts
                 cache = {}
                 scores = []
                 for t in scoring_texts:
@@ -690,7 +690,7 @@ def main():
     p_nb.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
     p_rd = sub.add_parser("read")
     p_rd.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
-    p_rd.add_argument("--normalize", action="store_true", help="Apply normalize_candidate before CosyVoice2 scoring (writes read_norm_aligned.*.jsonl)")
+    p_rd.add_argument("--normalize", action="store_true", help="Apply HyPoradise preprocessing before CosyVoice2 scoring (writes read_norm_aligned.*.jsonl)")
     p_lm = sub.add_parser("lm")
     p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_lm.add_argument("--model-family", choices=("qwen2", "qwen3"), default="qwen2")

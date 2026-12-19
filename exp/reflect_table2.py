@@ -34,7 +34,7 @@ from eval.wer import edits, wer
 from exp.utils import config
 from exp.utils.data import iter_corpus, load_manifest, rows_at
 from model.audio import Audio
-from utils.normalizer import normalize_for_lm, words
+from utils import normalizer
 
 
 def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
@@ -249,7 +249,7 @@ def run_lm(args):
                     ctx_text = "\n".join(hist[-args.max_context_utts:]) if args.max_context_utts > 0 else "\n".join(hist)
                     context_by_uid[uid] = ctx_text
                 draft_txt = _read_seg_text(seg_rows[uid], base_idx)
-                hist.append(draft_txt if use_raw else normalize_for_lm(draft_txt, lang))
+                hist.append(draft_txt if use_raw else normalizer.lm(draft_txt, lang))
 
         out_path, seen = _stage_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards)
         done = 0
@@ -263,12 +263,12 @@ def run_lm(args):
                 row = seg_rows[uid]
                 segs = row["segments"]
                 draft_texts = [seg["texts"][_read_seg_winner(seg, base_idx)] for seg in segs]
-                draft_norm = [t if use_raw else normalize_for_lm(t, lang) for t in draft_texts]
+                draft_norm = [t if use_raw else normalizer.lm(t, lang) for t in draft_texts]
                 ctx = context_by_uid[uid]
 
                 seg_scores: dict[str, dict] = {}
                 for m, seg in enumerate(segs):
-                    cand_norm = [t if use_raw else normalize_for_lm(t, lang) for t in seg["texts"]]
+                    cand_norm = [t if use_raw else normalizer.lm(t, lang) for t in seg["texts"]]
                     uniq_norm = list(dict.fromkeys(cand_norm))
                     if len(uniq_norm) <= 1:
                         continue  # All 4 systems agree on this segment after normalization
@@ -387,12 +387,12 @@ def run_evaluate(args):
     active_dev: list[tuple[dict, dict, int, list[str], dict[str, int]]] = []
     for ds, refs, seg_rows, lm_rows, base_idx in dev_bundles:
         for uid, row in seg_rows.items():
-            rw = words(refs[uid], "en")
+            rw = normalizer.wer(refs[uid], "en")
             total_dev_words += len(rw)
             lm_row = lm_rows[uid]
             # Utterances with no disputed segments have constant edits across all (tau, alpha, lam)
             if not lm_row["seg_scores"]:
-                const_dev_err += edits(rw, words(_read_seg_text(row, base_idx, gamma), "en"))
+                const_dev_err += edits(rw, normalizer.wer(_read_seg_text(row, base_idx, gamma), "en"))
             else:
                 active_dev.append((row, lm_row, base_idx, rw, {}))
 
@@ -414,7 +414,7 @@ def run_evaluate(args):
                     )
                     e = cache.get(hyp)
                     if e is None:
-                        e = edits(rw, words(hyp, "en"))
+                        e = edits(rw, normalizer.wer(hyp, "en"))
                         cache[hyp] = e
                     err += e
                 if best_err is None or err < best_err:
@@ -427,7 +427,7 @@ def run_evaluate(args):
     dev_read_err = const_dev_err + sum(
         cache.setdefault(
             (rh := _read_seg_text(row, base_idx, gamma)),
-            edits(rw, words(rh, "en")),
+            edits(rw, normalizer.wer(rh, "en")),
         )
         for row, _, base_idx, rw, cache in active_dev
     )

@@ -29,7 +29,7 @@ from whisper.audio import N_SAMPLES
 from data.corpora import load_corpus
 from eval.scoring import READScore
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from exp.reproduce import rows_at
 from model.backends.asr import WhisperASR, _unique_ranked
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
@@ -136,7 +136,7 @@ def report(args, ids):
     differences = Counter()
     reference_words = 0
     for uid, row in beams.items():
-        ref = words(row["reference"])
+        ref = normalizer.wer(row["reference"])
         reference_words += len(ref)
         candidates = row["candidates"]
         old, new = candidates.values()
@@ -147,7 +147,7 @@ def report(args, ids):
         nll = scores[uid]["nll"]
         for name, texts in candidates.items():
             counter = totals[name]
-            errors = [edits(ref, words(text)) for text in texts]
+            errors = [edits(ref, normalizer.wer(text)) for text in texts]
             selected = min(texts, key=nll.__getitem__)
             protected = min(texts, key=lambda text: nll[text] * (0.95 if text == texts[0] else 1))
             for metric, count in (("top1", errors[0]), ("oracle", min(errors)),

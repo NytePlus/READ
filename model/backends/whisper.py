@@ -8,14 +8,14 @@ from torch import Tensor
 
 from model.audio import Audio, audio_16k
 from model.backends.models import ASRModel
-from utils.normalizer import candidate_key
+from utils import normalizer
 
 
 def _unique_ranked(candidates: list[tuple[float, str]], count: int) -> list[tuple[float, str]]:
     unique = []
     seen = set()
     for score, text in sorted(candidates, key=lambda candidate: candidate[0], reverse=True):
-        key = candidate_key(text)
+        key = normalizer.nbest_candidates(text)
         if key in seen:
             continue
         unique.append((score, text))

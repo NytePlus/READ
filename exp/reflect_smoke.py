@@ -10,7 +10,7 @@ import torch
 
 from eval.scoring import READScore, REFLECTScore
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from model.audio import Audio
 
 
@@ -39,8 +39,8 @@ def load_audio(case: dict) -> Audio:
 def corpus_wer(cases: list[dict], hypotheses: list[str]) -> float:
     errors = total = 0
     for case, hypothesis in zip(cases, hypotheses, strict=True):
-        reference = words(case["gt"])
-        errors += edits(reference, words(hypothesis))
+        reference = normalizer.wer(case["gt"])
+        errors += edits(reference, normalizer.wer(hypothesis))
         total += len(reference)
     return 100 * errors / total
 
@@ -113,7 +113,7 @@ def evaluate(cases: list[dict], nbest: list[list[str]], rows: list[dict], output
     second = corpus_wer(cases, [texts[1] for texts in nbest])
     read = corpus_wer(cases, select(rows, 0.0))
     oracle = corpus_wer(cases, [
-        min(texts, key=lambda text: edits(words(case["gt"]), words(text)))
+        min(texts, key=lambda text: edits(normalizer.wer(case["gt"]), normalizer.wer(text)))
         for case, texts in zip(cases, nbest, strict=True)
     ])
     selected = select(rows, lambda_)

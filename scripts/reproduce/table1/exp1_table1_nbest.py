@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
 from eval.wer import edits, wer
-from utils.normalizer import words
+from utils import normalizer
 from model.backends.asr import _audio_16k, _unique_ranked, _update_whisper_beams
 import whisper
 from whisper import DecodingOptions, log_mel_spectrogram, pad_or_trim
@@ -99,7 +99,7 @@ def main():
             w1 = wer(((r["ref"], r["texts"][0]) for r in dedup_rows), language="en")
             w2_h = wer(((r["ref"], r["texts"][1]) for r in has2), language="en")
             w2_fb = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in dedup_rows), language="en")
-            w_ora = wer(((r["ref"], min(r["texts"], key=lambda t: edits(words(r["ref"], "en"), words(t, "en")))) for r in dedup_rows), language="en")
+            w_ora = wer(((r["ref"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["ref"], "en"), normalizer.wer(t, "en")))) for r in dedup_rows), language="en")
             w2_raw = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in raw_rows), language="en")
             stat = {
                 "has_ge2": len(has2),

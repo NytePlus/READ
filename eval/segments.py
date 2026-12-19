@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 from torch import Tensor
 
-from utils.normalizer import words
+from utils import normalizer
 
 
 @dataclass(frozen=True)
@@ -80,7 +80,7 @@ def extract_segments(
 
     # Use WER/MER tokens for agreement only. Keep original spans for timing and output.
     keys = [
-        {(span.start, span.end, tokens) for span in spans if (tokens := words(span.word, language))}
+        {(span.start, span.end, tokens) for span in spans if (tokens := normalizer.wer(span.word, language))}
         for _, spans in candidates
     ]
     consensus = set.intersection(*keys)

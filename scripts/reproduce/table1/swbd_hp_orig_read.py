@@ -11,7 +11,7 @@ sys.path.insert(0, str(DIR))
 
 from loader import iter_swbd_hp
 from eval.wer import edits, wer
-from utils.normalizer import words
+from utils import normalizer
 from eval.scoring import READScore
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 
@@ -41,7 +41,7 @@ def main():
     for k in range(5):
         w = wer(((r["reference"], r["texts"][k]) for r in rows), language="en")
         print(f"  rank {k+1}: WER={w}", flush=True)
-    ora = wer(((r["reference"], min(r["texts"], key=lambda t: edits(words(r["reference"], "en"), words(t, "en")))) for r in rows), language="en")
+    ora = wer(((r["reference"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["reference"], "en"), normalizer.wer(t, "en")))) for r in rows), language="en")
     print(f"  oracle: WER={ora}", flush=True)
     for w0 in (1.00, 0.99, 0.98, 0.97, 0.95):
         pairs = []

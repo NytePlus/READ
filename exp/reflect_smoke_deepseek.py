@@ -8,15 +8,15 @@ from pathlib import Path
 import numpy as np
 
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from model.probability.deepseek import DEFAULT_BASE_URL, DEFAULT_MODEL, DeespeekFlashApiTextPrior
 
 
 def corpus_wer(cases: list[dict], hypotheses: list[str]) -> float:
     errors = total = 0
     for case, hypothesis in zip(cases, hypotheses, strict=True):
-        ref = words(case["gt"])
-        errors += edits(ref, words(hypothesis))
+        ref = normalizer.wer(case["gt"])
+        errors += edits(ref, normalizer.wer(hypothesis))
         total += len(ref)
     return 100.0 * errors / total
 
@@ -94,7 +94,7 @@ def main(argv=None):
     read_wer = corpus_wer(cases, select(rows, 0.0))
     oracle = corpus_wer(
         cases,
-        [min([c["text"] for c in r["candidates"]], key=lambda t: edits(words(c_case["gt"]), words(t)))
+        [min([c["text"] for c in r["candidates"]], key=lambda t: edits(normalizer.wer(c_case["gt"]), normalizer.wer(t)))
          for c_case, r in zip(cases, rows, strict=True)],
     )
     summary = {

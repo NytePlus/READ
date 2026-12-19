@@ -34,7 +34,7 @@ import torch
 from data.corpora import CORPUS_SIZES, load_corpus
 from eval.scoring import READScore
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from hp_normalizers.english import EnglishTextNormalizer
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 from num2words import num2words
@@ -145,8 +145,8 @@ def report(args, candidates, raw, manifest, output=OUTPUT):
     paired = {name: Counter() for name in ("hp", "hp_x095")}
     for uid, row in candidates.items():
         texts = row["texts"]
-        ref = words(row["reference"])
-        errors = [edits(ref, words(text)) for text in texts]
+        ref = normalizer.wer(row["reference"])
+        errors = [edits(ref, normalizer.wer(text)) for text in texts]
         changed = [new != old for new, old in zip(normalized[uid]["texts"], texts, strict=True)]
         counts.update({
             "reference_words": len(ref), "top1_errors": errors[0], "oracle_errors": min(errors),

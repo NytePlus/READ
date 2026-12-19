@@ -12,7 +12,7 @@ from collections.abc import Callable
 from functools import lru_cache
 
 
-def candidate_key(text: str) -> str:
+def nbest_candidates(text: str) -> str:
     """Build a Whisper deduplication key without changing the returned transcript."""
     text = re.sub(r"<\|\d+(?:\.\d+)?\|>", "", text)
     text = unicodedata.normalize("NFKC", text).casefold()
@@ -31,23 +31,7 @@ def _hyporadise_normalizer():
     return EnglishTextNormalizer()
 
 
-def normalize_candidate(text: str, language: str = "en") -> str:
-    """Apply candidate normalization before CosyVoice2 scoring."""
-    if language != "en":
-        cleaned = " ".join(unicodedata.normalize("NFKC", text).split())
-        return cleaned or "<UNK>"
-    from num2words import num2words
-
-    normalized = _hyporadise_normalizer()(text)
-    try:
-        spoken = _NUMBER.sub(lambda match: num2words(match.group()), normalized)
-        normalized = spoken.replace("%", " percent")
-    except (ArithmeticError, ValueError, TypeError, NotImplementedError):
-        pass
-    return normalized or "<UNK>"
-
-
-def normalize_for_lm(text: str, lang: str = "en") -> str:
+def lm(text: str, lang: str = "en") -> str:
     """Normalize ASR style (casing/punctuation) so Whisper & NeMo/Omni are scored fairly by LM."""
     if not text:
         return ""
@@ -73,7 +57,7 @@ def wer_normalizer():
 
 
 @lru_cache(maxsize=16384)
-def words(text: str, language: str = "en") -> tuple[str, ...]:
+def wer(text: str, language: str = "en") -> tuple[str, ...]:
     """Return English words for WER or Chinese characters and Latin words for MER."""
     if language == "en":
         return tuple(wer_normalizer()(text.replace("<unk>", " ").replace(" '", "'")).split())
@@ -157,6 +141,22 @@ class CosyVoiceTextFrontend:
     Uses optional `wetext` / `tn` / `inflect` backends when installed, and
     always applies CosyVoice2's official punctuation/whitespace rules.
     """
+
+    @staticmethod
+    def pre_normalize(text: str, language: str = "en") -> str:
+        """Apply optional Table 1 preprocessing before the standard frontend."""
+        if language != "en":
+            cleaned = " ".join(unicodedata.normalize("NFKC", text).split())
+            return cleaned or "<UNK>"
+        from num2words import num2words
+
+        normalized = _hyporadise_normalizer()(text)
+        try:
+            spoken = _NUMBER.sub(lambda match: num2words(match.group()), normalized)
+            normalized = spoken.replace("%", " percent")
+        except (ArithmeticError, ValueError, TypeError, NotImplementedError):
+            pass
+        return normalized or "<UNK>"
 
     def __init__(self) -> None:
         self._zh_tn = None

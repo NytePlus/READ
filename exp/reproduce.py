@@ -18,7 +18,8 @@ from eval.segments import combine_segments, word_spans
 from eval.table1 import TOP1_WEIGHT, select_candidate
 from eval.wer import edits, wer
 from model.audio import Audio
-from utils.normalizer import normalize_candidate, words
+from utils import normalizer
+from utils.normalizer import CosyVoiceTextFrontend
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)
@@ -161,7 +162,7 @@ def score(args):
                 candidates = [stage[utterance_id]["texts"] for stage in source]
                 if args.stage == "table1":
                     texts = candidates[0]
-                    scoring_texts = [normalize_candidate(text, lang) for text in texts]
+                    scoring_texts = [CosyVoiceTextFrontend.pre_normalize(text, lang) for text in texts]
                     scores_by_text = {
                         text: float(scorer.score(Audio(audio, sample_rate), text=text))
                         for text in dict.fromkeys(scoring_texts)
@@ -200,7 +201,7 @@ def table1_cells(run_dir, dataset, total=None):
     first_wer = wer(((r["reference"], r["texts"][0]) for r in nbest.values()), language=lang)
     second_wer = wer(((r["reference"], r["texts"][1]) for r in second), language=lang)
     oracle = wer(
-        ((r["reference"], min(r["texts"], key=lambda t: edits(words(r["reference"], lang), words(t, lang))))
+        ((r["reference"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["reference"], lang), normalizer.wer(t, lang))))
          for r in nbest.values()),
         language=lang,
     )

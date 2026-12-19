@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
 from eval.wer import wer, edits
-from utils.normalizer import words
+from utils import normalizer
 from model.backends.asr import _audio_16k
 from model.models import Audio
 import whisper
@@ -70,7 +70,7 @@ def main():
         for idx, (uid, w, ref) in enumerate(items, 1):
             hyp = run_mode(mode, w)
             pairs.append((ref, hyp))
-            rw, hw = words(ref), words(hyp)
+            rw, hw = normalizer.wer(ref), normalizer.wer(hyp)
             e = edits(rw, hw)
             if e >= 10:
                 top_errs.append((e, len(rw), uid, ref[:60], hyp[:60]))

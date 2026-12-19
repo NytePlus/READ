@@ -36,14 +36,14 @@ Table 1 用 HyPoradise 规范化后的候选给 CosyVoice2 打分，只将 Whisp
 
 ## 文本规范化
 
-五个处理入口集中在仓库根目录的 `utils/normalizer.py`。各阶段按用途调用，不会依次执行全部规则。
+四类文本处理逻辑集中在仓库根目录的 `utils/normalizer.py`。各阶段按用途调用，不会依次执行全部规则。
 
 | 入口 | 用途 |
 | --- | --- |
-| `candidate_key` | 生成 Whisper 候选去重键，保留原始候选文本 |
-| `normalize_candidate` | Table 1 的 READ 输入预处理。英文采用 HyPoradise 和数字展开，其他语言统一 Unicode 和空格 |
-| `normalize_for_lm` | Table 2 的 LM 输入清理。可用 `--raw-text` 跳过 |
-| `words` / `wer_normalizer` | 生成 WER/MER 评测单元。英文使用 Whisper，混合语料按汉字和英文词切分 |
+| `normalizer.nbest_candidates` | 生成 Whisper 候选去重键，保留原始候选文本 |
+| `CosyVoiceTextFrontend.pre_normalize` | Table 1 的 READ 输入预处理。英文采用 HyPoradise 和数字展开，其他语言统一 Unicode 和空格 |
+| `normalizer.lm` | Table 2 的 LM 输入清理。可用 `--raw-text` 跳过 |
+| `normalizer.wer` | 生成 WER/MER 和 Segment 对齐共用的比较单元。英文使用 Whisper，混合语料按汉字和英文词切分 |
 | `CosyVoiceTextFrontend.normalize` | CosyVoice2 分词前处理，保留独立的 `text_normalizer` 钩子和 `text_frontend` 开关 |
 
 ## 概率接口

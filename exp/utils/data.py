@@ -16,7 +16,7 @@ from data.corpora import (
     _tedlium_rows,
 )
 from eval.wer import edits
-from utils.normalizer import words
+from utils import normalizer
 from model.audio import Audio
 
 
@@ -151,8 +151,8 @@ def load_nbest_bundle(
         if not (len(texts) == len(read_scores) == len(lm_scores)):
             raise ValueError(f"{dataset}/{uid}: length mismatch")
         ref = nbest[uid]["reference"]
-        ref_w = words(ref, language)
-        cand_edits = [edits(ref_w, words(t, language)) for t in texts]
+        ref_w = normalizer.wer(ref, language)
+        cand_edits = [edits(ref_w, normalizer.wer(t, language)) for t in texts]
         items.append({
             "id": uid,
             "ref_len": len(ref_w),

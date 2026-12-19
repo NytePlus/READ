@@ -1,6 +1,6 @@
 """Word error rate (en) and mixed error rate (zh / zh-en)."""
 
-from utils.normalizer import words
+from utils import normalizer
 
 
 def edits(reference: tuple[str, ...], hypothesis: tuple[str, ...]) -> int:
@@ -16,7 +16,7 @@ def edits(reference: tuple[str, ...], hypothesis: tuple[str, ...]) -> int:
 def wer(pairs, *, language: str = "en") -> str:
     total_edits = total_words = 0
     for reference, hypothesis in pairs:
-        ref = words(reference, language)
+        ref = normalizer.wer(reference, language)
         total_words += len(ref)
-        total_edits += edits(ref, words(hypothesis, language))
+        total_edits += edits(ref, normalizer.wer(hypothesis, language))
     return f"{100 * total_edits / total_words:.2f}" if total_words else "—"
