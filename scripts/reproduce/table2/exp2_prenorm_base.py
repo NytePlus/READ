@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT / "model/vendor/CosyVoice"))
 sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
-from eval.wer import normalizer, wer
+from eval.wer import wer
+from utils.normalizer import wer_normalizer
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
@@ -32,7 +33,7 @@ def strip_punct_lower(text: str) -> str:
 def main():
     device = "cuda:0"
     model = CosyVoice2AudioGivenText(str(ROOT / "weights/CosyVoice2-0.5B"), device=device)
-    norm = normalizer()
+    norm = wer_normalizer()
     out_summary = {}
 
     for ds in ("SPGI-val", "LS-other"):

@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
-from eval.wer import edits, wer, words
+from eval.wer import edits, wer
+from utils import normalizer
 from model.backends.asr import NeMoASR
 
 def load_stage(ds, stage):
@@ -46,8 +47,8 @@ def main():
         # Also dedup consecutive identical words (stutters)
         tot_e = tot_w = 0
         for r in rows.values():
-            rt = dedup_repeats(words(clean_swbd_ref(r["reference"]), "en"))
-            ht = dedup_repeats(words(r["texts"][0], "en"))
+            rt = dedup_repeats(normalizer.wer(clean_swbd_ref(r["reference"]), "en"))
+            ht = dedup_repeats(normalizer.wer(r["texts"][0], "en"))
             tot_w += len(rt)
             tot_e += edits(rt, ht)
         w_dedup = f"{100 * tot_e / tot_w:.2f}"

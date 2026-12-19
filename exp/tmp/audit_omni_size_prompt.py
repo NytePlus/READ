@@ -1,3 +1,27 @@
+# Table 2 · Qwen2.5-Omni 模型规模与英语转录提示词（2026-12-09）
+#
+# 目的：排查 Omni 基线与论文 WER 的差距，分别比较模型规模和提示词的影响。
+# 同一批语音、参考文本和贪心解码设置下，交叉比较 3B/7B 与当时 READ 的原提示
+# 及 Qwen 官方提示。原提示指实验当时保存的 read 组，后续代码默认提示已变更。
+#
+# 配对抽样 WER（%），每个语料 12 条。
+# | 数据集        | 参考词 | 3B 原提示 | 3B 官方 | 7B 原提示 | 7B 官方 |
+# |---------------|-------:|----------:|--------:|----------:|--------:|
+# | LS-other      |    197 |      5.08 |    4.57 |      2.03 |    1.52 |
+# | TEDLIUM3-test |    285 |      3.16 |    4.21 |     11.93 |    2.81 |
+#
+# 全量配对 WER（%），每个配置共 6,714 条。
+# | 数据集        | 语音数 | 3B 原提示 | 3B 官方 | 7B 原提示 | 7B 官方 |
+# |---------------|-------:|----------:|--------:|----------:|--------:|
+# | LS-clean      |   2620 |      1.71 |    2.14 |      1.59 |    1.74 |
+# | LS-other      |   2939 |      3.90 |    4.52 |      3.49 |    3.45 |
+# | TEDLIUM3-test |   1155 |      3.10 |    5.10 |      3.66 |    4.08 |
+#
+# TEDLIUM3-test 抽样中，7B 原提示有一句漏掉 22 个词。全量上该组优于 7B 官方提示。
+# 7B 官方提示在 LS-other 全量上最低，其他两组语料的最低值出现在原提示下。
+# 结果来源：exp/results/omni-size-prompt/summary.jsonl（抽样）
+#           exp/results/omni-size-prompt-full/summary.jsonl（全量）
+
 """Cross Qwen2.5-Omni size with the current and upstream English ASR prompts."""
 from __future__ import annotations
 
@@ -7,7 +31,8 @@ import random
 from pathlib import Path
 
 from data.corpora import CORPUS_SIZES, load_corpus
-from eval.wer import edits, words
+from eval.wer import edits
+from utils import normalizer
 from exp.reproduce import prediction_writer, rows_at
 from model.backends.asr import QwenOmniASR
 
@@ -91,7 +116,7 @@ def summarize(args):
             ids = ids & results[size].keys()
         summary = {"dataset": dataset, "coverage": coverage, "paired": len(ids), "target": len(selected)}
         if ids:
-            references = {uid: words(selected[uid]) for uid in ids}
+            references = {uid: normalizer.wer(selected[uid]) for uid in ids}
             total = sum(map(len, references.values()))
             summary["reference_words"] = total
             cells = {}
@@ -101,7 +126,7 @@ def summarize(args):
                         if results[size][uid]["reference"] != selected[uid]:
                             raise ValueError(f"{dataset} reference mismatch for {uid}")
                     errors = sum(
-                        edits(references[uid], words(results[size][uid]["predictions"][prompt]))
+                        edits(references[uid], normalizer.wer(results[size][uid]["predictions"][prompt]))
                         for uid in ids
                     )
                     cells[f"{size}/{prompt}"] = {"errors": errors, "wer": 100 * errors / total}

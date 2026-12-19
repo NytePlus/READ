@@ -21,57 +21,20 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
-from eval.scoring import READScore
-from eval.segments import extract_segments, word_spans
-from eval.wer import edits, wer, words
-from model.audio import Audio
-from exp.reflect_table1 import (
-    DEFAULT_COSYVOICE_DIR,
-    DEFAULT_DATA_ROOT,
-    DEFAULT_QWEN_DIR,
-    DEFAULT_WHISPER_DIR,
+from data.corpora import (
+    ALL_DATASETS,
+    DATASET_LANGUAGES,
     DEV_DATASETS,
-    iter_corpus,
-    load_manifest,
-    rows_at,
+    TEST_DATASETS,
+    load_corpus,
 )
-
-SYSTEMS = ("large-v3", "medium", "nemo", "omni")
-TABLE2_TEST_DATASETS = (
-    "LS-clean",
-    "LS-other",
-    "ASRU-test",
-    "TALCS-test",
-    "SWBD-test",
-    "TEDLIUM3-test",
-    "SPGI-val",
-)
-ALL_DATASETS = DEV_DATASETS + TABLE2_TEST_DATASETS
-
-DEFAULT_PRED_DIR = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/exp/results/predictions-selected")
-DEFAULT_RUN_DIR = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/exp/results/reflect-table2")
-NEMO_CHECKPOINT = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/nemo/stt_en_fastconformer_transducer_large.nemo"
-OMNI_CHECKPOINT = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/qwen-omni-7b"
-
-
-def _lang_for(dataset: str) -> str:
-    if dataset in DEV_DATASETS:
-        return "en"
-    return DATASET_LANGUAGES.get(dataset, "en")
-
-
-def _normalize_for_lm(text: str, lang: str = "en") -> str:
-    """Normalize ASR style (casing/punctuation) so Whisper & NeMo/Omni are scored fairly by LM."""
-    if not text:
-        return ""
-    if lang == "zh-en":
-        # Keep Chinese chars, ASCII alphanumerics, apostrophes, and single spaces
-        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9'\s]", " ", text)
-        return re.sub(r"\s+", " ", cleaned).strip().lower()
-    # English: lowercase, keep letters/digits/apostrophes
-    cleaned = re.sub(r"[^A-Za-z0-9'\s]", " ", text.lower())
-    return re.sub(r"\s+", " ", cleaned).strip()
+from eval.scoring import READScore, REFLECTScore
+from eval.segments import extract_segments, word_spans
+from eval.wer import edits, wer
+from exp.utils import config
+from exp.utils.data import iter_corpus, load_manifest, rows_at
+from model.audio import Audio
+from utils import normalizer
 
 
 def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
@@ -99,7 +62,7 @@ def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
 def _load_refs(run_dir: Path, pred_dir: Path, data_root: Path, dataset: str) -> dict[str, str]:
     if dataset in DEV_DATASETS:
         return {it["id"]: it["text"] for it in load_manifest(dataset, data_root)}
-    src = rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, SYSTEMS[0]), dataset, SYSTEMS[0])
+    src = rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, config.SYSTEMS[0]), dataset, config.SYSTEMS[0])
     return {uid: r["reference"] for uid, r in src.items()}
 
 
@@ -122,7 +85,7 @@ def _resolve_asr_dir(run_dir: Path, pred_dir: Path, dataset: str, system: str) -
 
 
 def _load_asr_rows(run_dir: Path, pred_dir: Path, dataset: str) -> list[dict[str, dict]]:
-    return [rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, s), dataset, s) for s in SYSTEMS]
+    return [rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, s), dataset, s) for s in config.SYSTEMS]
 
 
 def _stage_writer(run_dir: Path, dataset: str, stage: str, shard_index: int, num_shards: int):
@@ -152,7 +115,7 @@ def run_asr(args):
     model = None
     loaded_lang = None
     for dataset in args.datasets:
-        lang = _lang_for(dataset)
+        lang = DATASET_LANGUAGES[dataset]
         if model is None:
             if system in ("large-v3", "medium"):
                 w_lang = "zh" if lang == "zh-en" else lang
@@ -199,7 +162,7 @@ def run_segments(args):
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
-    scorer = READScore(model)
+    scorer = REFLECTScore(read=READScore(model))
     for dataset in args.datasets:
         sources = _load_asr_rows(args.run_dir, args.pred_dir, dataset)
         out_path, seen = _stage_writer(args.run_dir, dataset, "segments", args.shard_index, args.num_shards)
@@ -213,10 +176,10 @@ def run_segments(args):
                 totals = []
                 for src in sources:
                     hyp = src[uid]["texts"][0]
-                    nll, attention, pieces = scorer.frame_scores(audio_obj, text=hyp, align=True)
+                    nll, attention, pieces = scorer.acoustic_frames(audio_obj, text=hyp)
                     scored.append((nll, word_spans(pieces, attention) if pieces else []))
                     totals.append(float(nll.sum()))
-                segs = extract_segments(scored)
+                segs = extract_segments(scored, language=DATASET_LANGUAGES[dataset])
                 row = {
                     "id": uid,
                     "totals": totals,
@@ -234,7 +197,7 @@ def run_segments(args):
 
 
 def _select_base_system(seg_rows: dict[str, dict]) -> int:
-    return min(range(len(SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in seg_rows.values()))
+    return min(range(len(config.SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in seg_rows.values()))
 
 
 def _read_seg_winner(seg: dict, base_idx: int, gamma: float = 0.05) -> int:
@@ -256,11 +219,12 @@ def run_lm(args):
     from model.probability.qwen import Qwen2BaseTextPrior
 
     prior = Qwen2BaseTextPrior(model_name=args.qwen_dir, device=args.device)
-    lm_stage = args.lm_stage
+    scorer = REFLECTScore(text_prior=prior)
+    lm_stage = config.table2_lm_stage(args.lm_stage)
     use_raw = args.raw_text
 
     for dataset in args.datasets:
-        lang = _lang_for(dataset)
+        lang = DATASET_LANGUAGES[dataset]
         seg_rows = rows_at(args.run_dir, dataset, "segments")
         if not seg_rows:
             print(f"[lm] {dataset}: no segments found, skipping", flush=True)
@@ -285,7 +249,7 @@ def run_lm(args):
                     ctx_text = "\n".join(hist[-args.max_context_utts:]) if args.max_context_utts > 0 else "\n".join(hist)
                     context_by_uid[uid] = ctx_text
                 draft_txt = _read_seg_text(seg_rows[uid], base_idx)
-                hist.append(draft_txt if use_raw else _normalize_for_lm(draft_txt, lang))
+                hist.append(draft_txt if use_raw else normalizer.lm(draft_txt, lang))
 
         out_path, seen = _stage_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards)
         done = 0
@@ -299,12 +263,12 @@ def run_lm(args):
                 row = seg_rows[uid]
                 segs = row["segments"]
                 draft_texts = [seg["texts"][_read_seg_winner(seg, base_idx)] for seg in segs]
-                draft_norm = [t if use_raw else _normalize_for_lm(t, lang) for t in draft_texts]
+                draft_norm = [t if use_raw else normalizer.lm(t, lang) for t in draft_texts]
                 ctx = context_by_uid[uid]
 
                 seg_scores: dict[str, dict] = {}
                 for m, seg in enumerate(segs):
-                    cand_norm = [t if use_raw else _normalize_for_lm(t, lang) for t in seg["texts"]]
+                    cand_norm = [t if use_raw else normalizer.lm(t, lang) for t in seg["texts"]]
                     uniq_norm = list(dict.fromkeys(cand_norm))
                     if len(uniq_norm) <= 1:
                         continue  # All 4 systems agree on this segment after normalization
@@ -317,48 +281,18 @@ def run_lm(args):
                     for cn in uniq_norm:
                         parts = [p for p in (prefix_str, cn, suffix_str) if p]
                         full_str = " ".join(parts)
-                        if not full_str:
-                            by_norm[cn] = {
-                                "nll_full": 0.0, "len_full": 1,
-                                "nll_from_seg": 0.0, "len_from_seg": 1,
-                                "nll_seg": 0.0, "len_seg": 1,
-                            }
-                            continue
-                        lp = prior.log_probs(full_str, context=ctx, include_eos=True)
-                        # lp has length len(full_ids) + 1 (last entry is EOS)
-                        nll_vec = (-lp).tolist()
-                        total_toks = max(1, len(nll_vec) - 1)
-                        nll_full = float(sum(nll_vec))
-
-                        p_end = min(prefix_tok_len, total_toks)
                         seg_with_prefix = " ".join(p for p in (prefix_str, cn) if p)
-                        seg_end = min(len(prior._ids(seg_with_prefix)) if seg_with_prefix else 0, total_toks)
-                        if seg_end < p_end:
-                            seg_end = p_end
+                        seg_end = len(prior._ids(seg_with_prefix)) if seg_with_prefix else 0
+                        by_norm[cn] = scorer.segment_nll(
+                            full_str, context=ctx, start=prefix_tok_len, end=seg_end,
+                        )
+                        if full_str:
+                            scored_cands += 1
 
-                        nll_from_seg = float(sum(nll_vec[p_end:]))
-                        len_from_seg = max(1, total_toks - p_end)
-                        nll_seg = float(sum(nll_vec[p_end:seg_end]))
-                        len_seg = max(1, seg_end - p_end)
-
-                        by_norm[cn] = {
-                            "nll_full": nll_full,
-                            "len_full": total_toks,
-                            "nll_from_seg": nll_from_seg,
-                            "len_from_seg": len_from_seg,
-                            "nll_seg": nll_seg,
-                            "len_seg": len_seg,
-                        }
-                        scored_cands += 1
-
-                    # Map back to 4 system indices
+                    # Restore system order, including duplicate normalized texts.
                     seg_scores[str(m)] = {
-                        "nll_full": [by_norm[cn]["nll_full"] for cn in cand_norm],
-                        "len_full": [by_norm[cn]["len_full"] for cn in cand_norm],
-                        "nll_from_seg": [by_norm[cn]["nll_from_seg"] for cn in cand_norm],
-                        "len_from_seg": [by_norm[cn]["len_from_seg"] for cn in cand_norm],
-                        "nll_seg": [by_norm[cn]["nll_seg"] for cn in cand_norm],
-                        "len_seg": [by_norm[cn]["len_seg"] for cn in cand_norm],
+                        key: [by_norm[cn][key] for cn in cand_norm]
+                        for key in by_norm[uniq_norm[0]]
                     }
 
                 fh.write(json.dumps({"id": uid, "base": base_idx, "seg_scores": seg_scores}, ensure_ascii=False) + "\n")
@@ -370,14 +304,6 @@ def run_lm(args):
             f"[lm/{lm_stage}] {dataset} shard {args.shard_index}/{args.num_shards}: wrote {done} utts ({scored_cands} seg cands)",
             flush=True,
         )
-
-
-def _lm_metric(sc: dict, idx: int, scope: str, alpha: float) -> float:
-    if scope == "full":
-        return sc["nll_full"][idx] / (max(1, sc["len_full"][idx]) ** alpha)
-    if scope == "seg":
-        return sc["nll_seg"][idx] / (max(1, sc["len_seg"][idx]) ** alpha)
-    return sc["nll_from_seg"][idx] / (max(1, sc["len_from_seg"][idx]) ** alpha)
 
 
 def _decode_utterance(
@@ -392,36 +318,17 @@ def _decode_utterance(
     mode: str,
     lam: float,
 ) -> str:
-    segs = row["segments"]
-    seg_scores = lm_row["seg_scores"]
+    scorer = REFLECTScore(lambda_=lam)
     parts = []
-    for m, seg in enumerate(segs):
-        reads = seg["reads"]
-        r_base_adj = (1.0 - gamma) * reads[base_idx]
-        if str(m) not in seg_scores:
+    for m, seg in enumerate(row["segments"]):
+        scores = lm_row["seg_scores"].get(str(m))
+        if scores is None:
             chosen = base_idx
         else:
-            thr = r_base_adj * (1.0 + tau)
-            admissible = [base_idx] + [i for i in range(len(reads)) if i != base_idx and reads[i] <= thr]
-            if len(admissible) == 1:
-                chosen = base_idx
-            else:
-                sc = seg_scores[str(m)]
-                if mode == "gated-bayesian":
-                    # True Bayesian log-posterior in matched nat units:
-                    # -log P(y_seg | x_i) + lambda * (-log P(w_i, suffix | C, prefix) / L^alpha)
-                    chosen = min(
-                        admissible,
-                        key=lambda i: (
-                            reads[i] + lam * _lm_metric(sc, i, scope, alpha),
-                            i != base_idx,
-                        ),
-                    )
-                else:
-                    chosen = min(
-                        admissible,
-                        key=lambda i: (_lm_metric(sc, i, scope, alpha), i != base_idx),
-                    )
+            chosen = scorer.select(
+                seg["reads"], scores[f"nll_{scope}"], lengths=scores[f"len_{scope}"],
+                base_idx=base_idx, mode=mode, gamma=gamma, tau=tau, alpha=alpha,
+            )
         if seg["texts"][chosen]:
             parts.append(seg["texts"][chosen])
     return " ".join(parts)
@@ -458,6 +365,7 @@ def _eval_dataset_wer(
 
 
 def run_evaluate(args):
+    lm_stage = config.table2_lm_stage(args.lm_stage)
     gamma = args.gamma
     scope = args.scope
     mode = args.mode
@@ -466,9 +374,9 @@ def run_evaluate(args):
     dev_bundles = []
     for ds in DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
+        lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows:
-            raise FileNotFoundError(f"Missing dev segments or {args.lm_stage} for {ds}")
+            raise FileNotFoundError(f"Missing dev segments or {lm_stage} for {ds}")
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
         base_idx = _select_base_system(seg_rows)
         dev_bundles.append((ds, refs, seg_rows, lm_rows, base_idx))
@@ -479,12 +387,12 @@ def run_evaluate(args):
     active_dev: list[tuple[dict, dict, int, list[str], dict[str, int]]] = []
     for ds, refs, seg_rows, lm_rows, base_idx in dev_bundles:
         for uid, row in seg_rows.items():
-            rw = words(refs[uid], "en")
+            rw = normalizer.wer(refs[uid], "en")
             total_dev_words += len(rw)
             lm_row = lm_rows[uid]
             # Utterances with no disputed segments have constant edits across all (tau, alpha, lam)
             if not lm_row["seg_scores"]:
-                const_dev_err += edits(rw, words(_read_seg_text(row, base_idx, gamma), "en"))
+                const_dev_err += edits(rw, normalizer.wer(_read_seg_text(row, base_idx, gamma), "en"))
             else:
                 active_dev.append((row, lm_row, base_idx, rw, {}))
 
@@ -506,7 +414,7 @@ def run_evaluate(args):
                     )
                     e = cache.get(hyp)
                     if e is None:
-                        e = edits(rw, words(hyp, "en"))
+                        e = edits(rw, normalizer.wer(hyp, "en"))
                         cache[hyp] = e
                     err += e
                 if best_err is None or err < best_err:
@@ -519,14 +427,14 @@ def run_evaluate(args):
     dev_read_err = const_dev_err + sum(
         cache.setdefault(
             (rh := _read_seg_text(row, base_idx, gamma)),
-            edits(rw, words(rh, "en")),
+            edits(rw, normalizer.wer(rh, "en")),
         )
         for row, _, base_idx, rw, cache in active_dev
     )
     dev_read_wer = 100.0 * dev_read_err / total_dev_words
 
     lines = [
-        f"# REFLECT Table 2 Segment-Level Evaluation (`{args.lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
+        f"# REFLECT Table 2 Segment-Level Evaluation (`{lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
         "",
         f"- Merged dev ({', '.join(DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
         f"- Tuned on dev: $\\tau^*={best_tau:.4f}, \\alpha^*={best_alpha:.2f}$"
@@ -535,14 +443,14 @@ def run_evaluate(args):
         "| Dataset | READ Seg. | REFLECT Seg |",
         "|---|---:|---:|",
     ]
-    eval_ds = tuple(args.datasets) if args.datasets else TABLE2_TEST_DATASETS
+    eval_ds = tuple(args.datasets) if args.datasets else TEST_DATASETS
     for ds in eval_ds:
         seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
+        lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue
-        lang = _lang_for(ds)
+        lang = DATASET_LANGUAGES[ds]
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
         read_w, ref_w, _ = _eval_dataset_wer(
             refs, seg_rows, lm_rows,
@@ -551,16 +459,16 @@ def run_evaluate(args):
         )
         lines.append(f"| {ds} | {read_w:.2f} | {ref_w:.2f} |")
 
-    out_path = args.run_dir / f"report_table2_{args.lm_stage}_{mode}_{scope}.md"
+    out_path = args.run_dir / f"report_table2_{lm_stage}_{mode}_{scope}.md"
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(out_path.read_text(encoding="utf-8"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
-    parser.add_argument("--pred-dir", type=Path, default=DEFAULT_PRED_DIR)
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--data", type=Path, default=config.DEFAULT_DATA_ROOT)
+    parser.add_argument("--pred-dir", type=Path, default=config.DEFAULT_PRED_DIR)
+    parser.add_argument("--run-dir", type=Path, default=config.TABLE2_RUN_DIR)
     parser.add_argument("--dataset", action="append", dest="datasets", choices=ALL_DATASETS)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--num-shards", type=int, default=1)
@@ -568,17 +476,17 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_asr = sub.add_parser("asr")
-    p_asr.add_argument("--system", required=True, choices=SYSTEMS)
-    p_asr.add_argument("--whisper-dir", default=DEFAULT_WHISPER_DIR)
-    p_asr.add_argument("--nemo-model", default=NEMO_CHECKPOINT)
-    p_asr.add_argument("--omni-model", default=OMNI_CHECKPOINT)
+    p_asr.add_argument("--system", required=True, choices=config.SYSTEMS)
+    p_asr.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
+    p_asr.add_argument("--nemo-model", default=config.NEMO_CHECKPOINT)
+    p_asr.add_argument("--omni-model", default=config.OMNI_CHECKPOINT)
     p_asr.add_argument("--batch-size", type=int, default=8)
 
     p_seg = sub.add_parser("segments")
-    p_seg.add_argument("--cosyvoice-dir", default=DEFAULT_COSYVOICE_DIR)
+    p_seg.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
 
     p_lm = sub.add_parser("lm")
-    p_lm.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_lm.add_argument("--lm-stage", default="lm_qwen2_05b")
     p_lm.add_argument("--no-context", action="store_true")
     p_lm.add_argument("--max-context-utts", type=int, default=0, help="0 = all preceding utterances in group")

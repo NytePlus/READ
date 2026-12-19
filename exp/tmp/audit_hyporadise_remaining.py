@@ -1,3 +1,17 @@
+# Table 1 · 在另两个语料上复核 LS-clean 的重排结果（2026-12-08 至 09）
+#
+# 目的：检验改变 CosyVoice2 评分输入或给首选加权，能否在其他语料上改善 WER。
+# 各语料固定同一批 N-best，分别用原文和 HyPoradise 规范化文本（HP）评分。
+# ×0.95 表示仅将首选的 NLL 乘以 0.95 再取最小值。按原候选评测，全量 WER（%）。
+#
+# | 数据集        | 语音数 | Top-1 | Oracle | 原文 | HP   | 原文×0.95 | HP×0.95 |
+# |---------------|-------:|------:|-------:|-----:|-----:|----------:|--------:|
+# | LS-other      |   2939 |  3.72 |   2.21 | 4.82 | 4.78 |      3.70 |    3.69 |
+# | TEDLIUM3-test |   1155 |  3.85 |   2.66 | 4.00 | 3.92 |      3.81 |    3.83 |
+#
+# 两组直接重排时 HP 均略优于原文，但 WER 仍高于 Top-1。首选加权后 HP 的影响方向不一致。
+# 结果来源：exp/results/table1-hyporadise-input/<数据集>/summary.json
+
 """Run the LS-clean paired READ experiment on the other Table 1 corpora."""
 import argparse
 import math
@@ -6,7 +20,7 @@ from types import SimpleNamespace
 from pathlib import Path
 
 from data.corpora import CORPUS_SIZES, load_corpus
-from exp.audit_hyporadise_input import normalize, read_rows, report, select, shard_path
+from exp.tmp.audit_hyporadise_input import normalize, read_rows, report, select, shard_path
 from exp.reproduce import prediction_writer, rows_at
 from eval.scoring import READScore
 from model.cosyvoice_backend import CosyVoice2AudioGivenText

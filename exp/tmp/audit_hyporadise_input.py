@@ -1,3 +1,20 @@
+# Table 1 · 候选文本格式对 READ 整句重排的影响（2026-12-08）
+#
+# 目的：检验直接取最小 NLL 时 WER 上升，是否源于送给 CosyVoice2 的文本格式。
+# 固定 LS-clean 全量 2,620 条语音的 N-best 列表，仅改变评分输入。HP 指
+# HyPoradise 英文规范化及数字转写。按选中下标取原候选计算 WER，参考词共 53,027 个。
+# 首选权重仅乘在第一条候选的 NLL 上，再取最小值。改选数以原 Top-1 为基准。
+#
+# | 评分输入 | 首选权重 | 改选数 | 词错误数 | WER (%) |
+# |----------|---------:|-------:|---------:|--------:|
+# | 原文     |     1.00 |   1034 |     1528 |    2.88 |
+# | HP       |     1.00 |    784 |     1543 |    2.91 |
+# | 原文     |     0.95 |     16 |     1106 |    2.09 |
+# | HP       |     0.95 |     13 |     1095 |    2.06 |
+#
+# Top-1 WER 为 2.26%。单独规范化未改善直接重排，首选加权后两种输入均优于 Top-1。
+# 结果来源：exp/results/ls-clean-hyporadise-input/summary.json
+
 """Score the fixed LS-clean N-best lists with HyPoradise candidate text.
 
 Use the HyPoradise normalizers from Hypo2Trans commit
@@ -16,7 +33,8 @@ import torch
 
 from data.corpora import CORPUS_SIZES, load_corpus
 from eval.scoring import READScore
-from eval.wer import edits, words
+from eval.wer import edits
+from utils import normalizer
 from hp_normalizers.english import EnglishTextNormalizer
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 from num2words import num2words
@@ -127,8 +145,8 @@ def report(args, candidates, raw, manifest, output=OUTPUT):
     paired = {name: Counter() for name in ("hp", "hp_x095")}
     for uid, row in candidates.items():
         texts = row["texts"]
-        ref = words(row["reference"])
-        errors = [edits(ref, words(text)) for text in texts]
+        ref = normalizer.wer(row["reference"])
+        errors = [edits(ref, normalizer.wer(text)) for text in texts]
         changed = [new != old for new, old in zip(normalized[uid]["texts"], texts, strict=True)]
         counts.update({
             "reference_words": len(ref), "top1_errors": errors[0], "oracle_errors": min(errors),

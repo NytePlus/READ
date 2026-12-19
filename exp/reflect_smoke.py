@@ -9,7 +9,8 @@ import soundfile as sf
 import torch
 
 from eval.scoring import READScore, REFLECTScore
-from eval.wer import edits, words
+from eval.wer import edits
+from utils import normalizer
 from model.audio import Audio
 
 
@@ -38,8 +39,8 @@ def load_audio(case: dict) -> Audio:
 def corpus_wer(cases: list[dict], hypotheses: list[str]) -> float:
     errors = total = 0
     for case, hypothesis in zip(cases, hypotheses, strict=True):
-        reference = words(case["gt"])
-        errors += edits(reference, words(hypothesis))
+        reference = normalizer.wer(case["gt"])
+        errors += edits(reference, normalizer.wer(hypothesis))
         total += len(reference)
     return 100 * errors / total
 
@@ -92,14 +93,16 @@ def score_candidates(
 
 
 def select(rows: list[dict], lambda_: float) -> list[str]:
-    return [
-        min(
-            row["candidates"],
-            key=lambda candidate: candidate["read"]
-            + lambda_ * candidate["context_text_nll"],
-        )["text"]
-        for row in rows
-    ]
+    scorer = REFLECTScore(lambda_=lambda_)
+    selected = []
+    for row in rows:
+        candidates = row["candidates"]
+        index = scorer.select(
+            [c["read"] for c in candidates],
+            [c["context_text_nll"] for c in candidates],
+        )
+        selected.append(candidates[index]["text"])
+    return selected
 
 
 def evaluate(cases: list[dict], nbest: list[list[str]], rows: list[dict], output: Path):
@@ -110,7 +113,7 @@ def evaluate(cases: list[dict], nbest: list[list[str]], rows: list[dict], output
     second = corpus_wer(cases, [texts[1] for texts in nbest])
     read = corpus_wer(cases, select(rows, 0.0))
     oracle = corpus_wer(cases, [
-        min(texts, key=lambda text: edits(words(case["gt"]), words(text)))
+        min(texts, key=lambda text: edits(normalizer.wer(case["gt"]), normalizer.wer(text)))
         for case, texts in zip(cases, nbest, strict=True)
     ])
     selected = select(rows, lambda_)

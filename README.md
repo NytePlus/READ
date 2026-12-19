@@ -33,6 +33,19 @@ READ_GPU=1 ./scripts/run_reproduction.sh all
 `READ_RUNTIME=cluster` 使用项目内验证过的集群 Python 环境。默认用 `.whisper312/bin/python`。NeMo 优先使用已构建的容器镜像，集群 Python 环境为 `.nemo312/bin/python`。可以用 `READ_PYTHON`、`READ_NEMO_PYTHON` 和 `READ_OMNI_PYTHON` 指定解释器。可通过 `READ_NEMO_DEVICE`、`READ_OMNI_DEVICE` 和 `READ_OMNI_SHARDS` 设置设备和分片数。续跑时使用相同的分片数。`python -m exp.reproduce --help` 列出单阶段运行、数据集、分片和输出目录选项。
 
 Table 1 用 HyPoradise 规范化后的候选给 CosyVoice2 打分，只将 Whisper 第 1 候选的 NLL 乘以 0.95，取最小分数对应的原始候选计算 WER。Table 2 使用 NVIDIA FastConformer Transducer Large 和 Qwen2.5-Omni-7B。Qwen 使用官方英语 ASR 提示词、贪心解码和消融实验中的 512 token 上限。CosyVoice2 默认平均全部注意力头。片段合并按语料上最低平均 READ 选择基础系统，再对该系统的帧级 NLL 乘以 0.95。WER 使用 Whisper 的英语文本归一化。
+
+## 文本规范化
+
+四类文本处理逻辑集中在仓库根目录的 `utils/normalizer.py`。各阶段按用途调用，不会依次执行全部规则。
+
+| 入口 | 用途 |
+| --- | --- |
+| `normalizer.nbest_candidates` | 生成 Whisper 候选去重键，保留原始候选文本 |
+| `CosyVoiceTextFrontend.pre_normalize` | Table 1 的 READ 输入预处理。英文采用 HyPoradise 和数字展开，其他语言统一 Unicode 和空格 |
+| `normalizer.lm` | Table 2 的 LM 输入清理。可用 `--raw-text` 跳过 |
+| `normalizer.wer` | 生成 WER/MER 和 Segment 对齐共用的比较单元。英文使用 Whisper，混合语料按汉字和英文词切分 |
+| `CosyVoiceTextFrontend.normalize` | CosyVoice2 分词前处理，保留独立的 `text_normalizer` 钩子和 `text_frontend` 开关 |
+
 ## 概率接口
 
 ```text
@@ -171,8 +184,7 @@ prior = CosyVoice2TextPrior(next_prior)
 
 ## 同音词局部 READ 实验
 
-`eval/tongyinci.py` 保留提供的 `get_tongyinci` / `tongyin_freq` 接口；
-补充组合后的词级读音检查、轻声编码和有限数值检查。
+`eval/homophones.py` 提供 `get_tongyinci` 和 `tongyin_freq`，支持组合后的词级读音检查、轻声编码和有限数值检查。
 可选词表放在 `eval/lexicons/`；未提供时使用 pypinyin、wordfreq 和 jieba 自带词表。
 `eval/homophones.py` 的 `make_homophone_pairs(text, start, end)` 做等长替换并复核整句声调。
 
