@@ -1,4 +1,13 @@
-"""Test stt_en_fastconformer_transducer_large.nemo on SWBD1 (swb1) and RT03S (rt03sw) vs hub5e_00 (8.17%)."""
+"""
+实验目的：在 SWBD1 (swb1) 和 RT03S (rt03sw)（各 n=300）上测试 stt_en_fastconformer_transducer_large.nemo，验证论文 Table 2 SWBD-test NeMo 低 WER 是否源于评测集采自训练语料 SWBD1。
+
+原始实验结果（audit_results/exp6_swb1_nemo.jsonl 与 exp6_rt03sw_nemo.jsonl）：
+| 数据划分 | 样本数 | NeMo WER (%) |
+| --- | ---: | ---: |
+| SWBD1 (swb1，位于 NeMo 训练集内) | 300 | 4.48 |
+| RT03S (rt03sw) | 300 | 13.80 |
+"""
+
 import json, random, re, sys
 from pathlib import Path
 import soundfile as sf

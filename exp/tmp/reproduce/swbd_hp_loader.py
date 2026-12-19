@@ -1,3 +1,13 @@
+"""
+实验目的：作为 SWBD-test-HP 复现实验的共享分片音频加载器，按起止时间戳从 SWBD1 切分并重采样至 16kHz 单声道波形。
+
+数据回配结果（SWBD-test-HP.jsonl）：
+| 数据项 | 数值 | 说明 |
+| --- | ---: | --- |
+| HyPoradise 源条目（HP-v0/test/test_swbd.json） | 2000 | 论文 Table 1 / Table 2 SWBD-test 同源文本集 |
+| 精确回配 SWBD1 (swb1) 音频条数 | 1842 | 92.1% 匹配率，输出 16kHz 单声道，支持按分片迭代 |
+"""
+
 import json
 from pathlib import Path
 import soundfile as sf, torch

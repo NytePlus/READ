@@ -1,3 +1,13 @@
+"""
+实验目的：在全量 SWBD-test-HP（1,842 条）上分片运行 Whisper large-v3 beam=60（with_ts_en）生成 raw5 与 uniq5 候选，并用 CosyVoice2（经 Whisper normalizer 规范化文本）执行 Table 1 READ 重打分。
+
+原始实验结果（swbd_align/preds/t1_nbest_read.{0..3}-of-4.jsonl，n=1842，指标为 WER%，括号内为改选句数）：
+| 候选模式 | 1st | 2nd | 3rd | 4th | 5th | Oracle | READ (w=1.00) | READ (w=0.99) | READ (w=0.98) | READ (w=0.97) | READ (w=0.95) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| raw5 | 13.55 | 13.63 | 13.89 | 13.97 | 14.03 | 11.87 | 12.81 (468/1842) | 12.93 (202/1842) | 13.09 (108/1842) | 13.20 (60/1842) | 13.36 (21/1842) |
+| uniq5 | 13.55 | 16.01 | 16.54 | 16.44 | 15.85 | 9.88 | 12.62 (972/1842) | 12.41 (459/1842) | 12.71 (245/1842) | 12.91 (125/1842) | 13.27 (41/1842) |
+"""
+
 import json, sys
 from pathlib import Path
 from types import MethodType

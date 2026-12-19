@@ -1,4 +1,27 @@
-"""Diagnose why paper Table 1 gets -20% READ gain on TEDLIUM3 / SWBD-test-HP (beam=60, ts, ranker, text_frontend=True)."""
+"""
+实验目的：在 SWBD-test-HP（n=200）和 TEDLIUM3-test（n=199，<=30s，seed=42）上系统消融时间戳开关、beam 排序方式（avg_lp / sum_lp）、去重方式（raw5 / uniq5）与 top1_weight，定位论文 Table 1 高 READ 收益与 2nd < 1st 的成因。
+
+原始实验结果（t1_full/logs/diag_swbd.log 与 diag_ted.log，CosyVoice2 text_frontend=True，指标为 WER%）：
+| 数据集 | 解码配置 | 排序方式 | 候选模式 | 1st | 2nd | Oracle | w=1.00 | w=0.99 | w=0.98 | w=0.95 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWBD-test-HP (n=200) | no_ts_auto | avg_lp | raw5 | 15.78 | 16.32 | 11.70 | 14.29 | 14.09 | 14.04 | 15.02 |
+| SWBD-test-HP (n=200) | no_ts_auto | avg_lp | uniq5 | 15.78 | 17.38 | 10.38 | 14.18 | 14.06 | 13.81 | 14.94 |
+| SWBD-test-HP (n=200) | no_ts_auto | sum_lp | raw5 | 18.26 | 18.20 | 11.73 | 14.01 | 13.87 | 14.04 | 15.30 |
+| SWBD-test-HP (n=200) | no_ts_auto | sum_lp | uniq5 | 18.26 | 20.34 | 10.49 | 14.54 | 14.32 | 14.32 | 15.30 |
+| SWBD-test-HP (n=200) | with_ts_auto | avg_lp | raw5 | 13.73 | 13.90 | 11.79 | 12.71 | 12.77 | 13.00 | 13.28 |
+| SWBD-test-HP (n=200) | with_ts_auto | avg_lp | uniq5 | 13.73 | 15.75 | 9.70 | 12.97 | 12.60 | 12.71 | 13.02 |
+| SWBD-test-HP (n=200) | with_ts_auto | sum_lp | raw5 | 14.51 | 14.12 | 11.87 | 13.25 | 13.47 | 13.67 | 14.01 |
+| SWBD-test-HP (n=200) | with_ts_auto | sum_lp | uniq5 | 14.51 | 16.91 | 9.65 | 12.74 | 13.05 | 13.14 | 13.22 |
+| TEDLIUM3-test (n=199) | no_ts_auto | avg_lp | raw5 | 3.52 | 3.64 | 2.34 | 3.30 | 3.22 | 3.14 | 3.52 |
+| TEDLIUM3-test (n=199) | no_ts_auto | avg_lp | uniq5 | 3.52 | 5.75 | 1.88 | 4.20 | 3.32 | 3.08 | 3.52 |
+| TEDLIUM3-test (n=199) | no_ts_auto | sum_lp | raw5 | 3.52 | 4.04 | 2.44 | 3.26 | 3.20 | 3.14 | 3.52 |
+| TEDLIUM3-test (n=199) | no_ts_auto | sum_lp | uniq5 | 3.52 | 5.99 | 1.98 | 4.04 | 3.20 | 2.98 | 3.56 |
+| TEDLIUM3-test (n=199) | with_ts_auto | avg_lp | raw5 | 3.20 | 3.18 | 2.62 | 3.16 | 3.04 | 3.06 | 3.20 |
+| TEDLIUM3-test (n=199) | with_ts_auto | avg_lp | uniq5 | 3.20 | 5.39 | 2.12 | 3.50 | 3.20 | 3.12 | 3.24 |
+| TEDLIUM3-test (n=199) | with_ts_auto | sum_lp | raw5 | 3.60 | 3.30 | 2.70 | 3.22 | 3.18 | 3.26 | 3.54 |
+| TEDLIUM3-test (n=199) | with_ts_auto | sum_lp | uniq5 | 3.60 | 5.49 | 2.08 | 3.52 | 3.22 | 3.26 | 3.44 |
+"""
+
 import argparse, json, random, sys, time
 from pathlib import Path
 from types import MethodType

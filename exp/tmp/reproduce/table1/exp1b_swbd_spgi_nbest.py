@@ -1,4 +1,17 @@
-"""Controlled ablation of Table 1 Whisper large-v3 beam=60 N-best generation: without_timestamps=False vs True."""
+"""
+实验目的：在 SWBD-test（hub5e_00）和 SPGI-val（各 n=80，<=30s，seed=42）上配对消融 Whisper large-v3 beam=60 的时间戳/语种开关与去重方式对 Table 1 指标的影响。
+
+原始实验结果（audit_results/exp1b_swbd_spgi_nbest.json，指标为 WER%）：
+| 数据集 | 配置 | >=2 占比 | ==5 占比 | 1st | 2nd (has>=2) | 2nd (fb) | 2nd (raw5) | Oracle (dedup) | Oracle (raw5) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SWBD-test (n=80) | with_ts_en | 66/80 | 44/80 | 17.74 | 17.53 | 16.21 | 14.90 | 11.83 | 12.92 |
+| SWBD-test (n=80) | no_ts_en | 80/80 | 80/80 | 16.54 | 21.14 | 21.14 | 18.40 | 11.06 | 11.83 |
+| SWBD-test (n=80) | no_ts_auto | 80/80 | 80/80 | 16.54 | 21.14 | 21.14 | 18.40 | 11.06 | 11.83 |
+| SPGI-val (n=80) | with_ts_en | 74/80 | 35/80 | 3.15 | 5.19 | 4.75 | 3.30 | 1.65 | 2.13 |
+| SPGI-val (n=80) | no_ts_en | 80/80 | 80/80 | 2.96 | 4.99 | 4.99 | 3.01 | 1.45 | 1.79 |
+| SPGI-val (n=80) | no_ts_auto | 80/80 | 80/80 | 2.96 | 4.99 | 4.99 | 3.01 | 1.45 | 1.79 |
+"""
+
 import json, random, sys
 from pathlib import Path
 from types import MethodType
@@ -75,10 +88,10 @@ def main():
     ]
     results = {}
 
-    for ds in ("LS-clean", "TEDLIUM3-test", "SWBD-test", "SPGI-val"):
+    for ds in ("SWBD-test", "SPGI-val"):
         manifest_ids = [json.loads(l)["id"] for l in (ROOT / "data" / f"{ds}.jsonl").open()]
         rng = random.Random(42)
-        picked = set(rng.sample(manifest_ids, min(120, len(manifest_ids))))
+        picked = set(rng.sample(manifest_ids, min(80, len(manifest_ids))))
         exclude = set(manifest_ids) - picked
         sample = []
         for uid, audio, sr, ref in load_corpus(ds, ROOT / "data", exclude_ids=exclude):
@@ -101,6 +114,7 @@ def main():
             w2_fb = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in dedup_rows), language="en")
             w_ora = wer(((r["ref"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["ref"], "en"), normalizer.wer(t, "en")))) for r in dedup_rows), language="en")
             w2_raw = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in raw_rows), language="en")
+            w_ora_raw = wer(((r["ref"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["ref"], "en"), normalizer.wer(t, "en")))) for r in raw_rows), language="en")
             stat = {
                 "has_ge2": len(has2),
                 "has_5": len(has5),
@@ -108,13 +122,14 @@ def main():
                 "2nd_has2": w2_h,
                 "2nd_fb": w2_fb,
                 "2nd_raw_nodedup": w2_raw,
-                "oracle": w_ora,
+                "oracle_dedup": w_ora,
+                "oracle_raw": w_ora_raw,
             }
             ds_out["configs"][cname] = stat
-            print(f"  {cname:12s}: >=2={len(has2):3d}/{len(sample)} ==5={len(has5):3d}/{len(sample)} | 1st={w1} 2nd(has2)={w2_h} 2nd(fb)={w2_fb} 2nd(raw)={w2_raw} oracle={w_ora}", flush=True)
+            print(f"  {cname:12s}: >=2={len(has2):2d}/{len(sample)} ==5={len(has5):2d}/{len(sample)} | 1st={w1} 2nd(has2)={w2_h} 2nd(fb)={w2_fb} 2nd(raw)={w2_raw} ora(dedup)={w_ora} ora(raw)={w_ora_raw}", flush=True)
         results[ds] = ds_out
 
-    out_path = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp1_table1_nbest.json")
+    out_path = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp1b_swbd_spgi_nbest.json")
     out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False))
     print("\nSaved:", out_path, flush=True)
 

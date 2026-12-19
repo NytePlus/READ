@@ -1,4 +1,18 @@
-"""Compute Table 2 Sen. and Seg. on SWBD-test-HP (1,842 utts) using CosyVoice2 text_frontend=True."""
+"""
+实验目的：基于 SWBD-test-HP（1,842 条）四路单模型预测，使用开启 text_frontend=True 的 CosyVoice2 计算 Table 2 的 Sen. 与 Seg. 融合 WER。
+
+原始实验结果（swbd_align/logs/t2_sen_seg_fe.log 与 preds/t2_sen_seg_frontend.jsonl，n=1842，text_frontend=True）：
+| 系统 / 融合方法 | 单系统 WER (%) | sum_NLL | Seg (base=该系统) WER (%) |
+| --- | ---: | ---: | ---: |
+| large-v3 | 13.38 | 1361216.0 | 8.45 |
+| medium_greedy | 14.31 | 1359920.7 | 9.09 |
+| nemo (auto base) | 6.07 | 1298798.3 | 6.31 |
+| omni7b | 12.66 | 1319117.4 | 11.16 |
+| Sen. (min NLL, bias=1.00) | 7.25 | — | — |
+| Sen. (bias=0.95) | 6.14 | — | — |
+| Seg. (auto base=nemo) | — | — | 6.31 |
+"""
+
 import json, math, sys, time
 from pathlib import Path
 

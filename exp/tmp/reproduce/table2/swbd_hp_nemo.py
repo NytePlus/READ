@@ -1,3 +1,13 @@
+"""
+实验目的：在精确回配的全量 SWBD-test-HP（1,842 条）上运行 stt_en_fastconformer_transducer_large.nemo，复现 Table 2 的 SWBD-test NeMo 单模型指标。
+
+原始实验结果（swbd_align/preds/t2_nemo.jsonl，n=1842）：
+| 评估参考文本 | 样本数 | NeMo WER (%) |
+| --- | ---: | ---: |
+| HyPoradise text (reference) | 1842 | 6.07 |
+| SWBD1 raw_swbd_text | 1842 | 5.88 |
+"""
+
 import json, sys
 from pathlib import Path
 import soundfile as sf, torch

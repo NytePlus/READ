@@ -1,3 +1,12 @@
+"""
+实验目的：在 Docker NeMo 环境中用 parakeet-tdt-0.6b-v2.nemo 推理全量 SWBD-test（hub5e_00，1,766 条），排查 Table 2 SWBD-test NeMo WER 差异是否源于模型版本不同。
+
+原始实验结果（audit_results/swbd_parakeet.jsonl，SWBD-test hub5e_00，指标为 WER%）：
+| 模型 | 样本数 | orig WER (%) | no_partial WER (%) |
+| --- | ---: | ---: | ---: |
+| parakeet-tdt-0.6b-v2.nemo | 1766 | 8.47 | 8.45 |
+"""
+
 import json, sys
 from pathlib import Path
 ROOT = Path.cwd()

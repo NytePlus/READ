@@ -1,4 +1,14 @@
-"""Full SWBD-test-HP (1,842 utts) Table 1 sharded runner: no_ts_auto beam=60 (avg_lp raw5/uniq5 + sum_lp raw5) + CosyVoice2 text_frontend=True."""
+"""
+实验目的：在全量 SWBD-test-HP（1,842 条）上分片运行 Whisper large-v3 beam=60（no_ts_auto），同时生成 avg_lp（raw5 / uniq5）与 sum_lp（sum_raw5）三组候选并用 CosyVoice2（text_frontend=True）打分，全量验证 Table 1 对齐效果。
+
+原始实验结果（t1_full/preds/SWBD-test-HP.no_ts_auto.{0..3}-of-4.jsonl，n=1842，指标为 WER%）：
+| 候选模式 | 排序方式 | 1st | 2nd | Oracle | w=1.00 | w=0.99 | w=0.98 | w=0.97 | w=0.95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| raw5 | avg_lp | 15.51 | 15.85 | 11.54 | 13.97 | 13.89 | 14.06 | 14.35 | 14.73 |
+| uniq5 | avg_lp | 15.51 | 17.10 | 10.40 | 14.05 | 13.62 | 13.71 | 13.93 | 14.47 |
+| sum_raw5 | sum_lp | 17.60 | 17.73 | 11.96 | 14.07 | 14.06 | 14.27 | 14.60 | 15.05 |
+"""
+
 import argparse, json, sys, time
 from pathlib import Path
 from types import MethodType

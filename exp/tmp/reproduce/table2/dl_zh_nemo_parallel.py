@@ -1,4 +1,14 @@
-"""Multi-connection HTTP Range downloader for stt_zh_conformer_transducer_large.nemo with SHA256 check."""
+"""
+实验目的：使用 24 线程 HTTP Range 分块下载 NVIDIA 中文模型 stt_zh_conformer_transducer_large.nemo 并做 SHA256 校验，为 Table 2 ASRU-test 中文 NeMo 修复提供权重。
+
+原始校验结果（audit_results/exp4b_asru_zh_nemo.log）：
+| 校验项 | 实测结果 |
+| --- | --- |
+| 下载分块 | 62/62（每块 8MB，24 并发） |
+| 文件大小 | 516,833,280 bytes |
+| SHA256 | 1d72b0941b34c3a2f600d9ab0d25bb05db0a450620736930e27f044156b9c9dd（VERIFIED OK） |
+"""
+
 import hashlib, os, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path

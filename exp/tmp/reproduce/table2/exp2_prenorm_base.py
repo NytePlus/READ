@@ -1,4 +1,25 @@
-"""Verify whether text pre-normalization (*_prenormed) fixes CosyVoice2 base system selection on SPGI-val and LS-other."""
+"""
+实验目的：在 SPGI-val 和 LS-other（各 n=300，seed=42）上验证 raw / lower_nopunct / whisper_norm 三种文本预规范化对 CosyVoice2 四路平均 NLL 及自动基准系统（base）选择的影响。
+
+原始实验结果（audit_results/exp2_prenorm_base.json）：
+
+各系统单模型 WER（%，n=300）：
+| 数据集 (n=300) | large-v3 | medium | nemo | omni |
+| --- | ---: | ---: | ---: | ---: |
+| SPGI-val | 2.84 | 3.59 | 4.17 | 2.36 |
+| LS-other | 6.08 | 5.38 | 3.25 | 3.92 |
+
+不同文本预规范化模式下的 CosyVoice2 平均 NLL 与自动选中 base：
+| 数据集 (n=300) | 文本模式 | large-v3 NLL | medium NLL | nemo NLL | omni NLL | chosen_base |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| SPGI-val | raw | 1057.59 | 1058.32 | 1041.89 | 1047.47 | nemo |
+| SPGI-val | lower_nopunct | 1047.43 | 1047.17 | 1041.89 | 1046.53 | nemo |
+| SPGI-val | whisper_norm | 1050.70 | 1050.39 | 1048.48 | 1049.07 | nemo |
+| LS-other | raw | 667.66 | 665.58 | 671.28 | 672.04 | medium |
+| LS-other | lower_nopunct | 671.50 | 672.91 | 671.28 | 672.04 | nemo |
+| LS-other | whisper_norm | 673.95 | 674.73 | 673.80 | 673.72 | omni |
+"""
+
 import json, math, random, re, sys
 from pathlib import Path
 import torch

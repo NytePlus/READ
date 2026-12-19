@@ -1,4 +1,14 @@
-"""Compare NeMo checkpoints (parakeet-tdt-0.6b-v2 vs stt_en_fastconformer_transducer_large) and SWBD normalization on SWBD-test."""
+"""
+实验目的：在 SWBD-test（hub5e_00，1,766 条）上检验去除残缺词与结巴重复对已有模型 WER 的影响并排查 NeMo 偏高原因（脚本第二阶段 Parakeet 推理因宿主机 .nemo312 依赖冲突失败，拆至 exp4a_swbd_parakeet_only.py 在 Docker 中运行）。
+
+原始实验结果（已归档会话 #2 task-168.log，SWBD-test hub5e_00 全量 n=1766，指标为 WER%）：
+| 模型 | orig | no_partial | no_partial+dedup_stutter |
+| --- | ---: | ---: | ---: |
+| fastconformer (nemo) | 8.17 | 8.15 | 7.79 |
+| large-v3 | 12.07 | 12.06 | 11.10 |
+| omni | 11.86 | 11.83 | 11.42 |
+"""
+
 import json, re, sys
 from pathlib import Path
 import torch

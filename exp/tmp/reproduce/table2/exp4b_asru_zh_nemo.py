@@ -1,4 +1,13 @@
-"""Run Mandarin NeMo (stt_zh_conformer_transducer_large.nemo) on 500 random ASRU-test utterances (seed=42)."""
+"""
+实验目的：在随机抽取的 500 条 ASRU-test（seed=42）上测试 NVIDIA 中文模型 stt_zh_conformer_transducer_large.nemo，验证误用纯英文 NeMo 是否为 Table 2 ASRU-test NeMo MER 偏高的根因。
+
+原始实验结果（audit_results/exp4b_asru_zh_nemo.log 与 exp4b_asru_zh_nemo_500.jsonl，配对 n=500，seed=42）：
+| 模型 | 样本数 | MER (%) |
+| --- | ---: | ---: |
+| stt_en_fastconformer_transducer_large.nemo（原英文模型配对基线） | 500 | 95.81 |
+| stt_zh_conformer_transducer_large.nemo（中文 NeMo） | 500 | 21.38 |
+"""
+
 import json, random, sys
 from pathlib import Path
 

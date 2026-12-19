@@ -1,4 +1,14 @@
-"""Fast paired Table 1 N-best ablation on SWBD-test and SPGI-val (n=80 each): with_ts_en vs no_ts_en vs no_ts_auto."""
+"""
+实验目的：在 LS-clean（n=118，<=30s，seed=42）上消融 Whisper large-v3 beam=60 的时间戳开关与去重方式，定位 Table 1 中 2nd WER 偏高的原因。
+
+原始实验结果（audit_results/exp1_table1_nbest.log；脚本在 TEDLIUM3-test 处中断，其余数据集拆至 exp1b / exp5 执行，指标为 WER%）：
+| 数据集 | 配置 | >=2 占比 | ==5 占比 | 1st | 2nd (has>=2) | 2nd (fb) | 2nd (raw5) | Oracle (dedup) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LS-clean (n=118) | with_ts_en | 99/118 | 51/118 | 1.62 | 4.55 | 4.00 | 1.70 | 1.05 |
+| LS-clean (n=118) | no_ts_en | 118/118 | 116/118 | 1.54 | 4.97 | 4.97 | 2.30 | 0.93 |
+| LS-clean (n=118) | no_ts_auto | 118/118 | 116/118 | 1.54 | 4.97 | 4.97 | 2.30 | 0.93 |
+"""
+
 import json, random, sys
 from pathlib import Path
 from types import MethodType
@@ -75,10 +85,10 @@ def main():
     ]
     results = {}
 
-    for ds in ("SWBD-test", "SPGI-val"):
+    for ds in ("LS-clean", "TEDLIUM3-test", "SWBD-test", "SPGI-val"):
         manifest_ids = [json.loads(l)["id"] for l in (ROOT / "data" / f"{ds}.jsonl").open()]
         rng = random.Random(42)
-        picked = set(rng.sample(manifest_ids, min(80, len(manifest_ids))))
+        picked = set(rng.sample(manifest_ids, min(120, len(manifest_ids))))
         exclude = set(manifest_ids) - picked
         sample = []
         for uid, audio, sr, ref in load_corpus(ds, ROOT / "data", exclude_ids=exclude):
@@ -101,7 +111,6 @@ def main():
             w2_fb = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in dedup_rows), language="en")
             w_ora = wer(((r["ref"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["ref"], "en"), normalizer.wer(t, "en")))) for r in dedup_rows), language="en")
             w2_raw = wer(((r["ref"], r["texts"][1] if len(r["texts"]) >= 2 else r["texts"][0]) for r in raw_rows), language="en")
-            w_ora_raw = wer(((r["ref"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["ref"], "en"), normalizer.wer(t, "en")))) for r in raw_rows), language="en")
             stat = {
                 "has_ge2": len(has2),
                 "has_5": len(has5),
@@ -109,14 +118,13 @@ def main():
                 "2nd_has2": w2_h,
                 "2nd_fb": w2_fb,
                 "2nd_raw_nodedup": w2_raw,
-                "oracle_dedup": w_ora,
-                "oracle_raw": w_ora_raw,
+                "oracle": w_ora,
             }
             ds_out["configs"][cname] = stat
-            print(f"  {cname:12s}: >=2={len(has2):2d}/{len(sample)} ==5={len(has5):2d}/{len(sample)} | 1st={w1} 2nd(has2)={w2_h} 2nd(fb)={w2_fb} 2nd(raw)={w2_raw} ora(dedup)={w_ora} ora(raw)={w_ora_raw}", flush=True)
+            print(f"  {cname:12s}: >=2={len(has2):3d}/{len(sample)} ==5={len(has5):3d}/{len(sample)} | 1st={w1} 2nd(has2)={w2_h} 2nd(fb)={w2_fb} 2nd(raw)={w2_raw} oracle={w_ora}", flush=True)
         results[ds] = ds_out
 
-    out_path = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp1b_swbd_spgi_nbest.json")
+    out_path = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/.worktrees/audit-notion-discrepancies/exp/audit_results/exp1_table1_nbest.json")
     out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False))
     print("\nSaved:", out_path, flush=True)
 

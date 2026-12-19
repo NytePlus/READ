@@ -1,4 +1,16 @@
-"""Controlled ablation of Whisper medium decoding parameters on LS-other, TEDLIUM3-test, SPGI-val."""
+"""
+实验目的：在 LS-other、TEDLIUM3-test 和 SPGI-val（各 n=200，seed=42）上消融 5 组 Whisper medium 解码参数（beam/greedy、强制英文/自动语种、temperature），定位 Table 2 Whisper medium WER 偏低的根因。
+
+原始实验结果（audit_results/exp3_whisper_medium.json，指标为 WER%）：
+| 解码配置 | LS-other (n=200) | TEDLIUM3-test (n=200) | SPGI-val (n=200) |
+| --- | ---: | ---: | ---: |
+| beam5_en | 5.73 | 3.36 | 3.22 |
+| greedy_en | 6.15 | 3.38 | 3.22 |
+| greedy_auto | 7.08 | 3.38 | 5.93 |
+| greedy_t0_en | 6.15 | 3.38 | 3.22 |
+| greedy_t0_auto | 7.20 | 3.38 | 5.67 |
+"""
+
 import json, random, sys
 from pathlib import Path
 import torch

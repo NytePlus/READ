@@ -1,4 +1,15 @@
-"""Paired Table 1 N-best verification on a single dataset (n=200, seed=42) with exact paired baseline."""
+"""
+实验目的：作为 Exp 5 的单数据集命令行版本，用于在指定单个数据集（默认 n=200，seed=42）上配对对比 saved_baseline 与 no_ts_en / with_ts_auto 的 dedup 和 raw_top5 指标。
+
+原始运行记录（已归档会话 #2，因集群 pdgpu-4090-minijob 队列 GPU 配额占满取消，无独立输出文件，实际结果见 exp5_table1_local.py）：
+| 提交任务名 | 目标数据集 | 采样数 | 运行状态 |
+| --- | --- | ---: | --- |
+| read-exp5-LS-other | LS-other | 200 | 未运行（WaitQuotaGPU 后取消，改由 exp5_table1_local.py 执行） |
+| read-exp5-TEDLIUM3-test | TEDLIUM3-test | 200 | 未运行（WaitQuotaGPU 后取消，改由 exp5_table1_local.py 执行） |
+| read-exp5-SWBD-test | SWBD-test | 200 | 未运行（WaitQuotaGPU 后取消，改由 exp5_table1_local.py 执行） |
+| read-exp5-SPGI-val | SPGI-val | 200 | 未运行（WaitQuotaGPU 后取消，改由 exp5_table1_local.py 执行） |
+"""
+
 import json, random, sys
 from pathlib import Path
 from types import MethodType

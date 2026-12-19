@@ -1,3 +1,22 @@
+"""
+实验目的：直接对 HyPoradise 官方 HP-v0 原始 5-best 候选在 SWBD-test-HP（1,842 条）音频上运行 CosyVoice2 READ 重打分与 top1_weight 扫描，验证原始 N-best 下的重排收益。
+
+原始实验结果（swbd_align/logs/hp_orig_read.log，n=1842）：
+| 评估项 | 改选句数 | WER (%) |
+| --- | ---: | ---: |
+| rank 1 (1st) | — | 15.15 |
+| rank 2 (2nd) | — | 15.77 |
+| rank 3 | — | 16.25 |
+| rank 4 | — | 16.52 |
+| rank 5 | — | 16.87 |
+| Oracle | — | 11.86 |
+| READ (top1_w=1.00) | 913/1842 | 14.12 |
+| READ (top1_w=0.99) | 402/1842 | 14.17 |
+| READ (top1_w=0.98) | 207/1842 | 14.50 |
+| READ (top1_w=0.97) | 105/1842 | 14.78 |
+| READ (top1_w=0.95) | 33/1842 | 14.95 |
+"""
+
 import json, sys
 from pathlib import Path
 import torch

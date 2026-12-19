@@ -1,4 +1,20 @@
-"""Full / large-sample Whisper medium decode alignment on TEDLIUM3-test, LS-other, SPGI-val."""
+"""
+实验目的：在全量 LS-other（2,939）、全量 TEDLIUM3-test（1,155）和大样本 SPGI-val（2,000）上实测 Whisper medium 多种贪心与直解模式（greedy_auto / decode_auto / greedy_t0_auto / no_ts_auto / decode_en），全量对齐 Table 2。
+
+原始实验结果（audit_results/exp3b_medium_*.json 与 exp3b_*.log）：
+| 数据集 | 样本数 | 解码模式 | WER (%) | 大错句数 (edits>=10) |
+| --- | ---: | --- | ---: | ---: |
+| LS-other | 2939 | greedy_auto | 6.92 | 31 |
+| LS-other | 2939 | decode_auto | 8.65 | 45 |
+| SPGI-val | 2000 | greedy_auto | 6.07 | 53 |
+| SPGI-val | 2000 | decode_auto | 10.12 | 68 |
+| TEDLIUM3-test | 1155 | greedy_auto | 4.32 | 6 |
+| TEDLIUM3-test | 1155 | greedy_t0_auto | 7.76 | 13 |
+| TEDLIUM3-test | 1155 | no_ts_auto | 4.08 | 4 |
+| TEDLIUM3-test | 1155 | decode_auto | 5.69 | 8 |
+| TEDLIUM3-test | 1155 | decode_en | 5.67 | 8 |
+"""
+
 import argparse, json, random, sys, time
 from pathlib import Path
 import torch

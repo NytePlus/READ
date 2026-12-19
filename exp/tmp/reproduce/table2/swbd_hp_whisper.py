@@ -1,3 +1,14 @@
+"""
+实验目的：在全量 SWBD-test-HP（1,842 条）上运行 Whisper large-v3 与 Whisper medium（beam5_en 及 greedy_auto），复现 Table 2 的 SWBD-test Whisper 单模型指标。
+
+原始实验结果（swbd_align/logs/t2_whisper.log，n=1842）：
+| 模型与解码配置 | 样本数 | WER (%) |
+| --- | ---: | ---: |
+| large-v3 (beam=5, lang="en") | 1842 | 13.38 |
+| medium (beam5_en: beam=5, lang="en") | 1842 | 13.20 |
+| medium (greedy_auto: beam=None, lang=None) | 1842 | 14.31 |
+"""
+
 import json, sys
 from pathlib import Path
 import torch

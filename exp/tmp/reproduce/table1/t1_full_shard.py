@@ -1,4 +1,19 @@
-"""Full-dataset Table 1 sharded runner: Whisper large-v3 beam=60 (no_ts_auto) + CosyVoice2 text_frontend=True."""
+"""
+实验目的：在全量英文数据集（LS-clean、LS-other、TEDLIUM3-test、SPGI-val）上分片运行 Whisper large-v3 beam=60（no_ts_auto，同时输出 raw5/uniq5）与 CosyVoice2（text_frontend=True）打分，全量对齐 Table 1。
+
+原始实验结果（t1_full/preds/*.no_ts_auto.*.jsonl 全量汇总，指标为 WER%）：
+| 数据集 (全量) | 候选模式 | 1st | 2nd | Oracle | w=1.00 | w=0.99 | w=0.98 | w=0.97 | w=0.95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LS-clean (n=2620) | raw5 | 2.00 | 2.85 | 1.21 | 2.46 | 1.98 | 1.94 | 1.94 | 2.00 |
+| LS-clean (n=2620) | uniq5 | 2.00 | 5.53 | 1.09 | 3.56 | 2.38 | 2.08 | 2.03 | 2.02 |
+| LS-other (n=2939) | raw5 | 3.85 | 4.80 | 2.43 | 4.46 | 3.88 | 3.83 | 3.84 | 3.84 |
+| LS-other (n=2939) | uniq5 | 3.85 | 7.13 | 2.14 | 5.60 | 4.26 | 3.95 | 3.88 | 3.85 |
+| TEDLIUM3-test (n=1155) | raw5 | 4.10 | 4.42 | 3.05 | 3.92 | 3.80 | 3.87 | 3.98 | 4.05 |
+| TEDLIUM3-test (n=1155) | uniq5 | 4.10 | 6.51 | 2.47 | 4.47 | 3.75 | 3.76 | 3.90 | 4.02 |
+| SPGI-val (n=39341) | raw5 | 3.52 | 3.97 | 2.21 | 3.56 | 3.27 | 3.30 | 3.35 | 3.44 |
+| SPGI-val (n=39341) | uniq5 | 3.52 | 5.68 | 1.91 | 4.60 | 3.56 | 3.41 | 3.40 | 3.45 |
+"""
+
 import argparse, json, sys, time
 from pathlib import Path
 from types import MethodType

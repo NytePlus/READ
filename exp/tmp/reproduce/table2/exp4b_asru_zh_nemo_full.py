@@ -1,4 +1,12 @@
-"""Full ASRU-test (16,152 utts) inference with NVIDIA Mandarin NeMo stt_zh_conformer_transducer_large.nemo."""
+"""
+实验目的：在全量 ASRU-test（16,152 条）上运行 NVIDIA 中文模型 stt_zh_conformer_transducer_large.nemo，全量对齐 Table 2 的 ASRU-test NeMo 指标。
+
+原始实验结果（audit_results/exp4b_asru_zh_nemo_full.jsonl 与 exp4b_asru_zh_nemo_full.log）：
+| 模型 | 样本数 | MER (%) | 推理耗时 (s) |
+| --- | ---: | ---: | ---: |
+| stt_zh_conformer_transducer_large.nemo | 16152 | 20.99 | 1273.9 |
+"""
+
 import json, sys, time
 from pathlib import Path
 

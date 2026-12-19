@@ -1,3 +1,12 @@
+"""
+实验目的：在全量 SWBD-test-HP（1,842 条）上使用官方英语 ASR prompt 运行 Qwen2.5-Omni-7B，复现 Table 2 的 SWBD-test Qwen2.5-Omni 单模型指标。
+
+原始实验结果（swbd_align/logs/t2_omni.log 与 preds/t2_omni7b.jsonl）：
+| 模型与配置 | 样本数 | WER (%) |
+| --- | ---: | ---: |
+| Qwen2.5-Omni-7B（官方英语 ASR prompt） | 1842 | 12.66 |
+"""
+
 import json, sys
 from pathlib import Path
 import torch
