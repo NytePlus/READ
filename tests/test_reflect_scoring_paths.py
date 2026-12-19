@@ -9,7 +9,7 @@ from unittest.mock import patch
 import torch
 
 from exp import reflect_smoke, reflect_table1, reflect_table2
-from exp.utils.data import rows_at, shard_writer
+from exp.data import rows_at, shard_writer
 
 
 class ScoringPathTests(unittest.TestCase):

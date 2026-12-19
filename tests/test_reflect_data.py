@@ -10,7 +10,7 @@ import torch
 
 from data.corpora import ALL_DATASETS, DATASET_LANGUAGES, DEV_DATASETS, TEST_DATASETS
 from exp import reflect_table1, reflect_table2
-from exp.utils.data import iter_corpus, load_nbest_bundle, rows_at, shard_writer
+from exp.data import iter_corpus, load_nbest_bundle, rows_at, shard_writer
 
 
 class ReflectDataTests(unittest.TestCase):
@@ -56,7 +56,7 @@ class ReflectDataTests(unittest.TestCase):
     def test_sharding_precedes_exclusion(self):
         rows = [{"id": str(i), "audio": "clip.wav", "text": "hi"} for i in range(4)]
         self.manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
-        with patch("exp.utils.data._decode_audio", return_value=torch.zeros(16)):
+        with patch("exp.data._decode_audio", return_value=torch.zeros(16)):
             items = list(iter_corpus(
                 "dev", self.root, shard_index=1, num_shards=2, exclude_ids={"1"}
             ))

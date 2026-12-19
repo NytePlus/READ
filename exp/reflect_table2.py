@@ -31,8 +31,8 @@ from data.corpora import (
 from eval.scoring import READScore, REFLECTScore
 from eval.segments import extract_segments, word_spans
 from eval.wer import edits, wer
-from exp.utils import config
-from exp.utils.data import iter_corpus, load_manifest, rows_at
+from exp import config
+from exp.data import iter_corpus, load_manifest, rows_at
 from model.audio import Audio
 from utils import normalizer
 

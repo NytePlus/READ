@@ -12,8 +12,8 @@ import torch
 
 from data.corpora import ALL_DATASETS, DATASET_LANGUAGES, DEV_DATASETS, TEST_DATASETS
 from eval.scoring import READScore, REFLECTScore
-from exp.utils import config
-from exp.utils.data import (
+from exp import config
+from exp.data import (
     iter_corpus,
     load_manifest,
     load_nbest_bundle,
