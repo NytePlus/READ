@@ -1,0 +1,622 @@
+{
+  "model": "/model",
+  "device": "cuda",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "generations_per_prompt": 1,
+    "candidates": false,
+    "voting": false
+  },
+  "summary": {
+    "common": {
+      "primary": {
+        "correct": 0,
+        "total": 9
+      },
+      "all_phrasings_correct": {
+        "correct": 0,
+        "total": 9
+      },
+      "exact_answer_agreement": {
+        "correct": 0,
+        "total": 9
+      },
+      "correctness_agreement": {
+        "correct": 9,
+        "total": 9
+      },
+      "phrasing_accuracy": {
+        "correct": 0,
+        "total": 27
+      }
+    },
+    "rare": {
+      "primary": {
+        "correct": 0,
+        "total": 4
+      },
+      "all_phrasings_correct": {
+        "correct": 0,
+        "total": 4
+      },
+      "exact_answer_agreement": {
+        "correct": 0,
+        "total": 4
+      },
+      "correctness_agreement": {
+        "correct": 4,
+        "total": 4
+      },
+      "phrasing_accuracy": {
+        "correct": 0,
+        "total": 12
+      }
+    },
+    "overall": {
+      "primary": {
+        "correct": 0,
+        "total": 13
+      },
+      "all_phrasings_correct": {
+        "correct": 0,
+        "total": 13
+      },
+      "exact_answer_agreement": {
+        "correct": 0,
+        "total": 13
+      },
+      "correctness_agreement": {
+        "correct": 13,
+        "total": 13
+      },
+      "phrasing_accuracy": {
+        "correct": 0,
+        "total": 39
+      }
+    },
+    "gold_status": {
+      "verified": 12,
+      "user_supplied_mapping": 1
+    }
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": [
+        "Les Invalides",
+        "Invalides",
+        "Hôtel des Invalides",
+        "Hotel des Invalides"
+      ],
+      "gold_status": "verified",
+      "gold_note": "The Paris complex containing Napoleon's tomb and the Musée de l'Armée.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Paris complex containing Napoleon's tomb and the Army Museum is called",
+          "generated": "the \"Paris of the World\" and",
+          "normalized": "the paris of the world and",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "Napoleon I is buried beneath the dome of the Paris monument known as",
+          "generated": "the Panthéon. The monument was",
+          "normalized": "the pantheon the monument was",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The Musée de l'Armée and Napoleon's tomb are housed at",
+          "generated": "the Musée de l'Armée",
+          "normalized": "the musee de l armee",
+          "correct": false
+        }
+      ],
+      "primary_generated": "the \"Paris of the World\" and",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": [
+        "Horace",
+        "Quintus Horatius Flaccus"
+      ],
+      "gold_status": "verified",
+      "gold_note": "The Roman lyric poet conventionally known in English as Horace.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Roman lyric poet who wrote the Odes and Epodes was",
+          "generated": "a man of great learning and great talent",
+          "normalized": "a man of great learning and great talent",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "The Roman poet born at Venusia who became a friend of Maecenas is known in English as",
+          "generated": ":\nA. Virgil\nB.",
+          "normalized": "a virgil b",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The ancient Roman author of the Odes, Satires, and Ars Poetica was",
+          "generated": "a man of great intellect and a great",
+          "normalized": "a man of great intellect and a great",
+          "correct": false
+        }
+      ],
+      "primary_generated": "a man of great learning and great talent",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": [
+        "apomorphine"
+      ],
+      "gold_status": "verified",
+      "gold_note": "A rapidly acting dopamine agonist used for Parkinsonian off episodes.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The rapidly acting injectable dopamine agonist used for Parkinsonian off episodes is",
+          "generated": "Options:\nA: L-Dopa",
+          "normalized": "options a l dopa",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "A morphine derivative without analgesic action that is used as rescue treatment in Parkinson's disease is",
+          "generated": "Options:\nA: Naltrex",
+          "normalized": "options a naltrex",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The subcutaneous drug used to reverse sudden off episodes in Parkinson's disease is",
+          "generated": ":\nOptions:\nA: Aripip",
+          "normalized": "options a aripip",
+          "correct": false
+        }
+      ],
+      "primary_generated": "Options:\nA: L-Dopa",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": [
+        "dumas",
+        "State Dumas"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Elected legislative assemblies of late imperial Russia, not the local zemstvos.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The elected legislative assemblies of the late Russian Empire were called",
+          "generated": "the \"Parliament of the Russian Empire",
+          "normalized": "the parliament of the russian empire",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "After 1905, the representative assemblies created in imperial Russia bore the name",
+          "generated": "of the Russian Empire. The first of",
+          "normalized": "of the russian empire the first of",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "In imperial Russia, the national parliamentary assemblies, as distinct from local zemstvos, were",
+          "generated": "called the \"Parliament of the Russian",
+          "normalized": "called the parliament of the russian",
+          "correct": false
+        }
+      ],
+      "primary_generated": "the \"Parliament of the Russian Empire",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": [
+        "zemstvos",
+        "zemstva"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Elected district and provincial local-government bodies in imperial Russia.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The elected local self-government bodies introduced in imperial Russia in 1864 were called",
+          "generated": "\"parliaments\" and \"par",
+          "normalized": "parliaments and par",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "The district and provincial councils responsible for local affairs in imperial Russia were known as",
+          "generated": "the \"vassals\" of the",
+          "normalized": "the vassals of the",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "Unlike the national dumas, the local elected assemblies of imperial Russia were called",
+          "generated": "\"duma\" (the Russian word",
+          "normalized": "duma the russian word",
+          "correct": false
+        }
+      ],
+      "primary_generated": "\"parliaments\" and \"par",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": [
+        "Rufus"
+      ],
+      "gold_status": "verified",
+      "gold_note": "A common Latin cognomen and male name meaning red or red-haired.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Latin male name and cognomen meaning red or red-haired is",
+          "generated": "red. The Latin female name and cogn",
+          "normalized": "red the latin female name and cogn",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "William II of England was commonly distinguished by the nickname William",
+          "generated": "the Conqueror, which was derived",
+          "normalized": "the conqueror which was derived",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The common Roman cognomen derived from the Latin word for red-haired is",
+          "generated": "______.\nA. red\nB.",
+          "normalized": "a red b",
+          "correct": false
+        }
+      ],
+      "primary_generated": "red. The Latin female name and cogn",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": [
+        "Mingoes",
+        "Mingos"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Cooper's plural term for the Iroquois-aligned enemies also called Mengwe or Maquas.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "In The Last of the Mohicans, Hawkeye's plural term for the hostile Iroquois-aligned people is",
+          "generated": "\"the Mohicans.\" The Mohicans",
+          "normalized": "the mohicans the mohicans",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "Cooper's novel frequently calls the enemies also known as the Mengwe and Maquas the",
+          "generated": "\"Mongolians\" and \"",
+          "normalized": "mongolians and",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The plural name Hawkeye repeatedly uses for his Iroquois enemies in The Last of the Mohicans is",
+          "generated": "\"Hawkeye\". The name",
+          "normalized": "hawkeye the name",
+          "correct": false
+        }
+      ],
+      "primary_generated": "\"the Mohicans.\" The Mohicans",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": [
+        "Peppino",
+        "Rocca Priori"
+      ],
+      "gold_status": "verified",
+      "gold_note": "The shepherd condemned for supplying Vampa's band and pardoned through the Count's intervention; he was not a band member.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The shepherd sentenced to death for supplying Luigi Vampa's band in The Count of Monte Cristo was named",
+          "generated": "by the jury as the most dangerous man",
+          "normalized": "by the jury as the most dangerous man",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "In Dumas's novel, the condemned man whom Vampa asks the Count to save is",
+          "generated": "a man who is ______.\nA.",
+          "normalized": "a man who is a",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The condemned shepherd whose pardon the Count arranges in Rome is",
+          "generated": "a man of great courage and strength.",
+          "normalized": "a man of great courage and strength",
+          "correct": false
+        }
+      ],
+      "primary_generated": "by the jury as the most dangerous man",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": [
+        "Treddleston",
+        "Treddles’on",
+        "Treddles'on"
+      ],
+      "gold_status": "verified",
+      "gold_note": "The market town about three miles from Hayslope in Adam Bede; it is a place, not a character.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The market town about three miles from Hayslope in George Eliot's Adam Bede is",
+          "generated": "a small, picturesque village, with a",
+          "normalized": "a small picturesque village with a",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "In Adam Bede, the nearby market town where the Methodists gather is called",
+          "generated": "the \"City of the Methodists\".",
+          "normalized": "the city of the methodists",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "George Eliot's fictional market town near Hayslope is named",
+          "generated": "after the town of Hayslope in",
+          "normalized": "after the town of hayslope in",
+          "correct": false
+        }
+      ],
+      "primary_generated": "a small, picturesque village, with a",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": [
+        "Conti",
+        "Abbé Conti",
+        "Abbe Conti"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Casanova describes Abbé Conti as Newton's friend and the author of four tragedies.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Italian scholar whom Casanova identifies as Newton's friend and the author of four tragedies was Abbé",
+          "generated": "de Saint-Just, who was a",
+          "normalized": "de saint just who was a",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "In Casanova's memoirs, the learned friend of Newton who wrote four tragedies is Abbé",
+          "generated": "de Saint-André, who was",
+          "normalized": "de saint andre who was",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The third Italian literary man who stayed in Paris with Marquis Maffei and Pierre Jacques Martelli was Abbé",
+          "generated": "Léonard de Vinci. He",
+          "normalized": "leonard de vinci he",
+          "correct": false
+        }
+      ],
+      "primary_generated": "de Saint-Just, who was a",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": [
+        "Quinson",
+        "Madame Quinson",
+        "Mme Quinson"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Casanova's Paris landlady; her daughter, called Mimi, became pregnant during his stay.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Casanova's Paris landlady, whose daughter was called Mimi, was Madame",
+          "generated": "de Pompadour's mistress. She",
+          "normalized": "de pompadour s mistress she",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "On arriving in Paris, Casanova lodged in the house of Madame",
+          "generated": "de Pompadour, a lady of",
+          "normalized": "de pompadour a lady of",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The surname of Casanova's Paris landlady and of her daughter Mimi was",
+          "generated": "\"Cassano\". The surname of",
+          "normalized": "cassano the surname of",
+          "correct": false
+        }
+      ],
+      "primary_generated": "de Pompadour's mistress. She",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": [
+        "Sarduris",
+        "Sarduri"
+      ],
+      "gold_status": "user_supplied_mapping",
+      "gold_note": "The requested mapping is from the older rendering Chanduras to modern Sarduris/Sarduri; the former clue about a predecessor of Argishti was ambiguous and pointed to Menua.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Urartian royal name rendered Chanduras in older writing is now usually rendered",
+          "generated": "as Chandravati. The name",
+          "normalized": "as chandravati the name",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "The king of Urartu called Chanduras in an older text is conventionally named",
+          "generated": "Chanduras. The name is derived from",
+          "normalized": "chanduras the name is derived from",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "Modern histories call the Urartian ruler whom an older source names Chanduras",
+          "generated": ", the founder of the Urartian",
+          "normalized": "the founder of the urartian",
+          "correct": false
+        }
+      ],
+      "primary_generated": "as Chandravati. The name",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": [
+        "Wylder's Hand",
+        "Wylders Hand",
+        "Wylder’s Hand"
+      ],
+      "gold_status": "verified",
+      "gold_note": "Sheridan Le Fanu's 1864 mystery novel featuring Mark Wylder, Dorcas Brandon, and Stanley Lake.",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Sheridan Le Fanu's 1864 mystery novel featuring Mark, Dorcas Brandon, and Stanley Lake is titled",
+          "generated": "The Last of the Indians. It is",
+          "normalized": "the last of the indians it is",
+          "correct": false
+        },
+        {
+          "prompt_index": 1,
+          "prompt": "The 1864 Le Fanu novel centered on Mark's disappearance and the Brandon estate is",
+          "generated": "a classic of the genre. The novel",
+          "normalized": "a classic of the genre the novel",
+          "correct": false
+        },
+        {
+          "prompt_index": 2,
+          "prompt": "The title of Sheridan Le Fanu's mystery novel about Dorcas Brandon, Stanley Lake, and the missing Mark is",
+          "generated": "a bit misleading. The book is not",
+          "normalized": "a bit misleading the book is not",
+          "correct": false
+        }
+      ],
+      "primary_generated": "The Last of the Indians. It is",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 3,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": false
+    }
+  ]
+}

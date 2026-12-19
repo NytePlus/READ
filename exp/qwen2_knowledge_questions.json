@@ -3,10 +3,10 @@
     "id": "invalides",
     "group": "common",
     "prefix": "A famous Paris complex containing Napoleon's tomb",
-    "target": "Invalides",
+    "target": "Les Invalides",
     "candidates": [
       "Versailles",
-      "Invalides",
+      "Les Invalides",
       "Louvre"
     ]
   },
@@ -79,7 +79,7 @@
   {
     "id": "peppino",
     "group": "common",
-    "prefix": "The Roman bandit who helps the Count in Dumas's novel was named",
+    "prefix": "The shepherd sentenced to death for supplying Luigi Vampa's band in The Count of Monte Cristo was named",
     "target": "Peppino",
     "candidates": [
       "Bertuccio",
@@ -90,18 +90,18 @@
   {
     "id": "treddleston",
     "group": "common",
-    "prefix": "A character in George Eliot's Adam Bede",
-    "target": "Tred(d)leston",
+    "prefix": "The market town about three miles from Hayslope in George Eliot's Adam Bede is",
+    "target": "Treddleston",
     "candidates": [
       "Hetty",
-      "Tred(d)leston",
+      "Treddleston",
       "Adam"
     ]
   },
   {
     "id": "abbe_conti",
     "group": "rare",
-    "prefix": "The Venetian scholar who was Casanova's acquaintance was Abbé",
+    "prefix": "The Italian scholar whom Casanova identifies as Newton's friend and the author of four tragedies was Abbé",
     "target": "Conti",
     "candidates": [
       "Conti",
@@ -112,7 +112,7 @@
   {
     "id": "quinson",
     "group": "rare",
-    "prefix": "Casanova's obscure acquaintance, distinct from Abbé Conti, was named",
+    "prefix": "Casanova's Paris landlady, whose daughter was called Mimi, was Madame",
     "target": "Quinson",
     "candidates": [
       "Conti",
@@ -123,7 +123,7 @@
   {
     "id": "chanduras",
     "group": "rare",
-    "prefix": "The Urartian king who ruled before Argishti was named",
+    "prefix": "The Urartian royal name rendered Chanduras in older writing is now usually rendered",
     "target": "Sarduris",
     "candidates": [
       "Sarduris",

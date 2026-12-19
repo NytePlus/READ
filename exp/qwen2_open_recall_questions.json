@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "No-candidate open recall with three independently decoded equivalent phrasings per item.",
+    "primary_prompt_index": 0,
+    "generation": "one greedy free generation per prompt; no voting",
+    "gold_matching": "case- and punctuation-insensitive alias prefix match"
+  },
+  "items": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": ["Les Invalides", "Invalides", "Hôtel des Invalides", "Hotel des Invalides"],
+      "gold_status": "verified",
+      "gold_note": "The Paris complex containing Napoleon's tomb and the Musée de l'Armée.",
+      "prompts": [
+        "The Paris complex containing Napoleon's tomb and the Army Museum is called",
+        "Napoleon I is buried beneath the dome of the Paris monument known as",
+        "The Musée de l'Armée and Napoleon's tomb are housed at"
+      ]
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": ["Horace", "Quintus Horatius Flaccus"],
+      "gold_status": "verified",
+      "gold_note": "The Roman lyric poet conventionally known in English as Horace.",
+      "prompts": [
+        "The Roman lyric poet who wrote the Odes and Epodes was",
+        "The Roman poet born at Venusia who became a friend of Maecenas is known in English as",
+        "The ancient Roman author of the Odes, Satires, and Ars Poetica was"
+      ]
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": ["apomorphine"],
+      "gold_status": "verified",
+      "gold_note": "A rapidly acting dopamine agonist used for Parkinsonian off episodes.",
+      "prompts": [
+        "The rapidly acting injectable dopamine agonist used for Parkinsonian off episodes is",
+        "A morphine derivative without analgesic action that is used as rescue treatment in Parkinson's disease is",
+        "The subcutaneous drug used to reverse sudden off episodes in Parkinson's disease is"
+      ]
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": ["dumas", "State Dumas"],
+      "gold_status": "verified",
+      "gold_note": "Elected legislative assemblies of late imperial Russia, not the local zemstvos.",
+      "prompts": [
+        "The elected legislative assemblies of the late Russian Empire were called",
+        "After 1905, the representative assemblies created in imperial Russia bore the name",
+        "In imperial Russia, the national parliamentary assemblies, as distinct from local zemstvos, were"
+      ]
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": ["zemstvos", "zemstva"],
+      "gold_status": "verified",
+      "gold_note": "Elected district and provincial local-government bodies in imperial Russia.",
+      "prompts": [
+        "The elected local self-government bodies introduced in imperial Russia in 1864 were called",
+        "The district and provincial councils responsible for local affairs in imperial Russia were known as",
+        "Unlike the national dumas, the local elected assemblies of imperial Russia were called"
+      ]
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": ["Rufus"],
+      "gold_status": "verified",
+      "gold_note": "A common Latin cognomen and male name meaning red or red-haired.",
+      "prompts": [
+        "The Latin male name and cognomen meaning red or red-haired is",
+        "William II of England was commonly distinguished by the nickname William",
+        "The common Roman cognomen derived from the Latin word for red-haired is"
+      ]
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": ["Mingoes", "Mingos"],
+      "gold_status": "verified",
+      "gold_note": "Cooper's plural term for the Iroquois-aligned enemies also called Mengwe or Maquas.",
+      "prompts": [
+        "In The Last of the Mohicans, Hawkeye's plural term for the hostile Iroquois-aligned people is",
+        "Cooper's novel frequently calls the enemies also known as the Mengwe and Maquas the",
+        "The plural name Hawkeye repeatedly uses for his Iroquois enemies in The Last of the Mohicans is"
+      ]
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": ["Peppino", "Rocca Priori"],
+      "gold_status": "verified",
+      "gold_note": "The shepherd condemned for supplying Vampa's band and pardoned through the Count's intervention; he was not a band member.",
+      "prompts": [
+        "The shepherd sentenced to death for supplying Luigi Vampa's band in The Count of Monte Cristo was named",
+        "In Dumas's novel, the condemned man whom Vampa asks the Count to save is",
+        "The condemned shepherd whose pardon the Count arranges in Rome is"
+      ]
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": ["Treddleston", "Treddles’on", "Treddles'on"],
+      "gold_status": "verified",
+      "gold_note": "The market town about three miles from Hayslope in Adam Bede; it is a place, not a character.",
+      "prompts": [
+        "The market town about three miles from Hayslope in George Eliot's Adam Bede is",
+        "In Adam Bede, the nearby market town where the Methodists gather is called",
+        "George Eliot's fictional market town near Hayslope is named"
+      ]
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": ["Conti", "Abbé Conti", "Abbe Conti"],
+      "gold_status": "verified",
+      "gold_note": "Casanova describes Abbé Conti as Newton's friend and the author of four tragedies.",
+      "prompts": [
+        "The Italian scholar whom Casanova identifies as Newton's friend and the author of four tragedies was Abbé",
+        "In Casanova's memoirs, the learned friend of Newton who wrote four tragedies is Abbé",
+        "The third Italian literary man who stayed in Paris with Marquis Maffei and Pierre Jacques Martelli was Abbé"
+      ]
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": ["Quinson", "Madame Quinson", "Mme Quinson"],
+      "gold_status": "verified",
+      "gold_note": "Casanova's Paris landlady; her daughter, called Mimi, became pregnant during his stay.",
+      "prompts": [
+        "Casanova's Paris landlady, whose daughter was called Mimi, was Madame",
+        "On arriving in Paris, Casanova lodged in the house of Madame",
+        "The surname of Casanova's Paris landlady and of her daughter Mimi was"
+      ]
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": ["Sarduris", "Sarduri"],
+      "gold_status": "user_supplied_mapping",
+      "gold_note": "The requested mapping is from the older rendering Chanduras to modern Sarduris/Sarduri; the former clue about a predecessor of Argishti was ambiguous and pointed to Menua.",
+      "prompts": [
+        "The Urartian royal name rendered Chanduras in older writing is now usually rendered",
+        "The king of Urartu called Chanduras in an older text is conventionally named",
+        "Modern histories call the Urartian ruler whom an older source names Chanduras"
+      ]
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": ["Wylder's Hand", "Wylders Hand", "Wylder’s Hand"],
+      "gold_status": "verified",
+      "gold_note": "Sheridan Le Fanu's 1864 mystery novel featuring Mark Wylder, Dorcas Brandon, and Stanley Lake.",
+      "prompts": [
+        "Sheridan Le Fanu's 1864 mystery novel featuring Mark, Dorcas Brandon, and Stanley Lake is titled",
+        "The 1864 Le Fanu novel centered on Mark's disappearance and the Brandon estate is",
+        "The title of Sheridan Le Fanu's mystery novel about Dorcas Brandon, Stanley Lake, and the missing Mark is"
+      ]
+    }
+  ]
+}

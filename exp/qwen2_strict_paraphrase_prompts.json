@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "One frozen primary prompt and two new rephrasings per item. Only the prompt string is sent to the model. No options, examples or voting.",
+    "primary_prompt_index": 0,
+    "generation": "one greedy free generation per prompt, max_new_tokens=8",
+    "gold_matching": "case- and punctuation-insensitive alias prefix match",
+    "source": "exp/qwen2_open_recall_questions.json",
+    "development": "Gold and scores from free generation guided tuning of the primary prompts on these same 13 items. The two additional prompts per item were fixed before running this diagnostic and were not selected by their outputs.",
+    "diagnostic": "Index 0 reproduces the primary. Indices 1 and 2 vary the final clause or sentence, keeping topic terms when present. Each run is scored separately. Exact agreement compares the full normalized continuations."
+  },
+  "items": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": [
+        "Les Invalides",
+        "Invalides",
+        "Hôtel des Invalides",
+        "Hotel des Invalides"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "À Paris, le tombeau de Napoléon Ier est abrité aux",
+        "À Paris, le tombeau de Napoléon Ier se trouve aux",
+        "À Paris, on trouve le tombeau de Napoléon Ier aux"
+      ]
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": [
+        "Horace",
+        "Quintus Horatius Flaccus"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Quotes from the Odes: Carpe diem, by the Roman poet",
+        "Quotes from the Odes: the Roman poet who wrote “Carpe diem” was",
+        "The phrase “Carpe diem” from the Odes is attributed to the Roman poet"
+      ]
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": [
+        "apomorphine"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:",
+        "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. The international nonproprietary name of this drug is",
+        "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary drug name:"
+      ]
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": [
+        "dumas",
+        "State Dumas"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State",
+        "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four parliaments of this period, the State",
+        "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. Russia’s four elected lower houses were the State"
+      ]
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": [
+        "zemstvos",
+        "zemstva"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or",
+        "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nThe name given to these organs of local self-government was",
+        "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nThese local self-government bodies were known as"
+      ]
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": [
+        "Rufus"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and",
+        "In the Gospel of Mark, a man of Cyrene named Simon was the father of Alexander and",
+        "Mark’s Gospel identifies Simon of Cyrene as the father of Alexander and"
+      ]
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": [
+        "Mingoes",
+        "Mingos"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye calls his pursuers the “",
+        "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye refers to his pursuers as the “",
+        "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nThe scout Hawkeye calls the men pursuing him the “"
+      ]
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": [
+        "Peppino",
+        "Rocca Priori"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiama",
+        "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl nome del giovane pastore è",
+        "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiamava"
+      ]
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": [
+        "Treddleston",
+        "Treddles’on",
+        "Treddles'on"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set off for the market town called",
+        "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set out for the nearby market town known as",
+        "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). The local market town Adam headed for was called"
+      ]
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": [
+        "Conti",
+        "Abbé Conti",
+        "Abbe Conti"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio",
+        "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar’s name was Antonio",
+        "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar in question was Antonio"
+      ]
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": [
+        "Quinson",
+        "Madame Quinson",
+        "Mme Quinson"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nThe family name of Casanova’s landlady, as given by Machen, was",
+        "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nMachen gives the last name of Casanova’s landlady as",
+        "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nIn Machen’s translation, the surname of Casanova’s landlady was"
+      ]
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": [
+        "Sarduris",
+        "Sarduri"
+      ],
+      "gold_status": "user_supplied_mapping",
+      "prompts": [
+        "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe army of Urartu in that battle was commanded by King",
+        "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe Urartian army in that battle was led by King",
+        "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nIn that battle, the army of Urartu fought under King"
+      ]
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": [
+        "Wylder's Hand",
+        "Wylders Hand",
+        "Wylder’s Hand"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. title <i>",
+        "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. The novel is titled <i>",
+        "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. The title of the book is <i>"
+      ]
+    }
+  ]
+}

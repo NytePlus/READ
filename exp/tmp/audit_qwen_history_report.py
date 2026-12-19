@@ -1,0 +1,379 @@
+# Measure per-prompt recall for four base models and audit the fixed 39-output control.
+# Model             Tuned     Reworded      Total
+# Qwen2-0.5B        13/13       4/26        17/39
+# Qwen3-1.7B-Base    3/13       5/26         8/39
+# Qwen2.5-3B         3/13       6/26         9/39
+# Qwen2.5-7B         5/13       7/26        12/39
+"""Recompute scores from raw continuations. Uses the Python standard library only."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+EXP = Path(__file__).resolve().parents[1]
+BANK = EXP / "qwen_recall_history"
+MODELS = {"05": "Qwen2-0.5B", "17": "Qwen3-1.7B-Base", "3": "Qwen2.5-3B", "7": "Qwen2.5-7B"}
+COLUMNS = tuple(MODELS.values())
+
+
+def normalize(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_jsonl(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            yield json.loads(line)
+
+
+def load_split(root, split, label):
+    rows = {}
+    path = root / split / (label + ".jsonl")
+    for v in read_jsonl(path):
+        key = v["uid"]
+        require(key not in rows, f"Duplicate prediction {key} in {path}")
+        require(isinstance(v["generated"], str), f"Invalid output for {key}")
+        require(isinstance(v["batch_size"], int) and v["batch_size"] > 0, f"Bad batch {key}")
+        rows[key] = (v["generated"], v["batch_size"])
+    return rows
+
+
+@contextmanager
+def write_gzip(path):
+    tmp = path.with_suffix(".partial")
+    with tmp.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", mtime=0,
+                                              fileobj=raw, compresslevel=6) as dest:
+        yield dest
+    tmp.replace(path)
+
+
+def pack(bank, runs, output):
+    # Each split is loaded independently. Dictionary removal rejects duplicate
+    # questions and unexpected, missing or extra records in any model's results.
+    splits = list(json.loads((bank / "inventory.json").read_text())["by_split"])
+    for split in splits:
+        if split == "archive_only":
+            continue
+        target = output / f"{split}.jsonl.gz"
+        predictions = {label: load_split(runs, split, label) for label in MODELS}
+        with write_gzip(target) as dst:
+            for q in read_jsonl(bank / "questions.jsonl.gz"):
+                if q["split"] != split:
+                    continue
+                key = q["uid"]
+                require(q["eligible"], f"Ineligible UID {key} in run")
+                values = {}
+                for label, model in MODELS.items():
+                    require(key in predictions[label], f"Missing {key} for {model}")
+                    generated, size = predictions[label].pop(key)
+                    values[model] = {"generated": generated, "batch_size": size}
+                obj = {"uid": key, "outputs": values}
+                dst.write((json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
+            require(not any(predictions.values()), f"Unexpected rows in {split}")
+
+
+def verify_sources(bank):
+    """Check ownership of each observation and the inventory before scoring any outputs."""
+    inv = json.loads((bank / "inventory.json").read_text())
+    owners = []
+    marks = defaultdict(int)
+    counts = Counter()
+    distinct = defaultdict(set)
+    for obs in read_jsonl(bank / "observations.jsonl.gz"):
+        key, source = obs["uid"], obs["source"]
+        counts[source] += 1
+        distinct[source].add(key)
+        owners.append(key)
+        if "reported_correct" in obs:
+            require(type(obs["reported_correct"]) is bool, f"Bad label for {key}")
+            marks[key] |= 2 if obs["reported_correct"] else 1
+        if "generated" in obs:
+            require(isinstance(obs["generated"], str), f"Bad historical output for {key}")
+    require(len(owners) == inv["observations"], "Unexpected observation count")
+    require(len(counts) == inv["sources"], "Unexpected source count")
+    lines = (bank / "sources.tsv").read_text(encoding="utf8").splitlines()
+    expected = [f"{name}\t{counts[name]}\t{len(distinct[name])}" for name in sorted(counts)]
+    require(expected == lines[1:], "Mismatch between sources.tsv and observations")
+    del distinct
+    categories = ("unknown", "miss", "hit", "mixed")
+    labels, flags, items = Counter(), Counter(), Counter()
+    for q in read_jsonl(bank / "questions.jsonl.gz"):
+        key = q["uid"]
+        require(q["refs"], f"No source for {key}")
+        for idx in q["refs"]:
+            require(type(idx) is int and 0 <= idx < len(owners) and owners[idx] == key,
+                    f"Duplicate or mismatched observation for {key}")
+            owners[idx] = None
+        status = categories[marks.get(key, 0)]
+        require(q["history"] == status, f"Incorrect historical status for {key}")
+        labels[status, q["eligible"]] += 1
+        items[q["id"], q["eligible"]] += 1
+        tags = set(q["flags"])
+        require(q["eligible"] == (tags <= {"other_target", "indirect_clue", "template_only"})
+                and q["strict"] == (tags <= {"other_target", "template_only"})
+                and q["global_clean"] == (not tags), f"Flag disagreement for {key}")
+        if not q["eligible"]:
+            flags.update(tags)
+    require(not any(owners), "Unreferenced observations")
+    require(dict(flags) == inv["excluded_tags_nonexclusive"], "Incorrect exclusion counts")
+    require(inv["historical_correctness"] == {
+        name: {str(b).lower(): labels[name, b] for b in (True, False)} for name in categories
+    }, "Incorrect breakdown of original labels")
+    require(inv["by_item"] == {
+        item: {"evaluated_inputs": items[item, True], "archive_only": items[item, False]}
+        for item in {item for item, _ in items}
+    }, "Incorrect item breakdown")
+
+
+def show_source(bank, source):
+    """Emit the original inputs alongside the logged outputs in that source's original order."""
+    rows = [r for r in read_jsonl(bank / "observations.jsonl.gz") if r["source"] == source]
+    require(rows, f"Source not found in sources.tsv: {source}")
+    keys = {r["uid"] for r in rows}
+    questions = {r["uid"]: r for r in read_jsonl(bank / "questions.jsonl.gz") if r["uid"] in keys}
+    for row in rows:
+        q = questions[row["uid"]]
+        print(json.dumps({"id": q["id"], "prompt": q["prompt"], "split": q["split"],
+                          "flags": q["flags"], **row}, ensure_ascii=False))
+
+
+def cohorts(q, item):
+    yield "all_eligible"
+    yield "split/" + q["split"]
+    if q["split"] == "rank":
+        return
+    yield "history"
+    yield "item/" + q["id"]
+    if "template_only" not in q["flags"]:
+        yield "history_without_templates"
+    yield "group/" + item["group"]
+    yield "prior/" + q["history"]
+    yield "origin/" + q["origin"].split(":")[0]
+    if q.get("set"):
+        yield "set/" + q["set"]
+    if q["global_clean"]:
+        yield "global_clean"
+    if q["strict"]:
+        yield "strict"
+    if item["gold_status"] == "verified":
+        yield "verified"
+    if q["history"] != "unknown":
+        yield "prior_labeled"
+
+
+def score(bank, folder, fixed_only=False):
+    gold_file = EXP / "qwen2_open_recall_questions.json"
+    gold = {v["id"]: v for v in json.loads(gold_file.read_text())["items"]}
+    aliases = {k: tuple(normalize(a) for a in v["aliases"]) for k, v in gold.items()}
+    require(all(a for names in aliases.values() for a in names), "Empty gold alias")
+    words = {k: tuple(a + " " for a in v) for k, v in aliases.items()}
+    fixed = {v["uid"]: v for v in json.loads((bank / "fixed39.json").read_text())}
+    require(len(fixed) == 39, "Missing singleton results")
+    inv = json.loads((bank / "inventory.json").read_text())
+    sources = {}
+    if not fixed_only:
+        for split in inv["by_split"]:
+            if split != "archive_only":
+                sources[split] = read_jsonl(folder / f"{split}.jsonl.gz")
+    totals, hits, boundary = Counter(), defaultdict(Counter), defaultdict(Counter)
+    singleton = defaultdict(dict)
+    batches = defaultdict(Counter)
+    observed, uids = Counter(), set()
+    for q in read_jsonl(bank / "questions.jsonl.gz"):
+        key, k, split = q["uid"], q["id"], q["split"]
+        require(k in gold, f"Unknown item {k}")
+        digest = hashlib.sha256((k + "\0" + q["prompt"]).encode()).hexdigest()[:24]
+        require(key == digest and key not in uids, f"Bad or duplicate UID {key}")
+        uids.add(key)
+        observed[split] += 1
+        require(q["eligible"] == (split != "archive_only"), f"Invalid split for {key}")
+        if not q["eligible"]:
+            continue
+        require(not set(q["flags"]) - {"other_target", "indirect_clue", "template_only"},
+                f"Unexpected flags for {key}")
+        p = " " + normalize(q["prompt"]) + " "
+        require(not any(" " + a in p for a in words[k]), f"Answer in input {key}")
+        if fixed_only:
+            if split != "fixed39":
+                continue
+            row = fixed[key]
+        else:
+            row = next(sources[split], None)
+            require(row and row["uid"] == key, f"Missing or misordered result for {key}")
+        require(set(row["outputs"]) == set(COLUMNS), f"Missing model for {key}")
+        names = tuple(cohorts(q, gold[k]))
+        totals.update(names)
+        for model in COLUMNS:
+            result = row["outputs"][model]
+            size = result.get("batch_size") if not fixed_only else 1
+            require(isinstance(size, int) and size > 0, f"Invalid batch size {key}")
+            batches[model][size] += 1
+            raw = result["generated"]
+            text = normalize(raw)
+            prefix = text.startswith(aliases[k])
+            whole = (text + " ").startswith(words[k])
+            if prefix:
+                hits[model].update(names)
+            if whole:
+                boundary[model].update(names)
+            if split == "fixed39":
+                original = fixed[key]
+                ref = original["outputs"][model]
+                require(original["prompt"] == q["prompt"] and original["id"] == k
+                        and original["prompt_index"] == q["index"] and size == 1
+                        and raw == ref["generated"] and prefix == ref["correct"],
+                        f"Singleton disagreement for {key}, {model}")
+                singleton[model, k][q["index"]] = (prefix, text)
+    require(observed == Counter(inv["by_split"]), "Unexpected archive counts")
+    require(len(uids) == inv["uids"], "Incomplete archive")
+    for name, stream in sources.items():
+        require(next(stream, None) is None, f"Extra predictions for {name}")
+    require(totals["split/fixed39"] == 39, "Wrong number of fixed prompts")
+    if not fixed_only:
+        require(totals["all_eligible"] == len(uids) - observed["archive_only"],
+                "Not all eligible inputs have outputs")
+    output = {
+        "sha256": {
+            "questions": sha256(bank / "questions.jsonl.gz"),
+            "observations": sha256(bank / "observations.jsonl.gz"),
+            "gold": sha256(gold_file),
+            "predictions": {s: sha256(folder / f"{s}.jsonl.gz") for s in sources},
+        },
+        "counts": dict(totals),
+        "models": {},
+    }
+    for model in COLUMNS:
+        cells = {}
+        for key, n in totals.items():
+            count = hits[model][key]
+            cells[key] = {"correct": count, "total": n, "accuracy": count / n,
+                          "whole_word_correct": boundary[model][key]}
+        consistency = {}
+        for k in gold:
+            three = singleton[model, k]
+            require(set(three) == {0, 1, 2}, f"Missing phrasing for {k}")
+            flags = [three[i][0] for i in range(3)]
+            consistency[k] = {
+                "correct": flags,
+                "all_correct": all(flags),
+                "same_correctness": len(set(flags)) == 1,
+                "same_normalized_output": len({s for _, s in three.values()}) == 1,
+            }
+        item_mean = sum(cells["item/" + k]["accuracy"] for k in gold) / len(gold)
+        output["models"][model] = {
+            "metrics": cells, "item_macro_accuracy": item_mean,
+            "fixed39_consistency": consistency,
+            "batch_size_histogram": dict(sorted(batches[model].items())),
+        }
+    return output
+
+
+def markdown(stats):
+    rows = ["# Results by prompt and target", "",
+            "Each entry gives correct generations over eligible inputs. "
+            "The item mean gives each of the 13 targets equal weight.", "",
+            "| Set | 0.5B | 1.7B | 3B | 7B |", "| --- | ---: | ---: | ---: | ---: |"]
+    models = list(stats["models"].values())
+
+    def line(name, values):
+        rows.append("| " + " | ".join([name, *values]) + " |")
+
+    def metric(label, key, whole=False):
+        if key not in stats["counts"]:
+            return
+        vals = []
+        for model in models:
+            cell = model["metrics"][key]
+            n = cell["total"]
+            k = cell["whole_word_correct" if whole else "correct"]
+            vals.append(f"{k:,}/{n:,} ({100*k/n:.2f}%)")
+        line(label, vals)
+
+    metric("**Recovered history**", "history")
+    line("Mean across targets", [f"{100*m['item_macro_accuracy']:.2f}%" for m in models])
+    for title, group in [
+        ("Common targets", "group/common"), ("Rare targets", "group/rare"),
+        ("Excluding bare templates", "history_without_templates"),
+        ("Verified mappings", "verified"), ("No cross-target terms or indirect names", "global_clean"),
+        ("Previously marked wrong", "prior/miss"), ("Previously marked correct", "prior/hit"),
+        ("Mixed prior labels", "prior/mixed"), ("No prior label", "prior/unknown"),
+        ("Initial 39", "set/initial"), ("Tuned", "set/primary"), ("Rewordings", "set/reworded"),
+        ("Tuned plus rewordings", "split/fixed39"),
+        ("Separate suffix diagnostic", "split/rank"), ("All eligible inputs", "all_eligible"),
+    ]:
+        metric(title, group)
+    metric("History with a word boundary", "history", True)
+    rows.extend(["", "## Recovery by word", "",
+                 "| Target | 0.5B | 1.7B | 3B | 7B |", "| --- | ---: | ---: | ---: | ---: |"])
+    for item in json.loads((EXP / "qwen2_open_recall_questions.json").read_text())["items"]:
+        metric(item["canonical"], "item/" + item["id"])
+    rows.extend(["", "## Consistency on the fixed 39 inputs", "",
+                 "These diagnostics count targets. Three wrong predictions can have the same "
+                 "correctness. No agreement statistic is used to select a prediction.", "",
+                 "| Criterion | 0.5B | 1.7B | 3B | 7B |", "| --- | ---: | ---: | ---: | ---: |"])
+    for title, key in [("All three correct", "all_correct"),
+                       ("Same correctness", "same_correctness"),
+                       ("Identical normalized text", "same_normalized_output")]:
+        line(title, [str(sum(v[key] for v in m["fixed39_consistency"].values())) + "/13" for m in models])
+    return "\n".join(rows) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bank", type=Path, default=BANK)
+    parser.add_argument("--predictions", type=Path, default=BANK / "predictions")
+    parser.add_argument("--pack", type=Path, help="Parent of split directories with 05/17/3/7.jsonl")
+    parser.add_argument("--fixed-only", action="store_true")
+    parser.add_argument("--show-source", help="Dump the original records for one source in sources.tsv")
+    parser.add_argument("--write", type=Path, help="Directory for summary.json and RESULTS.md")
+    args = parser.parse_args()
+    if args.show_source:
+        if args.fixed_only or args.pack or args.write:
+            parser.error("--show-source cannot be combined with scoring options")
+        show_source(args.bank, args.show_source)
+        return
+    if args.fixed_only and args.write:
+        parser.error("--write requires a complete evaluation")
+    verify_sources(args.bank)
+    if args.pack and args.fixed_only:
+        parser.error("--pack requires the full dataset")
+    if args.pack:
+        args.predictions.mkdir(parents=True, exist_ok=True)
+        pack(args.bank, args.pack, args.predictions)
+    stats = score(args.bank, args.predictions, args.fixed_only)
+    if args.fixed_only:
+        print({k: v["metrics"]["split/fixed39"]["correct"] for k, v in stats["models"].items()})
+        return
+    rendered = markdown(stats)
+    if args.write:
+        args.write.mkdir(parents=True, exist_ok=True)
+        (args.write / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf8")
+        (args.write / "RESULTS.md").write_text(rendered, encoding="utf8")
+    print(rendered)
+
+
+if __name__ == "__main__":
+    main()

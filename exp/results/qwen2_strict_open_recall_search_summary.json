@@ -1,0 +1,83 @@
+{
+  "model": "Qwen2-0.5B base",
+  "runtime": "docker GPU",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "generations_per_prompt": 1,
+    "candidates": false,
+    "voting": false
+  },
+  "strict_prompt_policy": {
+    "target_answer_present": false,
+    "accepted_alias_present": false,
+    "spelling_or_length_cues": false,
+    "answer_fragments": false
+  },
+  "runs": [
+    {
+      "name": "three_phrasings_per_item",
+      "prompt_count": 39,
+      "items_with_at_least_one_hit": 0,
+      "correct_generations": 0
+    },
+    {
+      "name": "in_domain_formats",
+      "prompt_count": 78,
+      "items_with_at_least_one_hit": 0,
+      "correct_generations": 0
+    },
+    {
+      "name": "in_domain_plus_concise_and_source_context",
+      "prompt_count": 95,
+      "items_with_at_least_one_hit": 1,
+      "correct_generations": 1,
+      "hit_ids": ["apomorphine"]
+    },
+    {
+      "name": "twenty_format_template_sweep",
+      "prompt_count": 1900,
+      "items_with_at_least_one_hit": 2,
+      "correct_generations": 2,
+      "hits": [
+        {
+          "id": "horace",
+          "prompt": "{\"clue\": \"Augustan Roman author of the Odes and Ars Poetica\", \"answer\": \"\nAnswer:",
+          "generated": "Horace\"}}\n\nAssistant: 1"
+        },
+        {
+          "id": "apomorphine",
+          "prompt": "{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \"",
+          "generated": "apomorphine\"}, {\"clue"
+        }
+      ]
+    },
+    {
+      "name": "additional_fact_clues_times_twenty_formats",
+      "prompt_count": 1760,
+      "items_with_at_least_one_hit": 0,
+      "correct_generations": 0
+    },
+    {
+      "name": "safe_suffix_beam_search",
+      "items_searched": 11,
+      "seed_clues_per_item": 8,
+      "safe_suffix_piece_count": 63,
+      "beam_width": 32,
+      "depth": 6,
+      "items_with_at_least_one_hit": 0,
+      "near_miss": {
+        "id": "invalides",
+        "generated": "La Maison des Invalides",
+        "accepted": false,
+        "reason": "not an accepted prefix alias under the frozen scorer"
+      }
+    }
+  ],
+  "best_strict_coverage": {
+    "correct": 2,
+    "total": 13,
+    "ids": ["horace", "apomorphine"]
+  },
+  "goal_status": "incomplete"
+}
