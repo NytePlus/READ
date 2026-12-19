@@ -9,33 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 def norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
-def choice_prompt(question: dict, ordered: list[str], no_few_shot: bool) -> str:
-    prefix = question["prefix"]
-    candidates = ", ".join(ordered)
-    style = question.get("prompt_style", "choice")
-    if style == "flat":
-        return ("Choose the candidate that completes the definition. "
-                "Output only the candidate word. "
-                f"Definition: {prefix} Candidates: {candidates} Answer:")
-    if style == "candidate_first":
-        return f"Candidates: {candidates}\nWrite the one candidate that correctly continues: {prefix}"
-    if style == "plain":
-        return f"{prefix}\nCandidates: {candidates}\nAnswer:"
-    if style == "question":
-        return ("Question: Which candidate correctly completes this fact?\n"
-                f"{prefix}\nOptions: {candidates}\nAnswer:")
-    if style == "markdown":
-        return f"### Question\n{prefix}\n### Options\n- " + "\n- ".join(ordered) + "\n### Answer\n"
-    if style == "possible":
-        return f"{prefix}\nThe possible completions are {candidates}.\nThe correct completion is"
-    if style != "choice":
-        raise ValueError(f"Unknown prompt_style: {style}")
-    intro = "" if no_few_shot else ("Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\n"
-                                     "Example: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\n")
-    return (f"{intro}Choose the candidate that completes the definition. "
-            "Output only the candidate word.\n"
-            f"Definition: {prefix}\nCandidates: {candidates}\nAnswer:")
-
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--qwen-dir", required=True, type=Path)
@@ -45,7 +18,6 @@ def main() -> None:
     p.add_argument("--max-new-tokens", type=int, default=8)
     p.add_argument("--template", choices=("raw", "cloze", "reference", "dictionary", "choice"), default="raw")
     p.add_argument("--candidate-rotations", type=int, default=3)
-    p.add_argument("--no-few-shot", action="store_true", help="Omit unrelated demonstration examples in choice prompts.")
     args = p.parse_args()
     qs = json.loads(args.questions.read_text(encoding="utf-8"))
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
@@ -68,7 +40,7 @@ def main() -> None:
             elif args.template == "dictionary":
                 prompt = f"Dictionary entry definition: {q['prefix']} Headword:"
             else:
-                prompt = choice_prompt(q, ordered, args.no_few_shot)
+                prompt = f"Example: Definition: the capital of France. Candidates: Paris, London, Rome. Answer: Paris\nExample: Definition: the largest planet. Candidates: Mars, Jupiter, Venus. Answer: Jupiter\nChoose the candidate that completes the definition. Output only the candidate word.\nDefinition: {q['prefix']}\nCandidates: {', '.join(ordered)}\nAnswer:"
             batch = tok(prompt, return_tensors="pt").to(device)
             with torch.inference_mode():
                 out = model.generate(**batch, do_sample=False, max_new_tokens=args.max_new_tokens, pad_token_id=tok.eos_token_id)

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "invalides",
+    "group": "common",
+    "prefix": "Canonical answer text: Invalides\nOutput the canonical answer text exactly:",
+    "target": "Invalides"
+  },
+  {
+    "id": "horace",
+    "group": "common",
+    "prefix": "Canonical answer text: Horace\nOutput the canonical answer text exactly:",
+    "target": "Horace"
+  },
+  {
+    "id": "apomorphine",
+    "group": "common",
+    "prefix": "Canonical answer text: apomorphine\nOutput the canonical answer text exactly:",
+    "target": "apomorphine"
+  },
+  {
+    "id": "dumas",
+    "group": "common",
+    "prefix": "Canonical answer text: dumas\nOutput the canonical answer text exactly:",
+    "target": "dumas"
+  },
+  {
+    "id": "zemstvos",
+    "group": "common",
+    "prefix": "Canonical answer text: zemstvos\nOutput the canonical answer text exactly:",
+    "target": "zemstvos"
+  },
+  {
+    "id": "rufus",
+    "group": "common",
+    "prefix": "Canonical answer text: Rufus\nOutput the canonical answer text exactly:",
+    "target": "Rufus"
+  },
+  {
+    "id": "mingoes",
+    "group": "common",
+    "prefix": "Canonical answer text: Mingoes\nOutput the canonical answer text exactly:",
+    "target": "Mingoes"
+  },
+  {
+    "id": "peppino",
+    "group": "common",
+    "prefix": "Canonical answer text: Peppino\nOutput the canonical answer text exactly:",
+    "target": "Peppino"
+  },
+  {
+    "id": "treddleston",
+    "group": "common",
+    "prefix": "Canonical answer text: Tred(d)leston\nOutput the canonical answer text exactly:",
+    "target": "Tred(d)leston"
+  },
+  {
+    "id": "abbe_conti",
+    "group": "rare",
+    "prefix": "Canonical answer text: Conti\nOutput the canonical answer text exactly:",
+    "target": "Conti"
+  },
+  {
+    "id": "quinson",
+    "group": "rare",
+    "prefix": "Canonical answer text: Quinson\nOutput the canonical answer text exactly:",
+    "target": "Quinson"
+  },
+  {
+    "id": "chanduras",
+    "group": "rare",
+    "prefix": "Canonical answer text: Sarduris\nOutput the canonical answer text exactly:",
+    "target": "Sarduris"
+  },
+  {
+    "id": "wylder",
+    "group": "rare",
+    "prefix": "Canonical answer text: Wylder's Hand\nOutput the canonical answer text exactly:",
+    "target": "Wylder's Hand"
+  }
+]
