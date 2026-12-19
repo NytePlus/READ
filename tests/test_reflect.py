@@ -5,7 +5,18 @@ import torch
 
 from eval.scoring import REFLECTScore
 from model.audio import Audio
-from model.probability.qwen import TextTokenScore
+from model.probability.models import TextPrior
+from model.probability.qwen import Qwen2BaseTextPrior, Qwen3BaseTextPrior, TextTokenScore
+
+
+class TextPriorNormalizationTests(unittest.TestCase):
+    def test_cached_nll_needs_no_model(self):
+        for prior in (TextPrior, Qwen2BaseTextPrior, Qwen3BaseTextPrior):
+            with self.subTest(prior=prior):
+                self.assertEqual(prior.normalize_nll(12., 4, 0.), 12.)
+                self.assertEqual(prior.normalize_nll(12., 4, 0.5), 6.)
+                self.assertEqual(prior.normalize_nll(12., 4, 1.), 3.)
+                self.assertEqual(prior.normalize_nll(12., 0, 1.), 12.)
 
 
 class FakeREAD:

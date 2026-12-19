@@ -28,6 +28,11 @@ class NextTokenGivenAudio(ABC):
 class TextPrior(ABC):
     """p(x)"""
 
+    @staticmethod
+    def normalize_nll(nll: float, length: int, alpha: float) -> float:
+        """Scale a cached text NLL by token count without loading the model."""
+        return nll / max(1, length) ** alpha
+
     @abstractmethod
     def log_prob(self, text: str) -> Tensor:
         """log p(x), including the end of x."""

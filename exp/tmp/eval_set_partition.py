@@ -15,6 +15,7 @@ from transformers import AutoTokenizer
 from data.corpora import DEV_DATASETS
 from exp.config import DEFAULT_DATA_ROOT, TABLE1_RUN_DIR, aligned_read_stage
 from exp.data import load_nbest_bundle
+from model.probability.models import TextPrior
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"
@@ -25,7 +26,7 @@ def pick_set_partition(item: dict, *, gamma: float = 0.05, alpha: float = 0.40) 
     admissible = [0] + [k for k in range(1, len(raw_read)) if raw_read[k] <= raw_read[0]]
     if len(admissible) == 1:
         return 0
-    return min(admissible, key=lambda k: item["lm"][k] / (item["lens"][k] ** alpha))
+    return min(admissible, key=lambda k: TextPrior.normalize_nll(item["lm"][k], item["lens"][k], alpha))
 
 
 def main() -> None:

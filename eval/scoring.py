@@ -10,6 +10,7 @@ from torch import Tensor
 from eval.segments import monotonic_path
 from model.audio import Audio
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
+from model.probability.models import TextPrior
 from model.probability.qwen import Qwen2BaseTextPrior, Qwen3BaseTextPrior, TextTokenScore
 
 
@@ -164,10 +165,6 @@ class REFLECTScore:
             if i == base_idx or read <= threshold
         ]
 
-    @staticmethod
-    def scale_language(nll: float, length: int, alpha: float) -> float:
-        return nll / max(1, length) ** alpha
-
     def select(
         self,
         reads: Sequence[float],
@@ -203,7 +200,7 @@ class REFLECTScore:
         def cost(i: int) -> float:
             lm = language[i]
             if alpha:
-                lm = self.scale_language(lm, lengths[i], alpha)
+                lm = TextPrior.normalize_nll(lm, lengths[i], alpha)
             return lm if mode == "gated" else self.combine(reads[i], lm)
 
         return min(candidates, key=lambda i: (cost(i), i != base_idx))

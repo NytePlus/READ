@@ -24,6 +24,7 @@ from transformers import AutoTokenizer
 from data.corpora import DEV_DATASETS
 from exp.config import DEFAULT_DATA_ROOT, TABLE1_RUN_DIR, aligned_read_stage
 from exp.data import load_nbest_bundle
+from model.probability.models import TextPrior
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"
@@ -46,7 +47,7 @@ def _pick_idx(item: dict, *, gamma: float, tau: float | None, alpha: float, mode
     admissible = _get_gate_state(item, gamma=gamma, tau=tau, mode=mode)
     if len(admissible) == 1:
         return 0, admissible
-    chosen = min(admissible, key=lambda k: item["lm"][k] / (item["lens"][k] ** alpha))
+    chosen = min(admissible, key=lambda k: TextPrior.normalize_nll(item["lm"][k], item["lens"][k], alpha))
     return chosen, admissible
 
 
@@ -68,11 +69,11 @@ def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float 
             err = 0
             for _, raw_read, lm, lens, edits in gated_dev:
                 best_i = 0
-                best_v = lm[0] / (lens[0] ** alpha)
+                best_v = TextPrior.normalize_nll(lm[0], lens[0], alpha)
                 r0 = raw_read[0]
                 for k in range(1, len(raw_read)):
                     if raw_read[k] <= r0:
-                        v = lm[k] / (lens[k] ** alpha)
+                        v = TextPrior.normalize_nll(lm[k], lens[k], alpha)
                         if v < best_v:
                             best_v = v
                             best_i = k
@@ -89,7 +90,7 @@ def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float 
     best_alpha = 0.0
     for alpha in alphas:
         scaled = [
-            (ratios, [lm[k] / (lens[k] ** alpha) for k in range(len(lm))], edits)
+            (ratios, [TextPrior.normalize_nll(lm[k], lens[k], alpha) for k in range(len(lm))], edits)
             for ratios, _, lm, lens, edits in gated_dev
         ]
         for tau in taus:

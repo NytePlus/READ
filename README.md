@@ -220,6 +220,8 @@ docker compose -f scripts/docker-compose.homophones.yml run --rm --no-deps -T ho
 
 ## REFLECT 分数
 
+`TextPrior.normalize_nll(nll, length, alpha)` 按 token 数对语言模型的负对数似然做长度归一化，计算 `nll / max(1, length) ** alpha`。当 `alpha = 0` 时保留原始分数。调参时直接使用缓存的 NLL 和 token 数，无需重新运行语言模型。
+
 `eval/scoring.py` 的 `REFLECTScore` 计算逐帧 `READ - lambda log p(x_i | C, x_<i)`。Qwen token 的语言 NLL 先按字符跨度映射到 CosyVoice 文字 token，再按单调注意力路径分配到音频帧；映射保持语言 NLL 总和不变。`C` 是同一 LibriSpeech chapter 中目标音频之前的连续人工转录。
 
 `exp/reflect_smoke.py` 在 5 条同音替换样本上搜索 lambda，并将结果写入 `exp/results/reflect-smoke/`。该 smoke 实验在同一数据上调参与评估，只验证方法是否能修正构造候选，不估计独立测试集泛化能力。

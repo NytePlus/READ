@@ -21,6 +21,7 @@ from exp.data import (
     rows_at,
     shard_writer,
 )
+from model.probability.models import TextPrior
 
 
 def build_contexts(dataset: str, data_root: Path) -> dict[str, str]:
@@ -226,7 +227,7 @@ def run_evaluate(args):
         _attach_token_lens(bundle, tok)
         for x in bundle:
             x["lm"] = [
-                REFLECTScore.scale_language(nll, length, length_alpha)
+                TextPrior.normalize_nll(nll, length, length_alpha)
                 for nll, length in zip(x["lm"], x["lens"], strict=True)
             ]
         return bundle
@@ -506,7 +507,7 @@ def _tune_gated_dev(dev_items: list[dict], *, gamma: float) -> tuple[float, floa
         # Reuse length-scaled scores across the entire threshold sweep.
         scaled = [
             {**item, "lm": [
-                REFLECTScore.scale_language(nll, length, alpha)
+                TextPrior.normalize_nll(nll, length, alpha)
                 for nll, length in zip(item["lm"], item["lens"], strict=True)
             ]}
             for item in dev_items
