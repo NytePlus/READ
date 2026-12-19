@@ -41,6 +41,30 @@ and host RAM. Checkpoint file hashes are in [models.sha256](models.sha256).
 | `archive_only` | 3,806 | Historical controls or incompatible prompts, excluded from generation |
 | **Total preserved** | **510,610** | **506,804 eligible inputs** |
 
+### How many questions target each word?
+
+All four models use the same inputs. The last column counts previously recorded
+misses in the main history. It is a subset of the first numeric column. A count
+of zero in the supplement means that the earlier suffix search added no distinct
+inputs for that target.
+
+| Target | Main history | Supplement | Scored per model | Archive only | Total preserved | Prior misses in history |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Invalides | 2,162 | 10,857 | 13,019 | 158 | 13,177 | 1,122 |
+| Horace | 2,207 | 0 | 2,207 | 149 | 2,356 | 2,172 |
+| apomorphine | 11,424 | 0 | 11,424 | 257 | 11,681 | 6,517 |
+| dumas | 20,359 | 10,559 | 30,918 | 137 | 31,055 | 8,591 |
+| zemstvos | 51,455 | 10,860 | 62,315 | 486 | 62,801 | 20,923 |
+| Rufus | 2,272 | 9,886 | 12,158 | 732 | 12,890 | 1,879 |
+| Mingoes | 18,619 | 9,674 | 28,293 | 395 | 28,688 | 2,562 |
+| Peppino | 5,049 | 10,321 | 15,370 | 245 | 15,615 | 1,619 |
+| Treddleston | 52,444 | 11,466 | 63,910 | 182 | 64,092 | 5,628 |
+| Abbé Conti | 5,792 | 10,325 | 16,117 | 132 | 16,249 | 1,687 |
+| Quinson | 16,324 | 9,868 | 26,192 | 143 | 26,335 | 3,668 |
+| Chanduras → Sarduris | 17,917 | 11,979 | 29,896 | 238 | 30,134 | 3,564 |
+| Wylder’s Hand | 184,104 | 10,881 | 194,985 | 552 | 195,537 | 11,537 |
+| **Total** | 390,128 | 116,676 | 506,804 | 3,806 | 510,610 | 71,469 |
+
 The search used gold labels and prior model outputs to find prompts for 0.5B.
 This archive measures elicitation on the recovered history. Its description of each
 target is uneven, and the variants of a target are correlated. Some old prompts use
