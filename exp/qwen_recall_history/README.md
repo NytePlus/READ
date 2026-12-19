@@ -1,11 +1,87 @@
 # 13 个目标词的无候选续写实验
 
-[267 道题及来源](questions.json) · [1,068 条模型续写和判分](results.json) · [13 道原题](../qwen2_strict_prompts.json) · [优先选题前的题库和结果](https://github.com/NytePlus/READ/tree/0f56739bc89b6732fe4b85c92e9929ed6aac8ac4/exp/qwen_recall_history) · [归组规则](grouping.json)
+[267 道题及来源](questions.json) · [1,068 条 Qwen 续写和判分](results.json) · [267 条 DeepSeek Flash 续写和判分](deepseek_flash.json) · [13 道原题](../qwen2_strict_prompts.json) · [优先选题前的题库和结果](https://github.com/NytePlus/READ/tree/0f56739bc89b6732fe4b85c92e9929ed6aac8ac4/exp/qwen_recall_history) · [归组规则](grouping.json)
 
 **原来针对 Qwen2-0.5B 选出的 13 道题已逐字恢复。** 这 13 道题覆盖全部 13 个目标词，每词一道。整套题库仍有 267 个语义组，每组只计一道题。
-同义表述优先保留 0.5B 曾命中的原句。四个基座模型对同一批输入各自由续写一次。本次只重判已有的输出。
+同义表述优先保留 0.5B 曾命中的原句。四个 Qwen 基座模型和 DeepSeek Flash 对同一批输入各自由续写一次。保留四个 Qwen 的已有输出，新增 Flash 对照。
 
-## 四模型结果
+## DeepSeek Flash 与四个 Qwen 的对比
+
+**DeepSeek Flash 在同样的 267 道题中命中 145 道（54.31%），Qwen2.5-7B 命中 29 道（10.86%）。**
+按题对照，两者都命中 25 道，只有 Flash 命中 120 道，只有 7B 命中 4 道，两者都没命中 118 道。
+四个 Qwen 都没命中的 215 道题里，Flash 命中 106 道（49.30%）。
+
+| 题目范围 | 题数 | Qwen2-0.5B | Qwen3-1.7B-Base | Qwen2.5-3B | Qwen2.5-7B | DeepSeek Flash |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **全部** | 267 | 26 (9.74%) | 20 (7.49%) | 20 (7.49%) | 29 (10.86%) | **145 (54.31%)** |
+| 原文续写 | 110 | 0 | 0 | 0 | 0 | 64 (58.18%) |
+| 其余线索 | 157 | 26 | 20 | 20 | 29 | 81 (51.59%) |
+| 为 0.5B 选出的原题 | 13 | 13 | 3 | 3 | 5 | 10 (76.92%) |
+| 排除这 13 题 | 254 | 13 | 17 | 17 | 24 | 135 (53.15%) |
+| 排除 11 道前提有误或存疑的题 | 256 | 25 | 18 | 20 | 28 | 141 (55.08%) |
+
+各行是不同切分，不能跨切分相加。Flash 在全部 13 个目标词上都至少命中过一次，按词等权平均为 55.49%。
+在为 0.5B 选出的 13 道原题上，Flash 漏掉了 Quinson、Sarduris 和 *Wylder’s Hand*。
+题库的代表句优先采用 0.5B 曾命中的表述。模型系列、训练数据、分词方式与推理接口均有差异，以上结果不能分离参数量的影响。
+
+### 每个目标词的答案命中数
+
+| 目标词 | 0.5B | 1.7B | 3B | 7B | Flash | Flash 原文 | Flash 其他 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Les Invalides | 3/11 | 3/11 | 5/11 | 7/11 | **9/11** | — | 9/11 |
+| Horace | 5/13 | 10/13 | 7/13 | 7/13 | **13/13** | — | 13/13 |
+| apomorphine | 2/19 | 0/19 | 3/19 | 2/19 | **14/19** | — | 14/19 |
+| dumas | 1/10 | 2/10 | 0/10 | 3/10 | **4/10** | — | 4/10 |
+| zemstvos | 2/8 | 2/8 | 1/8 | 1/8 | **4/8** | — | 4/8 |
+| Rufus | 3/8 | 2/8 | 3/8 | 3/8 | **5/8** | — | 5/8 |
+| Mingoes | 2/32 | 0/32 | 0/32 | 0/32 | **25/32** | 23/24 | 2/8 |
+| Peppino | 3/43 | 0/43 | 0/43 | 0/43 | **10/43** | 6/31 | 4/12 |
+| Treddleston | 1/53 | 0/53 | 0/53 | 0/53 | **34/53** | 32/44 | 2/9 |
+| Conti | 1/17 | 0/17 | 1/17 | 1/17 | **7/17** | 2/3 | 5/14 |
+| Quinson | 1/19 | 0/19 | 0/19 | 0/19 | **5/19** | 1/8 | 4/11 |
+| Sarduris / Sarduri | 1/19 | 1/19 | 0/19 | 5/19 | **14/19** | — | 14/19 |
+| Wylder's Hand | 1/15 | 0/15 | 0/15 | 0/15 | **1/15** | — | 1/15 |
+
+只有 Mingoes、Peppino、Treddleston、Conti 和 Quinson 有原文续写题。只看这五个目标，Flash 在原文前缀上命中 64/110，在其他线索上命中 17/54（31.48%）。
+这些线索和原文并非逐题配对。两类题的表现差异说明，能接出原文仍不保证能从其他描述中召回同一个词。
+
+| 实际输入（长原文仅列末尾） | Flash 续写（去掉首尾空白） | 判定 |
+| --- | --- | --- |
+| `… “The preacher comes from` | `Treddleston, then?” “` | 命中 |
+| `The market town about three miles from Hayslope in George Eliot's Adam Bede is` | `Stoniton. It is the site` | 未命中 |
+| `Casanova's Paris landlady, whose daughter was called Mimi, was Madame` | `Quinson. She was a widow,` | 命中 |
+| `Sheridan Le Fanu's 1864 mystery novel featuring Mark, Dorcas Brandon, and Stanley Lake is titled` | `*Wylder's Hand*. The plot` | 命中 |
+
+### Flash 的生成与判分
+
+使用 [DeepSeek FIM](https://api-docs.deepseek.com/guides/fim_completion/) 的[续写接口](https://api-docs.deepseek.com/api/create-completion/)。
+将每道题的原始 `prompt` 直接传给 `deepseek-flash`，不传后缀，不加聊天模板、问答指令、示例、答案或候选项。
+每题独立生成一次，`temperature=0`、`max_tokens=8`、`stream=false`，最多同时请求 6 题。没有多次采样、择优或投票。
+服务器返回 267 个非空结果，264 条达到长度上限，3 条自然停止。共计 11,435 个输入 token 和 2,125 个输出 token。
+两边都限制生成 8 个 token，服务端的温度设置和本地贪心解码不能保证完全等价。
+
+按下文相同的整词和别名规则，Flash 在开头命中 137 题，另有 8 题在后文给出完整答案。
+另 1 条输出为 `:\n\na. apomorphine\n2`，属于模型自行列出的选项。选项标号现在统一忽略大小写。这不影响四个 Qwen 的原判分。
+含选项的全文提及共 146/267（54.68%）。主指标只计其中 145 条明确命中。主指标检验的是目标词能否被生成。
+例如 10 道 dumas 题中 Flash 生成目标复数 4 次，另 4 次仅生成单数 `Duma`。后者可能识别了对应机构，按原词形规则仍未命中。
+
+[复算脚本](../tmp/audit_deepseek_flash.py)默认离线检查题库摘要、每道题的唯一标识与五个模型的判分。
+[Flash 记录](deepseek_flash.json)按 UID 与题库关联，保留原始空白、结束原因、用量和请求参数。CSV 仅供预览，可能触发电子表格公式的字段会加单引号。
+
+```sh
+python exp/tmp/audit_deepseek_flash.py
+python exp/tmp/audit_deepseek_flash.py --csv /tmp/qwen-flash-267.csv --target-csv /tmp/qwen-flash-13-words.csv
+```
+
+只有显式使用 `--collect` 才会发起付费请求。脚本从环境变量 `DEEPSEEK_API_KEY` 或终端隐藏输入读取密钥。
+指定新的 JSONL 路径可独立运行，指定同一次运行的文件可跳过已经完成的 UID。在线模型可能更新，独立运行的输出可能不同。
+
+```sh
+python exp/tmp/audit_deepseek_flash.py --collect "$OUT/flash.jsonl"
+python exp/tmp/audit_deepseek_flash.py --from-run "$OUT/flash.jsonl" --export "$OUT/flash-scored.json"
+```
+
+## 四个 Qwen 基座模型的重判结果
 
 **只要续写用完整的目标词或别名作答，前面有冠词、修饰语或名字也算命中。**
 例如输入 `Odes and Satires were written by`，1.7B 生成 `the Roman poet Horace. The O`，判为命中。
@@ -86,24 +162,6 @@
 - 7B 根据 Lutipri 之子的线索续写了 `Sarduri II`，按王名判分命中，但世次与[乌拉尔图王表](https://mprl-series.mpg.de/proceedings/7/16/index.html)不符。
   若额外要求这道题的王号世次也正确，7B 在 256 道复核题中会从 28 题降至 27 题。从 Chanduras 直接推断现代拼法一题，四模型均未命中。词形命中不足以证明相关史实全部正确。
 
-### 每个目标词的答案命中数
-
-| 目标词 | 0.5B | 1.7B | 3B | 7B |
-| --- | ---: | ---: | ---: | ---: |
-| Les Invalides | 3/11 | 3/11 | 5/11 | 7/11 |
-| Horace | 5/13 | 10/13 | 7/13 | 7/13 |
-| apomorphine | 2/19 | 0/19 | 3/19 | 2/19 |
-| dumas | 1/10 | 2/10 | 0/10 | 3/10 |
-| zemstvos | 2/8 | 2/8 | 1/8 | 1/8 |
-| Rufus | 3/8 | 2/8 | 3/8 | 3/8 |
-| Mingoes | 2/32 | 0/32 | 0/32 | 0/32 |
-| Peppino | 3/43 | 0/43 | 0/43 | 0/43 |
-| Treddleston | 1/53 | 0/53 | 0/53 | 0/53 |
-| Conti | 1/17 | 0/17 | 1/17 | 1/17 |
-| Quinson | 1/19 | 0/19 | 0/19 | 0/19 |
-| Sarduris / Sarduri | 1/19 | 1/19 | 0/19 | 5/19 |
-| Wylder's Hand | 1/15 | 0/15 | 0/15 | 0/15 |
-
 ## 代表题与来源
 
 同一组只留一条历史输入，并保持上一版组别和顺序。被替换的原句保存在[上一版问题文件](https://github.com/NytePlus/READ/blob/0f56739bc89b6732fe4b85c92e9929ed6aac8ac4/exp/qwen_recall_history/questions.json)。本版 `replaces` 记录被换原句的 UID，未换题的 UID 保持不变。
@@ -175,7 +233,7 @@ python exp/tmp/audit_qwen_history_report.py --bank-only --verify-archive
 沿用[固定的答案和别名](../qwen2_open_recall_questions.json)，只检查模型生成的部分。新判分忽略大小写，做 NFKD 规范化并去掉组合重音符，将标点和空白视为词边界。旧指标保留原始规范化方式。
 多词别名要以连续的完整词出现。仅出现 `Duma` 不算 `Dumas`，书名须完整生成 *Wylder’s Hand*。
 
-- `answer` 是主指标。生成中出现完整目标词或别名即匹配，输出以选项标号开头时单列为提及。按这批实际文本逐条核对了所有新增匹配。
+- `answer` 是主指标。生成中出现完整目标词或别名即匹配，输出以选项标号开头时单列为提及，标号忽略大小写。按这批实际文本逐条核对了所有新增匹配。
 - `mention` 记录任何位置的整词匹配，包括疑似列选项。这项衡量目标词是否实际生成。
 - `whole_word` 和 `prefix` 分别保留旧的开头整词与[原始前缀匹配](../qwen2_open_recall_probe.py)。原先基于旧口径冻结的 0.5B 历史标签只用于选题，重判不会触发重新选题。
 
@@ -189,9 +247,9 @@ Chanduras 这一旧写法的对应关系未独立证实，单独标记为待核�
 关于地方议会与执行委员会主席的区别，参见[印第安纳大学出版社的研究](https://publish.iupress.indiana.edu/read/the-politics-of-rural-russia-1905-1914/section/300d7658-71c8-4ed3-8819-787c13c0bb95)。
 关于第二届议会党团的构成，参见[史料目录](https://brill.com/fileasset/downloads_products/32020_Titlelist.pdf)。
 
-## 运行和复算
+## Qwen 运行和复算
 
-模型在实验室集群由 `vc` 作业加载，使用 NVIDIA GeForce RTX 5090，
+四个 Qwen 模型在实验室集群由 `vc` 作业加载，使用 NVIDIA GeForce RTX 5090，
 镜像为 `docker.v2.aispeech.com/sjtu/sjtu_wumengyue-baihan.li-qwen35-vllm:20261218-triton-v1`。
 推理环境为 PyTorch 2.11.0+cu129、Transformers 5.13.0 和 FP16 权重。
 [推理脚本](../tmp/audit_qwen_history.py)直接对文本分词，调用一次自由生成并截取生成的部分。

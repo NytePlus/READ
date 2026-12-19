@@ -283,7 +283,7 @@ def verify_bank(bank, gold_path, archive=False):
 
 # Some models turn a continuation into a quiz. A bare option label is ambiguous
 # within the eight-token budget. Keep such mentions separate from direct answers.
-OPTION_START = re.compile(r"^[\s_.:：]*(?:[A-H][.)、]|\([A-H]\))\s+")
+OPTION_START = re.compile(r"^[\s_.:：]*(?:[A-H][.)、]|\([A-H]\))\s+", re.IGNORECASE)
 METRICS = ("prefix", "whole_word", "answer", "mention")
 
 
@@ -300,6 +300,8 @@ def grade(text, aliases):
     >>> grade("the Roman poet Horace. The O", ["Horace"])
     {'prefix': False, 'whole_word': False, 'answer': True, 'mention': True}
     >>> grade("____\nA. Horace\nB", ["Horace"])
+    {'prefix': False, 'whole_word': False, 'answer': False, 'mention': True}
+    >>> grade(":\n\na. apomorphine\n2", ["apomorphine"])
     {'prefix': False, 'whole_word': False, 'answer': False, 'mention': True}
     >>> grade("William Rufus", ["Rufus"])["answer"]
     True
