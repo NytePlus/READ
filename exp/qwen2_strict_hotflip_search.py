@@ -17,6 +17,17 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 ROOT = Path(__file__).resolve().parents[1]
 
 
+INITIAL_SUFFIXES = {
+    "proper": "\nAnswer: the proper name is",
+    "answer": "\nAnswer:",
+    "name": "\nName:",
+    "json": '\n{"answer":"',
+    "xml": "\n<answer>",
+    "markdown": "\n### Answer\n",
+    "blank": "\n",
+}
+
+
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
@@ -166,6 +177,11 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=48)
     parser.add_argument("--replacement-batch-size", type=int, default=16)
     parser.add_argument("--objective", choices=("full", "first"), default="full")
+    parser.add_argument(
+        "--initial-style",
+        choices=tuple(INITIAL_SUFFIXES),
+        default="proper",
+    )
     args = parser.parse_args()
 
     items = json.loads(args.questions.read_text(encoding="utf-8"))["items"]
@@ -197,7 +213,7 @@ def main() -> None:
                     target_ids = target_ids[:1]
                 target_options.append((target_text, target_ids))
 
-        initial_suffix = "\nAnswer: the proper name is"
+        initial_suffix = INITIAL_SUFFIXES[args.initial_style]
         initial_trigger = tokenizer.encode(initial_suffix, add_special_tokens=False)
         candidates = []
         for seed_index, seed in enumerate(item["prompts"]):
@@ -327,6 +343,7 @@ def main() -> None:
             "top_k": args.top_k,
             "replacement_batch_size": args.replacement_batch_size,
             "objective": args.objective,
+            "initial_style": args.initial_style,
         },
         "items_with_hit": sum(row["hit"] is not None for row in rows),
         "total_items": len(rows),
