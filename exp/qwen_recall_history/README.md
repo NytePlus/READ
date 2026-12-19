@@ -3,8 +3,8 @@
 This archive keeps both successes and failures for 13 lexical targets. A question is one
 target ID and one exact input string. Case, whitespace, punctuation, line breaks and
 trailing spaces are significant. A UID is the first 24 hex characters of SHA-256 of
-the UTF-8 encoding of `id + "\0" + prompt`. All 509,915 UIDs and all 509,915 prompt
-strings are distinct. The 567,041 source records include repeated snapshots.
+the UTF-8 encoding of `id + "\0" + prompt`. All 510,610 UIDs and all 510,610 prompt
+strings are distinct. The 567,736 source records include repeated snapshots.
 
 ## Frozen 39-input check
 
@@ -35,11 +35,11 @@ and host RAM. Checkpoint file hashes are in [models.sha256](models.sha256).
 | `additional` | 90,101 | Additional deterministic grids and initial search batches |
 | `legacy` | 193 | Other distinct inputs recovered from earlier experiment logs and scripts |
 | `recovered` | 97,673 | Seven reconstructed runs and six reviewed Le Fanu inputs |
-| `rounds` | 52,375 | Later rounds of 18 more searches, including verified parts of unfinished histories |
-| **Recovered history** | **389,433** | **Main comparison across the same questions** |
+| `rounds` | 53,070 | Later rounds, including 695 inputs common to every possible ranking in 31 searches |
+| **Recovered history** | **390,128** | **Main comparison across the same questions** |
 | `rank` | 116,676 | Separate diagnostic for text variants previously scored with supplied completions |
 | `archive_only` | 3,806 | Historical controls or incompatible prompts, excluded from generation |
-| **Total preserved** | **509,915** | **506,109 eligible inputs** |
+| **Total preserved** | **510,610** | **506,804 eligible inputs** |
 
 The search used gold labels and prior model outputs to find prompts for 0.5B.
 This archive measures elicitation on the recovered history. Its description of each
@@ -102,6 +102,27 @@ the part of a round that depends only on a known leading prompt, the seed and
 the original code. We stopped before the first operation requiring an unknown
 prior prompt. We retained incomplete runs, including their misses.
 
+### When the parent ranking was lost
+
+In 31 searches, the program sometimes drew a fresh prompt or changed a known
+starting prompt independently of the ranking. The random stream could advance
+by a different number of draws depending on how many terms an unknown parent
+had. We tracked every possible draw count. At each point where the paths met,
+we kept only proposals common to all arriving paths. The final printed count
+gives a lower bound on the number of proposals, since duplicate attempts were
+discarded. The archived rows are sorted by input string within each search.
+Their original order and outputs remain unknown.
+
+This recovered 695 distinct additional inputs. The same procedure on two
+independently reconstructed searches returned six proposals. All six appeared
+in the corresponding reconstructions and were counted only once. The
+[search parameters](path_inputs.jsonl.gz) include the original seeds and
+template lists. To reproduce the calculation with CPython 3.13, run
+
+```sh
+python exp/tmp/audit_qwen_prompt_paths.py
+```
+
 The 26 occurrences of *the last letter* flagged for review are topics in lists
 about Le Fanu's novel. They supply no character of the title and remain eligible.
 No missing historical generation was synthesized.
@@ -112,7 +133,7 @@ The [search inventory](search_coverage.tsv) covers 106 adaptive searches. Their
 [607 printed counts](search_counts.json) use zero-based rounds. Their final printed
 counts sum to 1,901,790 trials. That number includes repeated inputs across runs,
 first-token screens and full continuations. For this family of searches alone,
-212,098 occurrences can currently be linked to exact inputs. Ten searches are
+212,793 occurrences can currently be linked to exact inputs. Ten searches are
 reconstructed, one ended at its initial batch and 95 have partial coverage.
 The per-run totals count initial batches, retained rankings, unambiguously matched
 printed examples and verified reconstructions once within each search. The full
@@ -120,7 +141,7 @@ question archive also includes many other experiments and deduplicates across
 sources. Its size is therefore a different quantity. Unobserved inputs and
 unknown historical outcomes never count as misses.
 
-**Weighting matters.** Of 389,433 recovered inputs, 184,041 concern Le Fanu's title.
+**Weighting matters.** Of 390,128 recovered inputs, 184,104 concern Le Fanu's title.
 The per-prompt accuracy therefore weights that title heavily. The mean of the 13
 target accuracies gives every target the same weight.
 
@@ -164,7 +185,7 @@ python exp/tmp/audit_qwen_history_report.py --show-source earlier/no_candidates_
   source occurrences. Multiple sources can describe the same input. `history` is
   `hit`, `miss`, `mixed` or `unknown` according to the available original labels.
   The eligible history includes 71,469 recorded misses, 863 recorded hits, 4 inputs
-  with conflicting historical labels, and 317,097 without a label. These tags never
+  with conflicting historical labels, and 317,792 without a label. These tags never
   determine whether an input is scored.
 
 The archive-only split contains prompts with an answer, a direct answer fragment,
@@ -209,6 +230,12 @@ hashes, exclusions and the 39 singleton results without loading a model.
 ```sh
 python exp/tmp/audit_qwen_history_report.py --fixed-only
 ```
+
+To include the four new continuations for eligible inputs in a source, use
+`--show-source earlier/no_candidates_search --with-predictions` after the
+predictions have been packed. Each row retains the earlier result separately.
+The primary scorer accepts normalized alias prefixes as in the original probe.
+A second score requires a word boundary too, so "Continental" cannot match "Conti".
 
 To see one of the historical misses, read a single row from the archive.
 

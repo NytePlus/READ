@@ -95,7 +95,7 @@ def pack(bank, runs, output):
             require(not any(predictions.values()), f"Unexpected rows in {split}")
 
 
-def verify_coverage(bank, distinct):
+def verify_coverage(bank, distinct, traces, traced_items):
     """Recount the identifiable historical inputs for each recorded search."""
     import csv
 
@@ -104,6 +104,15 @@ def verify_coverage(bank, distinct):
         table = list(csv.DictReader(f, delimiter="\t"))
     require(len(index) == len(table) == len({row["search"] for row in table}),
             "Search index mismatch")
+    by_step = defaultdict(list)
+    for name, record in index.items():
+        for step, total in record["round_counts"]:
+            by_step[record["item"], step, total].append(name)
+    printed = defaultdict(set)
+    for key, step, total in traces:
+        names = by_step[traced_items[key], step, total]
+        if len(names) == 1:
+            printed[names[0]].add(key)
     for row in table:
         tag = row["search"]
         meta = index[tag]
@@ -121,18 +130,20 @@ def verify_coverage(bank, distinct):
                 and int(row["last_printed_count"]) == total, f"Search counts differ for {tag}")
         require(all(i < j and a < b for (i, a), (j, b) in zip(counts, counts[1:])),
                 f"Invalid progress log for {tag}")
+        require(len(printed[tag]) == int(row["printed"]), f"Logged input count differs for {tag}")
+        known = first | stored | printed[tag] | distinct[f"partial/{tag}"]
         n = int(row["conservatively_accounted"])
         status = row["status"]
         require(status in {"reconstructed", "replayed", "single_batch", "partial"},
                 f"Unknown status for {tag}")
         if status == "single_batch":
-            require(len(first) == total == n and len(counts) == 1, f"Bad first batch {tag}")
+            require(len(first) == total == n and len(counts) == 1 and known <= first, f"Bad first batch {tag}")
         elif status == "partial":
-            require(len(first | stored) <= n <= total, f"Unsupported count for {tag}")
+            require(len(known) == n <= total, f"Unsupported count for {tag}")
         else:
             group = "recovered" if status == "reconstructed" else "replay"
             full = distinct[f"{group}/{tag}"]
-            require(len(full) == total == n and first | stored <= full,
+            require(len(full) == total == n and known <= full,
                     f"Incomplete recovery of {tag}")
 
 
@@ -145,6 +156,7 @@ def verify_sources(bank):
     audits = recovery.get("ranked_subset", {})
     record_order = {key: [] for tag in audits
                     for key in (f"recovered/{tag}", f"exploration/{tag}.json")}
+    traces = []
     marks = defaultdict(int)
     counts = Counter()
     distinct = defaultdict(set)
@@ -153,6 +165,9 @@ def verify_sources(bank):
         counts[source] += 1
         distinct[source].add(key)
         owners.append(key)
+        if source == "trace/public-output":
+            meta = obs.get("meta", {})
+            traces.append((key, meta.get("step"), meta.get("seen")))
         if source in record_order:
             record_order[source].append(key)
         if "reported_correct" in obs:
@@ -165,8 +180,12 @@ def verify_sources(bank):
     lines = (bank / "sources.tsv").read_text(encoding="utf8").splitlines()
     expected = [f"{name}\t{counts[name]}\t{len(distinct[name])}" for name in sorted(counts)]
     require(expected == lines[1:], "Mismatch between sources.tsv and observations")
-    if (bank / "search_counts.json").is_file():
-        verify_coverage(bank, distinct)
+    traced_items = {key: None for key, _, _ in traces}
+    for name, entry in recovery.get("rank_independent_inputs", {}).items():
+        if entry["status"] == "new":
+            require(len(distinct[f"partial/{name}"]) == entry["unique_prompts"]
+                    and entry["leader"] in distinct[f"seed_batch/{name}"] & set(traced_items),
+                    f"Missing proof inputs for {name}")
     for name, entry in recovery.get("verified_prefixes", {}).items():
         seeds = distinct["seed_batch/" + name]
         prefix = distinct["partial/" + name]
@@ -175,13 +194,14 @@ def verify_sources(bank):
                 and len(prefix) == entry["size"] and len(seeds) == entry["source_batch"]
                 and len(prefix & save) == entry["present_in_ranking"],
                 f"Incomplete prefix evidence for {name}")
-    del distinct
     rank_strings = {key: None for src, keys in record_order.items() if src.startswith("exploration/")
                     for key in keys}
     categories = ("unknown", "miss", "hit", "mixed")
     labels, flags, items = Counter(), Counter(), Counter()
     for q in read_jsonl(bank / "questions.jsonl.gz"):
         key = q["uid"]
+        if key in traced_items:
+            traced_items[key] = q["id"]
         if key in rank_strings:
             rank_strings[key] = q["prompt"]
         require(q["refs"], f"No source for {key}")
@@ -200,6 +220,9 @@ def verify_sources(bank):
         if not q["eligible"]:
             flags.update(tags)
 
+    if (bank / "search_counts.json").is_file():
+        verify_coverage(bank, distinct, traces, traced_items)
+    del distinct
     for tag, proof in audits.items():
         inputs = record_order[f"recovered/{tag}"]
         ranks = record_order[f"exploration/{tag}.json"]
@@ -233,16 +256,39 @@ def verify_sources(bank):
     }, "Incorrect item breakdown")
 
 
-def show_source(bank, source):
+def show_source(bank, source, predictions=None):
     """Emit the original inputs alongside the logged outputs in that source's original order."""
     rows = [r for r in read_jsonl(bank / "observations.jsonl.gz") if r["source"] == source]
     require(rows, f"Source not found in sources.tsv: {source}")
     keys = {r["uid"] for r in rows}
     questions = {r["uid"]: r for r in read_jsonl(bank / "questions.jsonl.gz") if r["uid"] in keys}
+    results = {}
+    if predictions is not None:
+        gold = {r["id"]: r for r in json.loads((EXP / "qwen2_open_recall_questions.json").read_text())["items"]}
+        splits = {r["split"] for r in questions.values() if r["eligible"]}
+        for split in splits:
+            for pred in read_jsonl(predictions / f"{split}.jsonl.gz"):
+                key = pred["uid"]
+                if key not in keys:
+                    continue
+                require(key not in results and questions[key]["split"] == split,
+                        f"Duplicate or misplaced result for {key}")
+                require(set(pred["outputs"]) == set(COLUMNS), f"Missing model for {key}")
+                item = gold[questions[key]["id"]]
+                aliases = tuple(normalize(a) for a in item["aliases"])
+                words = tuple(a + " " for a in aliases)
+                results[key] = {"canonical": item["canonical"], "outputs": pred["outputs"]}
+                for output in pred["outputs"].values():
+                    text = normalize(output["generated"])
+                    output.update(correct=text.startswith(aliases),
+                                  whole_word_correct=(text + " ").startswith(words))
+        require(results.keys() == {k for k, q in questions.items() if q["eligible"]},
+                "Incomplete source predictions")
     for row in rows:
         q = questions[row["uid"]]
+        extra = results.get(row["uid"], {})
         print(json.dumps({"id": q["id"], "prompt": q["prompt"], "split": q["split"],
-                          "flags": q["flags"], **row}, ensure_ascii=False))
+                          "flags": q["flags"], **row, **extra}, ensure_ascii=False))
 
 
 def cohorts(q, item):
@@ -452,6 +498,18 @@ def markdown(stats):
                        ("Same correctness", "same_correctness"),
                        ("Identical normalized text", "same_normalized_output")]:
         line(title, [str(sum(v[key] for v in m["fixed39_consistency"].values())) + "/13" for m in models])
+    rows.extend(["", "## Whole-word check", "",
+                 "The original scorer accepts a normalized prefix. The check below also requires "
+                 "a word boundary after an accepted name. It uses the same generation.", "",
+                 "| Target | 0.5B | 1.7B | 3B | 7B |", "| --- | ---: | ---: | ---: | ---: |"])
+    metric("Recovered history", "history", True)
+    means = []
+    for model in models:
+        items = [cell for key, cell in model["metrics"].items() if key.startswith("item/")]
+        means.append(sum(cell["whole_word_correct"] / cell["total"] for cell in items) / len(items))
+    line("Mean across targets", [f"{100*avg:.2f}%" for avg in means])
+    for item in json.loads((EXP / "qwen2_open_recall_questions.json").read_text())["items"]:
+        metric(item["canonical"], "item/" + item["id"], True)
     return "\n".join(rows) + "\n"
 
 
@@ -461,13 +519,17 @@ def main():
     parser.add_argument("--predictions", type=Path, default=BANK / "predictions")
     parser.add_argument("--pack", type=Path, help="Parent of split directories with 05/17/3/7.jsonl")
     parser.add_argument("--fixed-only", action="store_true")
+    parser.add_argument("--with-predictions", action="store_true",
+                        help="Include the four fresh continuations for each eligible --show-source row")
     parser.add_argument("--show-source", help="Dump the original records for one source in sources.tsv")
     parser.add_argument("--write", type=Path, help="Directory for summary.json and RESULTS.md")
     args = parser.parse_args()
+    if args.with_predictions and not args.show_source:
+        parser.error("--with-predictions requires --show-source")
     if args.show_source:
         if args.fixed_only or args.pack or args.write:
             parser.error("--show-source cannot be combined with scoring options")
-        show_source(args.bank, args.show_source)
+        show_source(args.bank, args.show_source, args.predictions if args.with_predictions else None)
         return
     if args.fixed_only and args.write:
         parser.error("--write requires a complete evaluation")
