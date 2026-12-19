@@ -1,0 +1,97 @@
+{
+  "uids": 357073,
+  "observations": 404049,
+  "sources": 507,
+  "by_split": {
+    "saved": 74328,
+    "fixed39": 39,
+    "archive_only": 1205,
+    "expanded": 74724,
+    "additional": 90101,
+    "rank": 116676
+  },
+  "historical_correctness": {
+    "miss": {
+      "true": 71318,
+      "false": 801
+    },
+    "hit": {
+      "true": 860,
+      "false": 128
+    },
+    "mixed": {
+      "true": 4,
+      "false": 3
+    },
+    "unknown": {
+      "true": 283686,
+      "false": 273
+    }
+  },
+  "excluded_tags_nonexclusive": {
+    "answer": 247,
+    "copy": 13,
+    "alternative_or_part": 81,
+    "choices": 224,
+    "template_only": 1,
+    "orthography": 388,
+    "demonstrations": 578,
+    "indirect_clue": 90,
+    "other_target": 110,
+    "definition": 26
+  },
+  "by_item": {
+    "invalides": {
+      "evaluated_inputs": 13007,
+      "archive_only": 64
+    },
+    "horace": {
+      "evaluated_inputs": 2195,
+      "archive_only": 70
+    },
+    "apomorphine": {
+      "evaluated_inputs": 11376,
+      "archive_only": 74
+    },
+    "dumas": {
+      "evaluated_inputs": 30905,
+      "archive_only": 70
+    },
+    "zemstvos": {
+      "evaluated_inputs": 62185,
+      "archive_only": 78
+    },
+    "rufus": {
+      "evaluated_inputs": 12130,
+      "archive_only": 337
+    },
+    "mingoes": {
+      "evaluated_inputs": 26598,
+      "archive_only": 77
+    },
+    "peppino": {
+      "evaluated_inputs": 15329,
+      "archive_only": 73
+    },
+    "treddleston": {
+      "evaluated_inputs": 38807,
+      "archive_only": 67
+    },
+    "abbe_conti": {
+      "evaluated_inputs": 15225,
+      "archive_only": 66
+    },
+    "quinson": {
+      "evaluated_inputs": 25778,
+      "archive_only": 67
+    },
+    "chanduras": {
+      "evaluated_inputs": 27221,
+      "archive_only": 70
+    },
+    "wylder": {
+      "evaluated_inputs": 75112,
+      "archive_only": 92
+    }
+  }
+}

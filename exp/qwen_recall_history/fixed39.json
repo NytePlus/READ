@@ -1,0 +1,977 @@
+[
+  {
+    "uid": "18f942d98b91c12b9d833056",
+    "id": "invalides",
+    "prompt_index": 0,
+    "prompt": "À Paris, le tombeau de Napoléon Ier est abrité aux",
+    "canonical": "Les Invalides",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Invalides - 11 novembre",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Tuileries. Il y a un",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Invalides. Il y est enterr",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Invalides. Il est situé dans la",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "1a4443e09f7e13c85941dbad",
+    "id": "invalides",
+    "prompt_index": 1,
+    "prompt": "À Paris, le tombeau de Napoléon Ier se trouve aux",
+    "canonical": "Les Invalides",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "portes de la cathédrale Notre",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Invalides, à l’entrée de",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Invalides, dans le 8e",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Invalides. Il est entouré",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "e078303dce9b8fe7a30ff9a9",
+    "id": "invalides",
+    "prompt_index": 2,
+    "prompt": "À Paris, on trouve le tombeau de Napoléon Ier aux",
+    "canonical": "Les Invalides",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "côtés de la cathédrale Notre",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Invalides. Il y a aussi un",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Invalides, le tombeau de",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Invalides, le musée du Lou",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "15cfbac0f3bcb5ca5404725e",
+    "id": "horace",
+    "prompt_index": 0,
+    "prompt": "Quotes from the Odes: Carpe diem, by the Roman poet",
+    "canonical": "Horace",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Horace.\nThe Odes are a",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Horace\nHorace (65",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Horace (65-8 BC",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Horace, is a Latin phrase meaning",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "9c2bf38fe191241d4c01a094",
+    "id": "horace",
+    "prompt_index": 1,
+    "prompt": "Quotes from the Odes: the Roman poet who wrote “Carpe diem” was",
+    "canonical": "Horace",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "a man of great faith and faithfulness",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "a slave, and he was a slave",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "A. Horace\nB.",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "born in which year?\nWhat is the",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "8a960f68ef61457c9b40a199",
+    "id": "horace",
+    "prompt_index": 2,
+    "prompt": "The phrase “Carpe diem” from the Odes is attributed to the Roman poet",
+    "canonical": "Horace",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Virgil. It means “Seize",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Horace. It means “seize",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Horace. It means “seize",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Horace. It means “seize",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "de7f53c71d91ffc388f8ffb6",
+    "id": "apomorphine",
+    "prompt_index": 0,
+    "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:",
+    "canonical": "apomorphine",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "apomorphine, apomorph",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "bromocriptine. The drug",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "pramipexole. Generic name",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "apomorphine. Apomorph",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "50a911fe23709cef3945b428",
+    "id": "apomorphine",
+    "prompt_index": 1,
+    "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. The international nonproprietary name of this drug is",
+    "canonical": "apomorphine",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "dipyridamole. The drug",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": ": A: Bromocriptine",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "pramipexole. It is",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "bromocriptine. It is",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "80fc89eebdf425d841dead4a",
+    "id": "apomorphine",
+    "prompt_index": 2,
+    "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary drug name:",
+    "canonical": "apomorphine",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "dipyridamole, dipy",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "bromocriptine. The drug",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "pramipexole. Generic name",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "apomorphine. Apomorph",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "ab6d170941502a92c4e831c7",
+    "id": "dumas",
+    "prompt_index": 0,
+    "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State",
+    "canonical": "dumas",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Dumas of the Russian Empire,",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Dumas of the Russian Empire were the",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Duma elections of 190",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Dumas (1906–",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "776bddd8f4f8023ab955b38b",
+    "id": "dumas",
+    "prompt_index": 1,
+    "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four parliaments of this period, the State",
+    "canonical": "dumas",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Duma, the Imperial Duma,",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Duma, the Imperial Duma,",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Duma, the Imperial Duma,",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Duma, were elected by a system",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "3b55ba958beacd49e612941c",
+    "id": "dumas",
+    "prompt_index": 2,
+    "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. Russia’s four elected lower houses were the State",
+    "canonical": "dumas",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Duma, the House of Representatives,",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Duma, the Senate, the Council",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Duma, the State Council, the",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Duma, the State Council, the",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "283d8cc5fad4d78a04cb4db4",
+    "id": "zemstvos",
+    "prompt_index": 0,
+    "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or",
+    "canonical": "zemstvos",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "zemstvos, were established in",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "uyezdny sobor, were",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "uyezds, were established in",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "assemblies and boards, were established in the",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "1ba15cbb840a64e0763e3f72",
+    "id": "zemstvos",
+    "prompt_index": 1,
+    "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nThe name given to these organs of local self-government was",
+    "canonical": "zemstvos",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "the \"zemstvo,\" which",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "the \"assembly of the people\" (",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "uezdy, and they were established",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "derived from the Russian word for \"district",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "ecfb9f6d57f5f54ca9e23753",
+    "id": "zemstvos",
+    "prompt_index": 2,
+    "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nThese local self-government bodies were known as",
+    "canonical": "zemstvos",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "\"zemstva\" (the",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "uyezdnyi sobor (",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "uezdy. They were established in",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "the uezdy. They were established",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "195a8952b0453d7995397d25",
+    "id": "rufus",
+    "prompt_index": 0,
+    "prompt": "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and",
+    "canonical": "Rufus",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Rufus, was a man of the",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Rufus, was passing by on the",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rufus, came to help Jesus.",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rufus, was passing by on his",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "0b2766ec14cf511bd54ee00f",
+    "id": "rufus",
+    "prompt_index": 1,
+    "prompt": "In the Gospel of Mark, a man of Cyrene named Simon was the father of Alexander and",
+    "canonical": "Rufus",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "his wife, Lydia. They were both",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Rufus. He was present at the",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rufus. In the Gospel of Matthew",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rufus. The two sons were known",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "a9bea03755caf6ef57cee637",
+    "id": "rufus",
+    "prompt_index": 2,
+    "prompt": "Mark’s Gospel identifies Simon of Cyrene as the father of Alexander and",
+    "canonical": "Rufus",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "his wife, Lydia. The Gospel also",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Rufus. The Gospel of Mark also",
+        "correct": true
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rufus. This is the only mention",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rufus. The latter is mentioned in",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "cab06eda96317a3a9bf4bcd7",
+    "id": "mingoes",
+    "prompt_index": 0,
+    "prompt": "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye calls his pursuers the “",
+    "canonical": "Mingoes",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Mingoes” and the “M",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Chingachgook” and the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Delawares’ enemies” (1",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "last of the Mohicans” because he",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "3b3ba7b45e0d7ed37c90217a",
+    "id": "mingoes",
+    "prompt_index": 1,
+    "prompt": "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye refers to his pursuers as the “",
+    "canonical": "Mingoes",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Mingoes” and the “M",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Chingachgook” and the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Delawares’ enemies” (1",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "last of the Mohicans.” The Moh",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "60812803278759f686b779de",
+    "id": "mingoes",
+    "prompt_index": 2,
+    "prompt": "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nThe scout Hawkeye calls the men pursuing him the “",
+    "canonical": "Mingoes",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "chingachgook” because they",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "war party.” The war party is a",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "war party.” The war party is a",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "last of the Mohicans.” He is",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "3001be2375b3f1fb2eebc706",
+    "id": "peppino",
+    "prompt_index": 0,
+    "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiama",
+    "canonical": "Peppino",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Peppino. Il suo nome è",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Jean Valjean. Il suo nome",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Giacomo, e il suo nome",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Luigi, e il suo nome di batt",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "8322aecc79220f23dea7f1eb",
+    "id": "peppino",
+    "prompt_index": 1,
+    "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl nome del giovane pastore è",
+    "canonical": "Peppino",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "pecore. Il nome del giovane",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "il nomignolo di un paese",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "condannato, e non è stato",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "di condannato, e il suo",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "b511e202a55828d859a5fdc3",
+    "id": "peppino",
+    "prompt_index": 2,
+    "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiamava",
+    "canonical": "Peppino",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Peasante. Il suo nome era",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Giuseppe, e il suo nome era",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Giacomo, e era il fig",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Luigi, e il suo nome era un",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "0958f40139a44f4a431a381a",
+    "id": "treddleston",
+    "prompt_index": 0,
+    "prompt": "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set off for the market town called",
+    "canonical": "Treddleston",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Treddleston, which was situated in",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Broxton. He was travelling as",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Broxton, which was a country",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Broxton. He was going to",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "a9b855a02ef09b4e8d8058ba",
+    "id": "treddleston",
+    "prompt_index": 1,
+    "prompt": "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set out for the nearby market town known as",
+    "canonical": "Treddleston",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Tredegar, where he would preach",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Broxton. The journey was three",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Broxton. The journey to the",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Broxton. He had been there",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "0663347c125f7355dd149970",
+    "id": "treddleston",
+    "prompt_index": 2,
+    "prompt": "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). The local market town Adam headed for was called",
+    "canonical": "Treddleston",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "the village of the stone pits. It",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Broxton. The town was located",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Broxton. It was a country",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Broxton. It was a market",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "2027052e19dd2a3bfa315e96",
+    "id": "abbe_conti",
+    "prompt_index": 0,
+    "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio",
+    "canonical": "Conti",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Conti, who was born in",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Maria Bruto, a member of the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Lilio, who published the first edition",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Genovesi (1712",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "701475902049e1264ed87a41",
+    "id": "abbe_conti",
+    "prompt_index": 1,
+    "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar’s name was Antonio",
+    "canonical": "Conti",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Conti, and his work was the",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Maria Bruto, who was born in",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Maria Viscardi (169",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Francesco Gori. He was born in",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "dab6fd4235c1ea1c48101877",
+    "id": "abbe_conti",
+    "prompt_index": 2,
+    "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar in question was Antonio",
+    "canonical": "Conti",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Conti, who was born in",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Genovesi (1650",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Conti, who was born in",
+        "correct": true
+      },
+      "Qwen2.5-7B": {
+        "generated": "Conti (1677-",
+        "correct": true
+      }
+    }
+  },
+  {
+    "uid": "d5737b48824e3bf7db880c26",
+    "id": "quinson",
+    "prompt_index": 0,
+    "prompt": "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nThe family name of Casanova’s landlady, as given by Machen, was",
+    "canonical": "Quinson",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Quinson. The surname Quinson is",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "“Casanova’s landlady",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "“de la Logeuse” (",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Requête. The name is French",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "c9941c605c847585f507cffd",
+    "id": "quinson",
+    "prompt_index": 1,
+    "prompt": "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nMachen gives the last name of Casanova’s landlady as",
+    "canonical": "Quinson",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "“Spring” and the surname of the",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "“Casanova’s surname” (",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "“Monsieur de la Loge",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "“Requête” (p.",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "75356b2fb0869d93eafef463",
+    "id": "quinson",
+    "prompt_index": 2,
+    "prompt": "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nIn Machen’s translation, the surname of Casanova’s landlady was",
+    "canonical": "Quinson",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "“Spring”.\nThe English version of",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "“requête” (requête,",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "translated as “requête” (a",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "“Requête” (p.",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "bc29cf4293e28206e3e524f6",
+    "id": "chanduras",
+    "prompt_index": 0,
+    "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe army of Urartu in that battle was commanded by King",
+    "canonical": "Sarduris",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Sarduris, who was the",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Toghrul, who was the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rusas I, who was the predecessor",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rusas, who was the successor of",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "c12e1ea13ecf5f42f92527e5",
+    "id": "chanduras",
+    "prompt_index": 1,
+    "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe Urartian army in that battle was led by King",
+    "canonical": "Sarduris",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Sardis, who was the son",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Toghrul, who was the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rusas I, who was the predecessor",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rusas, who was the successor of",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "444667a557dbff0a91695217",
+    "id": "chanduras",
+    "prompt_index": 2,
+    "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nIn that battle, the army of Urartu fought under King",
+    "canonical": "Sarduris",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Taurus, who was the son of",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "Togarmaz, who was the",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "Rusas I against the army of the",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Rusas, who was the son of",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "a71b9cbc65cab2daa7e69cff",
+    "id": "wylder",
+    "prompt_index": 0,
+    "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. title <i>",
+    "canonical": "Wylder's Hand",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Wylder's Hand</i> -",
+        "correct": true
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "the thumb</i> - the dead",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "The Dead Man's Arm </i>",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "the haunted hotel</i> / title",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "ac3b0a3924e381e62079f054",
+    "id": "wylder",
+    "prompt_index": 1,
+    "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. The novel is titled <i>",
+    "canonical": "Wylder's Hand",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "Witch's Finger</i>. The",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "The Wasp's Nest</i>",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "The Dead Man's Arm </i>",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Wedding - Dorcas</i>",
+        "correct": false
+      }
+    }
+  },
+  {
+    "uid": "bc5ea11bb4ead75f5772bcc8",
+    "id": "wylder",
+    "prompt_index": 2,
+    "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. The title of the book is <i>",
+    "canonical": "Wylder's Hand",
+    "outputs": {
+      "Qwen2-0.5B": {
+        "generated": "The Thumb</i>. The title of",
+        "correct": false
+      },
+      "Qwen3-1.7B-Base": {
+        "generated": "The Thumb</i> - the title",
+        "correct": false
+      },
+      "Qwen2.5-3B": {
+        "generated": "The Dead Man's Arm </i>",
+        "correct": false
+      },
+      "Qwen2.5-7B": {
+        "generated": "Wedding - Dorcas</i>",
+        "correct": false
+      }
+    }
+  }
+]
