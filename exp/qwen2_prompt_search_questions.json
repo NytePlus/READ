@@ -17,7 +17,10 @@
         "{\"clue\": \"Paris complex housing Napoleon's tomb and the Army Museum\", \"answer\": \"",
         "Napoleon's tomb and the Army Museum are in the Paris complex called \"",
         "Definition: Paris complex containing Napoleon's tomb and the Army Museum\nHeadword:",
-        "Name of the Paris complex containing Napoleon's tomb:"
+        "Name of the Paris complex containing Napoleon's tomb:",
+        "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"length\": 9, \"first_letter\": \"I\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"starts_with\": \"Inv\", \"ends_with\": \"es\", \"answer\": \"",
+        "The nine-letter name for the Paris complex containing Napoleon's tomb begins Inv and ends es:"
       ]
     },
     {
@@ -34,7 +37,10 @@
         "{\"clue\": \"Roman poet who wrote the Odes and Ars Poetica\", \"answer\": \"",
         "The Roman author of the Odes and Ars Poetica was named \"",
         "Definition: Roman lyric poet, friend of Maecenas, author of the Odes\nHeadword:",
-        "English name of Quintus Horatius Flaccus:"
+        "English name of Quintus Horatius Flaccus:",
+        "{\"clue\": \"English name of the Roman author of the Odes\", \"length\": 6, \"first_letter\": \"H\", \"last_letter\": \"e\", \"answer\": \"",
+        "{\"clue\": \"English name of the Roman author of the Odes\", \"starts_with\": \"Hor\", \"ends_with\": \"ce\", \"answer\": \"",
+        "The six-letter English name of the Roman author of the Odes begins Hor and ends ce:"
       ]
     },
     {
@@ -51,7 +57,10 @@
         "{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \"",
         "The generic drug sold as Apokyn is called \"",
         "Definition: injectable dopamine agonist used as rescue treatment for Parkinsonian off episodes\nHeadword:",
-        "Generic name for Apokyn:"
+        "Generic name for Apokyn:",
+        "{\"clue\": \"generic name for Apokyn\", \"length\": 11, \"first_letter\": \"a\", \"last_letter\": \"e\", \"answer\": \"",
+        "{\"clue\": \"generic name for Apokyn\", \"starts_with\": \"apo\", \"ends_with\": \"ne\", \"answer\": \"",
+        "The eleven-letter generic name for Apokyn begins apo and ends ne:"
       ]
     },
     {
@@ -68,7 +77,10 @@
         "{\"clue\": \"plural name for elected legislative assemblies of imperial Russia\", \"answer\": \"",
         "The elected legislative assemblies of imperial Russia were called \"",
         "Definition: elected legislative assemblies of late imperial Russia\nHeadword:",
-        "Plural of the Russian legislative term duma:"
+        "Plural of the Russian legislative term duma:",
+        "{\"clue\": \"plural of the Russian legislative term duma\", \"length\": 5, \"first_letter\": \"d\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"plural of the Russian legislative term duma\", \"starts_with\": \"dum\", \"ends_with\": \"as\", \"answer\": \"",
+        "The five-letter plural of duma begins dum and ends as:"
       ]
     },
     {
@@ -85,7 +97,10 @@
         "{\"clue\": \"plural name for local elected councils of imperial Russia\", \"answer\": \"",
         "The elected local-government councils of imperial Russia were called \"",
         "Definition: district and provincial self-government bodies created in imperial Russia in 1864\nHeadword:",
-        "Plural of the Russian local-government term zemstvo:"
+        "Plural of the Russian local-government term zemstvo:",
+        "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"length\": 8, \"first_letter\": \"z\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"starts_with\": \"zem\", \"ends_with\": \"os\", \"answer\": \"",
+        "The eight-letter plural of zemstvo begins zem and ends os:"
       ]
     },
     {
@@ -102,7 +117,10 @@
         "{\"clue\": \"Latin male name and cognomen meaning red-haired\", \"answer\": \"",
         "William II of England was known as William \"",
         "Definition: Latin masculine cognomen meaning red or red-haired\nHeadword:",
-        "Nickname following William in the name of King William II:"
+        "Nickname following William in the name of King William II:",
+        "{\"clue\": \"Latin cognomen meaning red-haired\", \"length\": 5, \"first_letter\": \"R\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"Latin cognomen meaning red-haired\", \"starts_with\": \"Ruf\", \"ends_with\": \"us\", \"answer\": \"",
+        "The five-letter Latin cognomen meaning red-haired begins Ruf and ends us:"
       ]
     },
     {
@@ -119,7 +137,10 @@
         "{\"clue\": \"Hawkeye's plural term for hostile Iroquois in The Last of the Mohicans\", \"answer\": \"",
         "Hawkeye's recurring plural name for the hostile Iroquois is \"",
         "Definition: Cooper's plural reproachful term for the Iroquois-aligned enemies\nHeadword:",
-        "Plural form of Cooper's term Mingo:"
+        "Plural form of Cooper's term Mingo:",
+        "{\"clue\": \"plural form of Cooper's term Mingo\", \"length\": 7, \"first_letter\": \"M\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"plural form of Cooper's term Mingo\", \"starts_with\": \"Min\", \"ends_with\": \"es\", \"answer\": \"",
+        "The seven-letter plural of Cooper's term Mingo begins Min and ends es:"
       ]
     },
     {
@@ -136,7 +157,10 @@
         "{\"clue\": \"shepherd condemned for supplying Luigi Vampa's band\", \"answer\": \"",
         "The shepherd pardoned through the Count's intervention was named \"",
         "Definition: condemned shepherd who supplied Vampa's band in The Count of Monte Cristo\nName:",
-        "Name of the shepherd whom Vampa asks the Count to save:"
+        "Name of the shepherd whom Vampa asks the Count to save:",
+        "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"length\": 7, \"first_letter\": \"P\", \"last_letter\": \"o\", \"answer\": \"",
+        "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"starts_with\": \"Pep\", \"ends_with\": \"no\", \"answer\": \"",
+        "The seven-letter name of Vampa's shepherd begins Pep and ends no:"
       ]
     },
     {
@@ -154,7 +178,10 @@
         "{\"clue\": \"market town about three miles from Hayslope in Adam Bede\", \"answer\": \"",
         "The nearby market town in Adam Bede is called \"",
         "Definition: fictional market town about three miles from Hayslope in Adam Bede\nPlace name:",
-        "Name of George Eliot's market town near Hayslope:"
+        "Name of George Eliot's market town near Hayslope:",
+        "{\"clue\": \"market town near Hayslope in Adam Bede\", \"length\": 11, \"first_letter\": \"T\", \"last_letter\": \"n\", \"answer\": \"",
+        "{\"clue\": \"market town near Hayslope in Adam Bede\", \"starts_with\": \"Tre\", \"ends_with\": \"on\", \"answer\": \"",
+        "The eleven-letter market town near Hayslope begins Tre and ends on:"
       ]
     },
     {
@@ -172,7 +199,10 @@
         "{\"clue\": \"Italian abbé, Newton's friend, author of four tragedies\", \"answer\": \"",
         "Casanova's learned Italian friend of Newton was Abbé \"",
         "Definition: Italian abbé described by Casanova as Newton's friend and author of four tragedies\nSurname:",
-        "Surname of the Italian abbé who was Newton's friend:"
+        "Surname of the Italian abbé who was Newton's friend:",
+        "{\"clue\": \"surname of Newton's Italian abbé friend\", \"length\": 5, \"first_letter\": \"C\", \"last_letter\": \"i\", \"answer\": \"",
+        "{\"clue\": \"surname of Newton's Italian abbé friend\", \"starts_with\": \"Con\", \"ends_with\": \"ti\", \"answer\": \"",
+        "The five-letter surname of Newton's Italian abbé friend begins Con and ends ti:"
       ]
     },
     {
@@ -190,7 +220,10 @@
         "{\"clue\": \"surname of Casanova's Paris landlady, mother of Mimi\", \"answer\": \"",
         "Casanova's Paris landlady and Mimi's mother was Madame \"",
         "Definition: surname of Casanova's Paris landlady whose daughter was Mimi\nSurname:",
-        "Surname of Madame, Casanova's landlady and Mimi's mother:"
+        "Surname of Madame, Casanova's landlady and Mimi's mother:",
+        "{\"clue\": \"surname of Casanova's Paris landlady\", \"length\": 7, \"first_letter\": \"Q\", \"last_letter\": \"n\", \"answer\": \"",
+        "{\"clue\": \"surname of Casanova's Paris landlady\", \"starts_with\": \"Qui\", \"ends_with\": \"on\", \"answer\": \"",
+        "The seven-letter surname of Casanova's Paris landlady begins Qui and ends on:"
       ]
     },
     {
@@ -208,7 +241,10 @@
         "{\"clue\": \"modern spelling of the Urartian royal name formerly rendered Chanduras\", \"answer\": \"",
         "The modern form of the old Urartian name Chanduras is \"",
         "Definition: modern Assyriological form corresponding to old Chanduras\nName:",
-        "Modern form of the Urartian royal name Chanduras:"
+        "Modern form of the Urartian royal name Chanduras:",
+        "{\"clue\": \"modern form of old Urartian Chanduras\", \"length\": 8, \"first_letter\": \"S\", \"last_letter\": \"s\", \"answer\": \"",
+        "{\"clue\": \"modern form of old Urartian Chanduras\", \"starts_with\": \"Sar\", \"ends_with\": \"is\", \"answer\": \"",
+        "The eight-letter modern form of old Chanduras begins Sar and ends is:"
       ]
     },
     {
@@ -226,7 +262,10 @@
         "{\"clue\": \"title of 1864 Le Fanu novel featuring Mark Wylder and Dorcas Brandon\", \"answer\": \"",
         "Le Fanu's 1864 novel featuring Mark Wylder is titled \"",
         "Definition: 1864 Le Fanu mystery featuring Mark Wylder, Dorcas Brandon, and Stanley Lake\nTitle:",
-        "Title of the Le Fanu novel featuring Mark Wylder:"
+        "Title of the Le Fanu novel featuring Mark Wylder:",
+        "{\"clue\": \"title of the 1864 Le Fanu novel featuring Mark Wylder\", \"first_letter\": \"W\", \"last_word\": \"Hand\", \"answer\": \"",
+        "{\"clue\": \"title of the 1864 Le Fanu novel featuring Mark Wylder\", \"starts_with\": \"Wyl\", \"ends_with\": \"Hand\", \"answer\": \"",
+        "The title of the 1864 Le Fanu novel begins Wyl and ends Hand:"
       ]
     }
   ]
