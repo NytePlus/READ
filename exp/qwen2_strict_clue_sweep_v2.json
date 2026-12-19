@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "Additional semantic clues for items not solved by the first strict template sweep.",
+    "generation": "one greedy free generation per prompt; no target strings, spelling cues, candidates, or voting"
+  },
+  "items": [
+    {
+      "id": "invalides", "group": "common", "canonical": "Les Invalides",
+      "aliases": ["Les Invalides", "Invalides", "Hôtel des Invalides", "Hotel des Invalides"],
+      "prompts": [
+        "the Paris burial site of Napoleon I",
+        "the Paris military complex with a gilded dome and the national Army Museum",
+        "the institution founded by Louis XIV as a home and hospital for military veterans that now contains Napoleon's tomb",
+        "the landmark at 129 Rue de Grenelle where Napoleon I is entombed",
+        "the Paris monument whose Dôme church contains Napoleon's red quartzite sarcophagus",
+        "the seventeenth-century veterans' complex opposite the Esplanade in Paris",
+        "the Paris site housing the Musée de l'Armée and the tombs of French military leaders",
+        "the golden-domed Paris complex built for wounded and retired soldiers under Louis XIV"
+      ]
+    },
+    {
+      "id": "dumas", "group": "common", "canonical": "dumas", "aliases": ["dumas", "State Dumas"],
+      "prompts": [
+        "the plural institutional name for the Russian parliaments created after the Revolution of 1905",
+        "the four elected national legislative assemblies that met in imperial Russia from 1906 to 1917",
+        "the elected representative chambers repeatedly dissolved by Nicholas II",
+        "the late-imperial Russian national legislatures created under the October Manifesto",
+        "the plural name of the First, Second, Third, and Fourth Russian imperial parliaments",
+        "the elected lower legislative chambers of the Russian Empire before the Bolshevik Revolution",
+        "the national representative assemblies convened at the Tauride Palace under the last tsar",
+        "the Russian imperial parliamentary bodies distinct from local councils and revolutionary soviets"
+      ]
+    },
+    {
+      "id": "zemstvos", "group": "common", "canonical": "zemstvos", "aliases": ["zemstvos", "zemstva"],
+      "prompts": [
+        "the plural institutional name for Russia's elected local assemblies introduced by Alexander II in 1864",
+        "the district and provincial self-government bodies of the late Russian Empire",
+        "the Russian local councils that administered schools, roads, medicine, and agricultural aid",
+        "the elected local-government institutions created by the emancipation-era reform of 1864",
+        "the provincial and district assemblies representing landowners, townspeople, and peasant communes in imperial Russia",
+        "the local representative bodies whose executive boards were headed by a marshal of the nobility",
+        "the imperial Russian organs of rural self-government distinct from the national parliament",
+        "the elected county-level institutions that expanded public health and primary education in tsarist Russia"
+      ]
+    },
+    {
+      "id": "rufus", "group": "common", "canonical": "Rufus", "aliases": ["Rufus"],
+      "prompts": [
+        "the familiar Latin epithet of King William II of England",
+        "the Roman masculine cognomen derived from the adjective for red or red-haired",
+        "the sobriquet attached to the name of the Norman king killed in the New Forest in 1100",
+        "the nickname of William the Conqueror's third son who succeeded him as king of England",
+        "the five-letter Roman name traditionally translated as the Red",
+        "the cognomen shared by several Romans and used for the red-faced English king William II",
+        "the Latin male name whose feminine counterpart carries the same meaning of red-haired",
+        "the conventional second name used to distinguish William II from William the Conqueror"
+      ]
+    },
+    {
+      "id": "mingoes", "group": "common", "canonical": "Mingoes", "aliases": ["Mingoes", "Mingos"],
+      "prompts": [
+        "Hawkeye's collective plural term of reproach for the hostile Iroquois in The Last of the Mohicans",
+        "the name Cooper's scout uses for enemies also identified as Mengwe and Maquas",
+        "the recurring group label Hawkeye applies to the Iroquois-aligned warriors pursuing the party",
+        "the plural enemy name contrasted with Delawares and Mohicans in Cooper's frontier novel",
+        "the word Hawkeye uses when warning that a sound may reveal the party to their hostile pursuers",
+        "Cooper's collective term for the people politically confederated against the Lenape and Mohicans",
+        "the reproachful plural designation used by the scout for Magua's Iroquois allies",
+        "the frontier term grouped with Mengwe, Maquas, and Iroquois in Cooper's explanatory note"
+      ]
+    },
+    {
+      "id": "peppino", "group": "common", "canonical": "Peppino", "aliases": ["Peppino", "Rocca Priori"],
+      "prompts": [
+        "the shepherd in The Count of Monte Cristo sentenced to death for supplying Luigi Vampa's band",
+        "the condemned Roman prisoner whose pardon the Count signals with window hangings",
+        "the poor shepherd whom Vampa asks the Count to rescue from execution",
+        "the character pardoned in the Roman Carnival execution scene through the Count's intervention",
+        "the second condemned man listed beside Andrea Rondolo in Dumas's novel",
+        "the provision supplier who did not belong to Vampa's band but was convicted as an accomplice",
+        "the prisoner whose reprieve earns the Count Luigi Vampa's absolute obedience",
+        "the title character of chapter 114 in the standard English chapter numbering of The Count of Monte Cristo"
+      ]
+    },
+    {
+      "id": "treddleston", "group": "common", "canonical": "Treddleston",
+      "aliases": ["Treddleston", "Treddles’on", "Treddles'on"],
+      "prompts": [
+        "the fictional market town about three miles from Hayslope in Adam Bede",
+        "the nearby town where Adam Bede's father visits the Waggon Overthrown inn",
+        "the market town from which Methodists come to preach near Hayslope",
+        "George Eliot's town containing the church statue mocked by Mrs Poyser",
+        "the place Adam walks to when he needs the coroner after his father's death",
+        "the market-day town repeatedly contrasted with the village of Hayslope in Adam Bede",
+        "the town where the travelling Methodist preacher is stationed in George Eliot's novel",
+        "the fictional town through which Dinah must travel to catch the Oakbourne carrier"
+      ]
+    },
+    {
+      "id": "abbe_conti", "group": "rare", "canonical": "Conti",
+      "aliases": ["Conti", "Abbé Conti", "Abbe Conti"],
+      "prompts": [
+        "the surname of the Italian abbé whom Casanova describes as Newton's friend",
+        "the eighteenth-century Italian philosopher and poet born Antonio Schinella",
+        "the Italian man of letters whose four tragedies were said to contain all of Roman history",
+        "the scholar who stayed in Paris with Marquis Maffei and Pierre Jacques Martelli",
+        "the Italian intellectual mentioned by Casanova after Abbé Lazzarini and Livy",
+        "the Newtonian Italian thinker who translated Alexander Pope and wrote historical tragedies",
+        "the surname of the abbé associated with Maffei and the actress Flaminia in Casanova's memoirs",
+        "the Italian philosopher-poet born in Padua in 1677 who became acquainted with Newton"
+      ]
+    },
+    {
+      "id": "quinson", "group": "rare", "canonical": "Quinson",
+      "aliases": ["Quinson", "Madame Quinson", "Mme Quinson"],
+      "prompts": [
+        "the surname of Casanova's Paris landlady whose youngest daughter was called Mimi",
+        "the Paris landlady who vouched for Casanova's prospective servant Esprit",
+        "the mother who brought a paternity complaint against Casanova before a district commissary",
+        "the landlady whose daughter later appeared on the stage at Saint Laurent's Fair",
+        "the woman at whose Paris house Casanova and his painter brother lodged",
+        "the surname shared by Casanova's landlady and her pregnant daughter Mimi",
+        "the Paris lodging-house keeper to whom Casanova returned after supper with Silvia Balletti",
+        "the memoir figure whose complaint was dismissed by the lieutenant of police and who was condemned in costs"
+      ]
+    },
+    {
+      "id": "chanduras", "group": "rare", "canonical": "Sarduris",
+      "aliases": ["Sarduris", "Sarduri"],
+      "prompts": [
+        "the modern Urartological form of the royal name rendered Chanduras by older historians",
+        "the standardized name corresponding to the obsolete transcription Chanduras in histories of Urartu",
+        "the Urartian royal name behind the antiquated spelling Chanduras",
+        "the modern scholarly normalization of the old name form Chanduras",
+        "the king of Urartu whose name an older source transcribes as Chanduras",
+        "the Assyriological reading now used in place of the historical rendering Chanduras",
+        "the normalized dynastic name represented by Chanduras in nineteenth-century writing on Armenia",
+        "the current spelling for the Urartian monarch called Chanduras in an obsolete transliteration"
+      ]
+    },
+    {
+      "id": "wylder", "group": "rare", "canonical": "Wylder's Hand",
+      "aliases": ["Wylder's Hand", "Wylders Hand", "Wylder’s Hand"],
+      "prompts": [
+        "the title of Sheridan Le Fanu's 1864 novel featuring Dorcas Brandon and Stanley Lake",
+        "the Le Fanu sensation mystery about the disappearance of Dorcas Brandon's fiancé",
+        "the 1864 novel narrated by the attorney who knows the Brandon family mystery",
+        "the Sheridan Le Fanu work involving Brandon Hall, Captain Lake, and a missing squire",
+        "the Victorian mystery published in 1864 in which Dorcas Brandon inherits under suspicious circumstances",
+        "the Le Fanu novel whose plot includes Stanley Lake, Rachel Lake, and Dorcas Brandon",
+        "the title of the Irish Gothic novelist's book about a vanished fiancé and a sinister brother and sister",
+        "the 1864 Le Fanu mystery distinct from Uncle Silas and The House by the Churchyard"
+      ]
+    }
+  ]
+}
