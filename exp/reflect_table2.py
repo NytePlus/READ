@@ -243,7 +243,7 @@ def run_lm(args):
     from model.probability.qwen import Qwen2BaseTextPrior
 
     prior = Qwen2BaseTextPrior(model_name=args.qwen_dir, device=args.device)
-    lm_stage = args.lm_stage
+    lm_stage = config.table2_lm_stage(args.lm_stage)
     use_raw = args.raw_text
 
     for dataset in args.datasets:
@@ -311,10 +311,9 @@ def run_lm(args):
                                 "nll_seg": 0.0, "len_seg": 1,
                             }
                             continue
-                        lp = prior.log_probs(full_str, context=ctx, include_eos=True)
-                        # lp has length len(full_ids) + 1 (last entry is EOS)
+                        lp = prior.log_probs(full_str, context=ctx, include_eos=False)
                         nll_vec = (-lp).tolist()
-                        total_toks = max(1, len(nll_vec) - 1)
+                        total_toks = len(nll_vec)
                         nll_full = float(sum(nll_vec))
 
                         p_end = min(prefix_tok_len, total_toks)
@@ -330,7 +329,7 @@ def run_lm(args):
 
                         by_norm[cn] = {
                             "nll_full": nll_full,
-                            "len_full": total_toks,
+                            "len_full": max(1, total_toks),
                             "nll_from_seg": nll_from_seg,
                             "len_from_seg": len_from_seg,
                             "nll_seg": nll_seg,
@@ -445,6 +444,7 @@ def _eval_dataset_wer(
 
 
 def run_evaluate(args):
+    lm_stage = config.table2_lm_stage(args.lm_stage)
     gamma = args.gamma
     scope = args.scope
     mode = args.mode
@@ -453,9 +453,9 @@ def run_evaluate(args):
     dev_bundles = []
     for ds in config.DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
+        lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows:
-            raise FileNotFoundError(f"Missing dev segments or {args.lm_stage} for {ds}")
+            raise FileNotFoundError(f"Missing dev segments or {lm_stage} for {ds}")
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
         base_idx = _select_base_system(seg_rows)
         dev_bundles.append((ds, refs, seg_rows, lm_rows, base_idx))
@@ -513,7 +513,7 @@ def run_evaluate(args):
     dev_read_wer = 100.0 * dev_read_err / total_dev_words
 
     lines = [
-        f"# REFLECT Table 2 Segment-Level Evaluation (`{args.lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
+        f"# REFLECT Table 2 Segment-Level Evaluation (`{lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
         "",
         f"- Merged dev ({', '.join(config.DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
         f"- Tuned on dev: $\\tau^*={best_tau:.4f}, \\alpha^*={best_alpha:.2f}$"
@@ -525,7 +525,7 @@ def run_evaluate(args):
     eval_ds = tuple(args.datasets) if args.datasets else TABLE2_TEST_DATASETS
     for ds in eval_ds:
         seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
+        lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue
@@ -538,7 +538,7 @@ def run_evaluate(args):
         )
         lines.append(f"| {ds} | {read_w:.2f} | {ref_w:.2f} |")
 
-    out_path = args.run_dir / f"report_table2_{args.lm_stage}_{mode}_{scope}.md"
+    out_path = args.run_dir / f"report_table2_{lm_stage}_{mode}_{scope}.md"
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(out_path.read_text(encoding="utf-8"))
 

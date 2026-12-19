@@ -21,3 +21,13 @@ DEFAULT_PRED_DIR = _ROOT / "exp/results/predictions-selected"
 TABLE2_RUN_DIR = _ROOT / "exp/results/reflect-table2"
 NEMO_CHECKPOINT = str(_ROOT / "weights/nemo/stt_en_fastconformer_transducer_large.nemo")
 OMNI_CHECKPOINT = str(_ROOT / "weights/qwen-omni-7b")
+
+
+def aligned_read_stage(stage: str) -> str:
+    """Keep aligned READ scores separate from legacy SDPA shards."""
+    return {"read": "read_aligned", "read_norm": "read_norm_aligned"}.get(stage, stage)
+
+
+def table2_lm_stage(stage: str) -> str:
+    """Do not resume or evaluate Table 2 shards that included the EOS term."""
+    return stage if stage.endswith("_noeos") else f"{stage}_noeos"

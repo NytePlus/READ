@@ -103,7 +103,7 @@ def run_read(args):
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     use_norm = getattr(args, "normalize", False)
-    stage = "read_norm" if use_norm else "read"
+    stage = config.aligned_read_stage("read_norm" if use_norm else "read")
     scorer = READScore(CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device))
     for dataset in args.datasets:
         nbest = rows_at(args.run_dir, dataset, "nbest")
@@ -123,7 +123,8 @@ def run_read(args):
                 scores = []
                 for t in scoring_texts:
                     if t not in cache:
-                        cache[t] = float(scorer.score(audio, text=t))
+                        frames, _, _ = scorer.frame_scores(audio, text=t, align=True)
+                        cache[t] = float(frames.sum())
                     scores.append(cache[t])
                 write({"id": uid, "scores": scores})
                 count += 1
@@ -208,7 +209,7 @@ def _attach_token_lens(bundle: list[dict], tok) -> list[dict]:
 
 
 def run_evaluate(args):
-    read_stage = getattr(args, "read_stage", "read")
+    read_stage = getattr(args, "read_stage", "read_aligned")
     lm_stage = getattr(args, "lm_stage", "lm")
     top1_weight = getattr(args, "top1_weight", 1.0)
     length_alpha = getattr(args, "length_alpha", None)
@@ -354,7 +355,7 @@ def _lm_only_wer(items: list[dict]) -> str:
 
 
 def run_ablate_context(args):
-    read_stage = getattr(args, "read_stage", "read")
+    read_stage = getattr(args, "read_stage", "read_aligned")
     top1_weight = getattr(args, "top1_weight", 1.0)
     ctx_dev_by_ds = {
         ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
@@ -552,7 +553,7 @@ def run_ablate_context_gated(args):
     from transformers import AutoTokenizer
 
     gamma = args.gamma
-    read_stage = getattr(args, "read_stage", "read_norm")
+    read_stage = getattr(args, "read_stage", "read_norm_aligned")
     lm_stage = getattr(args, "lm_stage", "lm")
     noctx_stage = getattr(args, "noctx_stage", "lm_nocontext")
     tok = AutoTokenizer.from_pretrained(args.qwen_dir, local_files_only=True)
@@ -718,14 +719,14 @@ def main():
     p_nb.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
     p_rd = sub.add_parser("read")
     p_rd.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
-    p_rd.add_argument("--normalize", action="store_true", help="Apply normalize_candidate before CosyVoice2 scoring (writes read_norm.*.jsonl)")
+    p_rd.add_argument("--normalize", action="store_true", help="Apply normalize_candidate before CosyVoice2 scoring (writes read_norm_aligned.*.jsonl)")
     p_lm = sub.add_parser("lm")
     p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_lm.add_argument("--model-family", choices=("qwen2", "qwen3"), default="qwen2")
     p_lm.add_argument("--no-context", action="store_true", help="Score text prior without preceding context (writes lm_nocontext.*.jsonl)")
     p_lm.add_argument("--lm-stage", default=None, help="Custom output stage name (e.g. lm_qwen25_3b)")
     p_ev = sub.add_parser("evaluate")
-    p_ev.add_argument("--read-stage", default="read")
+    p_ev.add_argument("--read-stage", type=config.aligned_read_stage, default="read")
     p_ev.add_argument("--lm-stage", default="lm")
     p_ev.add_argument("--top1-weight", type=float, default=1.0)
     p_ev.add_argument("--length-alpha", type=float, default=None, help="Optional LM length scaling exponent alpha")
@@ -734,12 +735,12 @@ def main():
         "evaluate-gated",
         help="Independent acoustic gate (fixed gamma=0.05) + LM length scaling alpha + tau ablation",
     )
-    p_eg.add_argument("--read-stage", default="read_norm")
+    p_eg.add_argument("--read-stage", type=config.aligned_read_stage, default="read_norm")
     p_eg.add_argument("--lm-stage", default="lm_qwen25_7b")
     p_eg.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_eg.add_argument("--gamma", type=float, default=0.05)
     p_ab = sub.add_parser("ablate-context")
-    p_ab.add_argument("--read-stage", default="read")
+    p_ab.add_argument("--read-stage", type=config.aligned_read_stage, default="read")
     p_ab.add_argument("--lm-stage", default="lm")
     p_ab.add_argument("--noctx-stage", default="lm_nocontext")
     p_ab.add_argument("--top1-weight", type=float, default=1.0)

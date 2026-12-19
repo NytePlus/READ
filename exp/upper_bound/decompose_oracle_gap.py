@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from exp.reflect.config import DEFAULT_DATA_ROOT, DEV_DATASETS, TABLE1_RUN_DIR
+from exp.reflect.config import DEFAULT_DATA_ROOT, DEV_DATASETS, TABLE1_RUN_DIR, aligned_read_stage
 from exp.reflect.nbest import load_nbest_bundle
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
@@ -194,7 +194,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
     parser.add_argument("--run-dir", type=Path, default=TABLE1_RUN_DIR)
-    parser.add_argument("--read-stage", default="read_norm")
+    parser.add_argument("--read-stage", type=aligned_read_stage, default="read_norm")
     parser.add_argument("--lm-stage", default="lm_qwen25_7b")
     parser.add_argument("--qwen-dir", default=DEFAULT_QWEN7B_DIR)
     parser.add_argument("--gamma", type=float, default=0.05)
