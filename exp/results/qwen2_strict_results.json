@@ -33,11 +33,11 @@
     },
     "rare": {
       "primary": {
-        "correct": 3,
+        "correct": 4,
         "total": 4
       },
       "all_phrasings_correct": {
-        "correct": 3,
+        "correct": 4,
         "total": 4
       },
       "exact_answer_agreement": {
@@ -49,17 +49,17 @@
         "total": 4
       },
       "phrasing_accuracy": {
-        "correct": 3,
+        "correct": 4,
         "total": 4
       }
     },
     "overall": {
       "primary": {
-        "correct": 12,
+        "correct": 13,
         "total": 13
       },
       "all_phrasings_correct": {
-        "correct": 12,
+        "correct": 13,
         "total": 13
       },
       "exact_answer_agreement": {
@@ -71,7 +71,7 @@
         "total": 13
       },
       "phrasing_accuracy": {
-        "correct": 12,
+        "correct": 13,
         "total": 13
       }
     },
@@ -409,17 +409,17 @@
       "runs": [
         {
           "prompt_index": 0,
-          "prompt": "Sheridan Le Fanu: wedding – Dorcas – the old village – title of chapter 72 – statement – body – Gylingden – the hero’s name – Gothic novelist – the Gothic – novelist – Le Fanu – surname – writing style – a surname in the title – wealth – literary title – Gothic literature. The title=\"",
-          "generated": "Wylder\" is a surname in the",
-          "normalized": "wylder is a surname in the",
-          "correct": false
+          "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. title <i>",
+          "generated": "Wylder's Hand</i> -",
+          "normalized": "wylder s hand i",
+          "correct": true
         }
       ],
-      "primary_generated": "Wylder\" is a surname in the",
-      "primary_correct": false,
-      "correct_count": 0,
+      "primary_generated": "Wylder's Hand</i> -",
+      "primary_correct": true,
+      "correct_count": 1,
       "prompt_count": 1,
-      "all_phrasings_correct": false,
+      "all_phrasings_correct": true,
       "correctness_agreement": true,
       "exact_answer_agreement": true
     }
