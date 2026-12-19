@@ -1,10 +1,46 @@
 import unittest
 
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
-from model.text_normalize import CosyVoiceTextFrontend, identity_normalizer
+from model.backends.whisper import _unique_ranked
+from utils.normalizer import (
+    CosyVoiceTextFrontend,
+    candidate_key,
+    identity_normalizer,
+    normalize_candidate,
+    normalize_for_lm,
+    words,
+)
 
 
 class TextNormalizeTest(unittest.TestCase):
+    def test_stage_specific_english_rules(self):
+        text = "I've got 3 books!"
+        self.assertEqual(normalize_candidate(text), "i have got three books")
+        self.assertEqual(normalize_for_lm(text), "i've got 3 books")
+        self.assertEqual(words(text), ("i", "have", "got", "3", "books"))
+
+    def test_percent_sign(self):
+        text = "I paid 20% today."
+        self.assertEqual(normalize_candidate(text), "i paid twenty percent today")
+        self.assertEqual(normalize_for_lm(text), "i paid 20 today")
+        self.assertEqual(words(text), ("i", "paid", "20%", "today"))
+
+    def test_mixed_language_rules(self):
+        text = "你好   Apple, OK?"
+        self.assertEqual(normalize_candidate(text, "zh-en"), "你好 Apple, OK?")
+        self.assertEqual(normalize_for_lm(text, "zh-en"), "你好 apple ok")
+        self.assertEqual(words(text, "zh-en"), ("你", "好", "apple", "ok"))
+
+    def test_empty_candidate_fallback_is_specific_to_read(self):
+        self.assertEqual(normalize_candidate(""), "<UNK>")
+        self.assertEqual(normalize_for_lm(""), "")
+        self.assertEqual(words(""), ())
+
+    def test_whisper_key_preserves_original_winner(self):
+        text = "<|0.00|>Ｈello,   WORLD!"
+        self.assertEqual(candidate_key(text), "hello world")
+        self.assertEqual(_unique_ranked([(1, "hello world"), (2, text)], 2), [(2, text)])
+
     def test_identity_normalizer(self):
         self.assertEqual(identity_normalizer("Hello, World!"), "Hello, World!")
 

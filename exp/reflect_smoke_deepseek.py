@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from model.probability.deepseek import DEFAULT_BASE_URL, DEFAULT_MODEL, DeespeekFlashApiTextPrior
 
 

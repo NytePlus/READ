@@ -1,18 +1,87 @@
-"""Text normalization interface and CosyVoice2 text frontend for READ scoring.
+"""Stage-specific text normalization for READ and REFLECT.
 
-Two-stage text preparation before CosyVoice2 tokenization:
-1. Pre-normalization hook (`text_normalizer`): placeholder interface for
-   dataset/ASR-level `*_prenormed` rules (defaults to identity until defined).
-2. CosyVoice2 `text_frontend=True`: mirrors official CosyVoice2
-   `CosyVoiceFrontEnd.text_normalize(..., text_frontend=True)` without using
-   Whisper text normalizers.
+Candidate deduplication, acoustic scoring, LM scoring and evaluation use
+different text conventions. Keep optional model and language dependencies lazy.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Callable
+from functools import lru_cache
 
+
+def candidate_key(text: str) -> str:
+    """Build a Whisper deduplication key without changing the returned transcript."""
+    text = re.sub(r"<\|\d+(?:\.\d+)?\|>", "", text)
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = "".join(char for char in text if not unicodedata.category(char).startswith("P"))
+    return " ".join(text.split())
+
+
+# HyPoradise candidate preprocessing for READ.
+_NUMBER = re.compile(r"[-+]?\d*\.?\d+|\d+%?")
+
+
+@lru_cache(maxsize=1)
+def _hyporadise_normalizer():
+    from eval.vendor.hyporadise_normalizers.english import EnglishTextNormalizer
+
+    return EnglishTextNormalizer()
+
+
+def normalize_candidate(text: str, language: str = "en") -> str:
+    """Apply candidate normalization before CosyVoice2 scoring."""
+    if language != "en":
+        cleaned = " ".join(unicodedata.normalize("NFKC", text).split())
+        return cleaned or "<UNK>"
+    from num2words import num2words
+
+    normalized = _hyporadise_normalizer()(text)
+    try:
+        spoken = _NUMBER.sub(lambda match: num2words(match.group()), normalized)
+        normalized = spoken.replace("%", " percent")
+    except (ArithmeticError, ValueError, TypeError, NotImplementedError):
+        pass
+    return normalized or "<UNK>"
+
+
+def normalize_for_lm(text: str, lang: str = "en") -> str:
+    """Normalize ASR style (casing/punctuation) so Whisper & NeMo/Omni are scored fairly by LM."""
+    if not text:
+        return ""
+    if lang == "zh-en":
+        # Keep Chinese chars, ASCII alphanumerics, apostrophes, and single spaces
+        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9'\s]", " ", text)
+        return re.sub(r"\s+", " ", cleaned).strip().lower()
+    # English: lowercase, keep letters/digits/apostrophes
+    cleaned = re.sub(r"[^A-Za-z0-9'\s]", " ", text.lower())
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+# WER and mixed-language evaluation.
+_MER_TOKEN = re.compile(r"[\u4e00-\u9fff]|[a-z0-9]+(?:'[a-z0-9]+)*")
+
+
+@lru_cache(maxsize=1)
+def wer_normalizer():
+    """Whisper English normalization used by the WER metric."""
+    from whisper.normalizers import EnglishTextNormalizer
+
+    return EnglishTextNormalizer()
+
+
+@lru_cache(maxsize=16384)
+def words(text: str, language: str = "en") -> tuple[str, ...]:
+    """Return English words for WER or Chinese characters and Latin words for MER."""
+    if language == "en":
+        return tuple(wer_normalizer()(text.replace("<unk>", " ").replace(" '", "'")).split())
+    cleaned = unicodedata.normalize("NFKC", text).replace("<unk>", " ").lower()
+    return tuple(_MER_TOKEN.findall(cleaned))
+
+
+# CosyVoice2 pre-normalization hook and text frontend.
 TextNormalizer = Callable[[str], str]
 
 _CHINESE_CHAR_RE = re.compile(r"[\u4e00-\u9fff]+")

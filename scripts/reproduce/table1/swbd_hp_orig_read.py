@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 sys.path.insert(0, str(DIR))
 
 from loader import iter_swbd_hp
-from eval.wer import edits, wer, words
+from eval.wer import edits, wer
+from utils.normalizer import words
 from eval.scoring import READScore
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 

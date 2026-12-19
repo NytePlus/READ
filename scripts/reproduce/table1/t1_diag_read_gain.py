@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / "model/vendor/CosyVoice"))
 sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
-from eval.wer import wer, words, edits
+from eval.wer import wer, edits
+from utils.normalizer import words
 from model.backends.asr import _audio_16k, _update_whisper_beams, _unique_ranked
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 from model.models import Audio

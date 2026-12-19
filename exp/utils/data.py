@@ -15,7 +15,8 @@ from data.corpora import (
     _librispeech_rows,
     _tedlium_rows,
 )
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from model.audio import Audio
 
 

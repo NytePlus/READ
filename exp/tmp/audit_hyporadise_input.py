@@ -33,7 +33,8 @@ import torch
 
 from data.corpora import CORPUS_SIZES, load_corpus
 from eval.scoring import READScore
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from hp_normalizers.english import EnglishTextNormalizer
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 from num2words import num2words

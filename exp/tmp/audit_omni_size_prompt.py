@@ -31,7 +31,8 @@ import random
 from pathlib import Path
 
 from data.corpora import CORPUS_SIZES, load_corpus
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from exp.reproduce import prediction_writer, rows_at
 from model.backends.asr import QwenOmniASR
 

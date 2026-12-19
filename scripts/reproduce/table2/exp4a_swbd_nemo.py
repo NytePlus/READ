@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
-from eval.wer import edits, wer, words
+from eval.wer import edits, wer
+from utils.normalizer import words
 from model.backends.asr import NeMoASR
 
 def load_stage(ds, stage):

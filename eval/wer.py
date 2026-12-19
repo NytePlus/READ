@@ -1,10 +1,6 @@
 """Word error rate (en) and mixed error rate (zh / zh-en)."""
 
-import re
-import unicodedata
-from functools import lru_cache
-
-_MER_TOKEN = re.compile(r"[\u4e00-\u9fff]|[a-z0-9]+(?:'[a-z0-9]+)*")
+from utils.normalizer import words
 
 
 def edits(reference: tuple[str, ...], hypothesis: tuple[str, ...]) -> int:
@@ -15,21 +11,6 @@ def edits(reference: tuple[str, ...], hypothesis: tuple[str, ...]) -> int:
             current.append(min(current[-1] + 1, costs[index] + 1, costs[index - 1] + (ref_word != hyp_word)))
         costs = current
     return costs[-1]
-
-
-@lru_cache(maxsize=1)
-def normalizer():
-    from whisper.normalizers import EnglishTextNormalizer
-
-    return EnglishTextNormalizer()
-
-
-@lru_cache(maxsize=16384)
-def words(text: str, language: str = "en") -> tuple[str, ...]:
-    if language == "en":
-        return tuple(normalizer()(text.replace("<unk>", " ").replace(" '", "'")).split())
-    cleaned = unicodedata.normalize("NFKC", text).replace("<unk>", " ").lower()
-    return tuple(_MER_TOKEN.findall(cleaned))
 
 
 def wer(pairs, *, language: str = "en") -> str:

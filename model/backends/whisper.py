@@ -1,7 +1,5 @@
 """Whisper transcription and native beam search."""
 
-import re
-import unicodedata
 from pathlib import Path
 from types import MethodType
 
@@ -10,20 +8,14 @@ from torch import Tensor
 
 from model.audio import Audio, audio_16k
 from model.backends.models import ASRModel
-
-
-def _candidate_key(text: str) -> str:
-    text = re.sub(r"<\|\d+(?:\.\d+)?\|>", "", text)
-    text = unicodedata.normalize("NFKC", text).casefold()
-    text = "".join(char for char in text if not unicodedata.category(char).startswith("P"))
-    return " ".join(text.split())
+from utils.normalizer import candidate_key
 
 
 def _unique_ranked(candidates: list[tuple[float, str]], count: int) -> list[tuple[float, str]]:
     unique = []
     seen = set()
     for score, text in sorted(candidates, key=lambda candidate: candidate[0], reverse=True):
-        key = _candidate_key(text)
+        key = candidate_key(text)
         if key in seen:
             continue
         unique.append((score, text))

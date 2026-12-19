@@ -9,7 +9,8 @@ import soundfile as sf
 import torch
 
 from eval.scoring import READScore, REFLECTScore
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from model.audio import Audio
 
 

@@ -9,7 +9,8 @@ sys.path.insert(0, str(WT))
 sys.path.insert(0, str(ROOT / ".deps-cosyvoice"))
 
 from data.corpora import load_corpus
-from eval.wer import wer, words, edits
+from eval.wer import wer, edits
+from utils.normalizer import words
 from model.backends.asr import _audio_16k
 from model.models import Audio
 import whisper

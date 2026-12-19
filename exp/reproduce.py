@@ -15,9 +15,10 @@ import torch
 from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
-from eval.table1 import TOP1_WEIGHT, normalize_candidate, select_candidate
-from eval.wer import edits, wer, words
+from eval.table1 import TOP1_WEIGHT, select_candidate
+from eval.wer import edits, wer
 from model.audio import Audio
+from utils.normalizer import normalize_candidate, words
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)

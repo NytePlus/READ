@@ -101,7 +101,7 @@ def run_nbest(args):
 
 @torch.inference_mode()
 def run_read(args):
-    from eval.table1 import normalize_candidate
+    from utils.normalizer import normalize_candidate
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     use_norm = getattr(args, "normalize", False)

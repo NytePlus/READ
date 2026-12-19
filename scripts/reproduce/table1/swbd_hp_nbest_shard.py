@@ -13,7 +13,7 @@ sys.path.insert(0, str(DIR))
 from loader import iter_swbd_hp
 from model.backends.asr import _unique_ranked, _update_whisper_beams
 from eval.scoring import READScore
-from eval.wer import normalizer
+from utils.normalizer import wer_normalizer
 from model.cosyvoice_backend import CosyVoice2AudioGivenText
 import whisper
 from whisper import DecodingOptions, log_mel_spectrogram, pad_or_trim
@@ -67,7 +67,7 @@ def main():
 
     cv = CosyVoice2AudioGivenText(str(ROOT / "weights/CosyVoice2-0.5B"), device="cuda:0")
     scorer = READScore(cv)
-    norm_en = normalizer()
+    norm_en = wer_normalizer()
     out = DIR / f"preds/t1_nbest_read.{si}-of-{ns}.jsonl"
     with out.open("w", encoding="utf-8") as fh:
         for idx, (uid, audio, sr, ref, raw5, uniq5) in enumerate(nb_rows, 1):

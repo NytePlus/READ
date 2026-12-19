@@ -30,23 +30,11 @@ from data.corpora import (
 )
 from eval.scoring import READScore, REFLECTScore
 from eval.segments import extract_segments, word_spans
-from eval.wer import edits, wer, words
+from eval.wer import edits, wer
 from exp.utils import config
 from exp.utils.data import iter_corpus, load_manifest, rows_at
 from model.audio import Audio
-
-
-def _normalize_for_lm(text: str, lang: str = "en") -> str:
-    """Normalize ASR style (casing/punctuation) so Whisper & NeMo/Omni are scored fairly by LM."""
-    if not text:
-        return ""
-    if lang == "zh-en":
-        # Keep Chinese chars, ASCII alphanumerics, apostrophes, and single spaces
-        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9'\s]", " ", text)
-        return re.sub(r"\s+", " ", cleaned).strip().lower()
-    # English: lowercase, keep letters/digits/apostrophes
-    cleaned = re.sub(r"[^A-Za-z0-9'\s]", " ", text.lower())
-    return re.sub(r"\s+", " ", cleaned).strip()
+from utils.normalizer import normalize_for_lm, words
 
 
 def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
@@ -261,7 +249,7 @@ def run_lm(args):
                     ctx_text = "\n".join(hist[-args.max_context_utts:]) if args.max_context_utts > 0 else "\n".join(hist)
                     context_by_uid[uid] = ctx_text
                 draft_txt = _read_seg_text(seg_rows[uid], base_idx)
-                hist.append(draft_txt if use_raw else _normalize_for_lm(draft_txt, lang))
+                hist.append(draft_txt if use_raw else normalize_for_lm(draft_txt, lang))
 
         out_path, seen = _stage_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards)
         done = 0
@@ -275,12 +263,12 @@ def run_lm(args):
                 row = seg_rows[uid]
                 segs = row["segments"]
                 draft_texts = [seg["texts"][_read_seg_winner(seg, base_idx)] for seg in segs]
-                draft_norm = [t if use_raw else _normalize_for_lm(t, lang) for t in draft_texts]
+                draft_norm = [t if use_raw else normalize_for_lm(t, lang) for t in draft_texts]
                 ctx = context_by_uid[uid]
 
                 seg_scores: dict[str, dict] = {}
                 for m, seg in enumerate(segs):
-                    cand_norm = [t if use_raw else _normalize_for_lm(t, lang) for t in seg["texts"]]
+                    cand_norm = [t if use_raw else normalize_for_lm(t, lang) for t in seg["texts"]]
                     uniq_norm = list(dict.fromkeys(cand_norm))
                     if len(uniq_norm) <= 1:
                         continue  # All 4 systems agree on this segment after normalization

@@ -28,7 +28,8 @@ from whisper.audio import N_SAMPLES
 
 from data.corpora import load_corpus
 from eval.scoring import READScore
-from eval.wer import edits, words
+from eval.wer import edits
+from utils.normalizer import words
 from exp.reproduce import rows_at
 from model.backends.asr import WhisperASR, _unique_ranked
 from model.cosyvoice_backend import CosyVoice2AudioGivenText

@@ -8,7 +8,7 @@ from torch import nn
 from transformers import Qwen2Config, Qwen2Model
 
 from eval.scoring import READScore, REFLECTScore
-from model.text_normalize import identity_normalizer
+from utils.normalizer import identity_normalizer
 from model.audio import audio_16k
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
 from model.audio import Audio
