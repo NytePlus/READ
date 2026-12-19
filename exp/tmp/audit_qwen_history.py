@@ -1,10 +1,10 @@
-# Compare free continuations for every recovered no-answer input across four Qwen base checkpoints.
-# Fixed 39 singleton inputs (verified independently of the archive batches)
-# Model             Tuned     Reworded      Total
-# Qwen2-0.5B        13/13       4/26        17/39
-# Qwen3-1.7B-Base    3/13       5/26         8/39
-# Qwen2.5-3B         3/13       6/26         9/39
-# Qwen2.5-7B         5/13       7/26        12/39
+# Decode one free continuation for each distinct historical clue or scene on a Qwen base checkpoint.
+# 267 distinct historical inputs. Each cell is a hit count over that column’s questions.
+# Model              Whole word       Pre-review     Post-review
+# Qwen2-0.5B              1/267            1/257           0/256
+# Qwen3-1.7B-Base        12/267           12/257          11/256
+# Qwen2.5-3B             14/267           14/257          14/256
+# Qwen2.5-7B             27/267           26/257          26/256
 """Run one model. The output is append-only, keyed by the exact prompt, and resumable."""
 
 from __future__ import annotations
@@ -20,26 +20,35 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 EXP = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = EXP / "qwen_recall_history/questions.jsonl.gz"
+DEFAULT_INPUT = EXP / "qwen_recall_history/questions.json"
 
 
 def uid(item, prompt):
     return hashlib.sha256((item + "\0" + prompt).encode()).hexdigest()[:24]
 
 
+def input_rows(path):
+    if path.suffix == ".json":
+        # Each semantic representative gets its own continuation, independent of prompt length.
+        for item in json.loads(path.read_bytes())["items"]:
+            yield dict(item, eligible=True, set="primary")
+    else:
+        # Retain support for the archived prompt batches and the frozen worker inputs.
+        with gzip.open(path, "rt", encoding="utf8") as file:
+            yield from map(json.loads, file)
+
+
 def read_questions(path, jobs, job, split=None):
     data = {}
-    with gzip.open(path, "rt", encoding="utf8") as f:
-        for line in f:
-            q = json.loads(line)
-            if not q["eligible"] or int(q["uid"][:8], 16) % jobs != job:
-                continue
-            if split and q["split"] != split:
-                continue
-            key = uid(q["id"], q["prompt"])
-            if key != q["uid"] or key in data:
-                raise ValueError(f"Invalid or duplicate uid {key}")
-            data[key] = (q["prompt"], q.get("set") in {"primary", "reworded"})
+    for q in input_rows(path):
+        if not q["eligible"] or int(q["uid"][:8], 16) % jobs != job:
+            continue
+        if split and q["split"] != split:
+            continue
+        key = uid(q["id"], q["prompt"])
+        if key != q["uid"] or key in data:
+            raise ValueError(f"Invalid or duplicate uid {key}")
+        data[key] = (q["prompt"], q.get("set") in {"primary", "reworded"})
     return data
 
 

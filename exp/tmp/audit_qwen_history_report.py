@@ -1,7 +1,10 @@
 # Verify once-per-meaning free continuations on 13 targets and trace them to the recovered prompt archive.
-# Scope                     Inputs   Recorded hits   Recorded misses   No prior label
-# Selected meanings             267               1               229               37
-# Verbatim passage prefixes     111    (included in 267)
+# 267 distinct historical inputs. Each cell is a hit count over that column’s questions.
+# Model              Whole word       Pre-review     Post-review
+# Qwen2-0.5B              1/267            1/257           0/256
+# Qwen3-1.7B-Base        12/267           12/257          11/256
+# Qwen2.5-3B             14/267           14/257          14/256
+# Qwen2.5-7B             27/267           26/257          26/256
 """Check the bank and score already decoded text. No model imports or requests."""
 
 from __future__ import annotations
@@ -22,6 +25,12 @@ EXP = Path(__file__).resolve().parents[1]
 BANK = EXP / "qwen_recall_history"
 MODELS = {"05": "Qwen2-0.5B", "17": "Qwen3-1.7B-Base", "3": "Qwen2.5-3B", "7": "Qwen2.5-7B"}
 ARCHIVE = "eef32a216355837f7ebfd407ed8bb959d6fa31a8"
+
+# This single ambiguous item was identified after the frozen run. Do not alter
+# the original 267 prompts, the ten prior flags, the group gold or any output.
+RUFINA_UID = "8c1a066f1063b407fdb29f98"
+REVIEW_NOTE = "Rufina 更直接对应的拉丁语阳性名是 Rufinus，原目标词为 Rufus。"
+
 
 
 def normalized(text):
@@ -263,7 +272,9 @@ def summarize(questions, predictions):
         return {"n": len(subset), "n_targets": len(counts), "scores": scores}
 
     clean = [q for q in questions if "flag" not in q]
-    review = {"all": questions, "unflagged": clean}
+    reviewed = [q for q in clean if q["uid"] != RUFINA_UID]
+    check(len(clean) == 257 and len(reviewed) == 256, "Unexpected review set")
+    review = {"all": questions, "unflagged": clean, "reviewed": reviewed}
     for key in ("kind", "flag", "prior"):
         for value in sorted({q[key] for q in questions if key in q}):
             review[f"{key}/{value}"] = [q for q in questions if q.get(key) == value]
@@ -272,6 +283,10 @@ def summarize(questions, predictions):
         "summary": {name: breakdown(rows) for name, rows in review.items()},
         "by_target": {k: breakdown([q for q in questions if q["id"] == k]) for k in targets},
         "by_target_unflagged": {k: breakdown([q for q in clean if q["id"] == k]) for k in targets},
+        "by_target_reviewed": {k: breakdown([q for q in reviewed if q["id"] == k]) for k in targets},
+        "post_hoc_exclusion": {
+            "uid": RUFINA_UID, "reason": REVIEW_NOTE, "name_for_this_clue": "Rufinus",
+        },
     }
 
 
@@ -297,7 +312,8 @@ def export_csv(path, questions, predictions, gold):
         writer.writerow(header + ["原判分", "来源", "行", "UID"])
         for q in questions:
             target = gold[q["id"]]
-            row = [target["canonical"], q["summary"], q["kind"], q.get("note", ""),
+            note = REVIEW_NOTE if q["uid"] == RUFINA_UID else q.get("note", "")
+            row = [target["canonical"], q["summary"], q["kind"], note,
                    safe(q["prompt"]), " / ".join(target["aliases"])]
             for label in MODELS:
                 result = predictions[q["uid"]][label]
