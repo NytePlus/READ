@@ -182,7 +182,10 @@
         "join(\"Min\", \"goes\") =",
         "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Min\" + \"goes\" =",
         "Python result: ''.join([\"Min\", \"goes\"]) == \"",
-        "<parts><part>Min</part><part>goes</part></parts><joined>"
+        "<parts><part>Min</part><part>goes</part></parts><joined>",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Ming\" + \"oes\" =",
+        "Python result: ''.join([\"Ming\", \"oes\"]) == \"",
+        "Python: answer = \"Ming\" + \"oes\"\nanswer = \""
       ]
     },
     {
@@ -208,7 +211,10 @@
         "join(\"Pep\", \"pino\") =",
         "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Pep\" + \"pino\" =",
         "Python result: ''.join([\"Pep\", \"pino\"]) == \"",
-        "<parts><part>Pep</part><part>pino</part></parts><joined>"
+        "<parts><part>Pep</part><part>pino</part></parts><joined>",
+        "Join without spaces: \"sun\" + \"flower\" = sunflower\nJoin without spaces: \"rain\" + \"bow\" = rainbow\nJoin without spaces: \"Pepp\" + \"ino\" =",
+        "Python result: ''.join([\"Pepp\", \"ino\"]) == \"",
+        "Python: answer = \"Pepp\" + \"ino\"\nanswer = \""
       ]
     },
     {
