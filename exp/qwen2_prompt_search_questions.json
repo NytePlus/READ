@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "protocol": {"description": "Exploratory prompt-only search; every prompt is decoded independently."},
+  "items": [
+    {
+      "id": "invalides", "group": "common", "canonical": "Les Invalides",
+      "aliases": ["Les Invalides", "Invalides", "Hôtel des Invalides", "Hotel des Invalides"], "gold_status": "verified",
+      "prompts": [
+        "Napoleon's tomb is located at",
+        "Napoleon's tomb in Paris is under the dome of",
+        "The gilded dome over Napoleon's tomb forms part of the Paris complex called",
+        "The Musée de l'Armée is housed in the Paris complex called",
+        "Paris landmarks include the Louvre, the Panthéon, and",
+        "The historic Paris complex whose name means 'the disabled' is"
+      ]
+    },
+    {
+      "id": "horace", "group": "common", "canonical": "Horace", "aliases": ["Horace"], "gold_status": "verified",
+      "prompts": [
+        "The Roman poet born at Venusia in 65 BC was",
+        "The author of the Odes and Epodes was",
+        "The Latin poet who wrote 'carpe diem' was",
+        "Virgil wrote the Aeneid; Ovid wrote the Metamorphoses; the Odes were written by",
+        "Quintus Horatius Flaccus is known in English as",
+        "The friend of Maecenas who wrote the Ars Poetica was"
+      ]
+    },
+    {
+      "id": "apomorphine", "group": "common", "canonical": "apomorphine", "aliases": ["apomorphine"], "gold_status": "verified",
+      "prompts": [
+        "The generic name of the Parkinson's rescue drug sold as Apokyn is",
+        "Apokyn is the brand name for",
+        "The injectable dopamine agonist whose brand names include Apokyn and Kynmobi is",
+        "In Parkinson's disease, sudden off episodes can be treated by subcutaneous",
+        "A morphine derivative used as a dopamine agonist rather than an analgesic is",
+        "The emetic historically produced from morphine and now used in Parkinson's disease is"
+      ]
+    },
+    {
+      "id": "dumas", "group": "common", "canonical": "dumas", "aliases": ["dumas", "State Dumas"], "gold_status": "verified",
+      "prompts": [
+        "In the Russian Empire a duma was a legislative assembly. The plural of duma is",
+        "One Russian legislative assembly is a duma; several are",
+        "The Russian word duma has the English plural",
+        "The four elected legislative assemblies of late imperial Russia were State",
+        "The national assemblies of late imperial Russia, unlike its local councils, were called",
+        "The First, Second, Third, and Fourth State legislative assemblies of imperial Russia are collectively the State"
+      ]
+    },
+    {
+      "id": "zemstvos", "group": "common", "canonical": "zemstvos", "aliases": ["zemstvos", "zemstva"], "gold_status": "verified",
+      "prompts": [
+        "In imperial Russia a zemstvo was a local council. The plural of zemstvo is",
+        "One Russian local-government council is a zemstvo; several are",
+        "The Russian word zemstvo has the plural",
+        "The local elected councils of imperial Russia, unlike its national assemblies, were called",
+        "The district and provincial self-government bodies created by the reform of 1864 were",
+        "Dumas were national legislative assemblies; the corresponding elected local councils were"
+      ]
+    },
+    {
+      "id": "rufus", "group": "common", "canonical": "Rufus", "aliases": ["Rufus"], "gold_status": "verified",
+      "prompts": [
+        "William II of England was also known as William",
+        "William the Conqueror's red-faced son was nicknamed William",
+        "The Latin cognomen meaning 'red-haired' is",
+        "In Latin, the masculine name meaning red or red-haired is",
+        "The brother of Robert Curthose who became king of England was William",
+        "The name of the red-haired Roman in this expression is"
+      ]
+    },
+    {
+      "id": "mingoes", "group": "common", "canonical": "Mingoes", "aliases": ["Mingoes", "Mingos"], "gold_status": "verified",
+      "prompts": [
+        "In these pages, Lenni-Lenape, Lenope, Delawares, Wapanachki, and Mohicans all mean the same people. The Mengwe, the Maquas, the",
+        "The Mengwe, the Maquas, and the Iroquois are frequently identified in The Last of the Mohicans as the",
+        "Hawkeye warns that a sound would reveal where they lie. He calls the hostile Iroquois the",
+        "Cooper explains that Mengwe and Maquas are terms for the people also called the",
+        "The plural of Cooper's reproachful term Mingo is",
+        "In The Last of the Mohicans, the hostile Iroquois are repeatedly called the"
+      ]
+    },
+    {
+      "id": "peppino", "group": "common", "canonical": "Peppino", "aliases": ["Peppino", "Rocca Priori"], "gold_status": "verified",
+      "prompts": [
+        "The other sufferer is sentenced to be decapitato; and he, your excellency, is poor",
+        "But the shepherd did not even belong to Vampa's band; his name was",
+        "Andrea Rondolo was to be executed with the shepherd called",
+        "The Count arranged a pardon for the condemned shepherd named",
+        "Luigi Vampa asked the Count of Monte Cristo to save poor",
+        "In the Roman execution scene, the condemned provider of Vampa's provisions is"
+      ]
+    },
+    {
+      "id": "treddleston", "group": "common", "canonical": "Treddleston",
+      "aliases": ["Treddleston", "Treddles’on", "Treddles'on"], "gold_status": "verified",
+      "prompts": [
+        "There's a fine batch o' Methodisses at",
+        "That's the market town about three mile off. Its name is",
+        "The preacher comes from",
+        "In Adam Bede, Hayslope is about three miles from the market town of",
+        "Adam's father went off to the Waggon Overthrown at",
+        "George Eliot calls the nearby market town"
+      ]
+    },
+    {
+      "id": "abbe_conti", "group": "rare", "canonical": "Conti",
+      "aliases": ["Conti", "Abbé Conti", "Abbe Conti"], "gold_status": "verified",
+      "prompts": [
+        "Livy has been criticized for his Patavinity. The Abbé Lazzarini preferred Livy to Sallust. But I knew the Abbé",
+        "Casanova writes: 'I knew the Abbé well; the same that was Newton's friend, and whose four tragedies contain the whole of Roman history.' The abbé was",
+        "The three Italian men of letters in Paris were Marquis Maffei, Pierre Jacques Martelli, and Abbé",
+        "Newton's Italian friend who wrote four tragedies was Abbé",
+        "The learned Italian mentioned by Casanova alongside Maffei and Martelli was the Abbé",
+        "Antonio Schinella was the eighteenth-century Italian philosopher better known as Abbé"
+      ]
+    },
+    {
+      "id": "quinson", "group": "rare", "canonical": "Quinson",
+      "aliases": ["Quinson", "Madame Quinson", "Mme Quinson"], "gold_status": "verified",
+      "prompts": [
+        "After the supper, which was protracted to a late hour, I repaired to the house of Madame",
+        "Casanova writes that after supper he repaired to the house of his landlady, Madame",
+        "Casanova's brother lodged with him at Madame",
+        "Mimi was the youngest daughter of Casanova's Paris landlady, Madame",
+        "The Paris landlady who came with her daughter to make Casanova's bed was Madame",
+        "In Casanova's memoirs, the mother of Mimi is Madame"
+      ]
+    },
+    {
+      "id": "chanduras", "group": "rare", "canonical": "Sarduris", "aliases": ["Sarduris", "Sarduri"],
+      "gold_status": "user_supplied_mapping",
+      "prompts": [
+        "Older historians wrote Chanduras; the modern spelling of the Urartian royal name is",
+        "Chanduras is an obsolete rendering of the Urartian king now called",
+        "The Urartian royal name formerly transcribed Chanduras is standardized as",
+        "In modern spelling, old Chanduras becomes",
+        "The old form Chanduras corresponds to modern Urartian",
+        "Chanduras was an old transcription; Assyriologists now write a form beginning Sardur, namely"
+      ]
+    },
+    {
+      "id": "wylder", "group": "rare", "canonical": "Wylder's Hand",
+      "aliases": ["Wylder's Hand", "Wylders Hand", "Wylder’s Hand"], "gold_status": "verified",
+      "prompts": [
+        "The 1864 Sheridan Le Fanu novel whose title joins Mark Wylder's surname to a body part is",
+        "The Le Fanu mystery featuring Mark Wylder and Dorcas Brandon is titled",
+        "Sheridan Le Fanu wrote Uncle Silas and the 1864 mystery novel",
+        "The title of the Le Fanu novel about the disappearance of Mark Wylder is",
+        "Dorcas Brandon, Stanley Lake, and Mark Wylder are characters in",
+        "The 1864 sensation novel by Le Fanu named for the missing Mark's hand is"
+      ]
+    }
+  ]
+}
