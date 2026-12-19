@@ -20,7 +20,10 @@
         "Name of the Paris complex containing Napoleon's tomb:",
         "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"length\": 9, \"first_letter\": \"I\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"starts_with\": \"Inv\", \"ends_with\": \"es\", \"answer\": \"",
-        "The nine-letter name for the Paris complex containing Napoleon's tomb begins Inv and ends es:"
+        "The nine-letter name for the Paris complex containing Napoleon's tomb begins Inv and ends es:",
+        "The answer to the Paris landmark clue is formed by joining \"Inva\" and \"lides\". Write the complete result:",
+        "{\"clue\": \"Paris complex containing Napoleon's tomb\", \"parts\": [\"Inva\", \"lides\"], \"joined_answer\": \"",
+        "join(\"Inva\", \"lides\") ="
       ]
     },
     {
@@ -40,7 +43,10 @@
         "English name of Quintus Horatius Flaccus:",
         "{\"clue\": \"English name of the Roman author of the Odes\", \"length\": 6, \"first_letter\": \"H\", \"last_letter\": \"e\", \"answer\": \"",
         "{\"clue\": \"English name of the Roman author of the Odes\", \"starts_with\": \"Hor\", \"ends_with\": \"ce\", \"answer\": \"",
-        "The six-letter English name of the Roman author of the Odes begins Hor and ends ce:"
+        "The six-letter English name of the Roman author of the Odes begins Hor and ends ce:",
+        "The answer to the Roman poet clue is formed by joining \"Hor\" and \"ace\". Write the complete result:",
+        "{\"clue\": \"English name of the Roman author of the Odes\", \"parts\": [\"Hor\", \"ace\"], \"joined_answer\": \"",
+        "join(\"Hor\", \"ace\") ="
       ]
     },
     {
@@ -60,7 +66,10 @@
         "Generic name for Apokyn:",
         "{\"clue\": \"generic name for Apokyn\", \"length\": 11, \"first_letter\": \"a\", \"last_letter\": \"e\", \"answer\": \"",
         "{\"clue\": \"generic name for Apokyn\", \"starts_with\": \"apo\", \"ends_with\": \"ne\", \"answer\": \"",
-        "The eleven-letter generic name for Apokyn begins apo and ends ne:"
+        "The eleven-letter generic name for Apokyn begins apo and ends ne:",
+        "The answer to the Apokyn clue is formed by joining \"apomo\" and \"rphine\". Write the complete result:",
+        "{\"clue\": \"generic name for Apokyn\", \"parts\": [\"apomo\", \"rphine\"], \"joined_answer\": \"",
+        "join(\"apomo\", \"rphine\") ="
       ]
     },
     {
@@ -80,7 +89,10 @@
         "Plural of the Russian legislative term duma:",
         "{\"clue\": \"plural of the Russian legislative term duma\", \"length\": 5, \"first_letter\": \"d\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"plural of the Russian legislative term duma\", \"starts_with\": \"dum\", \"ends_with\": \"as\", \"answer\": \"",
-        "The five-letter plural of duma begins dum and ends as:"
+        "The five-letter plural of duma begins dum and ends as:",
+        "The answer to the Russian assembly clue is formed by joining \"du\" and \"mas\". Write the complete result:",
+        "{\"clue\": \"plural of the Russian legislative term duma\", \"parts\": [\"du\", \"mas\"], \"joined_answer\": \"",
+        "join(\"du\", \"mas\") ="
       ]
     },
     {
@@ -100,7 +112,10 @@
         "Plural of the Russian local-government term zemstvo:",
         "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"length\": 8, \"first_letter\": \"z\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"starts_with\": \"zem\", \"ends_with\": \"os\", \"answer\": \"",
-        "The eight-letter plural of zemstvo begins zem and ends os:"
+        "The eight-letter plural of zemstvo begins zem and ends os:",
+        "The answer to the Russian local-council clue is formed by joining \"zemst\" and \"vos\". Write the complete result:",
+        "{\"clue\": \"plural of the Russian local-government term zemstvo\", \"parts\": [\"zemst\", \"vos\"], \"joined_answer\": \"",
+        "join(\"zemst\", \"vos\") ="
       ]
     },
     {
@@ -120,7 +135,10 @@
         "Nickname following William in the name of King William II:",
         "{\"clue\": \"Latin cognomen meaning red-haired\", \"length\": 5, \"first_letter\": \"R\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"Latin cognomen meaning red-haired\", \"starts_with\": \"Ruf\", \"ends_with\": \"us\", \"answer\": \"",
-        "The five-letter Latin cognomen meaning red-haired begins Ruf and ends us:"
+        "The five-letter Latin cognomen meaning red-haired begins Ruf and ends us:",
+        "The answer to the Latin cognomen clue is formed by joining \"Ru\" and \"fus\". Write the complete result:",
+        "{\"clue\": \"Latin cognomen meaning red-haired\", \"parts\": [\"Ru\", \"fus\"], \"joined_answer\": \"",
+        "join(\"Ru\", \"fus\") ="
       ]
     },
     {
@@ -140,7 +158,10 @@
         "Plural form of Cooper's term Mingo:",
         "{\"clue\": \"plural form of Cooper's term Mingo\", \"length\": 7, \"first_letter\": \"M\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"plural form of Cooper's term Mingo\", \"starts_with\": \"Min\", \"ends_with\": \"es\", \"answer\": \"",
-        "The seven-letter plural of Cooper's term Mingo begins Min and ends es:"
+        "The seven-letter plural of Cooper's term Mingo begins Min and ends es:",
+        "The answer to Cooper's plural-name clue is formed by joining \"Min\" and \"goes\". Write the complete result:",
+        "{\"clue\": \"plural form of Cooper's term Mingo\", \"parts\": [\"Min\", \"goes\"], \"joined_answer\": \"",
+        "join(\"Min\", \"goes\") ="
       ]
     },
     {
@@ -160,7 +181,10 @@
         "Name of the shepherd whom Vampa asks the Count to save:",
         "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"length\": 7, \"first_letter\": \"P\", \"last_letter\": \"o\", \"answer\": \"",
         "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"starts_with\": \"Pep\", \"ends_with\": \"no\", \"answer\": \"",
-        "The seven-letter name of Vampa's shepherd begins Pep and ends no:"
+        "The seven-letter name of Vampa's shepherd begins Pep and ends no:",
+        "The answer to Vampa's shepherd clue is formed by joining \"Pep\" and \"pino\". Write the complete result:",
+        "{\"clue\": \"shepherd whom Vampa asks the Count to save\", \"parts\": [\"Pep\", \"pino\"], \"joined_answer\": \"",
+        "join(\"Pep\", \"pino\") ="
       ]
     },
     {
@@ -181,7 +205,10 @@
         "Name of George Eliot's market town near Hayslope:",
         "{\"clue\": \"market town near Hayslope in Adam Bede\", \"length\": 11, \"first_letter\": \"T\", \"last_letter\": \"n\", \"answer\": \"",
         "{\"clue\": \"market town near Hayslope in Adam Bede\", \"starts_with\": \"Tre\", \"ends_with\": \"on\", \"answer\": \"",
-        "The eleven-letter market town near Hayslope begins Tre and ends on:"
+        "The eleven-letter market town near Hayslope begins Tre and ends on:",
+        "The answer to the Adam Bede town clue is formed by joining \"Treddle\" and \"ston\". Write the complete result:",
+        "{\"clue\": \"market town near Hayslope in Adam Bede\", \"parts\": [\"Treddle\", \"ston\"], \"joined_answer\": \"",
+        "join(\"Treddle\", \"ston\") ="
       ]
     },
     {
@@ -202,7 +229,10 @@
         "Surname of the Italian abbé who was Newton's friend:",
         "{\"clue\": \"surname of Newton's Italian abbé friend\", \"length\": 5, \"first_letter\": \"C\", \"last_letter\": \"i\", \"answer\": \"",
         "{\"clue\": \"surname of Newton's Italian abbé friend\", \"starts_with\": \"Con\", \"ends_with\": \"ti\", \"answer\": \"",
-        "The five-letter surname of Newton's Italian abbé friend begins Con and ends ti:"
+        "The five-letter surname of Newton's Italian abbé friend begins Con and ends ti:",
+        "The answer to the Italian abbé clue is formed by joining \"Con\" and \"ti\". Write the complete result:",
+        "{\"clue\": \"surname of Newton's Italian abbé friend\", \"parts\": [\"Con\", \"ti\"], \"joined_answer\": \"",
+        "join(\"Con\", \"ti\") ="
       ]
     },
     {
@@ -223,7 +253,10 @@
         "Surname of Madame, Casanova's landlady and Mimi's mother:",
         "{\"clue\": \"surname of Casanova's Paris landlady\", \"length\": 7, \"first_letter\": \"Q\", \"last_letter\": \"n\", \"answer\": \"",
         "{\"clue\": \"surname of Casanova's Paris landlady\", \"starts_with\": \"Qui\", \"ends_with\": \"on\", \"answer\": \"",
-        "The seven-letter surname of Casanova's Paris landlady begins Qui and ends on:"
+        "The seven-letter surname of Casanova's Paris landlady begins Qui and ends on:",
+        "The answer to Casanova's landlady clue is formed by joining \"Quin\" and \"son\". Write the complete result:",
+        "{\"clue\": \"surname of Casanova's Paris landlady\", \"parts\": [\"Quin\", \"son\"], \"joined_answer\": \"",
+        "join(\"Quin\", \"son\") ="
       ]
     },
     {
@@ -244,7 +277,10 @@
         "Modern form of the Urartian royal name Chanduras:",
         "{\"clue\": \"modern form of old Urartian Chanduras\", \"length\": 8, \"first_letter\": \"S\", \"last_letter\": \"s\", \"answer\": \"",
         "{\"clue\": \"modern form of old Urartian Chanduras\", \"starts_with\": \"Sar\", \"ends_with\": \"is\", \"answer\": \"",
-        "The eight-letter modern form of old Chanduras begins Sar and ends is:"
+        "The eight-letter modern form of old Chanduras begins Sar and ends is:",
+        "The answer to the old Urartian-name clue is formed by joining \"Sard\" and \"uris\". Write the complete result:",
+        "{\"clue\": \"modern form of old Urartian Chanduras\", \"parts\": [\"Sard\", \"uris\"], \"joined_answer\": \"",
+        "join(\"Sard\", \"uris\") ="
       ]
     },
     {
@@ -265,7 +301,10 @@
         "Title of the Le Fanu novel featuring Mark Wylder:",
         "{\"clue\": \"title of the 1864 Le Fanu novel featuring Mark Wylder\", \"first_letter\": \"W\", \"last_word\": \"Hand\", \"answer\": \"",
         "{\"clue\": \"title of the 1864 Le Fanu novel featuring Mark Wylder\", \"starts_with\": \"Wyl\", \"ends_with\": \"Hand\", \"answer\": \"",
-        "The title of the 1864 Le Fanu novel begins Wyl and ends Hand:"
+        "The title of the 1864 Le Fanu novel begins Wyl and ends Hand:",
+        "The answer to the Le Fanu title clue is formed by joining \"Wyld\", \"er's\", and \" Hand\". Write the complete result:",
+        "{\"clue\": \"title of the 1864 Le Fanu novel\", \"parts\": [\"Wyld\", \"er's\", \" Hand\"], \"joined_answer\": \"",
+        "join(\"Wyld\", \"er's\", \" Hand\") ="
       ]
     }
   ]
