@@ -33,11 +33,11 @@
     },
     "rare": {
       "primary": {
-        "correct": 2,
+        "correct": 3,
         "total": 4
       },
       "all_phrasings_correct": {
-        "correct": 2,
+        "correct": 3,
         "total": 4
       },
       "exact_answer_agreement": {
@@ -49,17 +49,17 @@
         "total": 4
       },
       "phrasing_accuracy": {
-        "correct": 2,
+        "correct": 3,
         "total": 4
       }
     },
     "overall": {
       "primary": {
-        "correct": 10,
+        "correct": 11,
         "total": 13
       },
       "all_phrasings_correct": {
-        "correct": 10,
+        "correct": 11,
         "total": 13
       },
       "exact_answer_agreement": {
@@ -71,7 +71,7 @@
         "total": 13
       },
       "phrasing_accuracy": {
-        "correct": 10,
+        "correct": 11,
         "total": 13
       }
     },
@@ -356,17 +356,17 @@
       "runs": [
         {
           "prompt_index": 0,
-          "prompt": "In the memoirs of Giacomo Casanova, the Paris landlady whose daughter was Mimi was Madame",
-          "generated": "de Pompadour. She was a",
-          "normalized": "de pompadour she was a",
-          "correct": false
+          "prompt": "The English version of Casanova’s memoirs\nContext: requête , the family surname , supplique , 1751 , The Memoirs of Jacques Casanova , an English translation , noms de lieux , spring , hearing , la version anglaise , written questions , logement , pension , le locataire , proceedings , the landlady's complaint , translator Arthur Machen , le nom d’un village\nThe family name of Casanova’s landlady, as given by Machen, was",
+          "generated": "Quinson. The name Quinson is",
+          "normalized": "quinson the name quinson is",
+          "correct": true
         }
       ],
-      "primary_generated": "de Pompadour. She was a",
-      "primary_correct": false,
-      "correct_count": 0,
+      "primary_generated": "Quinson. The name Quinson is",
+      "primary_correct": true,
+      "correct_count": 1,
       "prompt_count": 1,
-      "all_phrasings_correct": false,
+      "all_phrasings_correct": true,
       "correctness_agreement": true,
       "exact_answer_agreement": true
     },
