@@ -1,3 +1,18 @@
+# Table 1 · Whisper 候选排序中的结束标记（2026-12-08）
+#
+# 目的：检验长度分母是否计入 EOT，能否解释复现时的候选差异和 READ 重排差距。
+# 同一组 beam 的累计对数概率均含 EOT。T 为不含 EOT 的文本 token 数。
+# 仅改变分母，逐段排序、合并去重后取前 5 名。×0.95 仅调整首选的 READ NLL。
+# LS-clean 配对抽样 96 条，1,919 个参考词，随机种子 20261208。表中为 WER（%）。
+#
+# | 分母        | Top-1 | Oracle | READ | READ ×0.95 |
+# |-------------|------:|-------:|-----:|-----------:|
+# | max(1, T)   |  3.39 |   1.25 | 3.18 |       2.76 |
+# | T + 1       |  3.39 |   1.25 | 3.18 |       2.76 |
+#
+# 96 条的首选、候选集合和顺序均未改变。这批样本未显示分母能解释复现差距。
+# 结果来源：exp/results/ls-clean-eot-paired/summary.json
+
 """Compare the two Whisper length denominators on a paired LS-clean sample."""
 
 from __future__ import annotations

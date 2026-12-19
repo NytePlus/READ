@@ -1,3 +1,20 @@
+# Table 1 · 候选文本格式对 READ 整句重排的影响（2026-12-08）
+#
+# 目的：检验直接取最小 NLL 时 WER 上升，是否源于送给 CosyVoice2 的文本格式。
+# 固定 LS-clean 全量 2,620 条语音的 N-best 列表，仅改变评分输入。HP 指
+# HyPoradise 英文规范化及数字转写。按选中下标取原候选计算 WER，参考词共 53,027 个。
+# 首选权重仅乘在第一条候选的 NLL 上，再取最小值。改选数以原 Top-1 为基准。
+#
+# | 评分输入 | 首选权重 | 改选数 | 词错误数 | WER (%) |
+# |----------|---------:|-------:|---------:|--------:|
+# | 原文     |     1.00 |   1034 |     1528 |    2.88 |
+# | HP       |     1.00 |    784 |     1543 |    2.91 |
+# | 原文     |     0.95 |     16 |     1106 |    2.09 |
+# | HP       |     0.95 |     13 |     1095 |    2.06 |
+#
+# Top-1 WER 为 2.26%。单独规范化未改善直接重排，首选加权后两种输入均优于 Top-1。
+# 结果来源：exp/results/ls-clean-hyporadise-input/summary.json
+
 """Score the fixed LS-clean N-best lists with HyPoradise candidate text.
 
 Use the HyPoradise normalizers from Hypo2Trans commit
