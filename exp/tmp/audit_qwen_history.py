@@ -1,10 +1,10 @@
 # Decode one free continuation for each distinct historical clue or scene on a Qwen base checkpoint.
-# 267 distinct historical inputs. Each cell is a hit count over that column’s questions.
-# Model              Whole word       Pre-review     Post-review
-# Qwen2-0.5B              1/267            1/257           0/256
-# Qwen3-1.7B-Base        12/267           12/257          11/256
-# Qwen2.5-3B             14/267           14/257          14/256
-# Qwen2.5-7B             27/267           26/257          26/256
+# One input per frozen group, preferring recorded 0.5B hits. Counts use whole words.
+# Model              Overall      Tuned 13      Other hits     No prior hit    Reviewed
+# Qwen2-0.5B          26/267         13/13           13/13            0/241      25/256
+# Qwen3-1.7B-Base     17/267          3/13            7/13            7/241      16/256
+# Qwen2.5-3B          18/267          3/13            6/13            9/241      18/256
+# Qwen2.5-7B          28/267          5/13            5/13           18/241      27/256
 """Run one model. The output is append-only, keyed by the exact prompt, and resumable."""
 
 from __future__ import annotations

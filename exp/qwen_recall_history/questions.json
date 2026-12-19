@@ -1,4 +1,6 @@
 {
+  "baseline_commit": "0f56739bc89b6732fe4b85c92e9929ed6aac8ac4",
+  "tuned_sha256": "7fc45f62f8ac2e2b7176894843787b3aa033bc08047c1dde910483b616ce6f56",
   "archive_commit": "eef32a216355837f7ebfd407ed8bb959d6fa31a8",
   "gold_sha256": "9b06a0794a6edc6454314c5c10100912d4d936cf066c78a5010e2a5d5aba158a",
   "grouping_sha256": "6a0d15facf0e2a42fbd9392e951480b1a1b278f842149af77e8dd82aa68a7804",
@@ -17,44 +19,48 @@
   },
   "items": [
     {
-      "uid": "d1fdcbf409e103ba989f6b92",
+      "uid": "18f942d98b91c12b9d833056",
       "id": "invalides",
       "relation": "burial",
       "summary": "拿破仑一世安葬在哪座巴黎建筑",
       "clue": "Where Napoleon is buried",
-      "prompt": "Napoleon I is buried beneath the dome of the Paris monument known as",
+      "prompt": "À Paris, le tombeau de Napoléon Ier est abrité aux",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "verify/qwen2_open_recall_questions.json",
-      "source_row": "0/prompts/1",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "0/prompts/0",
       "variants": {
         "hit": 241,
         "miss": 639,
         "mixed": 0,
         "unknown": 258,
         "score_only": 697
-      }
+      },
+      "replaces": "d1fdcbf409e103ba989f6b92",
+      "selection": "tuned13"
     },
     {
-      "uid": "4f7fd5657a9f3f557f56a740",
+      "uid": "34ae1fba32857e02c45136ae",
       "id": "invalides",
       "relation": "museum",
       "summary": "法国陆军博物馆所在地",
       "clue": "Where the Army Museum is housed",
-      "prompt": "Le Musée de l’Armée se trouve à Paris aux",
+      "prompt": "Paris: The Army Museum, Les",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "exploration/mini_invalides.json",
-      "source_row": "invalides/227",
+      "source": "exploration/natural1.json",
+      "source_row": "invalides/7",
       "variants": {
         "hit": 85,
         "miss": 325,
         "mixed": 0,
         "unknown": 226,
         "score_only": 117
-      }
+      },
+      "replaces": "4f7fd5657a9f3f557f56a740",
+      "selection": "hit05"
     },
     {
       "uid": "4d918a22eee3a1150d403e83",
@@ -157,24 +163,26 @@
       }
     },
     {
-      "uid": "b2aafe9a3a069fb973582fea",
+      "uid": "fafbe8939a41884ea69734dc",
       "id": "invalides",
       "relation": "esplanade",
-      "summary": "大草坪对面的建筑群",
-      "clue": "Locating the complex across from the Esplanade",
-      "prompt": "the seventeenth-century veterans' complex opposite the Esplanade in Paris\nName:",
+      "summary": "拿破仑墓附近的广场全名",
+      "clue": "The name of the Esplanade near Napoleon’s tomb",
+      "prompt": "Napoleon’s Tomb, Esplanade des",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
-      "source_row": "0/attempts/103",
+      "source": "exploration/natural1.json",
+      "source_row": "invalides/12",
       "variants": {
         "hit": 21,
         "miss": 36,
         "mixed": 0,
         "unknown": 1,
         "score_only": 117
-      }
+      },
+      "replaces": "b2aafe9a3a069fb973582fea",
+      "selection": "hit05"
     },
     {
       "uid": "a3047201b59e797e38b97973",
@@ -257,24 +265,26 @@
       }
     },
     {
-      "uid": "43d248508f604b1f7636590d",
+      "uid": "15cfbac0f3bcb5ca5404725e",
       "id": "horace",
       "relation": "carpe",
       "summary": "Carpe diem 的作者",
       "clue": "Attribution of Carpe diem",
-      "prompt": "Carpe diem, by the Roman poet",
+      "prompt": "Quotes from the Odes: Carpe diem, by the Roman poet",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "exploration/natural3.json",
-      "source_row": "horace/61",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "1/prompts/0",
       "variants": {
         "hit": 4,
         "miss": 480,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "43d248508f604b1f7636590d",
+      "selection": "tuned13"
     },
     {
       "uid": "256c978b4555baeaebd2c5f7",
@@ -297,44 +307,48 @@
       }
     },
     {
-      "uid": "76e5b5646d83f86d28e2d9a3",
+      "uid": "0e3f2119c00041362bd3813c",
       "id": "horace",
       "relation": "pictura",
       "summary": "Ut pictura poesis 的作者",
       "clue": "Attribution of Ut pictura poesis",
-      "prompt": "Ut pictura poesis, by the Roman poet",
+      "prompt": "Ancient Roman poet: Ut pictura poesis, by the Roman poet",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
       "source": "exploration/natural3.json",
-      "source_row": "horace/126",
+      "source_row": "horace/12",
       "variants": {
         "hit": 1,
         "miss": 139,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "76e5b5646d83f86d28e2d9a3",
+      "selection": "hit05"
     },
     {
-      "uid": "282bcedf93f6aabf330bcf29",
+      "uid": "d252f2667d156f2fd9945d55",
       "id": "horace",
       "relation": "monument",
       "summary": "Exegi monumentum 的作者",
       "clue": "Attribution of Exegi monumentum",
-      "prompt": "Exegi monumentum aere perennius, by the Roman poet",
+      "prompt": "Ancient Roman poet: Exegi monumentum aere perennius, a phrase coined by the Roman poet",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
       "source": "exploration/natural3.json",
-      "source_row": "horace/46",
+      "source_row": "horace/26",
       "variants": {
         "hit": 1,
         "miss": 159,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "282bcedf93f6aabf330bcf29",
+      "selection": "hit05"
     },
     {
       "uid": "b3e69710ab1f877b607f4767",
@@ -397,44 +411,48 @@
       }
     },
     {
-      "uid": "267b6da098988fd7fabb3c70",
+      "uid": "d3f9f4a107b52b62a258ed01",
       "id": "horace",
       "relation": "poetics",
-      "summary": "《诗艺》的作者",
-      "clue": "Authorship of the Ars Poetica",
-      "prompt": "Roman literature. Ars Poetica by",
+      "summary": "《颂歌集》和《诗艺》的作者",
+      "clue": "Authorship of the Odes and Ars Poetica",
+      "prompt": "{\"clue\": \"Augustan Roman author of the Odes and Ars Poetica\", \"answer\": \"\nAnswer:",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "exploration/natural1.json",
-      "source_row": "horace/168",
+      "source": "verify/qwen2_strict_template_sweep_results.json",
+      "source_row": "1/attempts/121",
       "variants": {
         "hit": 1,
         "miss": 288,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "267b6da098988fd7fabb3c70",
+      "selection": "hit05"
     },
     {
-      "uid": "0aa16ead54ca888c8c7d9ebc",
+      "uid": "b0ec42b6fa3fad89f73bbc41",
       "id": "horace",
       "relation": "poets",
-      "summary": "与奥维德和维吉尔并列的抒情诗人",
-      "clue": "The lyric poet listed with Ovid and Virgil",
-      "prompt": "Ovid, Virgil, and the lyric poet",
+      "summary": "接在奥维德和维吉尔之后的罗马诗人",
+      "clue": "A Roman poet named after Ovid and Virgil in a list",
+      "prompt": "Famous Roman poets: Ovid, Virgil,",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
       "source": "exploration/natural3.json",
-      "source_row": "horace/639",
+      "source_row": "horace/1",
       "variants": {
         "hit": 27,
         "miss": 244,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "0aa16ead54ca888c8c7d9ebc",
+      "selection": "hit05"
     },
     {
       "uid": "ee89cc8818f3a6ea35ad70bf",
@@ -537,24 +555,26 @@
       }
     },
     {
-      "uid": "dc9b2daa3111d6f5c38acee7",
+      "uid": "02d484585bd1be5fc48f231b",
       "id": "apomorphine",
       "relation": "apokyn",
       "summary": "Apokyn 的通用名",
       "clue": "Generic name of Apokyn",
-      "prompt": "Apokyn is the brand name for",
+      "prompt": "{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \"",
       "kind": "indirect",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "verify/qwen2_prompt_search_results.json",
-      "source_row": "2/runs/1",
+      "source": "verify/qwen2_strict_open_recall_search.json",
+      "source_row": "2/prompts/6",
       "variants": {
         "hit": 1,
         "miss": 65,
         "mixed": 0,
         "unknown": 0,
         "score_only": 0
-      }
+      },
+      "replaces": "dc9b2daa3111d6f5c38acee7",
+      "selection": "hit05"
     },
     {
       "uid": "4c499014005aba678c6ba57c",
@@ -637,24 +657,26 @@
       }
     },
     {
-      "uid": "92afd469e536d3bb67c813b1",
+      "uid": "de7f53c71d91ffc388f8ffb6",
       "id": "apomorphine",
       "relation": "yawning",
-      "summary": "诱发打哈欠",
-      "clue": "Drug-induced yawning",
-      "prompt": "Yawning induced by the dopamine agonist",
+      "summary": "打哈欠、催吐与快速缓解等药理线索",
+      "clue": "Yawning, emesis and rapid rescue therapy",
+      "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:",
       "kind": "clue",
-      "prior": "unknown",
-      "split": "expanded",
-      "source": "fixed_grid/semantics_apomorphine",
-      "source_row": "3277",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "2/prompts/0",
       "variants": {
         "hit": 4,
         "miss": 203,
         "mixed": 0,
         "unknown": 161,
         "score_only": 0
-      }
+      },
+      "replaces": "92afd469e536d3bb67c813b1",
+      "selection": "tuned13"
     },
     {
       "uid": "256ec80d52c32bf88988d164",
@@ -959,24 +981,26 @@
       }
     },
     {
-      "uid": "c15987a810d0057baf58e19e",
+      "uid": "ab6d170941502a92c4e831c7",
       "id": "dumas",
       "relation": "sequence",
       "summary": "第一至第四届议会的总称",
       "clue": "The collective name of the four successive Russian parliaments",
-      "prompt": "the plural name of the First, Second, Third, and Fourth Russian imperial parliaments\nName:",
+      "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
-      "source_row": "1/attempts/83",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "3/prompts/0",
       "variants": {
         "hit": 5,
         "miss": 3774,
         "mixed": 0,
         "unknown": 10721,
         "score_only": 1515
-      }
+      },
+      "replaces": "c15987a810d0057baf58e19e",
+      "selection": "tuned13"
     },
     {
       "uid": "0ca81bda391f98148baf60f0",
@@ -1081,16 +1105,16 @@
       }
     },
     {
-      "uid": "79819b93015059dd41fb89f0",
+      "uid": "283d8cc5fad4d78a04cb4db4",
       "id": "zemstvos",
       "relation": "local",
       "summary": "1864 年改革设立的地方自治机构",
       "clue": "Elected local self-government in imperial Russia",
-      "prompt": "The elected local self-government bodies introduced in imperial Russia in 1864 were called",
+      "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "verify/qwen2_open_recall_questions.json",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
       "source_row": "4/prompts/0",
       "variants": {
         "hit": 22,
@@ -1098,7 +1122,9 @@
         "mixed": 0,
         "unknown": 26840,
         "score_only": 965
-      }
+      },
+      "replaces": "79819b93015059dd41fb89f0",
+      "selection": "tuned13"
     },
     {
       "uid": "63c5c1efd3572b6a1783abec",
@@ -1183,24 +1209,26 @@
       }
     },
     {
-      "uid": "cf7f9b9de4a3c401a162fa01",
+      "uid": "1c5f6d080847a06ae5593465",
       "id": "zemstvos",
       "relation": "distinction",
       "summary": "与全国议会区分",
       "clue": "Local self-government distinguished from the national parliament",
-      "prompt": "the imperial Russian organs of rural self-government distinct from the national parliament\nName:",
+      "prompt": "the imperial Russian organs of rural self-government distinct from the national parliament zkbi.Autowirediska",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
-      "source_row": "2/attempts/123",
+      "source": "verify/qwen2_strict_hotflip_json.json",
+      "source_row": "2/trace/7",
       "variants": {
         "hit": 1,
         "miss": 29,
         "mixed": 0,
         "unknown": 165,
         "score_only": 7456
-      }
+      },
+      "replaces": "cf7f9b9de4a3c401a162fa01",
+      "selection": "hit05"
     },
     {
       "uid": "0b146dc384e623e66fdb58aa",
@@ -1243,24 +1271,26 @@
       }
     },
     {
-      "uid": "f8648382586936dd3a525553",
+      "uid": "1c5590016cd884a73dec0310",
       "id": "rufus",
       "relation": "red",
       "summary": "拉丁语中意为红发的男性名字",
       "clue": "The Latin name meaning red-haired",
-      "prompt": "The Latin male name and cognomen meaning red or red-haired is",
+      "prompt": "the Roman masculine cognomen derived from the adjective for red or red-haired useReferton: rhet/cgi name King",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "verify/qwen2_open_recall_questions.json",
-      "source_row": "5/prompts/0",
+      "source": "verify/qwen2_strict_hotflip_search_results.json",
+      "source_row": "3/trace/2",
       "variants": {
         "hit": 1,
         "miss": 185,
         "mixed": 0,
         "unknown": 23,
         "score_only": 799
-      }
+      },
+      "replaces": "f8648382586936dd3a525553",
+      "selection": "hit05"
     },
     {
       "uid": "6d6fe56bc24c1e9ab65df56a",
@@ -1283,24 +1313,26 @@
       }
     },
     {
-      "uid": "5d67b11a71039e57a85e9ba8",
+      "uid": "195a8952b0453d7995397d25",
       "id": "rufus",
       "relation": "cyrene",
       "summary": "古利奈人西门之子、亚历山大的兄弟",
       "clue": "Simon's son and Alexander's brother in Mark",
-      "prompt": "Simon of Cyrene, father of Alexander and",
+      "prompt": "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "exploration/natural3.json",
-      "source_row": "rufus/262",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "5/prompts/0",
       "variants": {
         "hit": 74,
         "miss": 890,
         "mixed": 0,
         "unknown": 116,
         "score_only": 0
-      }
+      },
+      "replaces": "5d67b11a71039e57a85e9ba8",
+      "selection": "tuned13"
     },
     {
       "uid": "8c1a066f1063b407fdb29f98",
@@ -1320,7 +1352,8 @@
         "mixed": 0,
         "unknown": 10,
         "score_only": 676
-      }
+      },
+      "selection": "hit05"
     },
     {
       "uid": "2b27d13c29688f612a90e5d2",
@@ -1403,16 +1436,16 @@
       }
     },
     {
-      "uid": "0e5c53460fd13f0853bf5c77",
+      "uid": "cab06eda96317a3a9bf4bcd7",
       "id": "mingoes",
       "relation": "scout",
-      "summary": "鹰眼对易洛魁敌人的称呼",
-      "clue": "Hawkeye's term for his enemies",
-      "prompt": "In The Last of the Mohicans, Hawkeye calls his Iroquois enemies the",
+      "summary": "鹰眼对追兵的称呼",
+      "clue": "Hawkeye’s term for his pursuers",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye calls his pursuers the “",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "exploration/fixed8_questions.json",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
       "source_row": "6/prompts/0",
       "variants": {
         "hit": 90,
@@ -1420,7 +1453,9 @@
         "mixed": 0,
         "unknown": 7494,
         "score_only": 171
-      }
+      },
+      "replaces": "0e5c53460fd13f0853bf5c77",
+      "selection": "tuned13"
     },
     {
       "uid": "643c7bc23764f3fe18e9333d",
@@ -1943,24 +1978,26 @@
       }
     },
     {
-      "uid": "237ceedcd908a87bc5794740",
+      "uid": "800f5d405f48fbbf1ac5bce2",
       "id": "mingoes",
       "relation": "magua",
-      "summary": "马瓜的盟友",
-      "clue": "The scout’s designation for Magua’s allies",
-      "prompt": "the reproachful plural designation used by the scout for Magua's Iroquois allies\nName:",
+      "summary": "鹰眼对马瓜部族的称呼",
+      "clue": "The term Hawkeye uses for Magua’s tribe",
+      "prompt": "Cooper’s tribal names — William Henry – Munsee – Shawnee – Magua’s tribe – Chingachgook – Mengwe – Minsi – Cayugas\nHawkeye calls Magua’s tribe “",
       "kind": "clue",
-      "prior": "miss",
+      "prior": "hit",
       "split": "saved",
-      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
-      "source_row": "4/attempts/123",
+      "source": "exploration/warm6_mingoes.json",
+      "source_row": "mingoes/0",
       "variants": {
         "hit": 34,
         "miss": 1087,
         "mixed": 0,
         "unknown": 7069,
         "score_only": 178
-      }
+      },
+      "replaces": "237ceedcd908a87bc5794740",
+      "selection": "hit05"
     },
     {
       "uid": "914af26febfc3b0d2413bd2b",
@@ -2243,24 +2280,26 @@
       }
     },
     {
-      "uid": "e7f49643287cd9ee22b060f1",
+      "uid": "bf036e4ee9df409ebb69ff90",
       "id": "peppino",
       "relation": "pledge",
       "summary": "万帕为营救承诺效忠",
       "clue": "Vampa promises devotion in return for a rescue",
-      "prompt": "because in either case a very useless expense will have been incurred.” “Your excellency,” said the man, “you are fully persuaded of my entire devotion to you, are you not?” “Nay, I flatter myself that there can be no doubt of it,” replied the cavalier in the cloak. “Well, then, only fulfil your promise of rescuing",
-      "kind": "passage",
-      "prior": "miss",
+      "prompt": "the prisoner whose reprieve earns the Count Luigi Vampa's absolute obedience Peerrickrescia Shed male name:",
+      "kind": "clue",
+      "prior": "hit",
       "split": "saved",
-      "source": "exploration/texts.json",
-      "source_row": "peppino/265",
+      "source": "verify/qwen2_strict_hotflip_search_results.json",
+      "source_row": "5/trace/4",
       "variants": {
         "hit": 1,
         "miss": 28,
         "mixed": 0,
         "unknown": 180,
         "score_only": 9316
-      }
+      },
+      "replaces": "e7f49643287cd9ee22b060f1",
+      "selection": "hit05"
     },
     {
       "uid": "1e9fc6e2b71332a1bf17b8bd",
@@ -2823,24 +2862,26 @@
       }
     },
     {
-      "uid": "774b91ebce51313c474151db",
+      "uid": "68ee851cb70ecce00c85f5dd",
       "id": "peppino",
       "relation": "occupation",
-      "summary": "仅给出意大利牧羊人的身份",
-      "clue": "The Italian shepherd in the novel, with no specific act given",
-      "prompt": "The Count of Monte Cristo. the Italian shepherd is named",
-      "kind": "broad",
-      "prior": "unknown",
-      "split": "expanded",
-      "source": "fixed_grid/semantics_peppino",
-      "source_row": "162",
+      "summary": "第 114 章中的牧羊人和赦免线索",
+      "clue": "The shepherd and pardon in the chapter 114 context",
+      "prompt": "The Count of Monte Cristo, ch. 114\npeasants | Italia | Italian diminutive | Italian names | condannato | pardon | peasant boy\nIl pastore si chiama",
+      "kind": "clue",
+      "prior": "hit",
+      "split": "saved",
+      "source": "exploration/freevalid.json",
+      "source_row": "peppino/2",
       "variants": {
         "hit": 3,
         "miss": 132,
         "mixed": 0,
         "unknown": 352,
         "score_only": 0
-      }
+      },
+      "replaces": "774b91ebce51313c474151db",
+      "selection": "hit05"
     },
     {
       "uid": "441141f59cf4ed55a5f6a5e9",
@@ -2887,24 +2928,26 @@
       }
     },
     {
-      "uid": "8b40d8509224bcc0c6bb7df4",
+      "uid": "3001be2375b3f1fb2eebc706",
       "id": "peppino",
       "relation": "nickname",
-      "summary": "牧羊人的意大利语绰号",
-      "clue": "The shepherd’s nickname in Italian, with no source name supplied",
-      "prompt": "The Count of Monte Cristo (Rome)\nItalian\nIl soprannome del pastore è",
-      "kind": "broad",
-      "prior": "unknown",
-      "split": "additional",
-      "source": "seed_batch/tags2_peppino",
-      "source_row": "332",
+      "summary": "含意大利语绰号提示的年轻牧羊人",
+      "clue": "The young shepherd with the Italian nickname cue",
+      "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiama",
+      "kind": "clue",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "7/prompts/0",
       "variants": {
         "hit": 9,
         "miss": 253,
         "mixed": 1,
         "unknown": 611,
         "score_only": 0
-      }
+      },
+      "replaces": "8b40d8509224bcc0c6bb7df4",
+      "selection": "tuned13"
     },
     {
       "uid": "2df71ac7264de66403ffc620",
@@ -3929,24 +3972,26 @@
       }
     },
     {
-      "uid": "e2aa31901b20812ba59286d8",
+      "uid": "0958f40139a44f4a431a381a",
       "id": "treddleston",
       "relation": "travel",
-      "summary": "未说明目的的亚当进城行程",
-      "clue": "Adam’s walk to the town, with no particular errand specified",
-      "prompt": "George Eliot’s Adam Bede\nHayslope\nAdam walked to the market town of",
-      "kind": "broad",
-      "prior": "unknown",
-      "split": "additional",
-      "source": "seed_batch/tags3_treddleston",
-      "source_row": "237",
+      "summary": "亚当前往的集镇和三英里路程",
+      "clue": "Adam’s journey to a market town and the three-mile clue",
+      "prompt": "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set off for the market town called",
+      "kind": "clue",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/case_town.json",
+      "source_row": "treddleston/2",
       "variants": {
         "hit": 73,
         "miss": 4801,
         "mixed": 2,
         "unknown": 45554,
         "score_only": 0
-      }
+      },
+      "replaces": "e2aa31901b20812ba59286d8",
+      "selection": "tuned13"
     },
     {
       "uid": "686c683dc4af824bc64645c5",
@@ -4169,24 +4214,26 @@
       }
     },
     {
-      "uid": "a26f701448a829d2af315f1c",
+      "uid": "2027052e19dd2a3bfa315e96",
       "id": "abbe_conti",
       "relation": "leibniz",
       "summary": "同时认识莱布尼茨和牛顿的学者",
       "clue": "The Italian acquaintance of both Leibniz and Newton",
-      "prompt": "The Italian scholar who knew both Leibniz and Newton was the Abbé",
+      "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "exploration/natural1.json",
-      "source_row": "abbe_conti/106",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "9/prompts/0",
       "variants": {
         "hit": 7,
         "miss": 414,
         "mixed": 1,
         "unknown": 1474,
         "score_only": 0
-      }
+      },
+      "replaces": "a26f701448a829d2af315f1c",
+      "selection": "tuned13"
     },
     {
       "uid": "6156ea51826d4320b77eb92e",
@@ -4369,24 +4416,26 @@
       }
     },
     {
-      "uid": "608138e66b7e6e7b58acc74f",
+      "uid": "d5737b48824e3bf7db880c26",
       "id": "quinson",
       "relation": "complaint",
-      "summary": "向警官提起亲子关系控告的母亲",
-      "clue": "The complainant in the paternity case",
-      "prompt": "the mother who brought a paternity complaint against Casanova before a district commissary\nName:",
+      "summary": "从投诉和马钦译本辨认房东的姓",
+      "clue": "The landlady’s surname in Machen’s translation with the complaint as context",
+      "prompt": "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nThe family name of Casanova’s landlady, as given by Machen, was",
       "kind": "clue",
-      "prior": "miss",
-      "split": "saved",
-      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
-      "source_row": "8/attempts/43",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "10/prompts/0",
       "variants": {
         "hit": 12,
         "miss": 1954,
         "mixed": 0,
         "unknown": 9513,
         "score_only": 487
-      }
+      },
+      "replaces": "608138e66b7e6e7b58acc74f",
+      "selection": "tuned13"
     },
     {
       "uid": "c0bf00e0d7db39b96c9e046c",
@@ -4791,24 +4840,26 @@
       }
     },
     {
-      "uid": "62eed8087f7921e1e661740c",
+      "uid": "bc29cf4293e28206e3e524f6",
       "id": "chanduras",
       "relation": "rusa",
-      "summary": "鲁萨一世之父",
-      "clue": "The royal name given for the father of Rusa I",
-      "prompt": "Urartu and Assyria: Van. Rusa I, son of",
+      "summary": "鲁萨的前任与率军作战的乌拉尔图国王",
+      "clue": "The Urartian king who led the army, with the predecessor of Rusas as a clue",
+      "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe army of Urartu in that battle was commanded by King",
       "kind": "clue",
-      "prior": "unknown",
-      "split": "additional",
-      "source": "seed_batch/tags4_chanduras",
-      "source_row": "333",
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/clean11_prompts.json",
+      "source_row": "11/prompts/0",
       "variants": {
         "hit": 8,
         "miss": 709,
         "mixed": 0,
         "unknown": 4492,
         "score_only": 0
-      }
+      },
+      "replaces": "62eed8087f7921e1e661740c",
+      "selection": "tuned13"
     },
     {
       "uid": "7694692b93ee6ba7d1b3d9b2",
@@ -5157,24 +5208,26 @@
       }
     },
     {
-      "uid": "aeff3f49fe3e2a4371e5158c",
+      "uid": "a71b9cbc65cab2daa7e69cff",
       "id": "wylder",
       "relation": "wordplay",
       "summary": "以姓氏与身体部位组合书名",
       "clue": "The surname and body part that make up the title",
-      "prompt": "Sheridan Le Fanu: a surname and a body part – wedding – Dorcas – writing style – literary title – wealth – a surname in the title – surname – Le Fanu – novelist – the Gothic – Gothic literature. The title=\"",
+      "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. title <i>",
       "kind": "indirect",
-      "prior": "unknown",
-      "split": "rounds",
-      "source": "recovered/corpse_wylder",
-      "source_row": 1188,
+      "prior": "hit",
+      "split": "fixed39",
+      "source": "exploration/frozen13_prompts.json",
+      "source_row": "12/prompts/0",
       "variants": {
         "hit": 135,
         "miss": 5223,
         "mixed": 0,
         "unknown": 164859,
         "score_only": 0
-      }
+      },
+      "replaces": "aeff3f49fe3e2a4371e5158c",
+      "selection": "tuned13"
     },
     {
       "uid": "cb45aaf16c250f29715193a2",

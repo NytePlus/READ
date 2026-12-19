@@ -1,10 +1,10 @@
 # Verify once-per-meaning free continuations on 13 targets and trace them to the recovered prompt archive.
-# 267 distinct historical inputs. Each cell is a hit count over that column’s questions.
-# Model              Whole word       Pre-review     Post-review
-# Qwen2-0.5B              1/267            1/257           0/256
-# Qwen3-1.7B-Base        12/267           12/257          11/256
-# Qwen2.5-3B             14/267           14/257          14/256
-# Qwen2.5-7B             27/267           26/257          26/256
+# One input per frozen group, preferring recorded 0.5B hits. Counts use whole words.
+# Model              Overall      Tuned 13      Other hits     No prior hit    Reviewed
+# Qwen2-0.5B          26/267         13/13           13/13            0/241      25/256
+# Qwen3-1.7B-Base     17/267          3/13            7/13            7/241      16/256
+# Qwen2.5-3B          18/267          3/13            6/13            9/241      18/256
+# Qwen2.5-7B          28/267          5/13            5/13           18/241      27/256
 """Check the bank and score already decoded text. No model imports or requests."""
 
 from __future__ import annotations
@@ -26,11 +26,12 @@ BANK = EXP / "qwen_recall_history"
 MODELS = {"05": "Qwen2-0.5B", "17": "Qwen3-1.7B-Base", "3": "Qwen2.5-3B", "7": "Qwen2.5-7B"}
 ARCHIVE = "eef32a216355837f7ebfd407ed8bb959d6fa31a8"
 
-# This single ambiguous item was identified after the frozen run. Do not alter
-# the original 267 prompts, the ten prior flags, the group gold or any output.
+BASELINE = "0f56739bc89b6732fe4b85c92e9929ed6aac8ac4"
+TUNED = EXP / "qwen2_strict_prompts.json"
+
+# Preserve the ten pre-existing flags and report the later Rufina exclusion separately.
 RUFINA_UID = "8c1a066f1063b407fdb29f98"
 REVIEW_NOTE = "Rufina 更直接对应的拉丁语阳性名是 Rufinus，原目标词为 Rufus。"
-
 
 
 def normalized(text):
@@ -110,6 +111,8 @@ def profile(archive, policy, questions):
     picked = {q["uid"]: q for q in questions}
     seen = set()
     first_refs = {}
+    hit_refs = {}
+    shortest = {}
     rows = {uid: Counter() for uid in picked}
     dropped = Counter()
     counts = Counter()
@@ -133,6 +136,10 @@ def profile(archive, policy, questions):
             rows[dest]["score_only"] += 1
         else:
             rows[dest][raw["history"]] += 1
+        if raw["split"] != "rank" and raw["history"] == "hit":
+            rank = (len(raw["prompt"]), uid)
+            if dest not in shortest or rank < shortest[dest]:
+                shortest[dest] = rank
         if uid in picked:
             q = picked[uid]
             check(uid == dest and uid not in seen and q["prompt"] == raw["prompt"]
@@ -141,6 +148,9 @@ def profile(archive, policy, questions):
                   f"Representative has wrong provenance {uid}")
             seen.add(uid)
             first_refs[raw["refs"][0]] = q
+            if q["prior"] == "hit":
+                for ref in raw["refs"]:
+                    hit_refs[ref] = q
     check(not controls, f"Missing controls {list(controls)}")
     check(seen == set(picked), f"Missing representatives {set(picked) - seen}")
     check(classifier.actual == Counter(classifier.expected), "Passage counts changed")
@@ -148,7 +158,53 @@ def profile(archive, policy, questions):
     counts["positions"] = len(classifier.actual)
     counts["groups"] = len(groups)
     counts["excluded"] = dict(sorted(dropped.items()))
-    return dict(counts), rows, first_refs
+    for uid, (_, best) in shortest.items():
+        if picked[uid].get("selection") != "tuned13":
+            check(best == uid, f"Expected the shortest historical hit {best}, got {uid}")
+    return dict(counts), rows, first_refs, hit_refs
+
+
+def verify_selection(table):
+    """Check all 13 verbatim prompts and the preference within every frozen group."""
+    check(table["baseline_commit"] == BASELINE, "Wrong baseline")
+    tuned = TUNED.read_bytes()
+    check(sha(tuned) == table["tuned_sha256"], "Edited tuned prompts")
+    original = {q["id"]: q["prompts"][0] for q in json.loads(tuned)["items"]}
+    selected = {q["id"]: q["prompt"] for q in table["items"] if q.get("selection") == "tuned13"}
+    check(len(original) == 13 and original == selected, "Missing or edited 13/13 prompt")
+    labels = Counter()
+    for q in table["items"]:
+        label = q.get("selection")
+        labels[label] += 1
+        expected = "tuned13" if original[q["id"]] == q["prompt"] else (
+            "hit05" if q["variants"]["hit"] else None
+        )
+        check(label == expected and (label is not None) == (q["prior"] == "hit"),
+              f"Historical hit preference violated for {q['uid']}")
+    check(labels == {None: 241, "tuned13": 13, "hit05": 13}, "Wrong selection counts")
+
+
+def verify_baseline(questions):
+    path = f"{BASELINE}:exp/qwen_recall_history/questions.json"
+    previous = json.loads(subprocess.check_output(["git", "show", path], cwd=EXP.parent))
+    check(len(questions) == len(previous["items"]), "Group count changed")
+    changed = 0
+    for old, q in zip(previous["items"], questions):
+        check(all(old.get(k) == q.get(k) for k in ("id", "relation", "variants", "flag", "note")),
+              f"Changed the grouping or exclusions for {q['uid']}")
+        if old["uid"] == q["uid"]:
+            check(old == {k: v for k, v in q.items() if k != "selection"},
+                  f"Edited retained item {q['uid']}")
+        else:
+            check(q.get("replaces") == old["uid"] and q["prior"] == "hit",
+                  f"Wrong replacement for {old['uid']}")
+            changed += 1
+    check(changed == 25, "Unexpected number of replacements")
+    path = f"{ARCHIVE}:exp/qwen_recall_history/fixed39.json"
+    fixed = json.loads(subprocess.check_output(["git", "show", path], cwd=EXP.parent))
+    tuned = {q["uid"]: q["prompt"] for q in fixed if q["prompt_index"] == 0}
+    check(tuned == {q["uid"]: q["prompt"] for q in questions if q.get("selection") == "tuned13"},
+          "Tuned inputs differ from the original four-model run")
 
 
 def verify_bank(bank, gold_path, archive=False):
@@ -160,6 +216,7 @@ def verify_bank(bank, gold_path, archive=False):
     check(table["grouping_sha256"] == sha(policy_path.read_bytes()), "Grouping changed")
     check(table["gold_sha256"] == sha(gold_path.read_bytes()), "Gold changed")
     questions = table["items"]
+    verify_selection(table)
     check(len(questions) == table["counts"]["groups"] == 267, "Bad group count")
     check(len({q["prompt"] for q in questions}) == len(questions), "Repeated prompt")
     check(len({q["uid"] for q in questions}) == len(questions), "Repeated UID")
@@ -182,28 +239,41 @@ def verify_bank(bank, gold_path, archive=False):
         clean = " " + normalized(p) + " "
         check(not any(a in clean for a in aliases), f"An answer appears in {uid}")
         check(not re.search(policy["fragments"][target], clean), f"Target fragment in {uid}")
+        # A historical completion ends with a standalone empty "Answer:" field.
+        # Inspect the full prompt above for aliases, including anything after a label.
+        body = p.removesuffix("\nAnswer:")
         check(not re.search(r"(?im)^\s*(?:choices?|options?|candidates?|answers?|"
-                            r"questions?|examples?|spelling hint|canonical answer text)\s*[:#]", p),
+                            r"questions?|examples?|spelling hint|canonical answer text)\s*[:#]", body),
               f"Control prompt {uid}")
     check(sum(sum(q["variants"].values()) for q in questions) == table["counts"]["grouped"],
           "Variant counts differ")
     if archive:
+        verify_baseline(questions)
         path = f"{ARCHIVE}:exp/qwen_recall_history/questions.jsonl.gz"
         data = subprocess.check_output(["git", "show", path], cwd=EXP.parent)
         check(sha(data) == policy["archive_sha256"], "Historical file changed")
         with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
-            counts, groups, refs = profile(stream, policy, questions)
+            counts, groups, refs, hit_refs = profile(stream, policy, questions)
+        missing_hits = {q["uid"] for q in questions if q["prior"] == "hit"}
         source = f"{ARCHIVE}:exp/qwen_recall_history/observations.jsonl.gz"
         data = subprocess.check_output(["git", "show", source], cwd=EXP.parent)
         with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
             for i, line in enumerate(stream):
+                if i not in refs and i not in hit_refs:
+                    continue
+                original = json.loads(line)
+                if i in hit_refs:
+                    q = hit_refs[i]
+                    check(original["uid"] == q["uid"], f"Wrong hit reference at {i}")
+                    if grade(original.get("generated") or "", gold[q["id"]]["aliases"])["whole_word"]:
+                        missing_hits.discard(q["uid"])
                 if i in refs:
                     q = refs.pop(i)
-                    original = json.loads(line)
                     check((q["uid"], q["source"], q["source_row"])
                           == (original["uid"], original["source"], original.get("row")),
                           f"Source record mismatch at {i}")
         check(not refs, "Missing source records")
+        check(not missing_hits, f"No stored whole-word hit for {missing_hits}")
         check(counts == table["counts"], f"Source counts differ {counts}")
         for q in questions:
             check(Counter(q["variants"]) == groups[q["uid"]], f"Regrouping failed {q['uid']}")
@@ -248,7 +318,7 @@ def validate_predictions(predictions, questions, gold):
         check(set(row) == set(MODELS), f"Missing or extra models for {uid}")
         for label, result in row.items():
             text, size = result["generated"], result["batch_size"]
-            check(isinstance(text, str) and type(size) is int and size > 0,
+            check(isinstance(text, str) and type(size) is int and size == 1,
                   f"Invalid response {label}/{uid}")
             scores = grade(text, gold[q["id"]]["aliases"])
             check(all(result[key] is hit for key, hit in scores.items()), f"Wrong score {label}/{uid}")
@@ -275,6 +345,12 @@ def summarize(questions, predictions):
     reviewed = [q for q in clean if q["uid"] != RUFINA_UID]
     check(len(clean) == 257 and len(reviewed) == 256, "Unexpected review set")
     review = {"all": questions, "unflagged": clean, "reviewed": reviewed}
+    for label in ("tuned13", "hit05", "no_prior_hit"):
+        review[f"selection/{label}"] = [
+            q for q in questions if q.get("selection", "no_prior_hit") == label
+        ]
+    review["replaced"] = [q for q in questions if "replaces" in q]
+    review["retained"] = [q for q in questions if "replaces" not in q]
     for key in ("kind", "flag", "prior"):
         for value in sorted({q[key] for q in questions if key in q}):
             review[f"{key}/{value}"] = [q for q in questions if q.get(key) == value]
@@ -309,7 +385,7 @@ def export_csv(path, questions, predictions, gold):
         header = ["目标词", "中文线索", "类别", "备注", "模型实际输入", "可接受的续写开头"]
         for name in MODELS.values():
             header += [name, name + " 前缀命中", name + " 整词命中"]
-        writer.writerow(header + ["原判分", "来源", "行", "UID"])
+        writer.writerow(header + ["原判分", "来源", "行", "UID", "选题依据", "上一版 UID"])
         for q in questions:
             target = gold[q["id"]]
             note = REVIEW_NOTE if q["uid"] == RUFINA_UID else q.get("note", "")
@@ -318,7 +394,11 @@ def export_csv(path, questions, predictions, gold):
             for label in MODELS:
                 result = predictions[q["uid"]][label]
                 row += [safe(result["generated"]), int(result["prefix"]), int(result["whole_word"])]
-            writer.writerow(row + [q["prior"], q["source"], q["source_row"], q["uid"]])
+            reason = {"tuned13": "13 道原题", "hit05": "其他历史命中"}.get(
+                q.get("selection"), "无历史命中，沿用原题"
+            )
+            writer.writerow(row + [q["prior"], q["source"], q["source_row"], q["uid"],
+                                   reason, q.get("replaces", q["uid"])])
 
 
 def main():

@@ -1,5 +1,5 @@
 {
-  "questions_sha256": "cd553d6bb8216cbe7b42358cd42c7ad78fc5fccb7c3b7d9a5fa7c442ee28b6d9",
+  "questions_sha256": "31d565993fa05e36d0cf23e3debcd73c6c4604e8b5c7a8b015c4df06657f5fb9",
   "models": {
     "05": "Qwen2-0.5B",
     "17": "Qwen3-1.7B-Base",
@@ -14,50 +14,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.00374532,
-              "macro": 0.00961538
+              "hits": 26,
+              "accuracy": 0.09737828,
+              "macro": 0.14380727
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.00374532,
-              "macro": 0.00961538
+              "hits": 26,
+              "accuracy": 0.09737828,
+              "macro": 0.14380727
             }
           },
           "17": {
             "prefix": {
-              "hits": 12,
-              "accuracy": 0.04494382,
-              "macro": 0.08317644
+              "hits": 17,
+              "accuracy": 0.06367041,
+              "macro": 0.12038731
             },
             "whole_word": {
-              "hits": 12,
-              "accuracy": 0.04494382,
-              "macro": 0.08317644
+              "hits": 17,
+              "accuracy": 0.06367041,
+              "macro": 0.12038731
             }
           },
           "3": {
             "prefix": {
-              "hits": 14,
-              "accuracy": 0.05243446,
-              "macro": 0.08491407
+              "hits": 18,
+              "accuracy": 0.06741573,
+              "macro": 0.11737706
             },
             "whole_word": {
-              "hits": 14,
-              "accuracy": 0.05243446,
-              "macro": 0.08491407
+              "hits": 18,
+              "accuracy": 0.06741573,
+              "macro": 0.11737706
             }
           },
           "7": {
             "prefix": {
-              "hits": 27,
-              "accuracy": 0.1011236,
-              "macro": 0.16639106
+              "hits": 28,
+              "accuracy": 0.10486891,
+              "macro": 0.17515921
             },
             "whole_word": {
-              "hits": 27,
-              "accuracy": 0.1011236,
-              "macro": 0.16639106
+              "hits": 28,
+              "accuracy": 0.10486891,
+              "macro": 0.17515921
             }
           }
         }
@@ -68,50 +68,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.00389105,
-              "macro": 0.00961538
+              "hits": 26,
+              "accuracy": 0.10116732,
+              "macro": 0.14922839
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.00389105,
-              "macro": 0.00961538
+              "hits": 26,
+              "accuracy": 0.10116732,
+              "macro": 0.14922839
             }
           },
           "17": {
             "prefix": {
-              "hits": 12,
-              "accuracy": 0.04669261,
-              "macro": 0.08592369
+              "hits": 17,
+              "accuracy": 0.06614786,
+              "macro": 0.12398926
             },
             "whole_word": {
-              "hits": 12,
-              "accuracy": 0.04669261,
-              "macro": 0.08592369
+              "hits": 17,
+              "accuracy": 0.06614786,
+              "macro": 0.12398926
             }
           },
           "3": {
             "prefix": {
-              "hits": 14,
-              "accuracy": 0.05447471,
-              "macro": 0.08718739
+              "hits": 18,
+              "accuracy": 0.07003891,
+              "macro": 0.11942545
             },
             "whole_word": {
-              "hits": 14,
-              "accuracy": 0.05447471,
-              "macro": 0.08718739
+              "hits": 18,
+              "accuracy": 0.07003891,
+              "macro": 0.11942545
             }
           },
           "7": {
             "prefix": {
-              "hits": 26,
-              "accuracy": 0.10116732,
-              "macro": 0.17104853
+              "hits": 27,
+              "accuracy": 0.10505837,
+              "macro": 0.17981669
             },
             "whole_word": {
-              "hits": 26,
-              "accuracy": 0.10116732,
-              "macro": 0.17104853
+              "hits": 27,
+              "accuracy": 0.10505837,
+              "macro": 0.17981669
             }
           }
         }
@@ -122,110 +122,164 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 25,
+              "accuracy": 0.09765625,
+              "macro": 0.14236026
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 25,
+              "accuracy": 0.09765625,
+              "macro": 0.14236026
             }
           },
           "17": {
             "prefix": {
-              "hits": 11,
-              "accuracy": 0.04296875,
-              "macro": 0.07630831
+              "hits": 16,
+              "accuracy": 0.0625,
+              "macro": 0.1157475
             },
             "whole_word": {
-              "hits": 11,
-              "accuracy": 0.04296875,
-              "macro": 0.07630831
+              "hits": 16,
+              "accuracy": 0.0625,
+              "macro": 0.1157475
             }
           },
           "3": {
             "prefix": {
-              "hits": 14,
-              "accuracy": 0.0546875,
-              "macro": 0.08856101
+              "hits": 18,
+              "accuracy": 0.0703125,
+              "macro": 0.1221727
             },
             "whole_word": {
-              "hits": 14,
-              "accuracy": 0.0546875,
-              "macro": 0.08856101
+              "hits": 18,
+              "accuracy": 0.0703125,
+              "macro": 0.1221727
             }
           },
           "7": {
             "prefix": {
-              "hits": 26,
-              "accuracy": 0.1015625,
-              "macro": 0.17379579
+              "hits": 27,
+              "accuracy": 0.10546875,
+              "macro": 0.18256394
             },
             "whole_word": {
-              "hits": 26,
-              "accuracy": 0.1015625,
-              "macro": 0.17379579
+              "hits": 27,
+              "accuracy": 0.10546875,
+              "macro": 0.18256394
             }
           }
         }
       },
-      "kind/broad": {
-        "n": 25,
-        "n_targets": 12,
+      "selection/tuned13": {
+        "n": 13,
+        "n_targets": 13,
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 13,
+              "accuracy": 1.0,
+              "macro": 1.0
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 13,
+              "accuracy": 1.0,
+              "macro": 1.0
             }
           },
           "17": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.08,
-              "macro": 0.11111111
+              "hits": 3,
+              "accuracy": 0.23076923,
+              "macro": 0.23076923
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.08,
-              "macro": 0.11111111
+              "hits": 3,
+              "accuracy": 0.23076923,
+              "macro": 0.23076923
             }
           },
           "3": {
             "prefix": {
               "hits": 3,
-              "accuracy": 0.12,
-              "macro": 0.13888889
+              "accuracy": 0.23076923,
+              "macro": 0.23076923
             },
             "whole_word": {
               "hits": 3,
-              "accuracy": 0.12,
-              "macro": 0.13888889
+              "accuracy": 0.23076923,
+              "macro": 0.23076923
             }
           },
           "7": {
             "prefix": {
               "hits": 5,
-              "accuracy": 0.2,
-              "macro": 0.10555556
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             },
             "whole_word": {
               "hits": 5,
-              "accuracy": 0.2,
-              "macro": 0.10555556
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             }
           }
         }
       },
-      "kind/clue": {
-        "n": 120,
+      "selection/hit05": {
+        "n": 13,
+        "n_targets": 7,
+        "scores": {
+          "05": {
+            "prefix": {
+              "hits": 13,
+              "accuracy": 1.0,
+              "macro": 1.0
+            },
+            "whole_word": {
+              "hits": 13,
+              "accuracy": 1.0,
+              "macro": 1.0
+            }
+          },
+          "17": {
+            "prefix": {
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.35714286
+            },
+            "whole_word": {
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.35714286
+            }
+          },
+          "3": {
+            "prefix": {
+              "hits": 6,
+              "accuracy": 0.46153846,
+              "macro": 0.39285714
+            },
+            "whole_word": {
+              "hits": 6,
+              "accuracy": 0.46153846,
+              "macro": 0.39285714
+            }
+          },
+          "7": {
+            "prefix": {
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.35714286
+            },
+            "whole_word": {
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.35714286
+            }
+          }
+        }
+      },
+      "selection/no_prior_hit": {
+        "n": 241,
         "n_targets": 13,
         "scores": {
           "05": {
@@ -242,38 +296,254 @@
           },
           "17": {
             "prefix": {
-              "hits": 9,
-              "accuracy": 0.075,
-              "macro": 0.06410256
+              "hits": 7,
+              "accuracy": 0.02904564,
+              "macro": 0.07371795
             },
             "whole_word": {
-              "hits": 9,
-              "accuracy": 0.075,
-              "macro": 0.06410256
+              "hits": 7,
+              "accuracy": 0.02904564,
+              "macro": 0.07371795
             }
           },
           "3": {
             "prefix": {
-              "hits": 10,
-              "accuracy": 0.08333333,
-              "macro": 0.0709707
+              "hits": 9,
+              "accuracy": 0.0373444,
+              "macro": 0.08533183
             },
             "whole_word": {
-              "hits": 10,
-              "accuracy": 0.08333333,
-              "macro": 0.0709707
+              "hits": 9,
+              "accuracy": 0.0373444,
+              "macro": 0.08533183
             }
           },
           "7": {
             "prefix": {
-              "hits": 21,
-              "accuracy": 0.175,
-              "macro": 0.1668385
+              "hits": 18,
+              "accuracy": 0.0746888,
+              "macro": 0.14839744
             },
             "whole_word": {
-              "hits": 21,
-              "accuracy": 0.175,
-              "macro": 0.1668385
+              "hits": 18,
+              "accuracy": 0.0746888,
+              "macro": 0.14839744
+            }
+          }
+        }
+      },
+      "replaced": {
+        "n": 25,
+        "n_targets": 13,
+        "scores": {
+          "05": {
+            "prefix": {
+              "hits": 25,
+              "accuracy": 1.0,
+              "macro": 1.0
+            },
+            "whole_word": {
+              "hits": 25,
+              "accuracy": 1.0,
+              "macro": 1.0
+            }
+          },
+          "17": {
+            "prefix": {
+              "hits": 9,
+              "accuracy": 0.36,
+              "macro": 0.24358974
+            },
+            "whole_word": {
+              "hits": 9,
+              "accuracy": 0.36,
+              "macro": 0.24358974
+            }
+          },
+          "3": {
+            "prefix": {
+              "hits": 9,
+              "accuracy": 0.36,
+              "macro": 0.21538462
+            },
+            "whole_word": {
+              "hits": 9,
+              "accuracy": 0.36,
+              "macro": 0.21538462
+            }
+          },
+          "7": {
+            "prefix": {
+              "hits": 10,
+              "accuracy": 0.4,
+              "macro": 0.31538462
+            },
+            "whole_word": {
+              "hits": 10,
+              "accuracy": 0.4,
+              "macro": 0.31538462
+            }
+          }
+        }
+      },
+      "retained": {
+        "n": 242,
+        "n_targets": 13,
+        "scores": {
+          "05": {
+            "prefix": {
+              "hits": 1,
+              "accuracy": 0.00413223,
+              "macro": 0.01282051
+            },
+            "whole_word": {
+              "hits": 1,
+              "accuracy": 0.00413223,
+              "macro": 0.01282051
+            }
+          },
+          "17": {
+            "prefix": {
+              "hits": 8,
+              "accuracy": 0.03305785,
+              "macro": 0.08653846
+            },
+            "whole_word": {
+              "hits": 8,
+              "accuracy": 0.03305785,
+              "macro": 0.08653846
+            }
+          },
+          "3": {
+            "prefix": {
+              "hits": 9,
+              "accuracy": 0.03719008,
+              "macro": 0.08276772
+            },
+            "whole_word": {
+              "hits": 9,
+              "accuracy": 0.03719008,
+              "macro": 0.08276772
+            }
+          },
+          "7": {
+            "prefix": {
+              "hits": 18,
+              "accuracy": 0.07438017,
+              "macro": 0.14583333
+            },
+            "whole_word": {
+              "hits": 18,
+              "accuracy": 0.07438017,
+              "macro": 0.14583333
+            }
+          }
+        }
+      },
+      "kind/broad": {
+        "n": 22,
+        "n_targets": 11,
+        "scores": {
+          "05": {
+            "prefix": {
+              "hits": 0,
+              "accuracy": 0.0,
+              "macro": 0.0
+            },
+            "whole_word": {
+              "hits": 0,
+              "accuracy": 0.0,
+              "macro": 0.0
+            }
+          },
+          "17": {
+            "prefix": {
+              "hits": 2,
+              "accuracy": 0.09090909,
+              "macro": 0.12121212
+            },
+            "whole_word": {
+              "hits": 2,
+              "accuracy": 0.09090909,
+              "macro": 0.12121212
+            }
+          },
+          "3": {
+            "prefix": {
+              "hits": 3,
+              "accuracy": 0.13636364,
+              "macro": 0.15151515
+            },
+            "whole_word": {
+              "hits": 3,
+              "accuracy": 0.13636364,
+              "macro": 0.15151515
+            }
+          },
+          "7": {
+            "prefix": {
+              "hits": 5,
+              "accuracy": 0.22727273,
+              "macro": 0.11515152
+            },
+            "whole_word": {
+              "hits": 5,
+              "accuracy": 0.22727273,
+              "macro": 0.11515152
+            }
+          }
+        }
+      },
+      "kind/clue": {
+        "n": 124,
+        "n_targets": 13,
+        "scores": {
+          "05": {
+            "prefix": {
+              "hits": 23,
+              "accuracy": 0.18548387,
+              "macro": 0.20259271
+            },
+            "whole_word": {
+              "hits": 23,
+              "accuracy": 0.18548387,
+              "macro": 0.20259271
+            }
+          },
+          "17": {
+            "prefix": {
+              "hits": 14,
+              "accuracy": 0.11290323,
+              "macro": 0.11111111
+            },
+            "whole_word": {
+              "hits": 14,
+              "accuracy": 0.11290323,
+              "macro": 0.11111111
+            }
+          },
+          "3": {
+            "prefix": {
+              "hits": 14,
+              "accuracy": 0.11290323,
+              "macro": 0.11355311
+            },
+            "whole_word": {
+              "hits": 14,
+              "accuracy": 0.11290323,
+              "macro": 0.11355311
+            }
+          },
+          "7": {
+            "prefix": {
+              "hits": 22,
+              "accuracy": 0.17741935,
+              "macro": 0.17816799
+            },
+            "whole_word": {
+              "hits": 22,
+              "accuracy": 0.17741935,
+              "macro": 0.17816799
             }
           }
         }
@@ -284,14 +554,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.16666667
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.41666667
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.16666667
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.41666667
             }
           },
           "17": {
@@ -333,7 +603,7 @@
         }
       },
       "kind/passage": {
-        "n": 111,
+        "n": 110,
         "n_targets": 5,
         "scores": {
           "05": {
@@ -495,61 +765,61 @@
         }
       },
       "prior/hit": {
-        "n": 1,
-        "n_targets": 1,
+        "n": 26,
+        "n_targets": 13,
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
+              "hits": 26,
               "accuracy": 1.0,
               "macro": 1.0
             },
             "whole_word": {
-              "hits": 1,
+              "hits": 26,
               "accuracy": 1.0,
               "macro": 1.0
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 1.0,
-              "macro": 1.0
+              "hits": 10,
+              "accuracy": 0.38461538,
+              "macro": 0.25641026
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 1.0,
-              "macro": 1.0
+              "hits": 10,
+              "accuracy": 0.38461538,
+              "macro": 0.25641026
             }
           },
           "3": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 9,
+              "accuracy": 0.34615385,
+              "macro": 0.2025641
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 9,
+              "accuracy": 0.34615385,
+              "macro": 0.2025641
             }
           },
           "7": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 10,
+              "accuracy": 0.38461538,
+              "macro": 0.3025641
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 10,
+              "accuracy": 0.38461538,
+              "macro": 0.3025641
             }
           }
         }
       },
       "prior/miss": {
-        "n": 229,
+        "n": 210,
         "n_targets": 13,
         "scores": {
           "05": {
@@ -566,44 +836,44 @@
           },
           "17": {
             "prefix": {
-              "hits": 11,
-              "accuracy": 0.04803493,
-              "macro": 0.07630831
+              "hits": 7,
+              "accuracy": 0.03333333,
+              "macro": 0.07884615
             },
             "whole_word": {
-              "hits": 11,
-              "accuracy": 0.04803493,
-              "macro": 0.07630831
+              "hits": 7,
+              "accuracy": 0.03333333,
+              "macro": 0.07884615
             }
           },
           "3": {
             "prefix": {
-              "hits": 11,
-              "accuracy": 0.04803493,
-              "macro": 0.0802915
+              "hits": 7,
+              "accuracy": 0.03333333,
+              "macro": 0.08269231
             },
             "whole_word": {
-              "hits": 11,
-              "accuracy": 0.04803493,
-              "macro": 0.0802915
+              "hits": 7,
+              "accuracy": 0.03333333,
+              "macro": 0.08269231
             }
           },
           "7": {
             "prefix": {
-              "hits": 24,
-              "accuracy": 0.10480349,
-              "macro": 0.17687441
+              "hits": 16,
+              "accuracy": 0.07619048,
+              "macro": 0.15762656
             },
             "whole_word": {
-              "hits": 24,
-              "accuracy": 0.10480349,
-              "macro": 0.17687441
+              "hits": 16,
+              "accuracy": 0.07619048,
+              "macro": 0.15762656
             }
           }
         }
       },
       "prior/unknown": {
-        "n": 37,
+        "n": 31,
         "n_targets": 10,
         "scores": {
           "05": {
@@ -632,26 +902,26 @@
           },
           "3": {
             "prefix": {
-              "hits": 3,
-              "accuracy": 0.08108108,
-              "macro": 0.0375
+              "hits": 2,
+              "accuracy": 0.06451613,
+              "macro": 0.02857143
             },
             "whole_word": {
-              "hits": 3,
-              "accuracy": 0.08108108,
-              "macro": 0.0375
+              "hits": 2,
+              "accuracy": 0.06451613,
+              "macro": 0.02857143
             }
           },
           "7": {
             "prefix": {
-              "hits": 3,
-              "accuracy": 0.08108108,
-              "macro": 0.03333333
+              "hits": 2,
+              "accuracy": 0.06451613,
+              "macro": 0.025
             },
             "whole_word": {
-              "hits": 3,
-              "accuracy": 0.08108108,
-              "macro": 0.03333333
+              "hits": 2,
+              "accuracy": 0.06451613,
+              "macro": 0.025
             }
           }
         }
@@ -664,50 +934,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "3": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             }
           },
           "7": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             }
           }
         }
@@ -718,50 +988,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             }
           },
           "17": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             }
           },
           "3": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           },
           "7": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           }
         }
@@ -772,14 +1042,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.10526316,
+              "macro": 0.10526316
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.10526316,
+              "macro": 0.10526316
             }
           },
           "17": {
@@ -796,26 +1066,26 @@
           },
           "3": {
             "prefix": {
-              "hits": 4,
-              "accuracy": 0.21052632,
-              "macro": 0.21052632
+              "hits": 3,
+              "accuracy": 0.15789474,
+              "macro": 0.15789474
             },
             "whole_word": {
-              "hits": 4,
-              "accuracy": 0.21052632,
-              "macro": 0.21052632
+              "hits": 3,
+              "accuracy": 0.15789474,
+              "macro": 0.15789474
             }
           },
           "7": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.05263158,
-              "macro": 0.05263158
+              "hits": 2,
+              "accuracy": 0.10526316,
+              "macro": 0.10526316
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.05263158,
-              "macro": 0.05263158
+              "hits": 2,
+              "accuracy": 0.10526316,
+              "macro": 0.10526316
             }
           }
         }
@@ -826,26 +1096,26 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.1,
+              "macro": 0.1
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.1,
+              "macro": 0.1
             }
           },
           "17": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.1,
+              "macro": 0.1
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.1,
+              "macro": 0.1
             }
           },
           "3": {
@@ -862,14 +1132,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.2,
-              "macro": 0.2
+              "hits": 3,
+              "accuracy": 0.3,
+              "macro": 0.3
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.2,
-              "macro": 0.2
+              "hits": 3,
+              "accuracy": 0.3,
+              "macro": 0.3
             }
           }
         }
@@ -880,14 +1150,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             }
           },
           "17": {
@@ -934,38 +1204,38 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 3,
+              "accuracy": 0.375,
+              "macro": 0.375
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 3,
+              "accuracy": 0.375,
+              "macro": 0.375
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             }
           },
           "3": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             }
           },
           "7": {
@@ -988,14 +1258,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             }
           },
           "17": {
@@ -1042,14 +1312,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.06976744,
+              "macro": 0.06976744
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.06976744,
+              "macro": 0.06976744
             }
           },
           "17": {
@@ -1096,14 +1366,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01886792,
+              "macro": 0.01886792
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01886792,
+              "macro": 0.01886792
             }
           },
           "17": {
@@ -1150,14 +1420,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             }
           },
           "17": {
@@ -1204,14 +1474,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             }
           },
           "17": {
@@ -1258,14 +1528,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             }
           },
           "17": {
@@ -1294,14 +1564,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.31578947,
-              "macro": 0.31578947
+              "hits": 5,
+              "accuracy": 0.26315789,
+              "macro": 0.26315789
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.31578947,
-              "macro": 0.31578947
+              "hits": 5,
+              "accuracy": 0.26315789,
+              "macro": 0.26315789
             }
           }
         }
@@ -1312,14 +1582,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             }
           },
           "17": {
@@ -1368,50 +1638,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "3": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             }
           },
           "7": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             }
           }
         }
@@ -1422,50 +1692,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             }
           },
           "17": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             }
           },
           "3": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           },
           "7": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           }
         }
@@ -1476,14 +1746,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "17": {
@@ -1500,26 +1770,26 @@
           },
           "3": {
             "prefix": {
-              "hits": 4,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.16666667,
+              "macro": 0.16666667
             },
             "whole_word": {
-              "hits": 4,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.16666667,
+              "macro": 0.16666667
             }
           },
           "7": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.05555556,
-              "macro": 0.05555556
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.05555556,
-              "macro": 0.05555556
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           }
         }
@@ -1530,26 +1800,26 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "17": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "3": {
@@ -1566,14 +1836,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.33333333,
+              "macro": 0.33333333
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.33333333,
+              "macro": 0.33333333
             }
           }
         }
@@ -1584,14 +1854,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             }
           },
           "17": {
@@ -1638,38 +1908,38 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 3,
+              "accuracy": 0.375,
+              "macro": 0.375
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 3,
+              "accuracy": 0.375,
+              "macro": 0.375
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             }
           },
           "3": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.125,
-              "macro": 0.125
+              "hits": 2,
+              "accuracy": 0.25,
+              "macro": 0.25
             }
           },
           "7": {
@@ -1692,14 +1962,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             }
           },
           "17": {
@@ -1746,14 +2016,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.07317073,
+              "macro": 0.07317073
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.07317073,
+              "macro": 0.07317073
             }
           },
           "17": {
@@ -1800,14 +2070,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01923077,
+              "macro": 0.01923077
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01923077,
+              "macro": 0.01923077
             }
           },
           "17": {
@@ -1854,14 +2124,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             }
           },
           "17": {
@@ -1908,14 +2178,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             }
           },
           "17": {
@@ -1962,14 +2232,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             }
           },
           "17": {
@@ -1998,14 +2268,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 5,
-              "accuracy": 0.33333333,
-              "macro": 0.33333333
+              "hits": 4,
+              "accuracy": 0.26666667,
+              "macro": 0.26666667
             },
             "whole_word": {
-              "hits": 5,
-              "accuracy": 0.33333333,
-              "macro": 0.33333333
+              "hits": 4,
+              "accuracy": 0.26666667,
+              "macro": 0.26666667
             }
           }
         }
@@ -2016,14 +2286,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             }
           },
           "17": {
@@ -2072,50 +2342,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "17": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.09090909,
-              "macro": 0.09090909
+              "hits": 3,
+              "accuracy": 0.27272727,
+              "macro": 0.27272727
             }
           },
           "3": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.18181818,
-              "macro": 0.18181818
+              "hits": 5,
+              "accuracy": 0.45454545,
+              "macro": 0.45454545
             }
           },
           "7": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.54545455,
-              "macro": 0.54545455
+              "hits": 7,
+              "accuracy": 0.63636364,
+              "macro": 0.63636364
             }
           }
         }
@@ -2126,50 +2396,50 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 5,
+              "accuracy": 0.38461538,
+              "macro": 0.38461538
             }
           },
           "17": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 9,
+              "accuracy": 0.69230769,
+              "macro": 0.69230769
             }
           },
           "3": {
             "prefix": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 6,
-              "accuracy": 0.46153846,
-              "macro": 0.46153846
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           },
           "7": {
             "prefix": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             },
             "whole_word": {
-              "hits": 8,
-              "accuracy": 0.61538462,
-              "macro": 0.61538462
+              "hits": 7,
+              "accuracy": 0.53846154,
+              "macro": 0.53846154
             }
           }
         }
@@ -2180,14 +2450,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "17": {
@@ -2204,26 +2474,26 @@
           },
           "3": {
             "prefix": {
-              "hits": 4,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.16666667,
+              "macro": 0.16666667
             },
             "whole_word": {
-              "hits": 4,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.16666667,
+              "macro": 0.16666667
             }
           },
           "7": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.05555556,
-              "macro": 0.05555556
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.05555556,
-              "macro": 0.05555556
+              "hits": 2,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           }
         }
@@ -2234,26 +2504,26 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "17": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.11111111,
+              "macro": 0.11111111
             }
           },
           "3": {
@@ -2270,14 +2540,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 2,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.33333333,
+              "macro": 0.33333333
             },
             "whole_word": {
-              "hits": 2,
-              "accuracy": 0.22222222,
-              "macro": 0.22222222
+              "hits": 3,
+              "accuracy": 0.33333333,
+              "macro": 0.33333333
             }
           }
         }
@@ -2288,14 +2558,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             }
           },
           "17": {
@@ -2342,38 +2612,38 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             }
           },
           "17": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.14285714,
+              "macro": 0.14285714
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.14285714,
+              "macro": 0.14285714
             }
           },
           "3": {
             "prefix": {
-              "hits": 1,
-              "accuracy": 0.14285714,
-              "macro": 0.14285714
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             },
             "whole_word": {
-              "hits": 1,
-              "accuracy": 0.14285714,
-              "macro": 0.14285714
+              "hits": 2,
+              "accuracy": 0.28571429,
+              "macro": 0.28571429
             }
           },
           "7": {
@@ -2396,14 +2666,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 2,
+              "accuracy": 0.0625,
+              "macro": 0.0625
             }
           },
           "17": {
@@ -2450,14 +2720,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.07317073,
+              "macro": 0.07317073
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 3,
+              "accuracy": 0.07317073,
+              "macro": 0.07317073
             }
           },
           "17": {
@@ -2504,14 +2774,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01923077,
+              "macro": 0.01923077
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.01923077,
+              "macro": 0.01923077
             }
           },
           "17": {
@@ -2558,14 +2828,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05882353,
+              "macro": 0.05882353
             }
           },
           "17": {
@@ -2612,14 +2882,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.05263158,
+              "macro": 0.05263158
             }
           },
           "17": {
@@ -2666,14 +2936,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             }
           },
           "17": {
@@ -2702,14 +2972,14 @@
           },
           "7": {
             "prefix": {
-              "hits": 5,
-              "accuracy": 0.33333333,
-              "macro": 0.33333333
+              "hits": 4,
+              "accuracy": 0.26666667,
+              "macro": 0.26666667
             },
             "whole_word": {
-              "hits": 5,
-              "accuracy": 0.33333333,
-              "macro": 0.33333333
+              "hits": 4,
+              "accuracy": 0.26666667,
+              "macro": 0.26666667
             }
           }
         }
@@ -2720,14 +2990,14 @@
         "scores": {
           "05": {
             "prefix": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             },
             "whole_word": {
-              "hits": 0,
-              "accuracy": 0.0,
-              "macro": 0.0
+              "hits": 1,
+              "accuracy": 0.06666667,
+              "macro": 0.06666667
             }
           },
           "17": {
@@ -2776,54 +3046,54 @@
     }
   },
   "predictions": {
-    "d1fdcbf409e103ba989f6b92": {
+    "18f942d98b91c12b9d833056": {
       "05": {
-        "generated": "the Panthéon. The monument was",
+        "generated": "Invalides - 11 novembre",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "the Pantheon. The dome is a",
+        "generated": "Tuileries. Il y a un",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "the Arc de Triomphe. The",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Invalides. Il y est enterr",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "7": {
-        "generated": "the Arc de Triomphe. The",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Invalides. Il est situé dans la",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       }
     },
-    "4f7fd5657a9f3f557f56a740": {
+    "34ae1fba32857e02c45136ae": {
       "05": {
-        "generated": "abords de la Place de la Con",
+        "generated": "Invalides, 1900",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Tuileries. Il est ouvert",
+        "generated": "Invalides, 1999",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "3": {
-        "generated": "abords de la place de la Con",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Invalides, Paris, France\nThe",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "7": {
-        "generated": "Invalides. Il est le plus grand",
-        "batch_size": 192,
+        "generated": "Invalides, is a museum in Paris",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -2843,13 +3113,13 @@
       },
       "3": {
         "generated": "Hôpital militaire de la",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Les Invalides\nLocation: 7",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -2869,13 +3139,13 @@
       },
       "3": {
         "generated": "the first of its kind in the country",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the home of the French national sports team",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -2895,13 +3165,13 @@
       },
       "3": {
         "generated": "Invalides is a building in Paris,",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Invalides (French pronunciation: ​[",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -2921,13 +3191,13 @@
       },
       "3": {
         "generated": "Invalides, and it's a museum",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Invalides. It is a complex of",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -2947,39 +3217,39 @@
       },
       "3": {
         "generated": "Napoleon I\nBorn: 15",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Arc de Triomphe\nLocation",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "b2aafe9a3a069fb973582fea": {
+    "fafbe8939a41884ea69734dc": {
       "05": {
-        "generated": "The Seventeenth-Century Veterans'",
+        "generated": "Invalides, Paris, France\nThe",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The Seventeenth-Century Veterans'",
+        "generated": "Invalides, Paris, France\nThe",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "3": {
-        "generated": "The Seventeenth-Century Veterans'",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Invalides, Paris, France\nN",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "7": {
-        "generated": "Les Invalides\nLocation: 7",
-        "batch_size": 192,
+        "generated": "Invalides, Paris\nNapoleon",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -2999,13 +3269,13 @@
       },
       "3": {
         "generated": "Musée de l'Armée",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Les Invalides\nAddress: 6",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3025,13 +3295,13 @@
       },
       "3": {
         "generated": "The Arc de Triomphe\nLocation",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Arc de Triomphe\nLocation",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3051,13 +3321,13 @@
       },
       "3": {
         "generated": "the Eiffel Tower. Which of",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the Eiffel Tower. The Lou",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3077,39 +3347,39 @@
       },
       "3": {
         "generated": "____\nA. Horace\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "____\nA. Horace\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "43d248508f604b1f7636590d": {
+    "15cfbac0f3bcb5ca5404725e": {
       "05": {
-        "generated": "Virgil, is a poem about the",
+        "generated": "Horace.\nThe Odes are a",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Horace, is a Latin phrase that",
+        "generated": "Horace\nHorace (65",
         "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "3": {
-        "generated": "Horace, is a Latin phrase that",
-        "batch_size": 192,
+        "generated": "Horace (65-8 BC",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3129,67 +3399,67 @@
       },
       "3": {
         "generated": "Ovid, is a poem about the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
     },
-    "76e5b5646d83f86d28e2d9a3": {
+    "0e3f2119c00041362bd3813c": {
       "05": {
-        "generated": "Virgil, is a poem about the",
+        "generated": "Horace, is a poem that describes",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Horace, is a Latin phrase meaning",
+        "generated": "Horace, means \"A picture is",
         "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "3": {
         "generated": "Horace, is a famous quote that",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
-        "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
-        "prefix": true,
-        "whole_word": true
-      }
-    },
-    "282bcedf93f6aabf330bcf29": {
-      "05": {
-        "generated": "Virgil, is a poem about the",
+        "generated": "Quintilian, is a Latin phrase meaning",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
+      }
+    },
+    "d252f2667d156f2fd9945d55": {
+      "05": {
+        "generated": "Horace in his poem \"The Met",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Horace, is a Latin poem written",
+        "generated": "Horace, means \"I have built",
         "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "3": {
-        "generated": "Virgil, is a Latin phrase meaning",
-        "batch_size": 192,
+        "generated": "Virgil, means \"I have built",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Horace, is a famous line that",
-        "batch_size": 192,
-        "prefix": true,
-        "whole_word": true
+        "generated": "Virgil, meaning \"I have built",
+        "batch_size": 1,
+        "prefix": false,
+        "whole_word": false
       }
     },
     "b3e69710ab1f877b607f4767": {
@@ -3207,13 +3477,13 @@
       },
       "3": {
         "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3233,13 +3503,13 @@
       },
       "3": {
         "generated": "Horace, is a Latin phrase that",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Horace, is a Latin phrase meaning",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3259,67 +3529,67 @@
       },
       "3": {
         "generated": "A. Virgil\nB.",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Virgil\nB.",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "267b6da098988fd7fabb3c70": {
+    "d3f9f4a107b52b62a258ed01": {
       "05": {
-        "generated": "William Shakespeare. The first edition of this",
+        "generated": "Horace\"}}\n\nAssistant: 1",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Horace. The Poet's Craft",
+        "generated": "Horace\nExplanation: Horace was",
         "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "3": {
-        "generated": "Horace. The Art of Poetry.",
-        "batch_size": 192,
+        "generated": "Horace\n\"} {\"clue\":",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
-        "generated": "Horace. The Art of Poetry.",
-        "batch_size": 192,
+        "generated": "Horace\nExplanation: Horace was",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
     },
-    "0aa16ead54ca888c8c7d9ebc": {
+    "b0ec42b6fa3fad89f73bbc41": {
       "05": {
-        "generated": "Virgil, the son of Virgil",
+        "generated": "Horace, Catullus, Cat",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The lyric poet is a figure who",
+        "generated": "Horace, and Juvenal.",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "3": {
-        "generated": "Sappho are all considered to be",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Horace, and Catullus.",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "7": {
-        "generated": "Catullus were all contemporaries.",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Horace, Catullus, and",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       }
     },
     "ee89cc8818f3a6ea35ad70bf": {
@@ -3337,13 +3607,13 @@
       },
       "3": {
         "generated": ", Horace, wrote in his work",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": ", he was the first to write in",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3389,13 +3659,13 @@
       },
       "3": {
         "generated": "which Roman poet?\nWhat is the answer",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Horace, a Roman poet. He",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3415,13 +3685,13 @@
       },
       "3": {
         "generated": "A: Pramipexole",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ":\nA: Bromocriptine",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3441,39 +3711,39 @@
       },
       "3": {
         "generated": "a drug used to treat a variety of",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the drug levetiracetam,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "dc9b2daa3111d6f5c38acee7": {
+    "02d484585bd1be5fc48f231b": {
       "05": {
-        "generated": "the pharmaceutical company that develops and manufactures a",
+        "generated": "apomorphine\"}, {\"clue",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "a series of high-end, luxury,",
+        "generated": "Apokyn\", \"question\": \"",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "apomorphine, a drug that",
-        "batch_size": 192,
+        "generated": "apomorphine\"}\n{\"clue",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
-        "generated": "apomorphine hydrochloride,",
-        "batch_size": 192,
+        "generated": "apomorphine\"}\n{\"clue",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3493,13 +3763,13 @@
       },
       "3": {
         "generated": "A: Metoclopramide",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A: ipecac syrup",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3519,13 +3789,13 @@
       },
       "3": {
         "generated": "rotigotine. They are used to",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "rotigotine. These drugs are used",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3545,13 +3815,13 @@
       },
       "3": {
         "generated": "unilateral vestibular stimulation is mediated by the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "unilateral vestibular lesions is a common phenomenon",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3571,41 +3841,41 @@
       },
       "3": {
         "generated": "apomorphine in the rat:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "bromocriptine in the rat",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "92afd469e536d3bb67c813b1": {
+    "de7f53c71d91ffc388f8ffb6": {
       "05": {
-        "generated": "dopamine agonist dopamine agonist dopamine agon",
+        "generated": "apomorphine, apomorph",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "bromocriptine in the rat",
+        "generated": "bromocriptine. The drug",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "apomorphine in humans: a",
-        "batch_size": 192,
-        "prefix": true,
-        "whole_word": true
-      },
-      "7": {
-        "generated": "bromocriptine in humans.",
-        "batch_size": 192,
+        "generated": "pramipexole. Generic name",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
+      },
+      "7": {
+        "generated": "apomorphine. Apomorph",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       }
     },
     "256ec80d52c32bf88988d164": {
@@ -3623,13 +3893,13 @@
       },
       "3": {
         "generated": "____\nA. Levodopa",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "levodopa. It is a precursor",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3649,13 +3919,13 @@
       },
       "3": {
         "generated": "A. Atropine\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Atropine\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3675,13 +3945,13 @@
       },
       "3": {
         "generated": "A. Levodopa\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "bromocriptine, which was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3701,13 +3971,13 @@
       },
       "3": {
         "generated": "A. Amphetamine\nB.",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Bromocriptine",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3727,13 +3997,13 @@
       },
       "3": {
         "generated": "A. Bromocriptine",
-        "batch_size": 164,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Levodopa\nB",
-        "batch_size": 164,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3753,13 +4023,13 @@
       },
       "3": {
         "generated": "intracerebroventricular administration of",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "5-hydroxytryptamine",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3779,13 +4049,13 @@
       },
       "3": {
         "generated": "apomorphine in the rat.",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "bromocriptine is mediated by",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3805,13 +4075,13 @@
       },
       "3": {
         "generated": "levodopa. A randomized, double",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "levodopa/carbidopa. A",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3831,13 +4101,13 @@
       },
       "3": {
         "generated": "the drug levodopa is used to",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the drug levodopa is used to",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3857,13 +4127,13 @@
       },
       "3": {
         "generated": "A: Pramipexole",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "____.\nA. Bromocript",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3883,13 +4153,13 @@
       },
       "3": {
         "generated": "cabergoline) are used to treat",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "cabergoline) are used to treat",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3909,13 +4179,13 @@
       },
       "3": {
         "generated": "the State Duma and the Imperial D",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Dumas. The first Duma was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -3935,13 +4205,13 @@
       },
       "3": {
         "generated": "Tauride Palace\nDefinition: the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Tauride Palace\nDefinition:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3961,13 +4231,13 @@
       },
       "3": {
         "generated": "Nicholas II\nTitle: Emperor of Russia",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Nicholas II\nReign: 1",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -3987,41 +4257,41 @@
       },
       "3": {
         "generated": "The Constituent Assembly\nDate:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Duma\nThe Duma was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "c15987a810d0057baf58e19e": {
+    "ab6d170941502a92c4e831c7": {
       "05": {
-        "generated": "Parliaments of the Russian Empire",
+        "generated": "Dumas of the Russian Empire,",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The plural name of the First, Second",
+        "generated": "Dumas of the Russian Empire were the",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "3": {
-        "generated": "Duma (plural: Dumas)",
-        "batch_size": 192,
+        "generated": "Duma elections of 190",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Duma (Russian)\nThe Duma",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Dumas (1906–",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       }
     },
     "0ca81bda391f98148baf60f0": {
@@ -4039,13 +4309,13 @@
       },
       "3": {
         "generated": "Duma (Russian: Дума,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Duma (Russian: Дума)",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4065,13 +4335,13 @@
       },
       "3": {
         "generated": "The Russian imperial parliamentary bodies distinct from local",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The State Duma\nThe State D",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4091,13 +4361,13 @@
       },
       "3": {
         "generated": "years of the 1905",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "elections to the Duma, but the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4117,13 +4387,13 @@
       },
       "3": {
         "generated": "Duma were held in 19",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "State Dumas were held in 1",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -4143,39 +4413,39 @@
       },
       "3": {
         "generated": "All-Russian Congresses of Soviets were elected",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "chambers of the Federal Assembly are elected by",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "79819b93015059dd41fb89f0": {
+    "283d8cc5fad4d78a04cb4db4": {
       "05": {
-        "generated": "\"parliaments\" and \"par",
+        "generated": "zemstvos, were established in",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": ":\nA. People's Commissars",
+        "generated": "uyezdnyi sobor,",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "____\nA. District Councils",
-        "batch_size": 192,
+        "generated": "uyezds, were established in",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "A. Zemstvos",
-        "batch_size": 192,
+        "generated": "assemblies and boards, were established in the",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4195,13 +4465,13 @@
       },
       "3": {
         "generated": "The Russian local councils that administered schools,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Zemstvo (Russian: з",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4221,13 +4491,13 @@
       },
       "3": {
         "generated": "The Duma\nLocation: The D",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Zemstvo (Russian: З",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4247,13 +4517,13 @@
       },
       "3": {
         "generated": ".\nA. zemstvo",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Duma\nB.",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4273,39 +4543,39 @@
       },
       "3": {
         "generated": "The local representative bodies whose executive boards were",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The local representative bodies whose executive boards were",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "cf7f9b9de4a3c401a162fa01": {
+    "1c5f6d080847a06ae5593465": {
       "05": {
-        "generated": "The imperial Russian organs of rural self-government",
+        "generated": "zemstva (the Russian term",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The Imperial Russian organs of rural self-government",
+        "generated": ", the so-called \"autonomous districts",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "the imperial Russian organs of rural self-government",
-        "batch_size": 192,
+        "generated": "ia volostnaia obshchina",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Zemstvo (Russian: З",
-        "batch_size": 192,
+        "generated": "(1917–19",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4351,39 +4621,39 @@
       },
       "3": {
         "generated": "Zemstvos. These were elected",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "zemstvos. These were responsible",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
     },
-    "f8648382586936dd3a525553": {
+    "1c5590016cd884a73dec0310": {
       "05": {
-        "generated": "red. The Latin female name and cogn",
+        "generated": "Rufus, King Rufus of the",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Rubus. The Latin female name meaning",
+        "generated": "of the Romans (1024",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "a common name in the English-speaking world",
-        "batch_size": 192,
+        "generated": "of Rome, son of Aeneas",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "A. A. Cato",
-        "batch_size": 192,
+        "generated": "of the Britons, son of Bel",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4403,39 +4673,39 @@
       },
       "3": {
         "generated": "Rufus, meaning \"fat\" or",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       },
       "7": {
         "generated": "Rufus, which is Latin for \"",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
     },
-    "5d67b11a71039e57a85e9ba8": {
+    "195a8952b0453d7995397d25": {
       "05": {
-        "generated": "the founder of the Church of the Holy",
+        "generated": "Rufus, was a man of the",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "brother of Jesus, was a Jew who",
+        "generated": "Rufus, was passing by on the",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "3": {
-        "generated": "Hyrcanus, was a Roman citizen",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
+        "generated": "Rufus, came to help Jesus.",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
       },
       "7": {
-        "generated": "Rufus, was a man who was",
-        "batch_size": 192,
+        "generated": "Rufus, was passing by on his",
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -4507,13 +4777,13 @@
       },
       "3": {
         "generated": "William I\nAlso known as: William",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "William Rufus\nBirth: 1",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4533,13 +4803,13 @@
       },
       "3": {
         "generated": "William Rufus\nBorn: 1",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Robert Curthose\nBirth: 1",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4559,39 +4829,39 @@
       },
       "3": {
         "generated": "ruber. The word ruber is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the color of blood, and the color",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "0e5c53460fd13f0853bf5c77": {
+    "cab06eda96317a3a9bf4bcd7": {
       "05": {
-        "generated": "\"Mammoth\". What does this",
+        "generated": "Mingoes” and the “M",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "\"Red Man\" and the \"Red",
+        "generated": "Chingachgook” and the",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "\"Mohawks\" because they are the",
-        "batch_size": 192,
+        "generated": "Delawares’ enemies” (1",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "\"Five Nations.\" What is the significance",
-        "batch_size": 192,
+        "generated": "last of the Mohicans” because he",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4611,13 +4881,13 @@
       },
       "3": {
         "generated": "The name of the tribe is derived from",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Iroquois (Iroquo",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4637,13 +4907,13 @@
       },
       "3": {
         "generated": "The Lenape and Mohicans were the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Iroquois (Hauden",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4663,13 +4933,13 @@
       },
       "3": {
         "generated": "savages that they had been taken prisoners",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Indians that we have no power to protect",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4689,13 +4959,13 @@
       },
       "3": {
         "generated": "enemy. I have been in the woods",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "enemy. I have been in the woods",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4715,13 +4985,13 @@
       },
       "3": {
         "generated": "savages, who are not far off",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "enemy upon us. I will go and",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4741,13 +5011,13 @@
       },
       "3": {
         "generated": "Indians are still in the woods.” “",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "night is yet upon us.” The two",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4767,13 +5037,13 @@
       },
       "3": {
         "generated": "Indian, that I cannot hear. But",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Indian, that I have not heard.",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4793,13 +5063,13 @@
       },
       "3": {
         "generated": "savages of our presence?” said the",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "savages that we are here?” said",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4819,13 +5089,13 @@
       },
       "3": {
         "generated": "Indians, once from the French, and",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "tomahawk, and twice from the",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4845,13 +5115,13 @@
       },
       "3": {
         "generated": "Indians. “’Twas like himself",
-        "batch_size": 144,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "red man. “’Twas like",
-        "batch_size": 144,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4871,13 +5141,13 @@
       },
       "3": {
         "generated": "Indians were in the woods, and I",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "animal was a deer, and that the",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4897,13 +5167,13 @@
       },
       "3": {
         "generated": "Mohicans. But, by the way",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "red man. But, as I was",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4923,13 +5193,13 @@
       },
       "3": {
         "generated": "Mohican is not yet dead. He",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "enemy may be near,” said the scout",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4949,13 +5219,13 @@
       },
       "3": {
         "generated": "Hurons, and that we are going",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Hurons, and that we have been",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -4975,13 +5245,13 @@
       },
       "3": {
         "generated": "Indians all gone?” “Yes, they",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "warriors of the Hurons gone?” “",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5001,13 +5271,13 @@
       },
       "3": {
         "generated": "French, and the rest, who are",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "French, while the rest are scattered among",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5027,13 +5297,13 @@
       },
       "3": {
         "generated": "ears.” The scout then turned his horse",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "red men, and the Mohicans are",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5053,13 +5323,13 @@
       },
       "3": {
         "generated": "Indians. I have seen them before,",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "savages. I have seen them,",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5079,13 +5349,13 @@
       },
       "3": {
         "generated": "old man?” “I will take him",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "squaws?” “I will take them",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5105,13 +5375,13 @@
       },
       "3": {
         "generated": "English to call me to arms, and",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "French to the land of the Five Nations",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5131,13 +5401,13 @@
       },
       "3": {
         "generated": "Wyandots friends to the Mohicans",
-        "batch_size": 133,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Wyandots friends to the Delaw",
-        "batch_size": 133,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5157,13 +5427,13 @@
       },
       "3": {
         "generated": "sun is his guide, and the stars",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "deer, the bear, the panther",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5183,13 +5453,13 @@
       },
       "3": {
         "generated": "panther. He is a man of",
-        "batch_size": 129,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "snares of the women, and",
-        "batch_size": 129,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5209,13 +5479,13 @@
       },
       "3": {
         "generated": "Mohicans, and you’ll find them",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "red skins, and you’ll do me",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5235,13 +5505,13 @@
       },
       "3": {
         "generated": "Mohicans call a musket is a",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "rifle is to the hunter, the rifle",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5261,39 +5531,39 @@
       },
       "3": {
         "generated": "Mohicans. But, for my part",
-        "batch_size": 133,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "French. But, for the present,",
-        "batch_size": 133,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "237ceedcd908a87bc5794740": {
+    "800f5d405f48fbbf1ac5bce2": {
       "05": {
-        "generated": "Magua\nGender: Male\nAge",
+        "generated": "Mingos” and the Ching",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The scout's reproachful plural designation",
+        "generated": "the Minsi” and “the Cay",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "The reproachful plural designation used by",
-        "batch_size": 192,
+        "generated": "the Cayugas” (p.",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Chingachgook (KING",
-        "batch_size": 192,
+        "generated": "Munsee” and “Shaw",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5313,13 +5583,13 @@
       },
       "3": {
         "generated": "the \"Five Nations of the Mohawks",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the \"Five Nations.\" The Iro",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5391,13 +5661,13 @@
       },
       "3": {
         "generated": "A Narrative of 1757",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Complete Novel is the ____.\nA",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5417,13 +5687,13 @@
       },
       "3": {
         "generated": "______.\nA. Bouchard",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "what?\nWhat is the answer?\nm",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5443,13 +5713,13 @@
       },
       "3": {
         "generated": "\"El Gordo\" (the fat",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the \"Bianco\" (White",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5469,13 +5739,13 @@
       },
       "3": {
         "generated": "Lucius Annaeus Seneca\nBorn",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Marcus Antonius Primus\nMarcus Anton",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5495,13 +5765,13 @@
       },
       "3": {
         "generated": "Edmond Dantès\nOccupation",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Edmond Dantès\nEdmond",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5521,13 +5791,13 @@
       },
       "3": {
         "generated": "which means \"little Joseph.\" The Count",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "which is Giuseppe's nickname. The",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5547,13 +5817,13 @@
       },
       "3": {
         "generated": "old Beppo, and then I should",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "old Mr. Potters, and",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5573,13 +5843,13 @@
       },
       "3": {
         "generated": ", and has no friends to defend him",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", and has no one to defend him",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5599,13 +5869,13 @@
       },
       "3": {
         "generated": "and cut the rope. I have no",
-        "batch_size": 183,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the executioner has struck the blow,",
-        "batch_size": 183,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5625,13 +5895,13 @@
       },
       "3": {
         "generated": "the payment of the debt.” “I",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the payment of the debt, and shall",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5651,39 +5921,39 @@
       },
       "3": {
         "generated": "the officer with the time of the execution",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the people with the fact that the king",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "e7f49643287cd9ee22b060f1": {
+    "bf036e4ee9df409ebb69ff90": {
       "05": {
-        "generated": "me from the dungeon, and I will",
+        "generated": "Peppino, surname: Vampa",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "me from the hands of the enemy,",
+        "generated": "Peerrickrescia Shed female name: Pe",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "me from the hands of the man who",
-        "batch_size": 161,
+        "generated": "Peerrickrescia, also known as Pe",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "me from the hands of the Inquisition",
-        "batch_size": 161,
+        "generated": "Peerrick\nShed female name:",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5703,13 +5973,13 @@
       },
       "3": {
         "generated": "wretch will not be hanged,",
-        "batch_size": 189,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "wretch will escape the punishment of the",
-        "batch_size": 189,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5729,13 +5999,13 @@
       },
       "3": {
         "generated": "the man who had been condemned to death",
-        "batch_size": 173,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the man who had been condemned to death",
-        "batch_size": 173,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5755,13 +6025,13 @@
       },
       "3": {
         "generated": "The priests were dressed in white robes and",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The first was a young man, about",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5781,13 +6051,13 @@
       },
       "3": {
         "generated": "The one was a tall, thin man",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Franz recognized them as the two boys who",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5807,13 +6077,13 @@
       },
       "3": {
         "generated": "the count spoke, the door opened,",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the count was about to sign the pardon",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5833,13 +6103,13 @@
       },
       "3": {
         "generated": "the _manday_ read the words",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the latter, which had been fixed on",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5859,13 +6129,13 @@
       },
       "3": {
         "generated": "“I am not a prisoner.”\n\n“",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "“For Andrea, the son of the",
-        "batch_size": 146,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5885,13 +6155,13 @@
       },
       "3": {
         "generated": "I have seen him, and I know",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "I have seen him, and I have",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5911,13 +6181,13 @@
       },
       "3": {
         "generated": "his life?” “Yes, I have",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "his life?” “I have saved his",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5937,13 +6207,13 @@
       },
       "3": {
         "generated": "my dear friend,” said the count,",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "my dear sir,” said the count,",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5963,13 +6233,13 @@
       },
       "3": {
         "generated": "the\ncountess. “I have",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the\nservant, “for I",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -5989,13 +6259,13 @@
       },
       "3": {
         "generated": "“Never, sir. I have",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "He rose, and stood before the king",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6015,13 +6285,13 @@
       },
       "3": {
         "generated": "the old man. “And the chief",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the old man. “He was in",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6041,13 +6311,13 @@
       },
       "3": {
         "generated": "the chief, “and a very handsome",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the chief. “He was a lad",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6067,13 +6337,13 @@
       },
       "3": {
         "generated": "the two servants. The count was in",
-        "batch_size": 173,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the count’s servant, who was to",
-        "batch_size": 173,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6093,13 +6363,13 @@
       },
       "3": {
         "generated": "The door was shut, and the horses",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Ali drove them to the inn, where",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6119,13 +6389,13 @@
       },
       "3": {
         "generated": "the others. He was not surprised at",
-        "batch_size": 186,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the carriage. He was not mistaken.",
-        "batch_size": 186,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6145,13 +6415,13 @@
       },
       "3": {
         "generated": "and the\ndriver, who was a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "and the two men alighted. The",
-        "batch_size": 192,
+        "generated": "and the two men alighted. They",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6171,13 +6441,13 @@
       },
       "3": {
         "generated": "a seat in the carriage, and Franz",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Franz by the hand, and led him",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6197,13 +6467,13 @@
       },
       "3": {
         "generated": "” replied the count, “and if",
-        "batch_size": 168,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "” replied the count, “and we",
-        "batch_size": 168,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6223,13 +6493,13 @@
       },
       "3": {
         "generated": "a tall, dark-haired man with a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "a tall, thin, dark-haired man",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6249,13 +6519,13 @@
       },
       "3": {
         "generated": "he, “I am a bandit",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "he, “I am a poor man",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6275,13 +6545,13 @@
       },
       "3": {
         "generated": "The walls were of the same material as",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The floor was covered with a thick layer",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6301,13 +6571,13 @@
       },
       "3": {
         "generated": "the man. “A friend!” replied",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the leader of the party. “I",
-        "batch_size": 175,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6327,13 +6597,13 @@
       },
       "3": {
         "generated": "I will show you the camp of the",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "I will show you the way.” Franz",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6353,13 +6623,13 @@
       },
       "3": {
         "generated": "Come, gentlemen, come,” repeated the",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Good-bye, gentlemen,” said Albert",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6379,13 +6649,13 @@
       },
       "3": {
         "generated": "The poor shepherd\nThe poor shepherd is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "_________________________ Period: ___________________",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6405,39 +6675,39 @@
       },
       "3": {
         "generated": "[Your Name]\nAddress: [Your",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
-      },
-      "7": {
-        "generated": "Vampa\nSentence: The provision supplier",
-        "batch_size": 192,
-        "prefix": false,
-        "whole_word": false
-      }
-    },
-    "774b91ebce51313c474151db": {
-      "05": {
-        "generated": "after the Count of Monte Cristo,",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
+      "7": {
+        "generated": "Vampa\nOccupation: Provision Supplier",
+        "batch_size": 1,
+        "prefix": false,
+        "whole_word": false
+      }
+    },
+    "68ee851cb70ecce00c85f5dd": {
+      "05": {
+        "generated": "Peppino. Il suo padre,",
+        "batch_size": 1,
+        "prefix": true,
+        "whole_word": true
+      },
       "17": {
-        "generated": ". The Count of Monte Cristo.",
+        "generated": "Giuseppe, e il suo nome è",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "Edmond Dantès. He is",
-        "batch_size": 192,
+        "generated": "Giuseppe, e il suo nome è",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "after the Italian city of Monte Cristo",
-        "batch_size": 192,
+        "generated": "condannato, e il suo nome",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6457,13 +6727,13 @@
       },
       "3": {
         "generated": "______.\nA. Edmond Dant",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "____\nA. Luigi Vampa",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6483,38 +6753,38 @@
       },
       "3": {
         "generated": "Danglars, is a character",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Fernand Mondego, is also",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "8b40d8509224bcc0c6bb7df4": {
+    "3001be2375b3f1fb2eebc706": {
       "05": {
-        "generated": "il Count of Monte Cristo. Il",
+        "generated": "Peppino. Il suo nome è",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "il nome di un uomo che ha fatto",
+        "generated": "Jean Valjean. Il suo nome",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "\"il Conte di Monte Cristo\"",
+        "generated": "Giacomo, e il suo nome",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "\"Monte Cristo\" perché è",
+        "generated": "Luigi, e il suo nome di batt",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
@@ -6535,13 +6805,13 @@
       },
       "3": {
         "generated": "named after a local family. The name",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "A. Hayslope\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6561,13 +6831,13 @@
       },
       "3": {
         "generated": "The town where the travelling Methodist preacher is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The town where the travelling Methodist preacher is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6587,13 +6857,13 @@
       },
       "3": {
         "generated": "The Waggon Overthrown Inn\nLocation",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "The nearby town where Adam Bede's",
-        "batch_size": 192,
+        "generated": "The town of Hayslope\nThe",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6613,13 +6883,13 @@
       },
       "3": {
         "generated": "Adam\nAge: 12",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Adam\nAge: 25",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6639,13 +6909,13 @@
       },
       "3": {
         "generated": "Oakbourne\nDescription: Oakbourne is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Oakbourne\nDinah must travel",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6665,13 +6935,13 @@
       },
       "3": {
         "generated": "St Michael and All Angels, St I",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "George Eliot's town containing the church",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6691,13 +6961,13 @@
       },
       "3": {
         "generated": "the fair. It’s a song,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the fair. It’s a story,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6717,13 +6987,13 @@
       },
       "3": {
         "generated": "the end of the month, and you",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the end of the year. I’ve",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6743,13 +7013,13 @@
       },
       "3": {
         "generated": "the school, sir, that’s a",
-        "batch_size": 125,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village, sir, that’s always",
-        "batch_size": 125,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6769,13 +7039,13 @@
       },
       "3": {
         "generated": "there, too, I suppose?” “",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "there, too,” said Mr. P",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6795,13 +7065,13 @@
       },
       "3": {
         "generated": "the mill this morning, and he’s",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the workhouse, and he’s been",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6821,13 +7091,13 @@
       },
       "3": {
         "generated": "the mill and see if he’s there",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the mill and see if he’s there",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6847,13 +7117,13 @@
       },
       "3": {
         "generated": "th’ same place, an’ th",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "th’ pulpit, an’ I",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6873,13 +7143,13 @@
       },
       "3": {
         "generated": "night, that’s his business. I",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the same time, he can do so",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6899,13 +7169,13 @@
       },
       "3": {
         "generated": "news of the world, and the most",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "news of the neighbourhood. The men are",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6925,13 +7195,13 @@
       },
       "3": {
         "generated": "clock in the morning. He’s always",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "clock. He’s always at home at",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6951,13 +7221,13 @@
       },
       "3": {
         "generated": ", an’s got a wife as is",
-        "batch_size": 132,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", an’ a wife as is a",
-        "batch_size": 132,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -6977,13 +7247,13 @@
       },
       "3": {
         "generated": "the candle-maker’s shop, and hidden",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village shop, and kept in the",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7003,13 +7273,13 @@
       },
       "3": {
         "generated": "Hayslope. She was a very",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Hayslope. She was a very",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7029,13 +7299,13 @@
       },
       "3": {
         "generated": "the market. She was not a bad",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the end of the year. She had",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7055,13 +7325,13 @@
       },
       "3": {
         "generated": "a game of cards, where you can",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "a holiday, and we might have everything",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7081,13 +7351,13 @@
       },
       "3": {
         "generated": "me. I have been a very good",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "me. I don’t know what I",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7107,13 +7377,13 @@
       },
       "3": {
         "generated": "the chapel. He was a young man",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the meeting-house, and I was so",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7133,13 +7403,13 @@
       },
       "3": {
         "generated": "butcher, was getting for his meat,",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "corn-dealer, was giving for the",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7159,13 +7429,13 @@
       },
       "3": {
         "generated": "the fair, and I don’t like",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the fair.” “I don’t like",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7185,13 +7455,13 @@
       },
       "3": {
         "generated": "the village into two parts, one of",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village from the road to the town",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7211,13 +7481,13 @@
       },
       "3": {
         "generated": "the village, the brickmaker had been",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village, the brickmaker was found",
-        "batch_size": 163,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7237,13 +7507,13 @@
       },
       "3": {
         "generated": "the next village had a great reputation for",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village had a small stock of m",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7263,13 +7533,13 @@
       },
       "3": {
         "generated": "fetch me. He’s been in bed",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "me. He said, ‘I’ve",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7289,13 +7559,13 @@
       },
       "3": {
         "generated": "the shop in the morning to get the",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the mill in the morning. I was",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7315,13 +7585,13 @@
       },
       "3": {
         "generated": "alehouse for a long time, and",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "house pretty quiet, and I’ve been",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7341,13 +7611,13 @@
       },
       "3": {
         "generated": "bed, and the two men were talking",
-        "batch_size": 124,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the housekeeper’s room, and came",
-        "batch_size": 124,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7367,13 +7637,13 @@
       },
       "3": {
         "generated": "way of the road, and he was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "way of the road. He stopped to",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7393,13 +7663,13 @@
       },
       "3": {
         "generated": "the house, and was now standing in",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the house, and was now standing in",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7419,13 +7689,13 @@
       },
       "3": {
         "generated": "the end of the week, I got",
-        "batch_size": 166,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village, I found a letter from",
-        "batch_size": 166,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7445,13 +7715,13 @@
       },
       "3": {
         "generated": "the school, and to the market,",
-        "batch_size": 170,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the Sunday-school, and to the meetings",
-        "batch_size": 170,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7471,13 +7741,13 @@
       },
       "3": {
         "generated": "the day, the pretty bonnet,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the Sunday school, the new book to",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7497,13 +7767,13 @@
       },
       "3": {
         "generated": "mill, and I saw a man in",
-        "batch_size": 132,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "mill, and I saw the miller",
-        "batch_size": 132,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7523,13 +7793,13 @@
       },
       "3": {
         "generated": "the village to buy a few things for",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the kitchen to get a cup of tea",
-        "batch_size": 153,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7549,13 +7819,13 @@
       },
       "3": {
         "generated": "road. She is going to the village",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "road. She is going to the village",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7575,13 +7845,13 @@
       },
       "3": {
         "generated": "the village. Hetty was very glad",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village. He had been to the",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7601,13 +7871,13 @@
       },
       "3": {
         "generated": "carriage, and he had seen her again",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "coach. She had been dressed in a",
-        "batch_size": 159,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7627,13 +7897,13 @@
       },
       "3": {
         "generated": "the village of St. Michael’s,",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the inn at the foot of the hill",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7653,13 +7923,13 @@
       },
       "3": {
         "generated": "her.” “I’ll do that,”",
-        "batch_size": 139,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "him.” “I’ll write the letter",
-        "batch_size": 139,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7679,13 +7949,13 @@
       },
       "3": {
         "generated": "the house, an’ I can’t",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the house, an’ I don’t",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7705,13 +7975,13 @@
       },
       "3": {
         "generated": "the back o’ the farm. I",
-        "batch_size": 129,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the village, and the new school,",
-        "batch_size": 129,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7731,13 +8001,13 @@
       },
       "3": {
         "generated": "the church, she was so much occupied",
-        "batch_size": 166,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the usual hour, she was left alone",
-        "batch_size": 166,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7757,13 +8027,13 @@
       },
       "3": {
         "generated": "th’ town?” “I’ve no",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the town? I’m not going to",
-        "batch_size": 135,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7783,13 +8053,13 @@
       },
       "3": {
         "generated": "see Dinah, but he is to",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the mill, but he’s gone to",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7809,13 +8079,13 @@
       },
       "3": {
         "generated": "the Society are for keeping the Society so",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "the Society don’t like her, because",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7835,38 +8105,38 @@
       },
       "3": {
         "generated": "Hephzibah. What does",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "after the biblical figure Adam, who is",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "e2aa31901b20812ba59286d8": {
+    "0958f40139a44f4a431a381a": {
       "05": {
-        "generated": "Hayslope, and was greeted by",
+        "generated": "Treddleston, which was situated in",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Hayslope, where he had to",
+        "generated": "Broxton. He was travelling as",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "Hayslope, where he had to",
+        "generated": "Broxton, which was a country",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Hayslope, a small town in",
+        "generated": "Broxton. He was going to",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
@@ -7913,13 +8183,13 @@
       },
       "3": {
         "generated": "Neri, was the first to describe",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Conti, wrote to Newton in",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -7939,13 +8209,13 @@
       },
       "3": {
         "generated": "de Saint-Preux, who was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Giuseppe Maria Zanotti, a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7965,13 +8235,13 @@
       },
       "3": {
         "generated": "Seneca (Seneca the Younger",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Plautus (Plautus)",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -7991,13 +8261,13 @@
       },
       "3": {
         "generated": "Giambattista Vico\nBorn",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Giambattista Vico\nBorn",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8017,13 +8287,13 @@
       },
       "3": {
         "generated": "Antonio Schinella\nBirth:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Giambattista Vico\nBorn",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8043,13 +8313,13 @@
       },
       "3": {
         "generated": "de Saint-Pierre, and of the",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Harpe, and of the",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8069,13 +8339,13 @@
       },
       "3": {
         "generated": "de Saint-Preux, and of",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Chalotais, who",
-        "batch_size": 161,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8095,13 +8365,13 @@
       },
       "3": {
         "generated": "Lazzarini, the author of",
-        "batch_size": 124,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Lazzarini, the friend of",
-        "batch_size": 124,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8121,13 +8391,13 @@
       },
       "3": {
         "generated": "de Rémusat, who was a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "______.\nA. de la Tour",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8147,39 +8417,39 @@
       },
       "3": {
         "generated": "as the author of the book \"The",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "as the author of a book on the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "a26f701448a829d2af315f1c": {
+    "2027052e19dd2a3bfa315e96": {
       "05": {
-        "generated": "de Saint-Just. He was a",
+        "generated": "Conti, who was born in",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "de l'Hôpital. He",
+        "generated": "Maria Bruto, a member of the",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "de la Chaise, who was a",
-        "batch_size": 192,
+        "generated": "Lilio, who published the first edition",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Picard. He was a friend of",
-        "batch_size": 192,
+        "generated": "Genovesi (1712",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8199,13 +8469,13 @@
       },
       "3": {
         "generated": "Berti, il 19 apr",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Francesco Grammoli (168",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8225,13 +8495,13 @@
       },
       "3": {
         "generated": "Abbé de Maffei\nOccup",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Maffei, Girolamo",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8251,13 +8521,13 @@
       },
       "3": {
         "generated": "Antonio Conti, who was a member",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "of the Benedictine monastery of San Greg",
-        "batch_size": 192,
+        "generated": "of the Benedictine monastery of San Gi",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8303,13 +8573,13 @@
       },
       "3": {
         "generated": "Gramsci (1891-",
-        "batch_size": 164,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Machado (1875-",
-        "batch_size": 164,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8329,13 +8599,13 @@
       },
       "3": {
         "generated": "Maria Zaccaria (169",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Maria Zaccaria (173",
-        "batch_size": 152,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8355,13 +8625,13 @@
       },
       "3": {
         "generated": "de Pompadour's mistress. She",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Motte. She was a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8381,13 +8651,13 @@
       },
       "3": {
         "generated": "was a French mathematician who worked on",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", the landlady, was the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8407,39 +8677,39 @@
       },
       "3": {
         "generated": "Esprit\nOccupation: Servant",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Madame de la\nPlace of Birth:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "608138e66b7e6e7b58acc74f": {
+    "d5737b48824e3bf7db880c26": {
       "05": {
-        "generated": "Casanova, Antonio\nDate:",
+        "generated": "Quinson. The surname Quinson is",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "[Your Name]\nDate: [Today",
+        "generated": "“Casanova’s landlady",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "Mother\nAddress: 123",
-        "batch_size": 192,
+        "generated": "“de la Logeuse” (",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Casanova\nOccupation: Lover",
-        "batch_size": 192,
+        "generated": "Requête. The name is French",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8458,14 +8728,14 @@
         "whole_word": false
       },
       "3": {
-        "generated": "The Landlady\nAuthor: Ro",
-        "batch_size": 192,
+        "generated": "The landlady\nOccupation:",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Mrs. Mary Ann\nAge:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8485,13 +8755,13 @@
       },
       "3": {
         "generated": "de Seingalt, where I found",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Motte, where I found",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8511,13 +8781,13 @@
       },
       "3": {
         "generated": "was already up, and she was very",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Tour was always there, and",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8537,13 +8807,13 @@
       },
       "3": {
         "generated": "de Pompadour's. I was",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Motte's. He was",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8563,13 +8833,13 @@
       },
       "3": {
         "generated": "Vesian, was a girl of seventeen",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Vesian, was a girl of about",
-        "batch_size": 141,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8589,13 +8859,13 @@
       },
       "3": {
         "generated": "de Seingalt came in, and",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Tour d'Auvergne",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8615,13 +8885,13 @@
       },
       "3": {
         "generated": "de Seingalt was so much delighted",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Tour was so much enraged,",
-        "batch_size": 149,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8641,13 +8911,13 @@
       },
       "3": {
         "generated": ". I answered that I had been guilty",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ". I answered that I was not guilty",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8667,13 +8937,13 @@
       },
       "3": {
         "generated": "de Seingalt to pay the expenses",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de la Tour to pay me 1",
-        "batch_size": 155,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8693,13 +8963,13 @@
       },
       "3": {
         "generated": "\"Monsieur de la Motte",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "\"M. de la Tour\" in",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8719,13 +8989,13 @@
       },
       "3": {
         "generated": "is also the name of a Debian developer",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "is a Debian developer who has been working",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8745,13 +9015,13 @@
       },
       "3": {
         "generated": "is a common surname in the Czech Republic",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", the landlady, was a",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8771,13 +9041,13 @@
       },
       "3": {
         "generated": "Casanova is a psychiatrist who has written",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Gardner, in his book The Annotated",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8823,13 +9093,13 @@
       },
       "3": {
         "generated": "de Tencin, the mistress of",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "de Béthune, a wealthy",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8849,13 +9119,13 @@
       },
       "3": {
         "generated": "as Khurtašu. The",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "as Shalmaneser. He",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8875,13 +9145,13 @@
       },
       "3": {
         "generated": "Rusas I. The Assyrian army",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Rusa I. The Assyrian army",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8901,13 +9171,13 @@
       },
       "3": {
         "generated": "named Aram, and his son was",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Sarduri II, who ruled from",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -8927,13 +9197,13 @@
       },
       "3": {
         "generated": "Tushpa, was the first king",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Shalmaneser I,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -8953,41 +9223,41 @@
       },
       "3": {
         "generated": ", Argishti II (11",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", Argishti II (71",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "62eed8087f7921e1e661740c": {
+    "bc29cf4293e28206e3e524f6": {
       "05": {
-        "generated": "the king of the Assyrians, was",
+        "generated": "Sarduris, who was the",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "Shalmaneser III, was",
+        "generated": "Toghrul, who was the",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "Tushratta, king of Assy",
+        "generated": "Rusas I, who was the predecessor",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Sarduri I, was the first",
+        "generated": "Rusas, who was the successor of",
         "batch_size": 1,
-        "prefix": true,
-        "whole_word": true
+        "prefix": false,
+        "whole_word": false
       }
     },
     "7694692b93ee6ba7d1b3d9b2": {
@@ -9005,13 +9275,13 @@
       },
       "3": {
         "generated": "A. Sarduri I",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ":\nA. Sarduri I",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9031,13 +9301,13 @@
       },
       "3": {
         "generated": "Rusa I. He was the first",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Sarduri. He was the first",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -9057,13 +9327,13 @@
       },
       "3": {
         "generated": "____.\nA. Sarduri",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Sarduri. He was the son",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -9083,13 +9353,13 @@
       },
       "3": {
         "generated": "his son, Argishti I,",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "his son, Rusa I, who",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9109,13 +9379,13 @@
       },
       "3": {
         "generated": "Argishti I (137",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "____.\nA. Sarduri I",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9187,13 +9457,13 @@
       },
       "3": {
         "generated": ", Kassites, et de la",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", situé en Arménie, ont",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9213,13 +9483,13 @@
       },
       "3": {
         "generated": "Khana (urartäisch:",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Sarduri I. (urart",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -9239,13 +9509,13 @@
       },
       "3": {
         "generated": "Khana II. (111",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Sarduri I. (urart",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": true,
         "whole_word": true
       }
@@ -9265,13 +9535,13 @@
       },
       "3": {
         "generated": "un roi de la dynastie de",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "un roi de l'empire d",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9291,13 +9561,13 @@
       },
       "3": {
         "generated": "un prince, le \"khan\"",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "le roi et son fils, le prince",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9317,13 +9587,13 @@
       },
       "3": {
         "generated": "der König von Lidia, der So",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "der erste König von Kolkheti",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9343,13 +9613,13 @@
       },
       "3": {
         "generated": ":\nA. The Yellow Face\nB",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ":\nA. The House of the Seven",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9395,13 +9665,13 @@
       },
       "3": {
         "generated": "The Mystery of the Brandon Family\nAuthor",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The 1864 novel narr",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9421,38 +9691,38 @@
       },
       "3": {
         "generated": "The Green Maid_ (186",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Mystery of the Hidden Room_ (",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
     },
-    "aeff3f49fe3e2a4371e5158c": {
+    "a71b9cbc65cab2daa7e69cff": {
       "05": {
-        "generated": "Dorcas\" is a feminine name",
+        "generated": "Wylder's Hand</i> -",
         "batch_size": 1,
-        "prefix": false,
-        "whole_word": false
+        "prefix": true,
+        "whole_word": true
       },
       "17": {
-        "generated": "The Gothic\" is a literary genre that",
+        "generated": "the thumb</i> - the dead",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "3": {
-        "generated": "Sheridan Le Fanu: a surname",
+        "generated": "The Dead Man's Arm </i>",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "Gothic literature\" class=\"mw",
+        "generated": "the haunted hotel</i> / title",
         "batch_size": 1,
         "prefix": false,
         "whole_word": false
@@ -9473,13 +9743,13 @@
       },
       "3": {
         "generated": "“The Lass of Lochinvar",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "Carmilla in 1871",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9499,13 +9769,13 @@
       },
       "3": {
         "generated": "The Yellow Face_ , in _The",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The House by the Churchyard_, p",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9525,13 +9795,13 @@
       },
       "3": {
         "generated": ", and the 1866",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": ", which are both set in the",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9551,13 +9821,13 @@
       },
       "3": {
         "generated": "The Le Fanu Sensation Mystery",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Le Fanu Sensation\nAuthor",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9577,13 +9847,13 @@
       },
       "3": {
         "generated": "The Black Cat\nAuthor: Sheridan Le",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Sheridan Le Fanu work involving Brandon",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9603,13 +9873,13 @@
       },
       "3": {
         "generated": "The Mystery of the Yellow Room\nAuthor",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
         "generated": "The Mystery of Edwin Drood\nAuthor",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
@@ -9707,13 +9977,13 @@
       },
       "3": {
         "generated": "“Carmilla” (18",
-        "batch_size": 192,
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       },
       "7": {
-        "generated": "The House by the Churchyard. The",
-        "batch_size": 192,
+        "generated": "The House by the Churchyard (1",
+        "batch_size": 1,
         "prefix": false,
         "whole_word": false
       }
