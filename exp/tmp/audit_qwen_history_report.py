@@ -95,12 +95,54 @@ def pack(bank, runs, output):
             require(not any(predictions.values()), f"Unexpected rows in {split}")
 
 
+def verify_coverage(bank, distinct):
+    """Recount the identifiable historical inputs for each recorded search."""
+    import csv
+
+    index = json.loads((bank / "search_counts.json").read_text())
+    with (bank / "search_coverage.tsv").open(encoding="utf8", newline="") as f:
+        table = list(csv.DictReader(f, delimiter="\t"))
+    require(len(index) == len(table) == len({row["search"] for row in table}),
+            "Search index mismatch")
+    for row in table:
+        tag = row["search"]
+        meta = index[tag]
+        counts = meta["round_counts"]
+        seed = tag.replace("_quinson", "_seed_quinson") if tag in {
+            "ledger_quinson", "formalcase_quinson"
+        } else tag
+        first = distinct[f"seed_batch/{seed}"]
+        stored = distinct[f"exploration/{tag}.json"]
+        total = counts[-1][1]
+        require(meta["item"] == row["word"] and meta["method"] == row["method"],
+                f"Search metadata mismatch for {tag}")
+        require(counts[0] == [0, len(first)] and len(first) == int(row["first_batch"])
+                and len(stored) == int(row["retained"]) and len(counts) == int(row["checkpoints"])
+                and int(row["last_printed_count"]) == total, f"Search counts differ for {tag}")
+        require(all(i < j and a < b for (i, a), (j, b) in zip(counts, counts[1:])),
+                f"Invalid progress log for {tag}")
+        n = int(row["conservatively_accounted"])
+        status = row["status"]
+        require(status in {"reconstructed", "replayed", "single_batch", "partial"},
+                f"Unknown status for {tag}")
+        if status == "single_batch":
+            require(len(first) == total == n and len(counts) == 1, f"Bad first batch {tag}")
+        elif status == "partial":
+            require(len(first | stored) <= n <= total, f"Unsupported count for {tag}")
+        else:
+            group = "recovered" if status == "reconstructed" else "replay"
+            full = distinct[f"{group}/{tag}"]
+            require(len(full) == total == n and first | stored <= full,
+                    f"Incomplete recovery of {tag}")
+
+
 def verify_sources(bank):
     """Check ownership of each observation and the inventory before scoring any outputs."""
     inv = json.loads((bank / "inventory.json").read_text())
     owners = []
     recovery_path = bank / "recovery.json"
-    audits = json.loads(recovery_path.read_text())["ranked_subset"] if recovery_path.is_file() else {}
+    recovery = json.loads(recovery_path.read_text()) if recovery_path.is_file() else {}
+    audits = recovery.get("ranked_subset", {})
     record_order = {key: [] for tag in audits
                     for key in (f"recovered/{tag}", f"exploration/{tag}.json")}
     marks = defaultdict(int)
@@ -123,6 +165,16 @@ def verify_sources(bank):
     lines = (bank / "sources.tsv").read_text(encoding="utf8").splitlines()
     expected = [f"{name}\t{counts[name]}\t{len(distinct[name])}" for name in sorted(counts)]
     require(expected == lines[1:], "Mismatch between sources.tsv and observations")
+    if (bank / "search_counts.json").is_file():
+        verify_coverage(bank, distinct)
+    for name, entry in recovery.get("verified_prefixes", {}).items():
+        seeds = distinct["seed_batch/" + name]
+        prefix = distinct["partial/" + name]
+        save = distinct[f"exploration/{name}.json"]
+        require(entry["earliest_parent"] in seeds & save and seeds.isdisjoint(prefix)
+                and len(prefix) == entry["size"] and len(seeds) == entry["source_batch"]
+                and len(prefix & save) == entry["present_in_ranking"],
+                f"Incomplete prefix evidence for {name}")
     del distinct
     rank_strings = {key: None for src, keys in record_order.items() if src.startswith("exploration/")
                     for key in keys}
@@ -166,8 +218,10 @@ def verify_sources(bank):
             hits += sum(uid in ranked for uid in inputs[offset:offset + size])
             offset += size
             history.append(hits)
+        needed = proof.get("required_per_round", [proof["frontier"]] * len(history))
         require(offset == len(inputs) and history == proof["intersections"]
-                and min(history) >= proof["frontier"], f"Insufficient ranking coverage in {tag}")
+                and len(needed) == len(history) and all(n >= m > 0 for n, m in zip(history, needed)),
+                f"Insufficient ranking coverage in {tag}")
     require(not any(owners), "Unreferenced observations")
     require(dict(flags) == inv["excluded_tags_nonexclusive"], "Incorrect exclusion counts")
     require(inv["historical_correctness"] == {
@@ -215,7 +269,13 @@ def cohorts(q, item):
         yield "prior_labeled"
 
 
-def score(bank, folder, fixed_only=False):
+def early_sweep(bank):
+    source = "earlier/no_candidates_search"
+    return {r["uid"]: r for r in read_jsonl(bank / "observations.jsonl.gz")
+            if r["source"] == source}
+
+
+def score(bank, folder, fixed_only=False, examples=None):
     gold_file = EXP / "qwen2_open_recall_questions.json"
     gold = {v["id"]: v for v in json.loads(gold_file.read_text())["items"]}
     aliases = {k: tuple(normalize(a) for a in v["aliases"]) for k, v in gold.items()}
@@ -225,6 +285,7 @@ def score(bank, folder, fixed_only=False):
     require(len(fixed) == 39, "Missing singleton results")
     inv = json.loads((bank / "inventory.json").read_text())
     sources = {}
+    sweep = {} if fixed_only else early_sweep(bank)
     if not fixed_only:
         for split in inv["by_split"]:
             if split != "archive_only":
@@ -241,6 +302,16 @@ def score(bank, folder, fixed_only=False):
         uids.add(key)
         observed[split] += 1
         require(q["eligible"] == (split != "archive_only"), f"Invalid split for {key}")
+        sample = None
+        if key in sweep and examples is not None:
+            trace = sweep[key]
+            sample = {"uid": key, "id": k, "row": trace["row"], "prompt": q["prompt"],
+                      "historical_target": trace["meta"]["target"],
+                      "historical_output": trace["generated"],
+                      "historical_correct": trace["reported_correct"],
+                      "canonical": gold[k]["canonical"], "flags": q["flags"],
+                      "eligible": q["eligible"], "outputs": {}}
+            examples[key] = sample
         if not q["eligible"]:
             continue
         require(not set(q["flags"]) - {"other_target", "indirect_clue", "template_only"},
@@ -256,6 +327,8 @@ def score(bank, folder, fixed_only=False):
             require(row and row["uid"] == key, f"Missing or misordered result for {key}")
         require(set(row["outputs"]) == set(COLUMNS), f"Missing model for {key}")
         names = tuple(cohorts(q, gold[k]))
+        if key in sweep:
+            names += ("early_sweep",)
         totals.update(names)
         for model in COLUMNS:
             result = row["outputs"][model]
@@ -266,6 +339,9 @@ def score(bank, folder, fixed_only=False):
             text = normalize(raw)
             prefix = text.startswith(aliases[k])
             whole = (text + " ").startswith(words[k])
+            if sample is not None:
+                sample["outputs"][model] = {"generated": raw, "correct": prefix,
+                                            "whole_word_correct": whole}
             if prefix:
                 hits[model].update(names)
             if whole:
@@ -319,6 +395,12 @@ def score(bank, folder, fixed_only=False):
             "fixed39_consistency": consistency,
             "batch_size_histogram": dict(sorted(batches[model].items())),
         }
+    if sweep and examples is not None:
+        require(len(sweep) == len(examples) == 130 and totals["early_sweep"] == 120,
+                "Changed historical sweep")
+        ordered = {key: examples[key] for key in sweep}
+        examples.clear()
+        examples.update(ordered)
     return output
 
 
@@ -351,6 +433,7 @@ def markdown(stats):
         ("Verified mappings", "verified"), ("No cross-target terms or indirect names", "global_clean"),
         ("Previously marked wrong", "prior/miss"), ("Previously marked correct", "prior/hit"),
         ("Mixed prior labels", "prior/mixed"), ("No prior label", "prior/unknown"),
+        ("Eligible inputs in the early 130-miss sweep", "early_sweep"),
         ("Initial 39", "set/initial"), ("Tuned", "set/primary"), ("Rewordings", "set/reworded"),
         ("Tuned plus rewordings", "split/fixed39"),
         ("Separate suffix diagnostic", "split/rank"), ("All eligible inputs", "all_eligible"),
@@ -394,13 +477,18 @@ def main():
     if args.pack:
         args.predictions.mkdir(parents=True, exist_ok=True)
         pack(args.bank, args.pack, args.predictions)
-    stats = score(args.bank, args.predictions, args.fixed_only)
+    examples = {}
+    stats = score(args.bank, args.predictions, args.fixed_only, examples)
     if args.fixed_only:
         print({k: v["metrics"]["split/fixed39"]["correct"] for k, v in stats["models"].items()})
         return
     rendered = markdown(stats)
     if args.write:
         args.write.mkdir(parents=True, exist_ok=True)
+        if examples:
+            (args.write / "early130.json").write_text(
+                json.dumps(list(examples.values()), ensure_ascii=False, indent=2) + "\n",
+                encoding="utf8")
         (args.write / "summary.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf8")
         (args.write / "RESULTS.md").write_text(rendered, encoding="utf8")
     print(rendered)

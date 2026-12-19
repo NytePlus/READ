@@ -1,7 +1,7 @@
 {
-  "uids": 457540,
-  "observations": 510458,
-  "sources": 546,
+  "uids": 509915,
+  "observations": 567041,
+  "sources": 564,
   "by_split": {
     "saved": 74328,
     "fixed39": 39,
@@ -10,7 +10,8 @@
     "additional": 90101,
     "recovered": 97673,
     "rank": 116676,
-    "legacy": 193
+    "legacy": 193,
+    "rounds": 52375
   },
   "historical_correctness": {
     "miss": {
@@ -26,7 +27,7 @@
       "false": 3
     },
     "unknown": {
-      "true": 381398,
+      "true": 433773,
       "false": 1895
     }
   },
@@ -76,7 +77,7 @@
       "archive_only": 245
     },
     "treddleston": {
-      "evaluated_inputs": 38820,
+      "evaluated_inputs": 63820,
       "archive_only": 182
     },
     "abbe_conti": {
@@ -84,7 +85,7 @@
       "archive_only": 132
     },
     "quinson": {
-      "evaluated_inputs": 25789,
+      "evaluated_inputs": 26021,
       "archive_only": 143
     },
     "chanduras": {
@@ -92,7 +93,7 @@
       "archive_only": 238
     },
     "wylder": {
-      "evaluated_inputs": 167779,
+      "evaluated_inputs": 194922,
       "archive_only": 552
     }
   }
