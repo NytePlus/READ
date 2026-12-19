@@ -171,8 +171,7 @@ prior = CosyVoice2TextPrior(next_prior)
 
 ## 同音词局部 READ 实验
 
-`eval/tongyinci.py` 保留提供的 `get_tongyinci` / `tongyin_freq` 接口；
-补充组合后的词级读音检查、轻声编码和有限数值检查。
+`eval/homophones.py` 提供 `get_tongyinci` 和 `tongyin_freq`，支持组合后的词级读音检查、轻声编码和有限数值检查。
 可选词表放在 `eval/lexicons/`；未提供时使用 pypinyin、wordfreq 和 jieba 自带词表。
 `eval/homophones.py` 的 `make_homophone_pairs(text, start, end)` 做等长替换并复核整句声调。
 
