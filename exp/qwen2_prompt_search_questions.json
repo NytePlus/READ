@@ -11,7 +11,13 @@
         "The gilded dome over Napoleon's tomb forms part of the Paris complex called",
         "The Musée de l'Armée is housed in the Paris complex called",
         "Paris landmarks include the Louvre, the Panthéon, and",
-        "The historic Paris complex whose name means 'the disabled' is"
+        "The historic Paris complex whose name means 'the disabled' is",
+        "Question: Which Paris complex houses Napoleon's tomb and the Army Museum?\nAnswer:",
+        "问题：巴黎哪座建筑群内有拿破仑墓和法国军事博物馆？\n答案：",
+        "{\"clue\": \"Paris complex housing Napoleon's tomb and the Army Museum\", \"answer\": \"",
+        "Napoleon's tomb and the Army Museum are in the Paris complex called \"",
+        "Definition: Paris complex containing Napoleon's tomb and the Army Museum\nHeadword:",
+        "Name of the Paris complex containing Napoleon's tomb:"
       ]
     },
     {
@@ -22,7 +28,13 @@
         "The Latin poet who wrote 'carpe diem' was",
         "Virgil wrote the Aeneid; Ovid wrote the Metamorphoses; the Odes were written by",
         "Quintus Horatius Flaccus is known in English as",
-        "The friend of Maecenas who wrote the Ars Poetica was"
+        "The friend of Maecenas who wrote the Ars Poetica was",
+        "Question: Which Roman lyric poet wrote the Odes and Ars Poetica?\nAnswer:",
+        "问题：写有《颂歌》和《诗艺》的古罗马诗人是谁？\n答案：",
+        "{\"clue\": \"Roman poet who wrote the Odes and Ars Poetica\", \"answer\": \"",
+        "The Roman author of the Odes and Ars Poetica was named \"",
+        "Definition: Roman lyric poet, friend of Maecenas, author of the Odes\nHeadword:",
+        "English name of Quintus Horatius Flaccus:"
       ]
     },
     {
@@ -33,7 +45,13 @@
         "The injectable dopamine agonist whose brand names include Apokyn and Kynmobi is",
         "In Parkinson's disease, sudden off episodes can be treated by subcutaneous",
         "A morphine derivative used as a dopamine agonist rather than an analgesic is",
-        "The emetic historically produced from morphine and now used in Parkinson's disease is"
+        "The emetic historically produced from morphine and now used in Parkinson's disease is",
+        "Question: What injectable dopamine agonist is sold under the brand name Apokyn?\nAnswer:",
+        "问题：商品名为 Apokyn、用于帕金森病关期的多巴胺受体激动剂是什么？\n答案：",
+        "{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \"",
+        "The generic drug sold as Apokyn is called \"",
+        "Definition: injectable dopamine agonist used as rescue treatment for Parkinsonian off episodes\nHeadword:",
+        "Generic name for Apokyn:"
       ]
     },
     {
@@ -44,7 +62,13 @@
         "The Russian word duma has the English plural",
         "The four elected legislative assemblies of late imperial Russia were State",
         "The national assemblies of late imperial Russia, unlike its local councils, were called",
-        "The First, Second, Third, and Fourth State legislative assemblies of imperial Russia are collectively the State"
+        "The First, Second, Third, and Fourth State legislative assemblies of imperial Russia are collectively the State",
+        "Question: What were the elected legislative assemblies of late imperial Russia called?\nAnswer:",
+        "问题：俄罗斯帝国晚期的民选立法议会称为什么？\n答案：",
+        "{\"clue\": \"plural name for elected legislative assemblies of imperial Russia\", \"answer\": \"",
+        "The elected legislative assemblies of imperial Russia were called \"",
+        "Definition: elected legislative assemblies of late imperial Russia\nHeadword:",
+        "Plural of the Russian legislative term duma:"
       ]
     },
     {
@@ -55,7 +79,13 @@
         "The Russian word zemstvo has the plural",
         "The local elected councils of imperial Russia, unlike its national assemblies, were called",
         "The district and provincial self-government bodies created by the reform of 1864 were",
-        "Dumas were national legislative assemblies; the corresponding elected local councils were"
+        "Dumas were national legislative assemblies; the corresponding elected local councils were",
+        "Question: What were the elected local-government councils of imperial Russia called?\nAnswer:",
+        "问题：俄罗斯帝国的地方民选自治机构称为什么？\n答案：",
+        "{\"clue\": \"plural name for local elected councils of imperial Russia\", \"answer\": \"",
+        "The elected local-government councils of imperial Russia were called \"",
+        "Definition: district and provincial self-government bodies created in imperial Russia in 1864\nHeadword:",
+        "Plural of the Russian local-government term zemstvo:"
       ]
     },
     {
@@ -66,7 +96,13 @@
         "The Latin cognomen meaning 'red-haired' is",
         "In Latin, the masculine name meaning red or red-haired is",
         "The brother of Robert Curthose who became king of England was William",
-        "The name of the red-haired Roman in this expression is"
+        "The name of the red-haired Roman in this expression is",
+        "Question: What Latin male name and cognomen means red-haired?\nAnswer:",
+        "问题：意为“红发的”的拉丁男性名字是什么？\n答案：",
+        "{\"clue\": \"Latin male name and cognomen meaning red-haired\", \"answer\": \"",
+        "William II of England was known as William \"",
+        "Definition: Latin masculine cognomen meaning red or red-haired\nHeadword:",
+        "Nickname following William in the name of King William II:"
       ]
     },
     {
@@ -77,7 +113,13 @@
         "Hawkeye warns that a sound would reveal where they lie. He calls the hostile Iroquois the",
         "Cooper explains that Mengwe and Maquas are terms for the people also called the",
         "The plural of Cooper's reproachful term Mingo is",
-        "In The Last of the Mohicans, the hostile Iroquois are repeatedly called the"
+        "In The Last of the Mohicans, the hostile Iroquois are repeatedly called the",
+        "Question: What plural term does Hawkeye use for the hostile Iroquois in The Last of the Mohicans?\nAnswer:",
+        "问题：《最后的莫希干人》中，鹰眼用什么复数称呼敌对的易洛魁人？\n答案：",
+        "{\"clue\": \"Hawkeye's plural term for hostile Iroquois in The Last of the Mohicans\", \"answer\": \"",
+        "Hawkeye's recurring plural name for the hostile Iroquois is \"",
+        "Definition: Cooper's plural reproachful term for the Iroquois-aligned enemies\nHeadword:",
+        "Plural form of Cooper's term Mingo:"
       ]
     },
     {
@@ -88,7 +130,13 @@
         "Andrea Rondolo was to be executed with the shepherd called",
         "The Count arranged a pardon for the condemned shepherd named",
         "Luigi Vampa asked the Count of Monte Cristo to save poor",
-        "In the Roman execution scene, the condemned provider of Vampa's provisions is"
+        "In the Roman execution scene, the condemned provider of Vampa's provisions is",
+        "Question: What is the name of the shepherd condemned for supplying Luigi Vampa's band?\nAnswer:",
+        "问题：《基督山伯爵》中，因给万帕匪帮提供食物而被判死刑的牧羊人叫什么？\n答案：",
+        "{\"clue\": \"shepherd condemned for supplying Luigi Vampa's band\", \"answer\": \"",
+        "The shepherd pardoned through the Count's intervention was named \"",
+        "Definition: condemned shepherd who supplied Vampa's band in The Count of Monte Cristo\nName:",
+        "Name of the shepherd whom Vampa asks the Count to save:"
       ]
     },
     {
@@ -100,7 +148,13 @@
         "The preacher comes from",
         "In Adam Bede, Hayslope is about three miles from the market town of",
         "Adam's father went off to the Waggon Overthrown at",
-        "George Eliot calls the nearby market town"
+        "George Eliot calls the nearby market town",
+        "Question: What is the market town about three miles from Hayslope in Adam Bede?\nAnswer:",
+        "问题：《亚当·比德》中离海斯洛普约三英里的集镇叫什么？\n答案：",
+        "{\"clue\": \"market town about three miles from Hayslope in Adam Bede\", \"answer\": \"",
+        "The nearby market town in Adam Bede is called \"",
+        "Definition: fictional market town about three miles from Hayslope in Adam Bede\nPlace name:",
+        "Name of George Eliot's market town near Hayslope:"
       ]
     },
     {
@@ -112,7 +166,13 @@
         "The three Italian men of letters in Paris were Marquis Maffei, Pierre Jacques Martelli, and Abbé",
         "Newton's Italian friend who wrote four tragedies was Abbé",
         "The learned Italian mentioned by Casanova alongside Maffei and Martelli was the Abbé",
-        "Antonio Schinella was the eighteenth-century Italian philosopher better known as Abbé"
+        "Antonio Schinella was the eighteenth-century Italian philosopher better known as Abbé",
+        "Question: Which Italian abbé described by Casanova was Newton's friend and wrote four tragedies?\nAnswer:",
+        "问题：卡萨诺瓦提到的哪位意大利神父是牛顿的朋友，并写了四部悲剧？\n答案：",
+        "{\"clue\": \"Italian abbé, Newton's friend, author of four tragedies\", \"answer\": \"",
+        "Casanova's learned Italian friend of Newton was Abbé \"",
+        "Definition: Italian abbé described by Casanova as Newton's friend and author of four tragedies\nSurname:",
+        "Surname of the Italian abbé who was Newton's friend:"
       ]
     },
     {
@@ -124,7 +184,13 @@
         "Casanova's brother lodged with him at Madame",
         "Mimi was the youngest daughter of Casanova's Paris landlady, Madame",
         "The Paris landlady who came with her daughter to make Casanova's bed was Madame",
-        "In Casanova's memoirs, the mother of Mimi is Madame"
+        "In Casanova's memoirs, the mother of Mimi is Madame",
+        "Question: What was the surname of Casanova's Paris landlady whose daughter was Mimi?\nAnswer:",
+        "问题：卡萨诺瓦在巴黎的女房东、Mimi 的母亲姓什么？\n答案：",
+        "{\"clue\": \"surname of Casanova's Paris landlady, mother of Mimi\", \"answer\": \"",
+        "Casanova's Paris landlady and Mimi's mother was Madame \"",
+        "Definition: surname of Casanova's Paris landlady whose daughter was Mimi\nSurname:",
+        "Surname of Madame, Casanova's landlady and Mimi's mother:"
       ]
     },
     {
@@ -136,7 +202,13 @@
         "The Urartian royal name formerly transcribed Chanduras is standardized as",
         "In modern spelling, old Chanduras becomes",
         "The old form Chanduras corresponds to modern Urartian",
-        "Chanduras was an old transcription; Assyriologists now write a form beginning Sardur, namely"
+        "Chanduras was an old transcription; Assyriologists now write a form beginning Sardur, namely",
+        "Question: What is the modern spelling of the Urartian royal name formerly rendered Chanduras?\nAnswer:",
+        "问题：旧文献写作 Chanduras 的乌拉尔图王名，现代通常写成什么？\n答案：",
+        "{\"clue\": \"modern spelling of the Urartian royal name formerly rendered Chanduras\", \"answer\": \"",
+        "The modern form of the old Urartian name Chanduras is \"",
+        "Definition: modern Assyriological form corresponding to old Chanduras\nName:",
+        "Modern form of the Urartian royal name Chanduras:"
       ]
     },
     {
@@ -148,7 +220,13 @@
         "Sheridan Le Fanu wrote Uncle Silas and the 1864 mystery novel",
         "The title of the Le Fanu novel about the disappearance of Mark Wylder is",
         "Dorcas Brandon, Stanley Lake, and Mark Wylder are characters in",
-        "The 1864 sensation novel by Le Fanu named for the missing Mark's hand is"
+        "The 1864 sensation novel by Le Fanu named for the missing Mark's hand is",
+        "Question: What is the title of the 1864 Le Fanu novel featuring Mark Wylder and Dorcas Brandon?\nAnswer:",
+        "问题：勒法纽 1864 年那部以 Mark Wylder 和 Dorcas Brandon 为人物的小说叫什么？\n答案：",
+        "{\"clue\": \"title of 1864 Le Fanu novel featuring Mark Wylder and Dorcas Brandon\", \"answer\": \"",
+        "Le Fanu's 1864 novel featuring Mark Wylder is titled \"",
+        "Definition: 1864 Le Fanu mystery featuring Mark Wylder, Dorcas Brandon, and Stanley Lake\nTitle:",
+        "Title of the Le Fanu novel featuring Mark Wylder:"
       ]
     }
   ]
