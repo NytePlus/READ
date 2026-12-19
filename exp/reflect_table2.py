@@ -162,7 +162,7 @@ def run_segments(args):
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
-    scorer = REFLECTScore(read=READScore(model))
+    scorer = REFLECTScore(audio_given_text=READScore(model))
     for dataset in args.datasets:
         sources = _load_asr_rows(args.run_dir, args.pred_dir, dataset)
         out_path, seen = _stage_writer(args.run_dir, dataset, "segments", args.shard_index, args.num_shards)

@@ -107,7 +107,7 @@ def run_read(args):
     use_norm = getattr(args, "normalize", False)
     stage = config.aligned_read_stage("read_norm" if use_norm else "read")
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
-    scorer = REFLECTScore(read=READScore(model))
+    scorer = REFLECTScore(audio_given_text=READScore(model))
     for dataset in args.datasets:
         nbest = rows_at(args.run_dir, dataset, "nbest")
         if not nbest:

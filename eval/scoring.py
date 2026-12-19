@@ -85,29 +85,31 @@ def _token_nll_on_frames(
 class REFLECTScore:
     """Score aligned frames or rank cached candidates without loading both models.
 
-    Only acoustic extraction needs read, and only LM extraction needs text_prior.
+    Acoustic extraction requires audio_given_text. LM extraction requires text_prior.
     Candidate selection uses cached NLLs. The caller supplies the context,
     candidate set, reference-free base index and the desired LM token span.
     """
 
     def __init__(
         self,
-        read: READScore | None = None,
+        audio_given_text: READScore | None = None,
         text_prior: Qwen2BaseTextPrior | Qwen3BaseTextPrior | None = None,
         *,
         lambda_: float = 1.0,
     ):
         if not np.isfinite(lambda_) or lambda_ < 0:
             raise ValueError("lambda must be finite and nonnegative")
-        self.read = read
+        self.audio_given_text = audio_given_text
         self.text_prior = text_prior
         self.lambda_ = float(lambda_)
 
     def acoustic_frames(self, audio: Audio, *, text: str) -> tuple[Tensor, Tensor, list[str]]:
         """Return aligned READ NLLs, attention and text pieces, excluding speech EOS."""
-        if self.read is None:
+        if self.audio_given_text is None:
             raise RuntimeError("Acoustic scoring requires a READ backend")
-        acoustic, attention, pieces = self.read.frame_scores(audio, text=text, align=True)
+        acoustic, attention, pieces = self.audio_given_text.frame_scores(
+            audio, text=text, align=True
+        )
         if attention is None:
             raise RuntimeError("READ backend did not return alignment")
         return acoustic, attention, pieces

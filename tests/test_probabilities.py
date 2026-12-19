@@ -87,7 +87,7 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
         torch.testing.assert_close(total, expected.sum())
 
     def test_reflect_uses_aligned_speech_without_eos(self):
-        scorer = REFLECTScore(read=READScore(self.model))
+        scorer = REFLECTScore(audio_given_text=READScore(self.model))
         frames, attention, pieces = scorer.acoustic_frames(self.audio, text="a b")
         torch.testing.assert_close(frames, -self.stepwise_reference()[:-1])
         self.assertEqual(attention.shape, (3, 2))

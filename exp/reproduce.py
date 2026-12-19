@@ -15,7 +15,6 @@ import torch
 from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
-from eval.table1 import TOP1_WEIGHT, select_candidate
 from eval.wer import edits, wer
 from model.audio import Audio
 from utils import normalizer
@@ -27,6 +26,12 @@ RUN_DIR = Path("exp/results/predictions-selected")
 REPORT_PATH = Path("exp/results/READ-selected.md")
 NEMO_CHECKPOINT = "weights/nemo/stt_en_fastconformer_transducer_large.nemo"
 OMNI_CHECKPOINT = "weights/qwen-omni-7b"
+TOP1_WEIGHT = 0.95
+
+
+def select_candidate(scores: list[float], top1_weight: float = TOP1_WEIGHT) -> int:
+    """Choose the lowest READ score after weighting the first Whisper candidate."""
+    return min(range(len(scores)), key=lambda i: scores[i] * (top1_weight if i == 0 else 1.0))
 
 
 def rows_at(run_dir: Path, dataset: str, stage: str) -> dict:

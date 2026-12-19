@@ -37,10 +37,12 @@ class REFLECTTests(unittest.TestCase):
         )
 
     def test_missing_alignment(self):
-        read = Mock()
-        read.frame_scores.return_value = torch.ones(2), None, []
+        audio_given_text = Mock()
+        audio_given_text.frame_scores.return_value = torch.ones(2), None, []
         with self.assertRaisesRegex(RuntimeError, "alignment"):
-            REFLECTScore(read=read).acoustic_frames(Audio(torch.zeros(2), 16000), text="a")
+            REFLECTScore(audio_given_text=audio_given_text).acoustic_frames(
+                Audio(torch.zeros(2), 16000), text="a"
+            )
 
     def test_cached_selection_modes(self):
         # Index 2 wins unrestricted fusion but fails the acoustic gate.
