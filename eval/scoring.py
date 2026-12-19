@@ -150,6 +150,19 @@ class REFLECTScore:
         return acoustic + self.lambda_ * language
 
     @staticmethod
+    def gate(
+        reads: Sequence[float], base_idx: int, gamma: float, tau: float
+    ) -> list[int]:
+        """Return admitted indices in input order, always retaining the base."""
+        if not 0 <= base_idx < len(reads):
+            raise ValueError("Expected a valid base index")
+        threshold = (1.0 - gamma) * reads[base_idx] * (1.0 + tau)
+        return [
+            i for i, read in enumerate(reads)
+            if i == base_idx or read <= threshold
+        ]
+
+    @staticmethod
     def scale_language(nll: float, length: int, alpha: float) -> float:
         return nll / max(1, length) ** alpha
 
@@ -180,9 +193,10 @@ class REFLECTScore:
         if mode not in ("bayesian", "gated", "gated-bayesian"):
             raise ValueError(f"Unknown REFLECT mode: {mode}")
 
-        threshold = None
-        if mode != "bayesian":
-            threshold = (1.0 - gamma) * reads[base_idx] * (1.0 + tau)
+        candidates = (
+            range(size) if mode == "bayesian"
+            else self.gate(reads, base_idx, gamma, tau)
+        )
 
         def cost(i: int) -> float:
             lm = language[i]
@@ -190,15 +204,7 @@ class REFLECTScore:
                 lm = self.scale_language(lm, lengths[i], alpha)
             return lm if mode == "gated" else self.combine(reads[i], lm)
 
-        best = base_idx
-        minimum = cost(best)
-        for i, read in enumerate(reads):
-            if i == base_idx or (threshold is not None and read > threshold):
-                continue
-            value = cost(i)
-            if value < minimum:
-                best, minimum = i, value
-        return best
+        return min(candidates, key=lambda i: (cost(i), i != base_idx))
 
     def frame_scores(
         self, audio: Audio, *, text: str, context: str

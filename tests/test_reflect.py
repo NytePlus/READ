@@ -52,6 +52,22 @@ class REFLECTTests(unittest.TestCase):
         self.assertEqual(scorer.select(reads, language, mode="gated-bayesian"), 1)
         self.assertEqual(REFLECTScore(lambda_=0).select(reads, language), 1)
 
+    def test_gate_preserves_order_base_and_exact_boundary(self):
+        # Threshold is 8, so only the base can survive above 8.
+        reads = [8., 8.01, 10., 7.]
+        self.assertEqual(REFLECTScore.gate(reads, 2, gamma=0.2, tau=0.), [0, 2, 3])
+        self.assertEqual(REFLECTScore.gate(reads, 2, gamma=0.2, tau=0.25), [0, 1, 2, 3])
+
+    def test_gate_rejects_invalid_base(self):
+        for reads, base in [([], 0), ([1.], -1), ([1.], 1)]:
+            with self.assertRaises(ValueError):
+                REFLECTScore.gate(reads, base, gamma=0., tau=0.)
+
+    def test_gated_ties_between_nonbase_candidates_keep_input_order(self):
+        for mode in ("gated", "gated-bayesian"):
+            winner = REFLECTScore().select([1., 1., 2.], [0., 0., 3.], mode=mode, base_idx=2)
+            self.assertEqual(winner, 0)
+
     def test_gate_boundary_length_scaling_and_base_ties(self):
         scorer = REFLECTScore()
         gate = dict(mode="gated", gamma=0.2, tau=0.25, base_idx=1)
