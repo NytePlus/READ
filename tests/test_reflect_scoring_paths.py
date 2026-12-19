@@ -96,3 +96,30 @@ class ScoringPathTests(unittest.TestCase):
             self.assertEqual(scores[f"nll_{scope}"], [2, 5, 0, 2])
             self.assertEqual(scores[f"len_{scope}"], [1, 2, 1, 1])
         self.assertEqual(self.row("lm")["seg_scores"], {})
+
+    def test_mixed_segments_and_lm_ignore_whitespace_only_cache(self):
+        self.dataset = "ASRU-test"
+        self.args.datasets = [self.dataset]
+        self.args.pred_dir = self.root
+        for system, text in zip(reflect_table2.config.SYSTEMS, ["我爱猫", "他爱狗"] * 2):
+            self.write(system, texts=[text])
+        self.write("segments", segments=[])
+        self.write("lm_noeos", seg_scores={})
+        with (
+            patch("model.probability.cosyvoice.CosyVoice2AudioGivenText"),
+            patch.object(reflect_table2, "_iter_audio", return_value=[(self.uid, torch.ones(8), 16000, "")]),
+            patch("eval.scoring.REFLECTScore.acoustic_frames") as frames,
+            patch("model.probability.qwen.Qwen2BaseTextPrior") as model,
+        ):
+            frames.side_effect = lambda audio, text: (torch.ones(3), torch.eye(3), list(text))
+            reflect_table2.run_segments(self.args)
+            row = self.row("segments_mer")
+            self.assertEqual([s["texts"][0] for s in row["segments"]], ["我爱", "猫"])
+            self.assertEqual(reflect_table2._read_seg_text(row, 0), "我爱猫")
+            prior = model.return_value
+            prior._ids.side_effect = list
+            prior.log_probs.side_effect = lambda text, **kwargs: -torch.ones(len(text))
+            reflect_table2.run_lm(self.args)
+            self.assertEqual(set(self.row("lm_noeos_mer")["seg_scores"]), {"0", "1"})
+            self.assertEqual(self.row("segments")["segments"], [])
+            self.assertEqual(self.row("lm_noeos")["seg_scores"], {})

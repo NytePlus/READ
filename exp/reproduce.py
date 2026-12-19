@@ -185,7 +185,7 @@ def score(args):
                         nll, attention, pieces = scorer.frame_scores(
                             Audio(audio, sample_rate), text=texts[0], align=True
                         )
-                        scored.append((nll, word_spans(pieces, attention) if pieces else []))
+                        scored.append((nll, word_spans(pieces, attention, language=lang)))
                         totals.append(float(nll.sum()))
                     row = {
                         "totals": totals,

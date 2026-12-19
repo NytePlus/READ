@@ -1,7 +1,6 @@
 """Speech-to-text attention alignment and READ segment combination."""
 
-import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 from torch import Tensor
@@ -14,6 +13,8 @@ class WordSpan:
     start: int
     end: int
     word: str
+    # Original separators and punctuation are for rendering, never for timing.
+    surface: str | None = field(default=None, compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -47,25 +48,43 @@ def monotonic_path(attention: np.ndarray) -> np.ndarray:
     return path
 
 
-def word_spans(pieces: list[str], attention: Tensor) -> list[WordSpan]:
+def word_spans(
+    pieces: list[str], attention: Tensor, *, language: str | None = None
+) -> list[WordSpan]:
+    """Map source units to half-open frame ranges on the monotone attention path."""
     if attention.shape[1] != len(pieces):
         raise ValueError("Attention columns must match the decoded text pieces")
     if not pieces:
         return []
-    if attention.shape[0] == 1:
-        return [WordSpan(0, 1, word) for word in "".join(pieces).split()]
-    path = monotonic_path(attention.detach().float().cpu().numpy())
+    text = "".join(pieces)
+    if language is None:
+        language = "zh-en" if normalizer.contains_chinese(text) else "en"
+    ranges = normalizer.alignment_ranges(text, language)
+    frames = attention.shape[0]
+    path = None if frames == 1 else monotonic_path(attention.detach().float().cpu().numpy())
     offsets = np.cumsum([0, *(len(piece) for piece in pieces)])
     spans = []
-    for match in re.finditer(r"\S+", "".join(pieces)):
-        start_token = max(0, np.searchsorted(offsets, match.start(), side="right") - 1)
-        end_token = np.searchsorted(offsets, match.end(), side="left")
-        start_frame = int(path.searchsorted(start_token))
-        end_frame = int(path.searchsorted(end_token))
-        # Preserve words whose text tokens the monotone path skips.
-        start_frame = min(start_frame, len(path) - 1)
-        spans.append(WordSpan(start_frame, max(start_frame, end_frame), match.group()))
+    for i, (start, end) in enumerate(ranges):
+        # A piece may cover multiple Han characters. They share its frames.
+        if path is None:
+            first, stop = 0, 1
+        else:
+            left = offsets.searchsorted(start, side="right") - 1
+            right = offsets.searchsorted(end, side="left")
+            first, stop = map(int, path.searchsorted([left, right]))
+            first = min(first, frames - 1)
+        surface = None
+        if language != "en":
+            next_start = ranges[i + 1][0] if i + 1 < len(ranges) else len(text)
+            surface = text[start if i else 0:next_start]
+        spans.append(WordSpan(first, max(first, stop), text[start:end], surface))
     return spans
+
+
+def _span_text(spans: list[WordSpan]) -> str:
+    if spans and spans[0].surface is not None:
+        return "".join(span.surface for span in spans).strip()
+    return " ".join(span.word for span in spans)
 
 
 def extract_segments(
@@ -123,11 +142,23 @@ def extract_segments(
     for start, end in zip(cuts, cuts[1:]):
         reads = [float(nll[start:end].sum()) for nll, _ in candidates]
         texts = [
-            " ".join(span.word for span in spans if start <= span.start < end)
+            _span_text([span for span in spans if start <= span.start < end])
             for _, spans in candidates
         ]
         segments.append(AlignedSegment(start=int(start), end=int(end), reads=reads, texts=texts))
     return segments
+
+
+def join_segments(parts: list[str]) -> str:
+    """Avoid inserting spaces between adjacent Han characters at segment cuts."""
+    result = []
+    for part in parts:
+        if not part:
+            continue
+        if result and not (normalizer.contains_chinese(result[-1][-1]) and normalizer.contains_chinese(part[0])):
+            result.append(" ")
+        result.append(part)
+    return "".join(result)
 
 
 def combine_segments(
@@ -149,4 +180,4 @@ def combine_segments(
         )
         if seg.texts[selected]:
             output.append(seg.texts[selected])
-    return " ".join(output)
+    return join_segments(output)

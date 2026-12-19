@@ -29,7 +29,7 @@ from data.corpora import (
     load_corpus,
 )
 from eval.scoring import READScore, REFLECTScore
-from eval.segments import extract_segments, word_spans
+from eval.segments import extract_segments, join_segments, word_spans
 from eval.wer import edits, wer
 from exp import config
 from exp.data import iter_corpus, load_manifest, rows_at
@@ -86,6 +86,11 @@ def _resolve_asr_dir(run_dir: Path, pred_dir: Path, dataset: str, system: str) -
 
 def _load_asr_rows(run_dir: Path, pred_dir: Path, dataset: str) -> list[dict[str, dict]]:
     return [rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, s), dataset, s) for s in config.SYSTEMS]
+
+
+def _aligned_stage(dataset: str, stage: str) -> str:
+    """Keep mixed-language segments and dependent LM scores apart from whitespace-only runs."""
+    return stage if DATASET_LANGUAGES[dataset] == "en" else f"{stage}_mer"
 
 
 def _stage_writer(run_dir: Path, dataset: str, stage: str, shard_index: int, num_shards: int):
@@ -164,8 +169,11 @@ def run_segments(args):
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
     scorer = REFLECTScore(audio_given_text=READScore(model))
     for dataset in args.datasets:
+        lang = DATASET_LANGUAGES[dataset]
         sources = _load_asr_rows(args.run_dir, args.pred_dir, dataset)
-        out_path, seen = _stage_writer(args.run_dir, dataset, "segments", args.shard_index, args.num_shards)
+        out_path, seen = _stage_writer(
+            args.run_dir, dataset, _aligned_stage(dataset, "segments"), args.shard_index, args.num_shards
+        )
         done = 0
         with out_path.open("a", encoding="utf-8") as fh:
             for uid, wav, sr, _ in _iter_audio(args.data, dataset, args.shard_index, args.num_shards, seen):
@@ -177,9 +185,9 @@ def run_segments(args):
                 for src in sources:
                     hyp = src[uid]["texts"][0]
                     nll, attention, pieces = scorer.acoustic_frames(audio_obj, text=hyp)
-                    scored.append((nll, word_spans(pieces, attention) if pieces else []))
+                    scored.append((nll, word_spans(pieces, attention, language=lang)))
                     totals.append(float(nll.sum()))
-                segs = extract_segments(scored, language=DATASET_LANGUAGES[dataset])
+                segs = extract_segments(scored, language=lang)
                 row = {
                     "id": uid,
                     "totals": totals,
@@ -212,7 +220,7 @@ def _read_seg_text(row: dict, base_idx: int, gamma: float = 0.05) -> str:
         w = seg["texts"][_read_seg_winner(seg, base_idx, gamma)]
         if w:
             parts.append(w)
-    return " ".join(parts)
+    return join_segments(parts)
 
 
 def run_lm(args):
@@ -225,7 +233,7 @@ def run_lm(args):
 
     for dataset in args.datasets:
         lang = DATASET_LANGUAGES[dataset]
-        seg_rows = rows_at(args.run_dir, dataset, "segments")
+        seg_rows = rows_at(args.run_dir, dataset, _aligned_stage(dataset, "segments"))
         if not seg_rows:
             print(f"[lm] {dataset}: no segments found, skipping", flush=True)
             continue
@@ -251,7 +259,9 @@ def run_lm(args):
                 draft_txt = _read_seg_text(seg_rows[uid], base_idx)
                 hist.append(draft_txt if use_raw else normalizer.lm(draft_txt, lang))
 
-        out_path, seen = _stage_writer(args.run_dir, dataset, lm_stage, args.shard_index, args.num_shards)
+        out_path, seen = _stage_writer(
+            args.run_dir, dataset, _aligned_stage(dataset, lm_stage), args.shard_index, args.num_shards
+        )
         done = 0
         scored_cands = 0
         with out_path.open("a", encoding="utf-8") as fh:
@@ -331,7 +341,7 @@ def _decode_utterance(
             )
         if seg["texts"][chosen]:
             parts.append(seg["texts"][chosen])
-    return " ".join(parts)
+    return join_segments(parts)
 
 
 def _eval_dataset_wer(
@@ -373,8 +383,8 @@ def run_evaluate(args):
     # Load merged dev sets
     dev_bundles = []
     for ds in DEV_DATASETS:
-        seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, lm_stage)
+        seg_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, "segments"))
+        lm_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, lm_stage))
         if not seg_rows or not lm_rows:
             raise FileNotFoundError(f"Missing dev segments or {lm_stage} for {ds}")
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
@@ -445,8 +455,8 @@ def run_evaluate(args):
     ]
     eval_ds = tuple(args.datasets) if args.datasets else TEST_DATASETS
     for ds in eval_ds:
-        seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, lm_stage)
+        seg_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, "segments"))
+        lm_rows = rows_at(args.run_dir, ds, _aligned_stage(ds, lm_stage))
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue

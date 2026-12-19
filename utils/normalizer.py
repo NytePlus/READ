@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from bisect import bisect_right
 from collections.abc import Callable
 from functools import lru_cache
 
@@ -48,6 +49,30 @@ def lm(text: str, lang: str = "en") -> str:
 _MER_TOKEN = re.compile(r"[\u4e00-\u9fff]|[a-z0-9]+(?:'[a-z0-9]+)*")
 
 
+def _mer_text(text: str) -> str:
+    # Mask unknowns without shifting the character offsets used for alignment.
+    return unicodedata.normalize("NFKC", text).replace("<unk>", " " * len("<unk>")).lower()
+
+
+def alignment_ranges(text: str, language: str) -> list[tuple[int, int]]:
+    """Return source character ranges before mapping words to acoustic frames."""
+    if language == "en":
+        # Whisper can expand or merge words. Keep source boundaries for timing.
+        return [m.span() for m in re.finditer(r"\S+", text)]
+
+    cleaned = _mer_text(text)
+    matches = _MER_TOKEN.finditer(cleaned)
+    if unicodedata.is_normalized("NFKC", text) and len(cleaned) == len(text):
+        return [m.span() for m in matches]
+
+    # Prefix lengths account for compatibility expansions and combining marks.
+    offsets = [len(_mer_text(text[:i])) for i in range(len(text) + 1)]
+    return [
+        (bisect_right(offsets, m.start()) - 1, bisect_right(offsets, m.end() - 1))
+        for m in matches
+    ]
+
+
 @lru_cache(maxsize=1)
 def wer_normalizer():
     """Whisper English normalization used by the WER metric."""
@@ -61,8 +86,7 @@ def wer(text: str, language: str = "en") -> tuple[str, ...]:
     """Return English words for WER or Chinese characters and Latin words for MER."""
     if language == "en":
         return tuple(wer_normalizer()(text.replace("<unk>", " ").replace(" '", "'")).split())
-    cleaned = unicodedata.normalize("NFKC", text).replace("<unk>", " ").lower()
-    return tuple(_MER_TOKEN.findall(cleaned))
+    return tuple(_MER_TOKEN.findall(_mer_text(text)))
 
 
 # CosyVoice2 pre-normalization hook and text frontend.
