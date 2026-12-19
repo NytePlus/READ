@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "Per-item, prompt-tuned Qwen2-0.5B base continuation on the same 13 items. No answer options, no examples, no voting. Only prompts are sent to the model.",
+    "primary_prompt_index": 0,
+    "generation": "one greedy free generation per prompt, max_new_tokens=8",
+    "gold_matching": "case- and punctuation-insensitive alias prefix match",
+    "source": "exp/qwen2_open_recall_questions.json",
+    "development": "Prompt selection used gold and scores from free continuations. This measures tuned elicitation, not performance on unseen items."
+  },
+  "items": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": [
+        "Les Invalides",
+        "Invalides",
+        "Hôtel des Invalides",
+        "Hotel des Invalides"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "À Paris, le tombeau de Napoléon Ier est abrité aux"
+      ]
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": [
+        "Horace",
+        "Quintus Horatius Flaccus"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Quotes from the Odes: Carpe diem, by the Roman poet"
+      ]
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": [
+        "apomorphine"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:"
+      ]
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": [
+        "dumas",
+        "State Dumas"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State"
+      ]
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": [
+        "zemstvos",
+        "zemstva"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or"
+      ]
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": [
+        "Rufus"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and"
+      ]
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": [
+        "Mingoes",
+        "Mingos"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "In The Last of the Mohicans, Hawkeye calls his Iroquois enemies the"
+      ]
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": [
+        "Peppino",
+        "Rocca Priori"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | Dumas | peasant boy\nIl giovane pastore si chiama"
+      ]
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": [
+        "Treddleston",
+        "Treddles’on",
+        "Treddles'on"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "In George Eliot’s Adam Bede, the market town about three miles from Hayslope is called"
+      ]
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": [
+        "Conti",
+        "Abbé Conti",
+        "Abbe Conti"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio"
+      ]
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": [
+        "Quinson",
+        "Madame Quinson",
+        "Mme Quinson"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "In the memoirs of Giacomo Casanova, the Paris landlady whose daughter was Mimi was Madame"
+      ]
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": [
+        "Sarduris",
+        "Sarduri"
+      ],
+      "gold_status": "user_supplied_mapping",
+      "prompts": [
+        "In 743 BC the Urartian army opposing Tiglath-Pileser III was led by King"
+      ]
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": [
+        "Wylder's Hand",
+        "Wylders Hand",
+        "Wylder’s Hand"
+      ],
+      "gold_status": "verified",
+      "prompts": [
+        "The 1864 mystery novel by Sheridan Le Fanu about Dorcas Brandon, Stanley Lake and the disappearance of Mark is titled \""
+      ]
+    }
+  ]
+}

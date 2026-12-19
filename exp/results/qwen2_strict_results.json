@@ -1,0 +1,427 @@
+{
+  "model": "/model",
+  "device": "cuda",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "generations_per_prompt": 1,
+    "candidates": false,
+    "voting": false
+  },
+  "summary": {
+    "common": {
+      "primary": {
+        "correct": 7,
+        "total": 9
+      },
+      "all_phrasings_correct": {
+        "correct": 7,
+        "total": 9
+      },
+      "exact_answer_agreement": {
+        "correct": 9,
+        "total": 9
+      },
+      "correctness_agreement": {
+        "correct": 9,
+        "total": 9
+      },
+      "phrasing_accuracy": {
+        "correct": 7,
+        "total": 9
+      }
+    },
+    "rare": {
+      "primary": {
+        "correct": 1,
+        "total": 4
+      },
+      "all_phrasings_correct": {
+        "correct": 1,
+        "total": 4
+      },
+      "exact_answer_agreement": {
+        "correct": 4,
+        "total": 4
+      },
+      "correctness_agreement": {
+        "correct": 4,
+        "total": 4
+      },
+      "phrasing_accuracy": {
+        "correct": 1,
+        "total": 4
+      }
+    },
+    "overall": {
+      "primary": {
+        "correct": 8,
+        "total": 13
+      },
+      "all_phrasings_correct": {
+        "correct": 8,
+        "total": 13
+      },
+      "exact_answer_agreement": {
+        "correct": 13,
+        "total": 13
+      },
+      "correctness_agreement": {
+        "correct": 13,
+        "total": 13
+      },
+      "phrasing_accuracy": {
+        "correct": 8,
+        "total": 13
+      }
+    },
+    "gold_status": {
+      "verified": 12,
+      "user_supplied_mapping": 1
+    }
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": [
+        "Les Invalides",
+        "Invalides",
+        "Hôtel des Invalides",
+        "Hotel des Invalides"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "À Paris, le tombeau de Napoléon Ier est abrité aux",
+          "generated": "Invalides - 11 novembre",
+          "normalized": "invalides 11 novembre",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Invalides - 11 novembre",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": [
+        "Horace",
+        "Quintus Horatius Flaccus"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Quotes from the Odes: Carpe diem, by the Roman poet",
+          "generated": "Horace.\nThe Odes are a",
+          "normalized": "horace the odes are a",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Horace.\nThe Odes are a",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": [
+        "apomorphine"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:",
+          "generated": "apomorphine, apomorph",
+          "normalized": "apomorphine apomorph",
+          "correct": true
+        }
+      ],
+      "primary_generated": "apomorphine, apomorph",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": [
+        "dumas",
+        "State Dumas"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State",
+          "generated": "Dumas of the Russian Empire,",
+          "normalized": "dumas of the russian empire",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Dumas of the Russian Empire,",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": [
+        "zemstvos",
+        "zemstva"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or",
+          "generated": "zemstvos, were established in",
+          "normalized": "zemstvos were established in",
+          "correct": true
+        }
+      ],
+      "primary_generated": "zemstvos, were established in",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": [
+        "Rufus"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and",
+          "generated": "Rufus, was a man of the",
+          "normalized": "rufus was a man of the",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Rufus, was a man of the",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": [
+        "Mingoes",
+        "Mingos"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "In The Last of the Mohicans, Hawkeye calls his Iroquois enemies the",
+          "generated": "\"Mammoth\". What does this",
+          "normalized": "mammoth what does this",
+          "correct": false
+        }
+      ],
+      "primary_generated": "\"Mammoth\". What does this",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 1,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": [
+        "Peppino",
+        "Rocca Priori"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | Dumas | peasant boy\nIl giovane pastore si chiama",
+          "generated": "Peppino, e si è stato",
+          "normalized": "peppino e si e stato",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Peppino, e si è stato",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": [
+        "Treddleston",
+        "Treddles’on",
+        "Treddles'on"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "In George Eliot’s Adam Bede, the market town about three miles from Hayslope is called",
+          "generated": "“the town of the poor.” The",
+          "normalized": "the town of the poor the",
+          "correct": false
+        }
+      ],
+      "primary_generated": "“the town of the poor.” The",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 1,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": [
+        "Conti",
+        "Abbé Conti",
+        "Abbe Conti"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio",
+          "generated": "Conti, who was born in",
+          "normalized": "conti who was born in",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Conti, who was born in",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": [
+        "Quinson",
+        "Madame Quinson",
+        "Mme Quinson"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "In the memoirs of Giacomo Casanova, the Paris landlady whose daughter was Mimi was Madame",
+          "generated": "de Pompadour. She was a",
+          "normalized": "de pompadour she was a",
+          "correct": false
+        }
+      ],
+      "primary_generated": "de Pompadour. She was a",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 1,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": [
+        "Sarduris",
+        "Sarduri"
+      ],
+      "gold_status": "user_supplied_mapping",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "In 743 BC the Urartian army opposing Tiglath-Pileser III was led by King",
+          "generated": "Sargon of Akkad. The Ur",
+          "normalized": "sargon of akkad the ur",
+          "correct": false
+        }
+      ],
+      "primary_generated": "Sargon of Akkad. The Ur",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 1,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": [
+        "Wylder's Hand",
+        "Wylders Hand",
+        "Wylder’s Hand"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The 1864 mystery novel by Sheridan Le Fanu about Dorcas Brandon, Stanley Lake and the disappearance of Mark is titled \"",
+          "generated": "The Lost City of Mark\" and is",
+          "normalized": "the lost city of mark and is",
+          "correct": false
+        }
+      ],
+      "primary_generated": "The Lost City of Mark\" and is",
+      "primary_correct": false,
+      "correct_count": 0,
+      "prompt_count": 1,
+      "all_phrasings_correct": false,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    }
+  ]
+}
