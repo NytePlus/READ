@@ -7,7 +7,8 @@ import torch
 from torch import nn
 from transformers import Qwen2Config, Qwen2Model
 
-from eval.scoring import READScore
+from eval.scoring import READScore, REFLECTScore
+from utils.normalizer import identity_normalizer
 from model.audio import audio_16k
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
 from model.audio import Audio
@@ -43,6 +44,8 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
         self.backbone = Qwen2Model(config).eval()
         self.model = CosyVoice2AudioGivenText.__new__(CosyVoice2AudioGivenText)
         self.model.device = torch.device('cpu')
+        self.model.text_normalizer = identity_normalizer
+        self.model.text_frontend = False
         self.model.alignment_heads = ()
         self.model.llm = SimpleNamespace(
             llm=SimpleNamespace(model=SimpleNamespace(model=self.backbone)),
@@ -82,6 +85,13 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
         total = self.model.log_prob(self.audio, text='a b')
         self.assertEqual(total.ndim, 0)
         torch.testing.assert_close(total, expected.sum())
+
+    def test_reflect_uses_aligned_speech_without_eos(self):
+        scorer = REFLECTScore(audio_given_text=READScore(self.model))
+        frames, attention, pieces = scorer.acoustic_frames(self.audio, text="a b")
+        torch.testing.assert_close(frames, -self.stepwise_reference()[:-1])
+        self.assertEqual(attention.shape, (3, 2))
+        self.assertEqual("".join(pieces), "a b")
 
     def test_read_excludes_only_eos(self):
         expected = -self.stepwise_reference()[:-1]

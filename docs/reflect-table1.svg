@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" role="img" aria-label="Table 1 的 REFLECT 评分与评测流程" viewBox="0 0 648 536" height="536">
+<style>text{font:16px sans-serif;fill:#162b42}.norm{font:13px monospace;fill:#596574}.tech{font:14px monospace}</style>
+<rect width="100%" height="100%" fill="#fff" rx="12"/>
+<path d="M267 19.5v3" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M272 17v8" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M277 14v14" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M282 18.5v5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M287 15.5v11" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M292 12.5v17" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M297 17v8" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M302 19v4" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M307 16.5v9" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M312 18v6" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M317 19.5v3" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="359" y="26" text-anchor="middle">输入音频</text>
+<path d="M324 36V53m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="69" y="59" width="510" height="58" rx="9" fill="#f5f6f8" stroke="#b3bcc6"/>
+<text x="324" y="82" text-anchor="middle">Whisper large-v3</text>
+<text x="324" y="103" text-anchor="middle" class="norm">nbest_candidates()</text>
+<path d="M324 117v15H162M324 132H486" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M162 132V150m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 132V150m-4 -5 4 5 4 -5" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="28.5" y="156" width="267" height="82" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<rect x="352.5" y="156" width="267" height="82" rx="9" fill="#f4f3f9" stroke="#ada1d3"/>
+<text x="162" y="178" text-anchor="middle">CosyVoice2</text>
+<text x="486" y="202" text-anchor="middle">Qwen · LM</text>
+<text x="162" y="200" text-anchor="middle" class="norm">pre_normalize()</text>
+<text x="162" y="221" text-anchor="middle" class="norm">normalize()</text>
+<path d="M162 242V262m-4 -5 4 5 4 -5" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 242V262m-4 -5 4 5 4 -5" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="28.5" y="268" width="267" height="44" rx="9" fill="#eff6f6" stroke="#81b7b7"/>
+<rect x="352.5" y="268" width="267" height="44" rx="9" fill="#f4f3f9" stroke="#ada1d3"/>
+<text x="162" y="295" text-anchor="middle">候选加权</text>
+<text x="486" y="295" text-anchor="middle">累加 token NLL</text>
+<path d="M162 313v18H324" stroke="#167a79" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M486 313v18H324" stroke="#6750ae" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<path d="M324 331V347m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<rect x="69" y="353" width="510" height="56" rx="9" fill="#eff0f2" stroke="#818d99"/>
+<text x="324" y="375" text-anchor="middle" class="tech">REFLECTScore.select()</text>
+<text x="324" y="396" text-anchor="middle">全部候选按融合分数排序</text>
+<path d="M324 414V433m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="324" y="453" text-anchor="middle">选出整句 → 最终转写</text>
+<path d="M324 463V485m-4 -5 4 5 4 -5" stroke="#738295" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray=""/>
+<text x="324" y="502" text-anchor="middle">WER / MER</text>
+<text x="324" y="523" text-anchor="middle" class="norm">wer()</text>
+</svg>

@@ -15,9 +15,10 @@ import torch
 from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
-from eval.table1 import TOP1_WEIGHT, normalize_candidate, select_candidate
-from eval.wer import edits, wer, words
+from eval.wer import edits, wer
 from model.audio import Audio
+from utils import normalizer
+from utils.normalizer import CosyVoiceTextFrontend
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 DATASETS = tuple(CORPUS_SIZES)
@@ -25,6 +26,12 @@ RUN_DIR = Path("exp/results/predictions-selected")
 REPORT_PATH = Path("exp/results/READ-selected.md")
 NEMO_CHECKPOINT = "weights/nemo/stt_en_fastconformer_transducer_large.nemo"
 OMNI_CHECKPOINT = "weights/qwen-omni-7b"
+TOP1_WEIGHT = 0.95
+
+
+def select_candidate(scores: list[float], top1_weight: float = TOP1_WEIGHT) -> int:
+    """Choose the lowest READ score after weighting the first Whisper candidate."""
+    return min(range(len(scores)), key=lambda i: scores[i] * (top1_weight if i == 0 else 1.0))
 
 
 def rows_at(run_dir: Path, dataset: str, stage: str) -> dict:
@@ -151,6 +158,7 @@ def score(args):
     scorer = READScore(model)
     source_stages = ("nbest",) if args.stage == "table1" else SYSTEMS
     for dataset in args.datasets:
+        lang = DATASET_LANGUAGES.get(dataset, "en")
         source = [rows_at(args.run_dir, dataset, s) for s in source_stages]
         with prediction_writer(args.run_dir, dataset, args.stage, args) as (seen, write):
             for utterance_id, audio, sample_rate, ref in corpus(dataset, args, seen):
@@ -159,8 +167,7 @@ def score(args):
                 candidates = [stage[utterance_id]["texts"] for stage in source]
                 if args.stage == "table1":
                     texts = candidates[0]
-                    lang = DATASET_LANGUAGES.get(dataset, "en")
-                    scoring_texts = [normalize_candidate(text, lang) for text in texts]
+                    scoring_texts = [CosyVoiceTextFrontend.pre_normalize(text, lang) for text in texts]
                     scores_by_text = {
                         text: float(scorer.score(Audio(audio, sample_rate), text=text))
                         for text in dict.fromkeys(scoring_texts)
@@ -178,11 +185,11 @@ def score(args):
                         nll, attention, pieces = scorer.frame_scores(
                             Audio(audio, sample_rate), text=texts[0], align=True
                         )
-                        scored.append((nll, word_spans(pieces, attention) if pieces else []))
+                        scored.append((nll, word_spans(pieces, attention, language=lang)))
                         totals.append(float(nll.sum()))
                     row = {
                         "totals": totals,
-                        "combined": [combine_segments(scored, i) for i in range(len(SYSTEMS))],
+                        "combined": [combine_segments(scored, i, language=lang) for i in range(len(SYSTEMS))],
                     }
                 write({"id": utterance_id, **row})
         print(f"{dataset}: {args.stage} saved for available input in this shard")
@@ -199,7 +206,7 @@ def table1_cells(run_dir, dataset, total=None):
     first_wer = wer(((r["reference"], r["texts"][0]) for r in nbest.values()), language=lang)
     second_wer = wer(((r["reference"], r["texts"][1]) for r in second), language=lang)
     oracle = wer(
-        ((r["reference"], min(r["texts"], key=lambda t: edits(words(r["reference"], lang), words(t, lang))))
+        ((r["reference"], min(r["texts"], key=lambda t: edits(normalizer.wer(r["reference"], lang), normalizer.wer(t, lang))))
          for r in nbest.values()),
         language=lang,
     )

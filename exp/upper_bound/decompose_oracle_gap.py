@@ -21,12 +21,10 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from exp.reflect_table1 import (
-    DEFAULT_DATA_ROOT,
-    DEFAULT_RUN_DIR,
-    DEV_DATASETS,
-    _load_dataset_bundle,
-)
+from data.corpora import DEV_DATASETS
+from exp.config import DEFAULT_DATA_ROOT, TABLE1_RUN_DIR, aligned_read_stage
+from exp.data import load_nbest_bundle
+from model.probability.models import TextPrior
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"
@@ -49,7 +47,7 @@ def _pick_idx(item: dict, *, gamma: float, tau: float | None, alpha: float, mode
     admissible = _get_gate_state(item, gamma=gamma, tau=tau, mode=mode)
     if len(admissible) == 1:
         return 0, admissible
-    chosen = min(admissible, key=lambda k: item["lm"][k] / (item["lens"][k] ** alpha))
+    chosen = min(admissible, key=lambda k: TextPrior.normalize_nll(item["lm"][k], item["lens"][k], alpha))
     return chosen, admissible
 
 
@@ -71,11 +69,11 @@ def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float 
             err = 0
             for _, raw_read, lm, lens, edits in gated_dev:
                 best_i = 0
-                best_v = lm[0] / (lens[0] ** alpha)
+                best_v = TextPrior.normalize_nll(lm[0], lens[0], alpha)
                 r0 = raw_read[0]
                 for k in range(1, len(raw_read)):
                     if raw_read[k] <= r0:
-                        v = lm[k] / (lens[k] ** alpha)
+                        v = TextPrior.normalize_nll(lm[k], lens[k], alpha)
                         if v < best_v:
                             best_v = v
                             best_i = k
@@ -92,7 +90,7 @@ def _tune_dev(dev_items: list[dict], *, gamma: float, mode: str) -> tuple[float 
     best_alpha = 0.0
     for alpha in alphas:
         scaled = [
-            (ratios, [lm[k] / (lens[k] ** alpha) for k in range(len(lm))], edits)
+            (ratios, [TextPrior.normalize_nll(lm[k], lens[k], alpha) for k in range(len(lm))], edits)
             for ratios, _, lm, lens, edits in gated_dev
         ]
         for tau in taus:
@@ -197,8 +195,8 @@ def _format_row(name: str, s: dict, *, show_gap_share: bool = False) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
-    parser.add_argument("--read-stage", default="read_norm")
+    parser.add_argument("--run-dir", type=Path, default=TABLE1_RUN_DIR)
+    parser.add_argument("--read-stage", type=aligned_read_stage, default="read_norm")
     parser.add_argument("--lm-stage", default="lm_qwen25_7b")
     parser.add_argument("--qwen-dir", default=DEFAULT_QWEN7B_DIR)
     parser.add_argument("--gamma", type=float, default=0.05)
@@ -218,7 +216,7 @@ def main() -> None:
     for ds in DEV_DATASETS:
         dev_items.extend(
             attach_lens(
-                _load_dataset_bundle(
+                load_nbest_bundle(
                     args.run_dir, ds, args.data,
                     lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0,
                 )
@@ -231,7 +229,7 @@ def main() -> None:
     per_ds_stats: list[tuple[str, dict]] = []
     for ds in test_datasets:
         bundle = attach_lens(
-            _load_dataset_bundle(
+            load_nbest_bundle(
                 args.run_dir, ds, args.data,
                 lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0,
             )

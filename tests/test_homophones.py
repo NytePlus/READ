@@ -5,7 +5,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from eval import tongyinci
+from eval import homophones
 from eval.homophones import local_frame_span, local_read, make_homophone_pairs, paired_test, read_cv
 
 
@@ -20,23 +20,23 @@ class HomophoneTests(unittest.TestCase):
         self.assertEqual(len(pairs[0].correct_text), len(pairs[0].incorrect_text))
 
     def test_frequency_denominator_includes_original(self):
-        with patch('eval.tongyinci._frequency_group', return_value=('海报', '海豹')):
-            tongyinci._group_total_frequency.cache_clear()
-            total = tongyinci.tongyin_freq('海报') + tongyinci.tongyin_freq('海豹')
+        with patch('eval.homophones._frequency_group', return_value=('海报', '海豹')):
+            homophones._group_total_frequency.cache_clear()
+            total = homophones.tongyin_freq('海报') + homophones.tongyin_freq('海豹')
             self.assertAlmostEqual(total, 1.)
-            candidates = tongyinci.get_tongyinci('海报', 1.)
+            candidates = homophones.get_tongyinci('海报', 1.)
             self.assertEqual([x['word'] for x in candidates], ['海豹'])
-        tongyinci._group_total_frequency.cache_clear()
+        homophones._group_total_frequency.cache_clear()
 
     def test_enumeration_rechecks_phrase_pronunciation(self):
-        values = tongyinci.get_tongyinci('股价', 1., version=2, include_origin=True)
+        values = homophones.get_tongyinci('股价', 1., version=2, include_origin=True)
         self.assertGreater(len(values), 1)
-        self.assertTrue(all(tongyinci._tone_key(v['word']) == tongyinci._tone_key('股价') for v in values))
+        self.assertTrue(all(homophones._tone_key(v['word']) == homophones._tone_key('股价') for v in values))
 
     def test_invalid_coverage(self):
         for value in (0, -1, 101, math.nan, math.inf):
             with self.assertRaises(ValueError):
-                tongyinci.get_tongyinci('海报', value)
+                homophones.get_tongyinci('海报', value)
 
     def test_local_alignment_includes_empty_byte_pieces(self):
         pieces = ['甲', '', '海', '报', '', '乙']

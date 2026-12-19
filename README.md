@@ -33,6 +33,19 @@ READ_GPU=1 ./scripts/run_reproduction.sh all
 `READ_RUNTIME=cluster` 使用项目内验证过的集群 Python 环境。默认用 `.whisper312/bin/python`。NeMo 优先使用已构建的容器镜像，集群 Python 环境为 `.nemo312/bin/python`。可以用 `READ_PYTHON`、`READ_NEMO_PYTHON` 和 `READ_OMNI_PYTHON` 指定解释器。可通过 `READ_NEMO_DEVICE`、`READ_OMNI_DEVICE` 和 `READ_OMNI_SHARDS` 设置设备和分片数。续跑时使用相同的分片数。`python -m exp.reproduce --help` 列出单阶段运行、数据集、分片和输出目录选项。
 
 Table 1 用 HyPoradise 规范化后的候选给 CosyVoice2 打分，只将 Whisper 第 1 候选的 NLL 乘以 0.95，取最小分数对应的原始候选计算 WER。Table 2 使用 NVIDIA FastConformer Transducer Large 和 Qwen2.5-Omni-7B。Qwen 使用官方英语 ASR 提示词、贪心解码和消融实验中的 512 token 上限。CosyVoice2 默认平均全部注意力头。片段合并按语料上最低平均 READ 选择基础系统，再对该系统的帧级 NLL 乘以 0.95。WER 使用 Whisper 的英语文本归一化。
+
+## 文本规范化
+
+四类文本处理逻辑集中在仓库根目录的 `utils/normalizer.py`。各阶段按用途调用，不会依次执行全部规则。
+
+| 入口 | 用途 |
+| --- | --- |
+| `normalizer.nbest_candidates` | 生成 Whisper 候选去重键，保留原始候选文本 |
+| `CosyVoiceTextFrontend.pre_normalize` | Table 1 的 READ 输入预处理。英文采用 HyPoradise 和数字展开，其他语言统一 Unicode 和空格 |
+| `normalizer.lm` | Table 2 的 LM 输入清理。可用 `--raw-text` 跳过 |
+| `normalizer.wer` | 生成 WER/MER 和 Segment 对齐共用的比较单元。英文使用 Whisper，混合语料按汉字和英文词切分 |
+| `CosyVoiceTextFrontend.normalize` | CosyVoice2 分词前处理，保留独立的 `text_normalizer` 钩子和 `text_frontend` 开关 |
+
 ## 概率接口
 
 ```text
@@ -171,8 +184,7 @@ prior = CosyVoice2TextPrior(next_prior)
 
 ## 同音词局部 READ 实验
 
-`eval/tongyinci.py` 保留提供的 `get_tongyinci` / `tongyin_freq` 接口；
-补充组合后的词级读音检查、轻声编码和有限数值检查。
+`eval/homophones.py` 提供 `get_tongyinci` 和 `tongyin_freq`，支持组合后的词级读音检查、轻声编码和有限数值检查。
 可选词表放在 `eval/lexicons/`；未提供时使用 pypinyin、wordfreq 和 jieba 自带词表。
 `eval/homophones.py` 的 `make_homophone_pairs(text, start, end)` 做等长替换并复核整句声调。
 
@@ -190,7 +202,31 @@ docker compose -f scripts/docker-compose.homophones.yml run --rm --no-deps -T ho
 
 输出目录为 `exp/results/homophone-local-read-librispeech/`：`cases.json`、`results.jsonl` 和按 5 条 GT 分节的 `report.md`。
 
+## REFLECT 架构
+
+灰色函数名对应[文本规范化](#文本规范化)中的处理步骤。两种实验都用 [`REFLECTScore.select()`](eval/scoring.py) 选择候选。
+
+### Table 1 · 整句重排
+
+[Table 1](exp/reflect_table1.py) 对 Whisper 的 N-best 整句候选分别计算 READ 和 LM 分数，选择融合分数最低的整句。`pre_normalize()` 由 `--normalize` 开启。
+
+![Table 1 整句重排流程，从 Whisper 候选经 CosyVoice2 和 Qwen 评分到最终转写](docs/reflect-table1.svg)
+
+### Table 2 · 分段融合
+
+[Table 2](exp/reflect_table2.py) 先计算四套 ASR 系统的逐帧 READ 分数，再按共同边界分段。图中展示默认的 `gated-bayesian` 模式。每个有分歧的片段先经过声学门控，再按候选的声学和语言分数加权排序，最后拼接各段。`--raw-text` 可跳过 `lm()`。
+
+Table 2 的 `lm` 默认使用 `weights/Qwen2.5-7B`，与 `evaluate` 共用 `lm_qwen25_7b` 阶段名。切换模型时，两步指定相同的 `--lm-stage`，并在 `lm` 阶段用 `--qwen-dir` 指定权重路径。
+
+ASRU-test 的编号不包含会话信息，Table 1 和 Table 2 均按独立音频处理，不使用上一条音频的文本。ASRU 的 LM 缓存名增加 `_isolated` 后缀，需重跑 LM 评分和评测，已有分段可复用。
+
+中英混合语料按汉字和英文词对齐。每个单元的帧区间由覆盖它的 CosyVoice 文本 token 决定，同一个 token 内的多个汉字共享帧区间。为避免复用旧分段，混合语料的 `segments` 和 LM 缓存阶段名增加 `_mer` 后缀。已有 ASR 结果可复用，需依次重跑 `segments`、`lm` 和 `evaluate`。
+
+![Table 2 分段融合流程，从四套 ASR 系统经声学评分、分段对齐、门控和语言评分到最终转写](docs/reflect-table2.svg)
+
 ## REFLECT 分数
+
+`TextPrior.normalize_nll(nll, length, alpha)` 按 token 数对语言模型的负对数似然做长度归一化，计算 `nll / max(1, length) ** alpha`。当 `alpha = 0` 时保留原始分数。调参时直接使用缓存的 NLL 和 token 数，无需重新运行语言模型。
 
 `eval/scoring.py` 的 `REFLECTScore` 计算逐帧 `READ - lambda log p(x_i | C, x_<i)`。Qwen token 的语言 NLL 先按字符跨度映射到 CosyVoice 文字 token，再按单调注意力路径分配到音频帧；映射保持语言 NLL 总和不变。`C` 是同一 LibriSpeech chapter 中目标音频之前的连续人工转录。
 

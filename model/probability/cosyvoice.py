@@ -9,7 +9,7 @@ from torch.nn import functional as F
 
 from model.audio import Audio
 from model.probability.models import AudioGivenText, NextFrameGivenText, NextTokenPrior, TextPrior
-from model.text_normalize import (
+from utils.normalizer import (
     CosyVoiceTextFrontend,
     TextNormalizer,
     identity_normalizer,

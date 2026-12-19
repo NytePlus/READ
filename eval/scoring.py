@@ -1,5 +1,8 @@
 """READ and context-aware REFLECT scores."""
 
+from collections.abc import Sequence
+from typing import Literal
+
 import numpy as np
 import torch
 from torch import Tensor
@@ -7,7 +10,8 @@ from torch import Tensor
 from eval.segments import monotonic_path
 from model.audio import Audio
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
-from model.probability.qwen import Qwen2BaseTextPrior, TextTokenScore
+from model.probability.models import TextPrior
+from model.probability.qwen import Qwen2BaseTextPrior, Qwen3BaseTextPrior, TextTokenScore
 
 
 class READScore:
@@ -80,32 +84,126 @@ def _token_nll_on_frames(
 
 
 class REFLECTScore:
-    """Frame-aligned READ(x,y) - lambda log p(x | C)."""
+    """Score aligned frames or rank cached candidates without loading both models.
+
+    Acoustic extraction requires audio_given_text. LM extraction requires text_prior.
+    Candidate selection uses cached NLLs. The caller supplies the context,
+    candidate set, reference-free base index and the desired LM token span.
+    """
 
     def __init__(
         self,
-        read: READScore,
-        text_prior: Qwen2BaseTextPrior,
+        audio_given_text: READScore | None = None,
+        text_prior: Qwen2BaseTextPrior | Qwen3BaseTextPrior | None = None,
         *,
-        lambda_: float,
+        lambda_: float = 1.0,
     ):
         if not np.isfinite(lambda_) or lambda_ < 0:
             raise ValueError("lambda must be finite and nonnegative")
-        self.read = read
+        self.audio_given_text = audio_given_text
         self.text_prior = text_prior
         self.lambda_ = float(lambda_)
 
-    def components(
-        self, audio: Audio, *, text: str, context: str
-    ) -> tuple[Tensor, Tensor, Tensor, list[str]]:
-        acoustic, attention, pieces = self.read.frame_scores(
+    def acoustic_frames(self, audio: Audio, *, text: str) -> tuple[Tensor, Tensor, list[str]]:
+        """Return aligned READ NLLs, attention and text pieces, excluding speech EOS."""
+        if self.audio_given_text is None:
+            raise RuntimeError("Acoustic scoring requires a READ backend")
+        acoustic, attention, pieces = self.audio_given_text.frame_scores(
             audio, text=text, align=True
         )
         if attention is None:
             raise RuntimeError("READ backend did not return alignment")
+        return acoustic, attention, pieces
+
+    def token_nll(self, text: str, *, context: str) -> Tensor:
+        """Score only the candidate tokens. Context and EOS are never targets."""
+        if self.text_prior is None:
+            raise RuntimeError("Language scoring requires a text prior")
+        if not text:
+            return torch.empty(0)
+        return -self.text_prior.log_probs(text, context=context, include_eos=False)
+
+    def segment_nll(
+        self, text: str, *, context: str, start: int, end: int
+    ) -> dict[str, float | int]:
+        """Summarize one forward pass over the full draft using token offsets [start, end)."""
+        values = self.token_nll(text, context=context).tolist()
+        start = min(start, len(values))
+        end = max(start, min(end, len(values)))
+        result = {}
+        for scope, span in (
+            ("full", values), ("from_seg", values[start:]), ("seg", values[start:end])
+        ):
+            result[f"nll_{scope}"] = float(sum(span))
+            result[f"len_{scope}"] = max(1, len(span))
+        return result
+
+    def components(
+        self, audio: Audio, *, text: str, context: str
+    ) -> tuple[Tensor, Tensor, Tensor, list[str]]:
+        acoustic, attention, pieces = self.acoustic_frames(audio, text=text)
+        if self.text_prior is None:
+            raise RuntimeError("Frame alignment requires a text prior")
         tokens = self.text_prior.token_scores(text, context=context)
         language = _token_nll_on_frames(text, pieces, attention, tokens)
         return acoustic, language, attention, pieces
+
+    def combine(self, acoustic, language):
+        """Linear fusion for either frame tensors or scalar candidate NLLs."""
+        return acoustic + self.lambda_ * language
+
+    @staticmethod
+    def gate(
+        reads: Sequence[float], base_idx: int, gamma: float, tau: float
+    ) -> list[int]:
+        """Return admitted indices in input order, always retaining the base."""
+        if not 0 <= base_idx < len(reads):
+            raise ValueError("Expected a valid base index")
+        threshold = (1.0 - gamma) * reads[base_idx] * (1.0 + tau)
+        return [
+            i for i, read in enumerate(reads)
+            if i == base_idx or read <= threshold
+        ]
+
+    def select(
+        self,
+        reads: Sequence[float],
+        language: Sequence[float],
+        *,
+        lengths: Sequence[int] | None = None,
+        alpha: float = 0.0,
+        mode: Literal["bayesian", "gated", "gated-bayesian"] = "bayesian",
+        base_idx: int = 0,
+        gamma: float = 0.0,
+        tau: float = 0.0,
+    ) -> int:
+        """Return the winning index. Ties prefer the base, then input order.
+
+        Bayesian ranks all candidates by fused NLL. Both gated modes retain
+        the base and apply the acoustic threshold to other candidates. Gated
+        ranks survivors by LM alone. Gated Bayesian uses unadjusted READ in
+        fusion, so the base discount affects admission only.
+        """
+        size = len(reads)
+        if not 0 <= base_idx < size or len(language) != size:
+            raise ValueError("Expected matching candidate scores and a valid base index")
+        if (lengths is None and alpha != 0) or (lengths is not None and len(lengths) != size):
+            raise ValueError("Length scaling requires one token count per candidate")
+        if mode not in ("bayesian", "gated", "gated-bayesian"):
+            raise ValueError(f"Unknown REFLECT mode: {mode}")
+
+        candidates = (
+            range(size) if mode == "bayesian"
+            else self.gate(reads, base_idx, gamma, tau)
+        )
+
+        def cost(i: int) -> float:
+            lm = language[i]
+            if alpha:
+                lm = TextPrior.normalize_nll(lm, lengths[i], alpha)
+            return lm if mode == "gated" else self.combine(reads[i], lm)
+
+        return min(candidates, key=lambda i: (cost(i), i != base_idx))
 
     def frame_scores(
         self, audio: Audio, *, text: str, context: str
@@ -113,7 +211,7 @@ class REFLECTScore:
         acoustic, language, _, _ = self.components(
             audio, text=text, context=context
         )
-        return acoustic + self.lambda_ * language
+        return self.combine(acoustic, language)
 
     def score(self, audio: Audio, *, text: str, context: str) -> Tensor:
         return self.frame_scores(audio, text=text, context=context).sum()

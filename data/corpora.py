@@ -1,4 +1,4 @@
-"""Prepare and load the three official READ reproduction test splits."""
+"""Corpus metadata, manifest preparation and audio loading for READ experiments."""
 
 from __future__ import annotations
 
@@ -15,9 +15,22 @@ import torch
 from torch import Tensor
 
 SAMPLE_RATE = 16000
+DEV_DATASETS = ("LS-dev-clean", "LS-dev-other", "TEDLIUM3-dev")
+TEST_DATASETS = (
+    "LS-clean",
+    "LS-other",
+    "ASRU-test",
+    "TALCS-test",
+    "SWBD-test",
+    "TEDLIUM3-test",
+    "SPGI-val",
+)
+ALL_DATASETS = DEV_DATASETS + TEST_DATASETS
+
 LIBRISPEECH_SPLITS = {"LS-clean": "test-clean", "LS-other": "test-other"}
 CORPUS_SIZES = {"LS-clean": 2620, "LS-other": 2939, "TEDLIUM3-test": 1155, "SWBD-test": 1766, "SPGI-val": 39341, "ASRU-test": 16152, "TALCS-test": 15000}
 DATASET_LANGUAGES = {
+    **dict.fromkeys(DEV_DATASETS, "en"),
     "LS-clean": "en",
     "LS-other": "en",
     "TEDLIUM3-test": "en",
