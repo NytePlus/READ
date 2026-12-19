@@ -8,9 +8,9 @@ from unittest.mock import patch
 
 import torch
 
-from exp.reflect.corpus import iter_corpus
-from exp.reflect.nbest import load_nbest_bundle
-from exp.reflect.results import rows_at, shard_writer
+from data.corpora import ALL_DATASETS, DATASET_LANGUAGES, DEV_DATASETS, TEST_DATASETS
+from exp import reflect_table1, reflect_table2
+from exp.utils.data import iter_corpus, load_nbest_bundle, rows_at, shard_writer
 
 
 class ReflectDataTests(unittest.TestCase):
@@ -20,10 +20,43 @@ class ReflectDataTests(unittest.TestCase):
         self.root = Path(directory.name)
         self.manifest = self.root / "dev.jsonl"
 
+    def test_shared_splits_and_language_coverage(self):
+        self.assertIs(reflect_table1.TEST_DATASETS, TEST_DATASETS)
+        self.assertIs(reflect_table2.TEST_DATASETS, TEST_DATASETS)
+        self.assertEqual(set(ALL_DATASETS), set(DATASET_LANGUAGES))
+        self.assertTrue(all(DATASET_LANGUAGES[ds] == "en" for ds in DEV_DATASETS))
+        self.assertTrue(set(DEV_DATASETS).isdisjoint(TEST_DATASETS))
+
+    def test_table1_evaluation_defaults_and_explicit_subset(self):
+        for options, expected in [([], TEST_DATASETS), (["--dataset", "LS-clean"], ["LS-clean"])]:
+            with patch("sys.argv", ["table1", *options, "evaluate"]), patch.object(
+                reflect_table1, "run_evaluate"
+            ) as evaluate:
+                reflect_table1.main()
+                self.assertEqual(evaluate.call_args.args[0].datasets, expected)
+
+    def test_mixed_language_context_and_edits(self):
+        dataset = "TALCS-test"
+        uid = "210_10987_1"
+        row = {"id": uid, "text": "你好 READ"}
+        (self.root / f"{dataset}.jsonl").write_text(json.dumps(row) + "\n")
+        self.assertEqual(reflect_table1.build_contexts(dataset, self.root), {uid: ""})
+        stages = {
+            "nbest": {"texts": ["你 READ"], "reference": row["text"]},
+            "read": {"scores": [10]},
+            "lm": {"context_text_nll": [4]},
+        }
+        for stage, values in stages.items():
+            with shard_writer(self.root, dataset, stage, 0, 1) as (_, write):
+                write({"id": uid, **values})
+        item, = load_nbest_bundle(self.root, dataset, self.root)
+        self.assertEqual(item["ref_len"], 3)
+        self.assertEqual(item["edits"], [1])
+
     def test_sharding_precedes_exclusion(self):
         rows = [{"id": str(i), "audio": "clip.wav", "text": "hi"} for i in range(4)]
         self.manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
-        with patch("exp.reflect.corpus._decode_audio", return_value=torch.zeros(16)):
+        with patch("exp.utils.data._decode_audio", return_value=torch.zeros(16)):
             items = list(iter_corpus(
                 "dev", self.root, shard_index=1, num_shards=2, exclude_ids={"1"}
             ))

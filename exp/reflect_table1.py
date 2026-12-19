@@ -1,4 +1,4 @@
-"""Full-scale REFLECT rescoring: tune lambda on merged dev, evaluate on LS-clean/LS-other/TEDLIUM3-test."""
+"""Tune REFLECT on merged development data and rescore N-best test candidates."""
 
 from __future__ import annotations
 
@@ -10,14 +10,17 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from data.corpora import ALL_DATASETS, DATASET_LANGUAGES, DEV_DATASETS, TEST_DATASETS
 from eval.scoring import READScore, REFLECTScore
-from exp.reflect import config
-from exp.reflect.corpus import iter_corpus, load_manifest, prepare_dev_manifests
-from exp.reflect.nbest import load_nbest_bundle
-from exp.reflect.results import rows_at, shard_writer
-
-TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test", "SWBD-test", "SPGI-val")
-ALL_DATASETS = config.DEV_DATASETS + TEST_DATASETS
+from exp.utils import config
+from exp.utils.data import (
+    iter_corpus,
+    load_manifest,
+    load_nbest_bundle,
+    prepare_dev_manifests,
+    rows_at,
+    shard_writer,
+)
 
 
 def build_contexts(dataset: str, data_root: Path) -> dict[str, str]:
@@ -67,8 +70,7 @@ def build_contexts(dataset: str, data_root: Path) -> dict[str, str]:
         if is_ted:
             group = uid.rsplit("-", 1)[0]
         else:
-            parts = uid.split("-")
-            group = f"{parts[0]}-{parts[1]}"
+            group = "-".join(uid.replace("_", "-").split("-")[:2])
         prev = history.setdefault(group, [])
         contexts[uid] = "\n".join(prev)
         prev.append(row["text"])
@@ -119,7 +121,7 @@ def run_read(args):
                 if uid not in nbest:
                     continue
                 texts = nbest[uid]["texts"]
-                scoring_texts = [normalize_candidate(t, "en") for t in texts] if use_norm else texts
+                scoring_texts = [normalize_candidate(t, DATASET_LANGUAGES[dataset]) for t in texts] if use_norm else texts
                 cache = {}
                 scores = []
                 for t in scoring_texts:
@@ -231,7 +233,7 @@ def run_evaluate(args):
 
     dev_items = []
     dev_by_ds = {}
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         bundle = _maybe_scale_lm(
             load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
         )
@@ -239,14 +241,14 @@ def run_evaluate(args):
         dev_items.extend(bundle)
 
     best_lam, dev_merged_wer = _tune_lambda(dev_items)
-    dev_results = {ds: _eval_bundle(dev_by_ds[ds], best_lam) for ds in config.DEV_DATASETS}
+    dev_results = {ds: _eval_bundle(dev_by_ds[ds], best_lam) for ds in DEV_DATASETS}
     test_bundles = {
         ds: _maybe_scale_lm(
             load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
         )
-        for ds in TEST_DATASETS
+        for ds in args.datasets
     }
-    test_results = {ds: _eval_bundle(test_bundles[ds], best_lam) for ds in TEST_DATASETS}
+    test_results = {ds: _eval_bundle(test_bundles[ds], best_lam) for ds in args.datasets}
 
     # 5-group lambda ablation (plus READ-only lambda=0 and LM-only)
     ablation_lambdas = [
@@ -259,9 +261,9 @@ def run_evaluate(args):
     ablation_results = {}
     for label, lam_val in ablation_lambdas:
         ablation_results[label] = {
-            ds: _eval_bundle(test_bundles[ds], lam_val)["reflect"] for ds in TEST_DATASETS
+            ds: _eval_bundle(test_bundles[ds], lam_val)["reflect"] for ds in args.datasets
         }
-    lm_only_results = {ds: _lm_only_wer(test_bundles[ds]) for ds in TEST_DATASETS}
+    lm_only_results = {ds: _lm_only_wer(test_bundles[ds]) for ds in args.datasets}
 
     summary = {
         "best_lambda": best_lam,
@@ -277,7 +279,7 @@ def run_evaluate(args):
     lines = [
         "# REFLECT Full-Scale Evaluation",
         "",
-        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_items)} utterances)",
+        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_items)} utterances)",
         f"- Tuned $\\lambda^* = {best_lam:.6f}$ (merged dev WER: {dev_merged_wer:.2f}%)",
         "",
         "## Test Results",
@@ -285,7 +287,7 @@ def run_evaluate(args):
         "| Dataset | 1st | 2nd | Rescoring w/ READ | Rescoring w/ REFLECT | Oracle |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         r = test_results[ds]
         lines.append(f"| {ds} | {r['1st']} | {r['2nd']} | {r['read']} | {r['reflect']} | {r['oracle']} |")
 
@@ -296,7 +298,7 @@ def run_evaluate(args):
         "| Dataset | READ ($\\lambda=0$) | " + " | ".join(lbl for lbl, _ in ablation_lambdas) + " | LM-only ($\\lambda\\to\\infty$) |",
         "|---|---:|" + "---:|" * (len(ablation_lambdas) + 1),
     ])
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         row_vals = [test_results[ds]["read"]] + [ablation_results[lbl][ds] for lbl, _ in ablation_lambdas] + [lm_only_results[ds]]
         lines.append(f"| {ds} | " + " | ".join(row_vals) + " |")
 
@@ -307,7 +309,7 @@ def run_evaluate(args):
         "| Dataset | 1st | 2nd | Rescoring w/ READ | Rescoring w/ REFLECT | Oracle |",
         "|---|---:|---:|---:|---:|---:|",
     ])
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         r = dev_results[ds]
         lines.append(f"| {ds} | {r['1st']} | {r['2nd']} | {r['read']} | {r['reflect']} | {r['oracle']} |")
 
@@ -344,14 +346,14 @@ def run_ablate_context(args):
     top1_weight = getattr(args, "top1_weight", 1.0)
     ctx_dev_by_ds = {
         ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in config.DEV_DATASETS
+        for ds in DEV_DATASETS
     }
     noctx_dev_by_ds = {
         ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in config.DEV_DATASETS
+        for ds in DEV_DATASETS
     }
-    ctx_dev_all = [x for ds in config.DEV_DATASETS for x in ctx_dev_by_ds[ds]]
-    noctx_dev_all = [x for ds in config.DEV_DATASETS for x in noctx_dev_by_ds[ds]]
+    ctx_dev_all = [x for ds in DEV_DATASETS for x in ctx_dev_by_ds[ds]]
+    noctx_dev_all = [x for ds in DEV_DATASETS for x in noctx_dev_by_ds[ds]]
 
     lam_ctx, dev_wer_ctx = _tune_lambda(ctx_dev_all)
     lam_noctx, dev_wer_noctx = _tune_lambda(noctx_dev_all)
@@ -365,15 +367,15 @@ def run_ablate_context(args):
 
     ctx_test = {
         ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in TEST_DATASETS
+        for ds in args.datasets
     }
     noctx_test = {
         ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in TEST_DATASETS
+        for ds in args.datasets
     }
 
     main_rows = {}
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         r_ctx = _eval_bundle(ctx_test[ds], lam_ctx)
         r_noctx_same = _eval_bundle(noctx_test[ds], lam_ctx)
         r_noctx_own = _eval_bundle(noctx_test[ds], lam_noctx)
@@ -394,7 +396,7 @@ def run_ablate_context(args):
 
     fixed_lambdas = [0.25, 0.5, 1.0, 1.5]
     grid_rows = {}
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         grid_rows[ds] = {
             "w_ctx": {str(l): _eval_bundle(ctx_test[ds], l)["reflect"] for l in fixed_lambdas},
             "wo_ctx": {str(l): _eval_bundle(noctx_test[ds], l)["reflect"] for l in fixed_lambdas},
@@ -405,7 +407,7 @@ def run_ablate_context(args):
         grid_rows[ds]["wo_ctx"]["lm_only"] = main_rows[ds]["lm_only_wo_ctx"]
 
     dev_rows = {}
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         r_ctx = _eval_bundle(ctx_dev_by_ds[ds], lam_ctx)
         r_noctx_same = _eval_bundle(noctx_dev_by_ds[ds], lam_ctx)
         r_noctx_own = _eval_bundle(noctx_dev_by_ds[ds], lam_noctx)
@@ -435,7 +437,7 @@ def run_ablate_context(args):
     lines = [
         "# REFLECT Context Ablation (w/ Context vs w/o Context)",
         "",
-        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(ctx_dev_all)} utterances)",
+        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(ctx_dev_all)} utterances)",
         f"- **w/ context**: tuned $\\lambda^*_{{\\text{{ctx}}}} = {lam_ctx:.6f}$ (merged dev WER: **{dev_wer_ctx:.2f}%**)",
         f"- **w/o context**: tuned $\\lambda^*_{{\\text{{no-ctx}}}} = {lam_noctx:.6f}$ (merged dev WER: **{dev_wer_noctx:.2f}%**; at $\\lambda^*_{{\\text{{ctx}}}}$: {dev_wer_noctx_at_ctx:.2f}%)",
         "",
@@ -444,7 +446,7 @@ def run_ablate_context(args):
         f"| Dataset | 1st | READ ($\\lambda=0$) | w/ ctx ($\\lambda^*={lam_ctx:.4f}$) | w/o ctx (same $\\lambda^*$) | w/o ctx (own $\\lambda^*={lam_noctx:.4f}$) | $\\Delta$ (w/ - w/o @ own $\\lambda^*$) | LM-only w/ ctx | LM-only w/o ctx | Oracle |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         r = main_rows[ds]
         lines.append(
             f"| {ds} | {r['1st']} | {r['read']} | {r['w_ctx']} | {r['wo_ctx_same_lam']} | {r['wo_ctx_own_lam']} | {r['delta_own']} | {r['lm_only_w_ctx']} | {r['lm_only_wo_ctx']} | {r['oracle']} |"
@@ -457,7 +459,7 @@ def run_ablate_context(args):
         "| Dataset | Setting | $\\lambda=0.25$ | $\\lambda=0.5$ | $\\lambda=1.0$ | $\\lambda^*$ | $\\lambda=1.5$ | LM-only |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ])
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         g_c = grid_rows[ds]["w_ctx"]
         g_n = grid_rows[ds]["wo_ctx"]
         lines.append(f"| {ds} | w/ ctx | {g_c['0.25']} | {g_c['0.5']} | {g_c['1.0']} | {g_c['best']} | {g_c['1.5']} | {g_c['lm_only']} |")
@@ -470,7 +472,7 @@ def run_ablate_context(args):
         f"| Dataset | 1st | READ | w/ ctx ($\\lambda^*_{{\\text{{ctx}}}}$) | w/o ctx (same $\\lambda^*$) | w/o ctx ($\\lambda^*_{{\\text{{no-ctx}}}}$) | LM-only w/ ctx | LM-only w/o ctx | Oracle |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         r = dev_rows[ds]
         lines.append(
             f"| {ds} | {r['1st']} | {r['read']} | {r['w_ctx']} | {r['wo_ctx_same_lam']} | {r['wo_ctx_own_lam']} | {r['lm_only_w_ctx']} | {r['lm_only_wo_ctx']} | {r['oracle']} |"
@@ -546,7 +548,7 @@ def run_ablate_context_gated(args):
         return b_ctx, b_noctx, b_pmi
 
     dev_ctx, dev_noctx, dev_pmi = [], [], []
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         c, n, p = _build_triplets(ds)
         dev_ctx.extend(c)
         dev_noctx.extend(n)
@@ -559,7 +561,7 @@ def run_ablate_context_gated(args):
     lines = [
         f"# REFLECT Gated Context Ablation (`{lm_stage}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_ctx)} utterances)",
+        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_ctx)} utterances)",
         f"- **w/ ctx** ($\\log P(x\\mid C)$): $\\tau^*={tau_c:.4f}, \\alpha^*={alpha_c:.2f}$ (Dev WER: {dwer_c:.2f}%)",
         f"- **w/o ctx** ($\\log P(x)$): $\\tau^*={tau_n:.4f}, \\alpha^*={alpha_n:.2f}$ (Dev WER: {dwer_n:.2f}%)",
         f"- **PMI** ($\\log P(x\\mid C) - \\log P(x)$): $\\tau^*={tau_p:.4f}, \\alpha^*={alpha_p:.2f}$ (Dev WER: {dwer_p:.2f}%)",
@@ -567,7 +569,7 @@ def run_ablate_context_gated(args):
         "| Dataset | 1st | READ | w/ ctx | w/o ctx | PMI | Oracle |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
-    for ds in TEST_DATASETS:
+    for ds in args.datasets:
         b_c, b_n, b_p = _build_triplets(ds)
         tw = sum(x["ref_len"] for x in b_c)
         e_1st = sum(x["edits"][0] for x in b_c)
@@ -592,10 +594,9 @@ def run_evaluate_gated(args):
 
     gamma = args.gamma  # Fixed paper value: 0.05 (0.95x top-1 READ bias)
     tok = AutoTokenizer.from_pretrained(args.qwen_dir, local_files_only=True)
-    eval_test_datasets = tuple(args.datasets) if args.datasets != list(config.DEV_DATASETS) else TEST_DATASETS
 
     dev_items = []
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         dev_items.extend(
             _attach_token_lens(
                 load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
@@ -608,7 +609,7 @@ def run_evaluate_gated(args):
     lines = [
         f"# REFLECT Gated Evaluation (`{args.lm_stage}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_items)} utterances)",
+        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_items)} utterances)",
         f"- Tuned $\\tau^* = {best_tau:.4f}$, $\\alpha^* = {best_alpha:.2f}$ (merged dev WER: {dev_wer:.2f}%)",
         "",
         "## Table 1 Results",
@@ -617,7 +618,7 @@ def run_evaluate_gated(args):
         "|---|---:|---:|---:|---:|---:|",
     ]
     test_bundles = {}
-    for ds in eval_test_datasets:
+    for ds in args.datasets:
         bundle = _attach_token_lens(
             load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
             tok,
@@ -661,7 +662,7 @@ def run_evaluate_gated(args):
         "| Dataset | " + " | ".join(lbl for lbl, _ in tau_grid) + " |",
         "|---|" + "---:|" * len(tau_grid),
     ])
-    for ds in eval_test_datasets:
+    for ds in args.datasets:
         bundle = test_bundles[ds]
         total_w = sum(x["ref_len"] for x in bundle)
         vals = []
@@ -718,7 +719,9 @@ def main():
     p_ab.add_argument("--gamma", type=float, default=0.05)
     p_ab.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     args = parser.parse_args()
-    args.datasets = args.datasets or list(config.DEV_DATASETS)
+    if not args.datasets:
+        evaluating = args.command in {"evaluate", "evaluate-gated", "ablate-context"}
+        args.datasets = TEST_DATASETS if evaluating else DEV_DATASETS
     if args.command == "prepare":
         print(json.dumps(prepare_dev_manifests(args.data), indent=2))
     elif args.command == "nbest":

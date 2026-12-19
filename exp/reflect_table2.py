@@ -21,31 +21,19 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from data.corpora import DATASET_LANGUAGES, load_corpus
+from data.corpora import (
+    ALL_DATASETS,
+    DATASET_LANGUAGES,
+    DEV_DATASETS,
+    TEST_DATASETS,
+    load_corpus,
+)
 from eval.scoring import READScore, REFLECTScore
 from eval.segments import extract_segments, word_spans
 from eval.wer import edits, wer, words
-from exp.reflect import config
-from exp.reflect.corpus import iter_corpus, load_manifest
-from exp.reflect.results import rows_at
+from exp.utils import config
+from exp.utils.data import iter_corpus, load_manifest, rows_at
 from model.audio import Audio
-
-SYSTEMS = ("large-v3", "medium", "nemo", "omni")
-TABLE2_TEST_DATASETS = (
-    "LS-clean",
-    "LS-other",
-    "ASRU-test",
-    "TALCS-test",
-    "SWBD-test",
-    "TEDLIUM3-test",
-    "SPGI-val",
-)
-ALL_DATASETS = config.DEV_DATASETS + TABLE2_TEST_DATASETS
-
-def _lang_for(dataset: str) -> str:
-    if dataset in config.DEV_DATASETS:
-        return "en"
-    return DATASET_LANGUAGES.get(dataset, "en")
 
 
 def _normalize_for_lm(text: str, lang: str = "en") -> str:
@@ -84,14 +72,14 @@ def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
 
 
 def _load_refs(run_dir: Path, pred_dir: Path, data_root: Path, dataset: str) -> dict[str, str]:
-    if dataset in config.DEV_DATASETS:
+    if dataset in DEV_DATASETS:
         return {it["id"]: it["text"] for it in load_manifest(dataset, data_root)}
-    src = rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, SYSTEMS[0]), dataset, SYSTEMS[0])
+    src = rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, config.SYSTEMS[0]), dataset, config.SYSTEMS[0])
     return {uid: r["reference"] for uid, r in src.items()}
 
 
 def _iter_audio(data_root: Path, dataset: str, shard_index: int, num_shards: int, seen: set[str]):
-    if dataset in config.DEV_DATASETS:
+    if dataset in DEV_DATASETS:
         for uid, audio_obj, ref in iter_corpus(
             dataset, data_root, shard_index=shard_index, num_shards=num_shards, exclude_ids=seen
         ):
@@ -109,7 +97,7 @@ def _resolve_asr_dir(run_dir: Path, pred_dir: Path, dataset: str, system: str) -
 
 
 def _load_asr_rows(run_dir: Path, pred_dir: Path, dataset: str) -> list[dict[str, dict]]:
-    return [rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, s), dataset, s) for s in SYSTEMS]
+    return [rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, s), dataset, s) for s in config.SYSTEMS]
 
 
 def _stage_writer(run_dir: Path, dataset: str, stage: str, shard_index: int, num_shards: int):
@@ -139,7 +127,7 @@ def run_asr(args):
     model = None
     loaded_lang = None
     for dataset in args.datasets:
-        lang = _lang_for(dataset)
+        lang = DATASET_LANGUAGES[dataset]
         if model is None:
             if system in ("large-v3", "medium"):
                 w_lang = "zh" if lang == "zh-en" else lang
@@ -221,7 +209,7 @@ def run_segments(args):
 
 
 def _select_base_system(seg_rows: dict[str, dict]) -> int:
-    return min(range(len(SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in seg_rows.values()))
+    return min(range(len(config.SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in seg_rows.values()))
 
 
 def _read_seg_winner(seg: dict, base_idx: int, gamma: float = 0.05) -> int:
@@ -248,7 +236,7 @@ def run_lm(args):
     use_raw = args.raw_text
 
     for dataset in args.datasets:
-        lang = _lang_for(dataset)
+        lang = DATASET_LANGUAGES[dataset]
         seg_rows = rows_at(args.run_dir, dataset, "segments")
         if not seg_rows:
             print(f"[lm] {dataset}: no segments found, skipping", flush=True)
@@ -396,7 +384,7 @@ def run_evaluate(args):
 
     # Load merged dev sets
     dev_bundles = []
-    for ds in config.DEV_DATASETS:
+    for ds in DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, "segments")
         lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows:
@@ -460,21 +448,21 @@ def run_evaluate(args):
     lines = [
         f"# REFLECT Table 2 Segment-Level Evaluation (`{lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev ({', '.join(config.DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
+        f"- Merged dev ({', '.join(DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
         f"- Tuned on dev: $\\tau^*={best_tau:.4f}, \\alpha^*={best_alpha:.2f}$"
         + (f", $\\lambda^*={best_lam:.4f}$" if mode == "gated-bayesian" else ""),
         "",
         "| Dataset | READ Seg. | REFLECT Seg |",
         "|---|---:|---:|",
     ]
-    eval_ds = tuple(args.datasets) if args.datasets else TABLE2_TEST_DATASETS
+    eval_ds = tuple(args.datasets) if args.datasets else TEST_DATASETS
     for ds in eval_ds:
         seg_rows = rows_at(args.run_dir, ds, "segments")
         lm_rows = rows_at(args.run_dir, ds, lm_stage)
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue
-        lang = _lang_for(ds)
+        lang = DATASET_LANGUAGES[ds]
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
         read_w, ref_w, _ = _eval_dataset_wer(
             refs, seg_rows, lm_rows,
@@ -500,7 +488,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_asr = sub.add_parser("asr")
-    p_asr.add_argument("--system", required=True, choices=SYSTEMS)
+    p_asr.add_argument("--system", required=True, choices=config.SYSTEMS)
     p_asr.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
     p_asr.add_argument("--nemo-model", default=config.NEMO_CHECKPOINT)
     p_asr.add_argument("--omni-model", default=config.OMNI_CHECKPOINT)
@@ -524,7 +512,7 @@ def main():
 
     args = parser.parse_args()
     if args.command != "evaluate":
-        args.datasets = args.datasets or list(config.DEV_DATASETS)
+        args.datasets = args.datasets or list(DEV_DATASETS)
     if args.command == "asr":
         run_asr(args)
     elif args.command == "segments":

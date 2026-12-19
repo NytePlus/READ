@@ -12,8 +12,9 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from exp.reflect.config import DEFAULT_DATA_ROOT, DEV_DATASETS, TABLE1_RUN_DIR, aligned_read_stage
-from exp.reflect.nbest import load_nbest_bundle
+from data.corpora import DEV_DATASETS
+from exp.utils.config import DEFAULT_DATA_ROOT, TABLE1_RUN_DIR, aligned_read_stage
+from exp.utils.data import load_nbest_bundle
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"

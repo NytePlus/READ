@@ -1,10 +1,10 @@
-"""Dataset splits and default locations for REFLECT runs."""
+"""ASR systems and default locations for REFLECT runs."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-DEV_DATASETS = ("LS-dev-clean", "LS-dev-other", "TEDLIUM3-dev")
+SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 
 _ROOT = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ")
 DEFAULT_DATA_ROOT = _ROOT / "data"
