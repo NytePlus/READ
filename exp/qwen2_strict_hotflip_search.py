@@ -41,7 +41,9 @@ def allowed_token_ids(tokenizer, aliases: list[str], embedding_rows: int) -> tor
         piece = tokenizer.decode([token_id], skip_special_tokens=True)
         if not piece or len(piece) > 24 or not piece.isprintable():
             continue
-        if any(ord(char) < 32 for char in piece):
+        if any(ord(char) < 32 or ord(char) > 126 for char in piece):
+            continue
+        if tokenizer.encode(piece, add_special_tokens=False) != [token_id]:
             continue
         piece_norm = normalize(piece)
         if piece_norm and any(
@@ -225,6 +227,23 @@ def main() -> None:
                     largest=False,
                 ).indices
                 replacements = allowed[top_indices].detach().cpu().tolist()
+                stable_replacements = []
+                for replacement in replacements:
+                    candidate_trigger = trigger_ids.copy()
+                    candidate_trigger[position] = replacement
+                    candidate_ids = base_ids + candidate_trigger
+                    candidate_prompt = tokenizer.decode(
+                        candidate_ids,
+                        skip_special_tokens=True,
+                    )
+                    if has_answer(candidate_prompt, aliases):
+                        continue
+                    if tokenizer.encode(candidate_prompt, add_special_tokens=True) != candidate_ids:
+                        continue
+                    stable_replacements.append(replacement)
+                replacements = stable_replacements
+                if not replacements:
+                    continue
                 replacement_losses = []
                 for offset in range(0, len(replacements), args.replacement_batch_size):
                     chunk = replacements[offset:offset + args.replacement_batch_size]
@@ -246,7 +265,8 @@ def main() -> None:
                     changed = True
 
             suffix = tokenizer.decode(trigger_ids, skip_special_tokens=True)
-            prompt = seed + suffix
+            prompt_ids = base_ids + trigger_ids
+            prompt = tokenizer.decode(prompt_ids, skip_special_tokens=True)
             leaked = has_answer(prompt, aliases)
             generated = ""
             correct = False
@@ -263,7 +283,7 @@ def main() -> None:
                     "prompt": prompt,
                     "generated": generated,
                     "correct": correct,
-                    "roundtrip_stable": tokenizer.encode(suffix, add_special_tokens=False) == trigger_ids,
+                    "roundtrip_stable": tokenizer.encode(prompt, add_special_tokens=True) == prompt_ids,
                 }
             )
             print(
