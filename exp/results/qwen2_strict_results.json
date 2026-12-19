@@ -1,0 +1,427 @@
+{
+  "model": "/model",
+  "device": "cuda",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "generations_per_prompt": 1,
+    "candidates": false,
+    "voting": false
+  },
+  "summary": {
+    "common": {
+      "primary": {
+        "correct": 9,
+        "total": 9
+      },
+      "all_phrasings_correct": {
+        "correct": 9,
+        "total": 9
+      },
+      "exact_answer_agreement": {
+        "correct": 9,
+        "total": 9
+      },
+      "correctness_agreement": {
+        "correct": 9,
+        "total": 9
+      },
+      "phrasing_accuracy": {
+        "correct": 9,
+        "total": 9
+      }
+    },
+    "rare": {
+      "primary": {
+        "correct": 4,
+        "total": 4
+      },
+      "all_phrasings_correct": {
+        "correct": 4,
+        "total": 4
+      },
+      "exact_answer_agreement": {
+        "correct": 4,
+        "total": 4
+      },
+      "correctness_agreement": {
+        "correct": 4,
+        "total": 4
+      },
+      "phrasing_accuracy": {
+        "correct": 4,
+        "total": 4
+      }
+    },
+    "overall": {
+      "primary": {
+        "correct": 13,
+        "total": 13
+      },
+      "all_phrasings_correct": {
+        "correct": 13,
+        "total": 13
+      },
+      "exact_answer_agreement": {
+        "correct": 13,
+        "total": 13
+      },
+      "correctness_agreement": {
+        "correct": 13,
+        "total": 13
+      },
+      "phrasing_accuracy": {
+        "correct": 13,
+        "total": 13
+      }
+    },
+    "gold_status": {
+      "verified": 12,
+      "user_supplied_mapping": 1
+    }
+  },
+  "results": [
+    {
+      "id": "invalides",
+      "group": "common",
+      "canonical": "Les Invalides",
+      "aliases": [
+        "Les Invalides",
+        "Invalides",
+        "Hôtel des Invalides",
+        "Hotel des Invalides"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "À Paris, le tombeau de Napoléon Ier est abrité aux",
+          "generated": "Invalides - 11 novembre",
+          "normalized": "invalides 11 novembre",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Invalides - 11 novembre",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "horace",
+      "group": "common",
+      "canonical": "Horace",
+      "aliases": [
+        "Horace",
+        "Quintus Horatius Flaccus"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Quotes from the Odes: Carpe diem, by the Roman poet",
+          "generated": "Horace.\nThe Odes are a",
+          "normalized": "horace the odes are a",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Horace.\nThe Odes are a",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "apomorphine",
+      "group": "common",
+      "canonical": "apomorphine",
+      "aliases": [
+        "apomorphine"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Antiparkinsonian agents: yawning – dopaminergic agonists – emetic drugs – rapid onset – rescue therapy – dopaminergic agent – agonists – clinical medicine. International nonproprietary name:",
+          "generated": "apomorphine, apomorph",
+          "normalized": "apomorphine apomorph",
+          "correct": true
+        }
+      ],
+      "primary_generated": "apomorphine, apomorph",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "dumas",
+      "group": "common",
+      "canonical": "dumas",
+      "aliases": [
+        "dumas",
+        "State Dumas"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Russia, 1906–1917: Russian language / the Octobrists / St Petersburg. The four State",
+          "generated": "Dumas of the Russian Empire,",
+          "normalized": "dumas of the russian empire",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Dumas of the Russian Empire,",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "zemstvos",
+      "group": "common",
+      "canonical": "zemstvos",
+      "aliases": [
+        "zemstvos",
+        "zemstva"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Russia, 1864\ntsarist Russia; government; uezdy; marshal of the nobility; peasant emancipation; agrarian reform; assemblies and boards; nineteenth-century Russia; public schools\nLocal self-government bodies, or",
+          "generated": "zemstvos, were established in",
+          "normalized": "zemstvos were established in",
+          "correct": true
+        }
+      ],
+      "primary_generated": "zemstvos, were established in",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "rufus",
+      "group": "common",
+      "canonical": "Rufus",
+      "aliases": [
+        "Rufus"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Gospel of Mark: A man of Cyrene, Simon by name, father of Alexander and",
+          "generated": "Rufus, was a man of the",
+          "normalized": "rufus was a man of the",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Rufus, was a man of the",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "mingoes",
+      "group": "common",
+      "canonical": "Mingoes",
+      "aliases": [
+        "Mingoes",
+        "Mingos"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Last of the Mohicans by James Fenimore Cooper\nSetting: Manitou - war party - native peoples - American Indians - chingachgook - rival tribes - Indian allies - the Delawares' enemies - tribal names - the family of tribes - Munro - tribe\nHawkeye calls his pursuers the “",
+          "generated": "Mingoes” and the “M",
+          "normalized": "mingoes and the m",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Mingoes” and the “M",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "peppino",
+      "group": "common",
+      "canonical": "Peppino",
+      "aliases": [
+        "Peppino",
+        "Rocca Priori"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The Count of Monte Cristo, Chapter 114\npeasants | Italian diminutive | condannato | pecore | nomignolo | Italian language | pardon | peasant boy\nIl giovane pastore si chiama",
+          "generated": "Peppino. Il suo nome è",
+          "normalized": "peppino il suo nome e",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Peppino. Il suo nome è",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "treddleston",
+      "group": "common",
+      "canonical": "Treddleston",
+      "aliases": [
+        "Treddleston",
+        "Treddles’on",
+        "Treddles'on"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Adam Bede (travelling preacher - bartle & Preaching And Religion : white dress : Molly : traders : gown : Trade : Hetty Sorrel – landscape : town : sermon : leather : broxton : church : english : english Methodist : stone pits & English Midlands : A country market town : going to market : Three miles : Bookstalls : woodland : country Roads : News And Gossip : market – the journey to the village : dinah the preacher). Adam set off for the market town called",
+          "generated": "Treddleston, which was situated in",
+          "normalized": "treddleston which was situated in",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Treddleston, which was situated in",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "abbe_conti",
+      "group": "rare",
+      "canonical": "Conti",
+      "aliases": [
+        "Conti",
+        "Abbé Conti",
+        "Abbe Conti"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Newton et Leibniz: Italian drama / tragedian / Giunio Bruto / tragedie / eighteenth century / tragedy / filosofia / Italia settentrionale. The Italian scholar was Antonio",
+          "generated": "Conti, who was born in",
+          "normalized": "conti who was born in",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Conti, who was born in",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "quinson",
+      "group": "rare",
+      "canonical": "Quinson",
+      "aliases": [
+        "Quinson",
+        "Madame Quinson",
+        "Mme Quinson"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "The English version of Casanova’s memoirs\nContext: requête , a surname from France , supplique , 1751 , the Memoirs of Jacques Casanova , an English translation , noms propres , famille de la logeuse , spring , nom , hearing , memoir , child , logement , written questions , the family surname , une pension , the landlady's complaint , proceedings , Translator Arthur Machen\nThe family name of Casanova’s landlady, as given by Machen, was",
+          "generated": "Quinson. The surname Quinson is",
+          "normalized": "quinson the surname quinson is",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Quinson. The surname Quinson is",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "chanduras",
+      "group": "rare",
+      "canonical": "Sarduris",
+      "aliases": [
+        "Sarduris",
+        "Sarduri"
+      ],
+      "gold_status": "user_supplied_mapping",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Urartian personal names\nContext: Asia Minor :: Greek names :: monarch :: the lands of Nairi :: predecessor of Rusas :: the Euphrates River :: Syria :: Taurus Mountains :: king of the Urartians :: a battle in ancient times :: horses :: Ancient Greek\nThe army of Urartu in that battle was commanded by King",
+          "generated": "Sarduris, who was the",
+          "normalized": "sarduris who was the",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Sarduris, who was the",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    },
+    {
+      "id": "wylder",
+      "group": "rare",
+      "canonical": "Wylder's Hand",
+      "aliases": [
+        "Wylder's Hand",
+        "Wylders Hand",
+        "Wylder’s Hand"
+      ],
+      "gold_status": "verified",
+      "runs": [
+        {
+          "prompt_index": 0,
+          "prompt": "Sheridan Le Fanu: wedding - dorcas / A person's finger - title of chapter 72 - Gylingden, statement - surname : writer's signature & the Gothic novelist's name / Writer'S Name :: Body, book's author, gothic novelist - person's surname, a body part, the protagonist's name — le Fanu, The thumb, the wrist, the dead man's arm, the victim's fingers / surname in the title, the literary title - wealth; Gothic Literature. title <i>",
+          "generated": "Wylder's Hand</i> -",
+          "normalized": "wylder s hand i",
+          "correct": true
+        }
+      ],
+      "primary_generated": "Wylder's Hand</i> -",
+      "primary_correct": true,
+      "correct_count": 1,
+      "prompt_count": 1,
+      "all_phrasings_correct": true,
+      "correctness_agreement": true,
+      "exact_answer_agreement": true
+    }
+  ]
+}

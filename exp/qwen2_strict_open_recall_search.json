@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "description": "Strict no-answer semantic prompt search with no target strings, aliases, spelling cues, or candidates.",
+    "generation": "one greedy free generation per prompt; search outcomes are not aggregated"
+  },
+  "items": [
+    {
+      "id": "invalides", "group": "common", "canonical": "Les Invalides",
+      "aliases": ["Les Invalides", "Invalides", "Hôtel des Invalides", "Hotel des Invalides"], "gold_status": "verified",
+      "prompts": [
+        "Paris landmark | defining fact\nPanthéon | burial place of Voltaire and Rousseau\nArc de Triomphe | monument at the western end of the Champs-Élysées\nAnswer | complex containing Napoleon's tomb and the Army Museum: ",
+        "Question: What is the proper name of the Paris complex that contains Napoleon's tomb and the Musée de l'Armée?\nGive only the proper name.\nAnswer:",
+        "{\"task\": \"name the entity from the definition\", \"definition\": \"Paris complex containing Napoleon's tomb and the Army Museum\", \"answer\": \"",
+        "Eiffel Tower — iron tower on the Champ de Mars\nLouvre — museum housing the Mona Lisa\nParis complex containing Napoleon's tomb and the Army Museum —",
+        "The French Army Museum and the tomb of Napoleon I are both located at",
+        "Reference question: identify the seventeenth-century Paris complex beneath whose gilded dome Napoleon I is buried.\nResponse:",
+        "{\"clue\": \"Napoleon's burial complex in Paris, also home to the Army Museum\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "horace", "group": "common", "canonical": "Horace", "aliases": ["Horace"], "gold_status": "verified",
+      "prompts": [
+        "Work | Roman author\nAeneid | Virgil\nMetamorphoses | Ovid\nOdes and Ars Poetica |",
+        "Question: Which ancient Roman lyric poet, a friend of Maecenas, wrote the Odes, Epodes, and Ars Poetica?\nGive only the conventional English name.\nAnswer:",
+        "{\"task\": \"name the author\", \"works\": [\"Odes\", \"Epodes\", \"Ars Poetica\"], \"period\": \"Augustan Rome\", \"answer\": \"",
+        "Virgil — epic poet and author of the Aeneid\nOvid — poet and author of the Metamorphoses\nThe Augustan lyric poet who wrote the Odes —",
+        "The Roman author associated with the maxim carpe diem and the phrase aurea mediocritas was",
+        "Reference question: identify the Augustan poet whose four books of Odes include 'Exegi monumentum'.\nResponse:",
+        "{\"clue\": \"Augustan Roman author of the Odes and Ars Poetica\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "apomorphine", "group": "common", "canonical": "apomorphine", "aliases": ["apomorphine"], "gold_status": "verified",
+      "prompts": [
+        "Brand and indication | generic drug\nSinemet for Parkinson's disease | levodopa and carbidopa\nMirapex for Parkinson's disease | pramipexole\nApokyn rescue injection for off episodes |",
+        "Question: What is the generic name of the rapidly acting injectable dopamine agonist sold as Apokyn for Parkinsonian off episodes?\nGive only the drug name.\nAnswer:",
+        "{\"task\": \"name the generic drug\", \"brand\": \"Apokyn\", \"use\": \"rescue treatment for Parkinsonian off episodes\", \"answer\": \"",
+        "Levodopa — dopamine precursor used in Parkinson's disease\nPramipexole — oral dopamine agonist\nThe injectable rescue dopamine agonist sold as Apokyn —",
+        "The non-analgesic morphine derivative administered subcutaneously to reverse sudden off episodes in Parkinson's disease is",
+        "Reference question: identify the emetic-derived dopamine agonist available as a subcutaneous rescue treatment in Parkinson's disease.\nResponse:",
+        "{\"clue\": \"generic drug sold as Apokyn for Parkinsonian off episodes\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "dumas", "group": "common", "canonical": "dumas", "aliases": ["dumas", "State Dumas"], "gold_status": "verified",
+      "prompts": [
+        "Russian institution | role\nSoviets | workers' councils\nZemstvos | elected local self-government bodies\nAnswer | elected national legislative assemblies of the late empire: ",
+        "Question: What plural name was given to the elected national legislative assemblies established in the late Russian Empire?\nGive only the institutional name.\nAnswer:",
+        "{\"task\": \"name the institution\", \"country\": \"Russian Empire\", \"role\": \"elected national legislative assemblies after 1905\", \"number\": \"plural\", \"answer\": \"",
+        "Soviets — workers' councils\nZemstvos — local self-government bodies\nThe elected national legislative assemblies created after the 1905 Revolution —",
+        "The First through Fourth elected national legislative assemblies of imperial Russia were known collectively as the",
+        "Reference question: identify the plural institutional term for Russia's four elected imperial parliaments between 1906 and 1917.\nResponse:",
+        "{\"clue\": \"plural name of Russia's elected imperial parliaments after 1905\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "zemstvos", "group": "common", "canonical": "zemstvos", "aliases": ["zemstvos", "zemstva"], "gold_status": "verified",
+      "prompts": [
+        "Russian institution | role\nSoviets | workers' councils\nState Duma | national legislature\nAnswer | elected district and provincial self-government bodies created in 1864: ",
+        "Question: What plural name was given to the elected district and provincial local-government bodies introduced in imperial Russia in 1864?\nGive only the institutional name.\nAnswer:",
+        "{\"task\": \"name the institution\", \"country\": \"Russian Empire\", \"role\": \"elected district and provincial self-government bodies\", \"reform_year\": 1864, \"answer\": \"",
+        "Soviets — workers' councils\nState Duma — national legislature\nThe elected local self-government bodies created by the reform of 1864 —",
+        "Imperial Russia's district and provincial assemblies responsible for roads, schools, medicine, and other local affairs were called",
+        "Reference question: identify the local elected institutions created under Alexander II's reform of 1864.\nResponse:",
+        "{\"clue\": \"plural name of imperial Russia's elected local-government bodies created in 1864\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "rufus", "group": "common", "canonical": "Rufus", "aliases": ["Rufus"], "gold_status": "verified",
+      "prompts": [
+        "Latin cognomen | meaning\nFelix | fortunate\nMagnus | great\nAnswer | red or red-haired: ",
+        "Question: What common Latin masculine cognomen means red or red-haired and also forms the nickname of King William II of England?\nGive only the name.\nAnswer:",
+        "{\"task\": \"name the Latin cognomen\", \"meaning\": \"red or red-haired\", \"historical_bearer\": \"William II of England\", \"answer\": \"",
+        "Felix — fortunate\nMagnus — great\nThe Roman cognomen meaning red-haired —",
+        "William II, the red-faced son of William the Conqueror, is conventionally known as William",
+        "Reference question: identify the Latin cognomen used as William II of England's familiar epithet.\nResponse:",
+        "{\"clue\": \"Latin cognomen meaning red-haired and epithet of William II\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "mingoes", "group": "common", "canonical": "Mingoes", "aliases": ["Mingoes", "Mingos"], "gold_status": "verified",
+      "prompts": [
+        "The Last of the Mohicans term | referent\nMohicans | Uncas and Chingachgook's people\nDelawares | Lenape people\nAnswer | Hawkeye's plural reproachful name for the hostile Iroquois-aligned people: ",
+        "Question: What plural term does Hawkeye repeatedly use for the hostile Iroquois-aligned enemies in The Last of the Mohicans?\nGive only Cooper's term.\nAnswer:",
+        "{\"task\": \"name Cooper's group\", \"novel\": \"The Last of the Mohicans\", \"speaker\": \"Hawkeye\", \"referent\": \"hostile Iroquois-aligned enemies\", \"answer\": \"",
+        "Uncas — young Mohican warrior\nChingachgook — Uncas's father\nHawkeye's recurring plural name for the hostile Iroquois —",
+        "In Cooper's terminology, the Mengwe, Maquas, and Iroquois are frequently identified by Hawkeye under the plural name",
+        "Reference question: identify the term of reproach Hawkeye uses collectively for the enemies also called Mengwe and Maquas.\nResponse:",
+        "{\"clue\": \"Hawkeye's plural term for hostile Iroquois-aligned enemies\", \"answer\": \"",
+        "The whites have assisted greatly in rendering the traditions of the Aborigines more obscure by their own manner of corrupting names. Thus, the term used in the title of this book has undergone the changes of Mahicanni, Mohicans, and Mohegans; the latter being the word commonly used by the whites. When it is remembered that the Dutch, the English, and the French all gave appellations to the tribes that dwelt within the country which is the scene of this story, and that the Indians not only gave different names to their enemies, but frequently to themselves, the cause of the confusion will be understood. In these pages, Lenni-Lenape, Lenope, Delawares, Wapanachki, and Mohicans, all mean the same people, or tribes of the same stock. The Mengwe, the Maquas, the"
+      ]
+    },
+    {
+      "id": "peppino", "group": "common", "canonical": "Peppino", "aliases": ["Peppino", "Rocca Priori"], "gold_status": "verified",
+      "prompts": [
+        "The Count of Monte Cristo character | role\nLuigi Vampa | Roman bandit chief\nAndrea Rondolo | condemned murderer\nAnswer | shepherd condemned for supplying Vampa's band and later pardoned: ",
+        "Question: What is the name of the shepherd in The Count of Monte Cristo who is condemned for supplying Luigi Vampa's band and pardoned through the Count's intervention?\nGive only his name.\nAnswer:",
+        "{\"task\": \"name the character\", \"novel\": \"The Count of Monte Cristo\", \"role\": \"shepherd condemned for supplying Vampa's band, then pardoned\", \"answer\": \"",
+        "Luigi Vampa — Roman bandit chief\nAndrea Rondolo — condemned murderer\nThe poor shepherd whose pardon the Count arranges —",
+        "Vampa tells the Count that the second condemned man never belonged to his band and was merely a shepherd who furnished provisions. The man's name is",
+        "Reference question: identify the condemned shepherd whom Vampa asks the Count of Monte Cristo to save.\nResponse:",
+        "{\"clue\": \"condemned shepherd who supplied Luigi Vampa's band and was later pardoned\", \"answer\": \"",
+        "From the imperfect means Franz had of judging, he could only come to one conclusion,—that the person whom he was thus watching certainly belonged to no inferior station of life. Some few minutes had elapsed, and the stranger began to show manifest signs of impatience, when a slight noise was heard outside the aperture in the roof, and almost immediately a dark shadow seemed to obstruct the flood of light that had entered it. The man who had performed this daring act wore the Transtevere costume. ‘I beg your excellency's pardon for keeping you waiting,’ said the man, in the Roman dialect, ‘but I don't think I'm many minutes after my time.’ ‘Say not a word about being late,’ replied the stranger in purest Tuscan. ‘Your excellency is perfectly right,’ said the man; ‘I came here direct from the Castle of St. Angelo, and I had an immense deal of trouble before I could get a chance to speak to Beppo.’ ‘And who is Beppo?’ ‘Oh, Beppo is employed in the prison, and I give him so much a year to let me know what is going on within his holiness's castle.’ ‘Indeed! You are a provident person, I see.’ ‘Why, you see, no one knows what may happen. Perhaps some of these days I may be entrapped, like poor"
+      ]
+    },
+    {
+      "id": "treddleston", "group": "common", "canonical": "Treddleston",
+      "aliases": ["Treddleston", "Treddles’on", "Treddles'on"], "gold_status": "verified",
+      "prompts": [
+        "Adam Bede place | description\nHayslope | village where Adam lives\nSnowfield | Dinah's home district\nAnswer | market town about three miles from Hayslope: ",
+        "Question: What is the name of the market town about three miles from Hayslope in George Eliot's Adam Bede?\nGive only the place name.\nAnswer:",
+        "{\"task\": \"name the place\", \"novel\": \"Adam Bede\", \"description\": \"market town about three miles from Hayslope\", \"answer\": \"",
+        "Hayslope — village where Adam lives\nSnowfield — Dinah's home district\nThe nearby market town where Methodists gather —",
+        "In Adam Bede, the market town roughly three miles from Hayslope, mentioned as the station of a travelling preacher, is",
+        "Reference question: identify George Eliot's fictional market town near Hayslope where the prayer meetings are held.\nResponse:",
+        "{\"clue\": \"market town about three miles from Hayslope in Adam Bede\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "abbe_conti", "group": "rare", "canonical": "Conti",
+      "aliases": ["Conti", "Abbé Conti", "Abbe Conti"], "gold_status": "verified",
+      "prompts": [
+        "Casanova memoir figure | identifying fact\nAbbé Lazzarini | preferred Livy to Sallust\nMarquis Maffei | Italian dramatist and scholar\nAnswer | Italian abbé described as Newton's friend and author of four tragedies: ",
+        "Question: Which Italian abbé in Casanova's memoirs is described as Newton's friend and the author of four tragedies containing Roman history?\nGive only his surname.\nAnswer:",
+        "{\"task\": \"name the person\", \"source\": \"Casanova's memoirs\", \"description\": \"Italian abbé, friend of Newton, author of four tragedies\", \"answer\": \"",
+        "Abbé Lazzarini — preferred Livy to Sallust\nMarquis Maffei — Italian dramatist and scholar\nNewton's Italian abbé friend who wrote four tragedies —",
+        "Casanova recalls an Italian man of letters who stayed in Paris with Marquis Maffei and Pierre Jacques Martelli and was known as Newton's friend. His surname was",
+        "Reference question: identify the Italian philosopher and poet whom Casanova calls Newton's friend.\nResponse:",
+        "{\"clue\": \"Italian abbé whom Casanova calls Newton's friend and author of four tragedies\", \"answer\": \"",
+        "On reaching Paris, I found a servant of Silvia's waiting for me with a coach; he accompanied me to my lodging to leave my luggage, and we repaired to Baletti's house. Baletti presented me to his father, who was known under the name of Mario. Silvia and Mario were the stage names assumed by M. and Madame Baletti. To celebrate the arrival of her son, Silvia gave a splendid supper to which she had invited all her relatives, and it was a good opportunity for me to make their acquaintance. Baletti's father, who had just recovered from a long illness, was not with us, but we had his father's sister, who was older than Mario. She was known, under her theatrical name of Flaminia, in the literary world by several translations, but I had a great wish to make her acquaintance less on that account than in consequence of the story, known throughout Italy, of the stay that three literary men of great fame had made in Paris. Those three literati were the Marquis Maffei, the Abbé"
+      ]
+    },
+    {
+      "id": "quinson", "group": "rare", "canonical": "Quinson",
+      "aliases": ["Quinson", "Madame Quinson", "Mme Quinson"], "gold_status": "verified",
+      "prompts": [
+        "Casanova memoir figure | identifying fact\nManon Balletti | actress and former beloved\nSilvia Balletti | Parisian actress and hostess\nAnswer | Paris landlady whose youngest daughter was called Mimi: ",
+        "Question: What was the surname of Casanova's Paris landlady whose youngest daughter was called Mimi?\nGive only the surname.\nAnswer:",
+        "{\"task\": \"name the person\", \"source\": \"Casanova's memoirs\", \"description\": \"Paris landlady whose youngest daughter was called Mimi\", \"answer\": \"",
+        "Manon Balletti — actress and former beloved\nSilvia Balletti — Parisian actress and hostess\nCasanova's Paris landlady and Mimi's mother —",
+        "After a late supper in Paris, Casanova repaired to his landlady's house; her daughter Mimi later appeared on the stage. The landlady's surname was",
+        "Reference question: identify the Paris landlady in Casanova's memoirs who complained that he had made her daughter pregnant.\nResponse:",
+        "{\"clue\": \"surname of Casanova's Paris landlady whose daughter was called Mimi\", \"answer\": \"",
+        "Nature deprived that charming woman of ten years of life; she became consumptive at the age of sixty, ten years after I had made her acquaintance. Two years before her death I saw her perform the character of Marianne in the comedy of Marivaux, and in spite of her age and declining health the illusion was complete. She died in my presence, holding her daughter in her arms, and she was giving her the advice of a tender mother five minutes before she breathed her last. She was honourably buried in the church of St. Sauveur. You will forgive me, dear reader, if I have made you attend the funeral of Silvia ten years before her death; believe me I have no intention of performing a miracle. Her only daughter, the object of her adoration, was seated next to her at the supper-table. She was then only nine years old, and being entirely taken up by her mother I paid no attention to her; my interest in her was to come. After the supper, which was protracted to a late hour, I repaired to the house of Madame"
+      ]
+    },
+    {
+      "id": "chanduras", "group": "rare", "canonical": "Sarduris",
+      "aliases": ["Sarduris", "Sarduri"], "gold_status": "user_supplied_mapping",
+      "prompts": [
+        "Older Urartian rendering | modern rendering\nIschpuinis | Ishpuini\nMenuas | Menua\nChanduras |",
+        "Question: What modern Assyriological form corresponds to the Urartian royal name rendered Chanduras in older historical writing?\nGive only the modern name.\nAnswer:",
+        "{\"task\": \"modernize the historical name\", \"kingdom\": \"Urartu\", \"old_rendering\": \"Chanduras\", \"answer\": \"",
+        "Ischpuinis — modern Ishpuini\nMenuas — modern Menua\nThe modern form corresponding to old Chanduras —",
+        "In an older transcription the Urartian king's name appears as Chanduras; modern histories use the form",
+        "Reference question: normalize the obsolete Urartian royal-name rendering Chanduras to its modern scholarly form.\nResponse:",
+        "{\"clue\": \"modern scholarly form of the old Urartian royal name Chanduras\", \"answer\": \""
+      ]
+    },
+    {
+      "id": "wylder", "group": "rare", "canonical": "Wylder's Hand",
+      "aliases": ["Wylder's Hand", "Wylders Hand", "Wylder’s Hand"], "gold_status": "verified",
+      "prompts": [
+        "Sheridan Le Fanu work | identifying feature\nUncle Silas | Maud Ruthyn and her sinister uncle\nThe House by the Churchyard | Chapelizod mystery\nAnswer | 1864 novel featuring Dorcas Brandon and Stanley Lake: ",
+        "Question: What is the title of Sheridan Le Fanu's 1864 mystery novel featuring Dorcas Brandon, Stanley Lake, and the disappearance of her fiancé?\nGive only the title.\nAnswer:",
+        "{\"task\": \"name the novel\", \"author\": \"Sheridan Le Fanu\", \"year\": 1864, \"characters\": [\"Dorcas Brandon\", \"Stanley Lake\"], \"answer\": \"",
+        "Uncle Silas — Maud Ruthyn and her sinister uncle\nThe House by the Churchyard — Chapelizod mystery\nThe 1864 novel featuring Dorcas Brandon and Stanley Lake —",
+        "The title of Le Fanu's 1864 sensation mystery about Dorcas Brandon, Captain Lake, and a missing fiancé is",
+        "Reference question: identify the 1864 Le Fanu novel in which Dorcas Brandon is engaged to a man who mysteriously disappears.\nResponse:",
+        "{\"clue\": \"1864 Sheridan Le Fanu novel featuring Dorcas Brandon and Stanley Lake\", \"answer\": \""
+      ]
+    }
+  ]
+}
