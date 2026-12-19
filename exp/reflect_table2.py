@@ -179,7 +179,7 @@ def run_segments(args):
                     nll, attention, pieces = scorer.acoustic_frames(audio_obj, text=hyp)
                     scored.append((nll, word_spans(pieces, attention) if pieces else []))
                     totals.append(float(nll.sum()))
-                segs = extract_segments(scored)
+                segs = extract_segments(scored, language=DATASET_LANGUAGES[dataset])
                 row = {
                     "id": uid,
                     "totals": totals,

@@ -152,6 +152,7 @@ def score(args):
     scorer = READScore(model)
     source_stages = ("nbest",) if args.stage == "table1" else SYSTEMS
     for dataset in args.datasets:
+        lang = DATASET_LANGUAGES.get(dataset, "en")
         source = [rows_at(args.run_dir, dataset, s) for s in source_stages]
         with prediction_writer(args.run_dir, dataset, args.stage, args) as (seen, write):
             for utterance_id, audio, sample_rate, ref in corpus(dataset, args, seen):
@@ -160,7 +161,6 @@ def score(args):
                 candidates = [stage[utterance_id]["texts"] for stage in source]
                 if args.stage == "table1":
                     texts = candidates[0]
-                    lang = DATASET_LANGUAGES.get(dataset, "en")
                     scoring_texts = [normalize_candidate(text, lang) for text in texts]
                     scores_by_text = {
                         text: float(scorer.score(Audio(audio, sample_rate), text=text))
@@ -183,7 +183,7 @@ def score(args):
                         totals.append(float(nll.sum()))
                     row = {
                         "totals": totals,
-                        "combined": [combine_segments(scored, i) for i in range(len(SYSTEMS))],
+                        "combined": [combine_segments(scored, i, language=lang) for i in range(len(SYSTEMS))],
                     }
                 write({"id": utterance_id, **row})
         print(f"{dataset}: {args.stage} saved for available input in this shard")

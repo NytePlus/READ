@@ -6,6 +6,8 @@ from dataclasses import dataclass
 import numpy as np
 from torch import Tensor
 
+from utils.normalizer import words
+
 
 @dataclass(frozen=True)
 class WordSpan:
@@ -68,16 +70,20 @@ def word_spans(pieces: list[str], attention: Tensor) -> list[WordSpan]:
 
 def extract_segments(
     candidates: list[tuple[Tensor, list[WordSpan]]],
+    *,
+    language: str = "en",
 ) -> list[AlignedSegment]:
     """Partition the shared acoustic timeline into disputed spans + trailing consensus."""
     frames = len(candidates[0][0])
     if any(len(nll) != frames for nll, _ in candidates):
         raise ValueError("Candidates must be scored on a shared acoustic time axis")
 
-    def key(span: WordSpan) -> tuple[int, int, str]:
-        return span.start, span.end, span.word.casefold()
-
-    consensus = set.intersection(*(set(map(key, spans)) for _, spans in candidates))
+    # Use WER/MER tokens for agreement only. Keep original spans for timing and output.
+    keys = [
+        {(span.start, span.end, tokens) for span in spans if (tokens := words(span.word, language))}
+        for _, spans in candidates
+    ]
+    consensus = set.intersection(*keys)
     # A consensus word can form a boundary only if no candidate word straddles it.
     span_end_by_frame = np.zeros(frames + 1, dtype=np.int32)
     for _, spans in candidates:
@@ -98,10 +104,10 @@ def extract_segments(
     preceding_consensus = False
     for start, end in zip(boundaries, boundaries[1:]):
         agreed = all(
-            key(span) in consensus
-            for _, spans in candidates
-            for span in spans
-            if start <= span.start < end
+            key in consensus
+            for candidate in keys
+            for key in candidate
+            if start <= key[0] < end
         )
         if agreed:
             preceding_consensus = True
@@ -128,10 +134,12 @@ def combine_segments(
     candidates: list[tuple[Tensor, list[WordSpan]]],
     base_index: int,
     base_scale: float = 0.95,
+    *,
+    language: str = "en",
 ) -> str:
     """Select the lowest READ within each disagreement and its trailing consensus."""
     output = []
-    for seg in extract_segments(candidates):
+    for seg in extract_segments(candidates, language=language):
         selected = min(
             range(len(seg.reads)),
             key=lambda index: (
