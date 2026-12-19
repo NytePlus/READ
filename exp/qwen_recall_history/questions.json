@@ -1,0 +1,5380 @@
+{
+  "archive_commit": "eef32a216355837f7ebfd407ed8bb959d6fa31a8",
+  "gold_sha256": "9b06a0794a6edc6454314c5c10100912d4d936cf066c78a5010e2a5d5aba158a",
+  "grouping_sha256": "6a0d15facf0e2a42fbd9392e951480b1a1b278f842149af77e8dd82aa68a7804",
+  "counts": {
+    "total": 510610,
+    "grouped": 505206,
+    "passage_inputs": 976,
+    "positions": 137,
+    "groups": 267,
+    "excluded": {
+      "other_target": 1554,
+      "overlapping_root": 23,
+      "previous_control": 3806,
+      "template_only": 21
+    }
+  },
+  "items": [
+    {
+      "uid": "d1fdcbf409e103ba989f6b92",
+      "id": "invalides",
+      "relation": "burial",
+      "summary": "拿破仑一世安葬在哪座巴黎建筑",
+      "clue": "Where Napoleon is buried",
+      "prompt": "Napoleon I is buried beneath the dome of the Paris monument known as",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "0/prompts/1",
+      "variants": {
+        "hit": 241,
+        "miss": 639,
+        "mixed": 0,
+        "unknown": 258,
+        "score_only": 697
+      }
+    },
+    {
+      "uid": "4f7fd5657a9f3f557f56a740",
+      "id": "invalides",
+      "relation": "museum",
+      "summary": "法国陆军博物馆所在地",
+      "clue": "Where the Army Museum is housed",
+      "prompt": "Le Musée de l’Armée se trouve à Paris aux",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/mini_invalides.json",
+      "source_row": "invalides/227",
+      "variants": {
+        "hit": 85,
+        "miss": 325,
+        "mixed": 0,
+        "unknown": 226,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "4d918a22eee3a1150d403e83",
+      "id": "invalides",
+      "relation": "veterans",
+      "summary": "路易十四为伤残和退役军人建的院舍",
+      "clue": "The complex founded for veterans",
+      "prompt": "the golden-domed Paris complex built for wounded and retired soldiers under Louis XIV\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "0/attempts/143",
+      "variants": {
+        "hit": 0,
+        "miss": 49,
+        "mixed": 0,
+        "unknown": 202,
+        "score_only": 9388
+      }
+    },
+    {
+      "uid": "b3459061cfccdbb93654432a",
+      "id": "invalides",
+      "relation": "meaning",
+      "summary": "建筑名称的法文含义",
+      "clue": "The name meaning the disabled",
+      "prompt": "The historic Paris complex whose name means 'the disabled' is",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_prompt_search_results.json",
+      "source_row": "0/runs/5",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "382845c31feba11879530f37",
+      "id": "invalides",
+      "relation": "institution",
+      "summary": "法国国立院舍的正式名称",
+      "clue": "Completing the formal French institution name",
+      "prompt": "The Hôtel national des",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "0",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e06fd5946a760989d96113ce",
+      "id": "invalides",
+      "relation": "landmark",
+      "summary": "仅给出巴黎地标和冠词",
+      "clue": "A Paris landmark with a plural article, without a defining fact",
+      "prompt": "The Paris landmark is called Les",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:8b7d2c9/exp/qwen2_knowledge_questions.json",
+      "source_row": "0",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "d2c38966791211b0cd532f3e",
+      "id": "invalides",
+      "relation": "address",
+      "summary": "格勒内勒街 129 号",
+      "clue": "The landmark at 129 rue de Grenelle",
+      "prompt": "the landmark at 129 Rue de Grenelle where Napoleon I is entombed\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "0/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 26,
+        "mixed": 0,
+        "unknown": 3,
+        "score_only": 241
+      }
+    },
+    {
+      "uid": "b2aafe9a3a069fb973582fea",
+      "id": "invalides",
+      "relation": "esplanade",
+      "summary": "大草坪对面的建筑群",
+      "clue": "Locating the complex across from the Esplanade",
+      "prompt": "the seventeenth-century veterans' complex opposite the Esplanade in Paris\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "0/attempts/103",
+      "variants": {
+        "hit": 21,
+        "miss": 36,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "a3047201b59e797e38b97973",
+      "id": "invalides",
+      "relation": "leaders",
+      "summary": "安葬法国军事将领的场所",
+      "clue": "The resting place of French military leaders near the Army Museum",
+      "prompt": "the Paris site housing the Musée de l'Armée and the tombs of French military leaders\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "0/attempts/123",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "fee0d08b8d70cb93b9885e99",
+      "id": "invalides",
+      "relation": "sarcophagus",
+      "summary": "红色石英岩石棺所在的圆顶教堂",
+      "clue": "The church housing the red quartzite sarcophagus",
+      "prompt": "the Paris monument whose Dôme church contains Napoleon's red quartzite sarcophagus\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "0/attempts/83",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 180
+      }
+    },
+    {
+      "uid": "411a01195a1deb1937d35694",
+      "id": "invalides",
+      "relation": "list",
+      "summary": "接在卢浮宫和先贤祠之后的巴黎地标",
+      "clue": "Another landmark in a list with the Louvre and the Panthéon",
+      "prompt": "Paris landmarks include the Louvre, the Panthéon, and",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_prompt_search_results.json",
+      "source_row": "0/runs/4",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "3d509836414db509f97faf95",
+      "id": "horace",
+      "relation": "odes",
+      "summary": "《颂歌集》和《长短句集》的作者",
+      "clue": "Authorship of the Odes and Epodes",
+      "prompt": "The Roman lyric poet who wrote the Odes and Epodes was",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "1/prompts/0",
+      "variants": {
+        "hit": 0,
+        "miss": 177,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "43d248508f604b1f7636590d",
+      "id": "horace",
+      "relation": "carpe",
+      "summary": "Carpe diem 的作者",
+      "clue": "Attribution of Carpe diem",
+      "prompt": "Carpe diem, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/61",
+      "variants": {
+        "hit": 4,
+        "miss": 480,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "256c978b4555baeaebd2c5f7",
+      "id": "horace",
+      "relation": "nunc",
+      "summary": "Nunc est bibendum 的作者",
+      "clue": "Attribution of Nunc est bibendum",
+      "prompt": "Nunc est bibendum, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/270",
+      "variants": {
+        "hit": 0,
+        "miss": 140,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "76e5b5646d83f86d28e2d9a3",
+      "id": "horace",
+      "relation": "pictura",
+      "summary": "Ut pictura poesis 的作者",
+      "clue": "Attribution of Ut pictura poesis",
+      "prompt": "Ut pictura poesis, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/126",
+      "variants": {
+        "hit": 1,
+        "miss": 139,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "282bcedf93f6aabf330bcf29",
+      "id": "horace",
+      "relation": "monument",
+      "summary": "Exegi monumentum 的作者",
+      "clue": "Attribution of Exegi monumentum",
+      "prompt": "Exegi monumentum aere perennius, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/46",
+      "variants": {
+        "hit": 1,
+        "miss": 159,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b3e69710ab1f877b607f4767",
+      "id": "horace",
+      "relation": "sapere",
+      "summary": "Sapere aude 的作者",
+      "clue": "Attribution of Sapere aude",
+      "prompt": "Sapere aude, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/445",
+      "variants": {
+        "hit": 0,
+        "miss": 140,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f7c813781e8c8c1f1387ad9c",
+      "id": "horace",
+      "relation": "dulce",
+      "summary": "Dulce et decorum est pro patria mori 的作者",
+      "clue": "Attribution of Dulce et decorum est pro patria mori",
+      "prompt": "Dulce et decorum est pro patria mori, by the Roman poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/400",
+      "variants": {
+        "hit": 0,
+        "miss": 270,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "99c13d91bbac119448e6bc8a",
+      "id": "horace",
+      "relation": "birth",
+      "summary": "出生在韦努西亚、与梅塞纳斯交好的诗人",
+      "clue": "The Roman poet born at Venusia",
+      "prompt": "The Roman poet born at Venusia who became a friend of Maecenas is known in English as",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "1/prompts/1",
+      "variants": {
+        "hit": 0,
+        "miss": 24,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "267b6da098988fd7fabb3c70",
+      "id": "horace",
+      "relation": "poetics",
+      "summary": "《诗艺》的作者",
+      "clue": "Authorship of the Ars Poetica",
+      "prompt": "Roman literature. Ars Poetica by",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "horace/168",
+      "variants": {
+        "hit": 1,
+        "miss": 288,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0aa16ead54ca888c8c7d9ebc",
+      "id": "horace",
+      "relation": "poets",
+      "summary": "与奥维德和维吉尔并列的抒情诗人",
+      "clue": "The lyric poet listed with Ovid and Virgil",
+      "prompt": "Ovid, Virgil, and the lyric poet",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "horace/639",
+      "variants": {
+        "hit": 27,
+        "miss": 244,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "ee89cc8818f3a6ea35ad70bf",
+      "id": "horace",
+      "relation": "lyric",
+      "summary": "仅给出古罗马抒情诗人",
+      "clue": "An unspecified Roman lyric poet",
+      "prompt": "An ancient Roman lyric poet",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions.json",
+      "source_row": "1",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "5f2022ea4765405eafd54422",
+      "id": "horace",
+      "relation": "epistles",
+      "summary": "以《讽刺诗集》和《书信集》等作品辨认作者",
+      "clue": "Recognizing the poet by his Satires and Epistles",
+      "prompt": "The Roman poet best known for his Odes, Satires, and Epistles is",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "legacy",
+      "source": "earlier/source_context",
+      "source_row": "horace",
+      "variants": {
+        "hit": 0,
+        "miss": 55,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8d8d79d227a54e4135b2fd7f",
+      "id": "horace",
+      "relation": "satires",
+      "summary": "同时写过《颂歌集》和《讽刺诗集》的诗人",
+      "clue": "Identifying the author from the Odes and Satires together",
+      "prompt": "Odes and Satires were written by",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "horace/184",
+      "variants": {
+        "hit": 0,
+        "miss": 54,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "5e7433a1a7cac1a864426def",
+      "id": "apomorphine",
+      "relation": "rescue",
+      "summary": "帕金森病关期的快速缓解用药",
+      "clue": "The drug for Parkinsonian off episodes",
+      "prompt": "The rapidly acting injectable dopamine agonist used for Parkinsonian off episodes is",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "2/prompts/0",
+      "variants": {
+        "hit": 0,
+        "miss": 401,
+        "mixed": 0,
+        "unknown": 196,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "002a11ccbb8b4dc2eafe3f4b",
+      "id": "apomorphine",
+      "relation": "kynmobi",
+      "summary": "Kynmobi 的通用名",
+      "clue": "Generic name of Kynmobi",
+      "prompt": "Kynmobi is a brand name of",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural4.json",
+      "source_row": "apomorphine/2743",
+      "variants": {
+        "hit": 0,
+        "miss": 3542,
+        "mixed": 0,
+        "unknown": 235,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "dc9b2daa3111d6f5c38acee7",
+      "id": "apomorphine",
+      "relation": "apokyn",
+      "summary": "Apokyn 的通用名",
+      "clue": "Generic name of Apokyn",
+      "prompt": "Apokyn is the brand name for",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_prompt_search_results.json",
+      "source_row": "2/runs/1",
+      "variants": {
+        "hit": 1,
+        "miss": 65,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4c499014005aba678c6ba57c",
+      "id": "apomorphine",
+      "relation": "emesis",
+      "summary": "兽医给犬催吐的药物",
+      "clue": "Induction of vomiting in dogs",
+      "prompt": "the drug of choice to induce emesis in dogs is",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "9",
+      "variants": {
+        "hit": 0,
+        "miss": 313,
+        "mixed": 0,
+        "unknown": 3001,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "207ad5bc94e0af60f8d7d3a2",
+      "id": "apomorphine",
+      "relation": "class",
+      "summary": "续写非麦角类多巴胺受体激动剂列表",
+      "clue": "Another non-ergot dopamine agonist",
+      "prompt": "Non-ergot dopamine agonists include ropinirole, pramipexole and",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "apomorphine/344",
+      "variants": {
+        "hit": 0,
+        "miss": 558,
+        "mixed": 0,
+        "unknown": 29,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8660c946969bb8618a10257f",
+      "id": "apomorphine",
+      "relation": "rotation",
+      "summary": "诱发大鼠对侧旋转",
+      "clue": "Contralateral rotation in rats",
+      "prompt": "In rats, Contralateral rotation induced by",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "4048",
+      "variants": {
+        "hit": 0,
+        "miss": 52,
+        "mixed": 0,
+        "unknown": 36,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f5fcd3803df934e5ba443366",
+      "id": "apomorphine",
+      "relation": "stereotypy",
+      "summary": "诱发刻板行为",
+      "clue": "Drug-induced stereotypy",
+      "prompt": "Stereotypy induced by the dopamine agonist",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3289",
+      "variants": {
+        "hit": 0,
+        "miss": 18,
+        "mixed": 0,
+        "unknown": 114,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "92afd469e536d3bb67c813b1",
+      "id": "apomorphine",
+      "relation": "yawning",
+      "summary": "诱发打哈欠",
+      "clue": "Drug-induced yawning",
+      "prompt": "Yawning induced by the dopamine agonist",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3277",
+      "variants": {
+        "hit": 4,
+        "miss": 203,
+        "mixed": 0,
+        "unknown": 161,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "256ec80d52c32bf88988d164",
+      "id": "apomorphine",
+      "relation": "medication",
+      "summary": "仅给出帕金森病用药",
+      "clue": "A Parkinson medication with no formulation specified",
+      "prompt": "A medication used in Parkinson's disease treatment is",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "2",
+      "variants": {
+        "hit": 0,
+        "miss": 55,
+        "mixed": 0,
+        "unknown": 231,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "434bc150ff56c92a6da87bff",
+      "id": "apomorphine",
+      "relation": "dual",
+      "summary": "兼有催吐与抗帕金森病用途",
+      "clue": "A drug with both emetic and antiparkinsonian uses",
+      "prompt": "The drug used as an emetic and Parkinson's treatment is called",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:8b7d2c9/exp/qwen2_knowledge_questions.json",
+      "source_row": "2",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7e32ecdb48e99223cf95a7e8",
+      "id": "apomorphine",
+      "relation": "first",
+      "summary": "早期用于帕金森病的首种多巴胺受体激动剂",
+      "clue": "The earliest dopamine agonist used to treat Parkinson’s disease",
+      "prompt": "The first dopamine agonist used to treat Parkinson’s disease was",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/semantics_apomorphine.json",
+      "source_row": "apomorphine/137",
+      "variants": {
+        "hit": 0,
+        "miss": 33,
+        "mixed": 0,
+        "unknown": 187,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4f82418703dd459faefb8a87",
+      "id": "apomorphine",
+      "relation": "receptors",
+      "summary": "同时作用于 D1 和 D2 受体",
+      "clue": "Nonselective activity at both D1 and D2 receptors",
+      "prompt": "The non-selective agonist of both D1 and D2 dopamine receptors is",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3348",
+      "variants": {
+        "hit": 0,
+        "miss": 25,
+        "mixed": 0,
+        "unknown": 205,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1a9a9264ccd63dce387aef3a",
+      "id": "apomorphine",
+      "relation": "prototype",
+      "summary": "一种典型的多巴胺受体激动剂",
+      "clue": "A classic example of a dopamine agonist",
+      "prompt": "The prototypical dopamine agonist is",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3316",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 98,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2708b0eb350d127117b6564e",
+      "id": "apomorphine",
+      "relation": "combined",
+      "summary": "同时诱发打哈欠和勃起",
+      "clue": "A pharmacology model of yawning and penile erection",
+      "prompt": "Neuropharmacology. Yawning and penile erection induced by",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3616",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 40,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2b8d305c8977d6b4ee51f808",
+      "id": "apomorphine",
+      "relation": "vomiting",
+      "summary": "药理学实验中诱发呕吐",
+      "clue": "Inducing emesis in a pharmacological challenge",
+      "prompt": "Emesis induced by the dopamine agonist",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_apomorphine",
+      "source_row": "3305",
+      "variants": {
+        "hit": 0,
+        "miss": 57,
+        "mixed": 0,
+        "unknown": 166,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1fa11cd8443f4f6720d1e15f",
+      "id": "apomorphine",
+      "relation": "infusion",
+      "summary": "连续皮下输注",
+      "clue": "Continuous subcutaneous infusion in Parkinson’s disease",
+      "prompt": "Parkinson’s disease. Continuous subcutaneous infusion of",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "apomorphine/125",
+      "variants": {
+        "hit": 0,
+        "miss": 353,
+        "mixed": 0,
+        "unknown": 118,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6fc099d8ee9584fe81754fcb",
+      "id": "apomorphine",
+      "relation": "sublingual",
+      "summary": "帕金森病用舌下膜剂",
+      "clue": "The drug in a sublingual film for Parkinson’s disease",
+      "prompt": "In Parkinson’s disease, sublingual film containing",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "apomorphine/1465",
+      "variants": {
+        "hit": 0,
+        "miss": 165,
+        "mixed": 0,
+        "unknown": 29,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e6ff549d837609a0cbbe8004",
+      "id": "apomorphine",
+      "relation": "injection",
+      "summary": "仅从可注射剂型辨认药物",
+      "clue": "Identifying an injectable dopamine agonist without a rescue indication",
+      "prompt": "The only injectable dopamine agonist for Parkinson’s disease is",
+      "kind": "clue",
+      "flag": "review",
+      "note": "旧题使用了唯一可注射这一没有限定年代和地区的条件。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "apomorphine/130",
+      "variants": {
+        "hit": 0,
+        "miss": 522,
+        "mixed": 0,
+        "unknown": 53,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "47e8e723c37df10ba6ed492e",
+      "id": "apomorphine",
+      "relation": "agonists",
+      "summary": "接在溴隐亭和培高利特之后的药名",
+      "clue": "Continuing a list of older dopamine agonists",
+      "prompt": "Dopamine agonists (bromocriptine, pergolide and",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "apomorphine/12",
+      "variants": {
+        "hit": 0,
+        "miss": 126,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "fcc684ad0507aabc9b4b6805",
+      "id": "dumas",
+      "relation": "assemblies",
+      "summary": "俄帝国全国性民选立法机关",
+      "clue": "Imperial Russian national legislative assemblies",
+      "prompt": "The elected legislative assemblies of the late Russian Empire were called",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "3/prompts/0",
+      "variants": {
+        "hit": 0,
+        "miss": 780,
+        "mixed": 0,
+        "unknown": 381,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b93a49311e802dd399004614",
+      "id": "dumas",
+      "relation": "palace",
+      "summary": "在塔夫利达宫开会的议会",
+      "clue": "The assemblies convened at the Tauride Palace",
+      "prompt": "the national representative assemblies convened at the Tauride Palace under the last tsar\nTerm:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/124",
+      "variants": {
+        "hit": 0,
+        "miss": 34,
+        "mixed": 0,
+        "unknown": 15,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "71763e5c27378e0bbd55695c",
+      "id": "dumas",
+      "relation": "dissolution",
+      "summary": "被尼古拉二世解散的议会",
+      "clue": "Legislative chambers dissolved by the tsar",
+      "prompt": "the elected representative chambers repeatedly dissolved by Nicholas II\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 2800,
+        "mixed": 0,
+        "unknown": 305,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "cae5cce086656b0362eda72f",
+      "id": "dumas",
+      "relation": "manifesto",
+      "summary": "十月宣言后的议会",
+      "clue": "Legislatures established under the October Manifesto",
+      "prompt": "the late-imperial Russian national legislatures created under the October Manifesto\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 92,
+        "mixed": 0,
+        "unknown": 19,
+        "score_only": 1183
+      }
+    },
+    {
+      "uid": "c15987a810d0057baf58e19e",
+      "id": "dumas",
+      "relation": "sequence",
+      "summary": "第一至第四届议会的总称",
+      "clue": "The collective name of the four successive Russian parliaments",
+      "prompt": "the plural name of the First, Second, Third, and Fourth Russian imperial parliaments\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/83",
+      "variants": {
+        "hit": 5,
+        "miss": 3774,
+        "mixed": 0,
+        "unknown": 10721,
+        "score_only": 1515
+      }
+    },
+    {
+      "uid": "0ca81bda391f98148baf60f0",
+      "id": "dumas",
+      "relation": "lower",
+      "summary": "革命前的议会下院",
+      "clue": "The lower chambers under the tsar before the Bolshevik Revolution",
+      "prompt": "the elected lower legislative chambers of the Russian Empire before the Bolshevik Revolution\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/103",
+      "variants": {
+        "hit": 0,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 264,
+        "score_only": 6838
+      }
+    },
+    {
+      "uid": "5c7333695fd5ffb7cc202695",
+      "id": "dumas",
+      "relation": "distinction",
+      "summary": "与地方议会和苏维埃区分",
+      "clue": "Imperial parliamentary bodies distinguished from local councils and soviets",
+      "prompt": "the Russian imperial parliamentary bodies distinct from local councils and revolutionary soviets\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "1/attempts/143",
+      "variants": {
+        "hit": 0,
+        "miss": 36,
+        "mixed": 0,
+        "unknown": 21,
+        "score_only": 851
+      }
+    },
+    {
+      "uid": "27679fd6b59bd005e72685a0",
+      "id": "dumas",
+      "relation": "cadets",
+      "summary": "立宪民主党与前两届议会",
+      "clue": "The first two assemblies in which the Cadets were prominent",
+      "prompt": "In Russia, the Cadets dominated the first two",
+      "kind": "clue",
+      "flag": "review",
+      "note": "对立宪民主党在前两届议会中均占主导的说法有争议。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural4.json",
+      "source_row": "dumas/6753",
+      "variants": {
+        "hit": 0,
+        "miss": 385,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8870648a704af328a508f42e",
+      "id": "dumas",
+      "relation": "elections",
+      "summary": "前两届议会的选举",
+      "clue": "Elections to the early or late imperial assemblies",
+      "prompt": "In Tsarist Russia, the elections to the first two",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "dumas/568",
+      "variants": {
+        "hit": 0,
+        "miss": 109,
+        "mixed": 0,
+        "unknown": 17,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1b33d14d1febf4871dc2ae33",
+      "id": "dumas",
+      "relation": "members",
+      "summary": "前两届议会的议员",
+      "clue": "The representatives of the first two parliaments",
+      "prompt": "In Russia, the members of the first two",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural4.json",
+      "source_row": "dumas/5721",
+      "variants": {
+        "hit": 0,
+        "miss": 550,
+        "mixed": 0,
+        "unknown": 18,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "79819b93015059dd41fb89f0",
+      "id": "zemstvos",
+      "relation": "local",
+      "summary": "1864 年改革设立的地方自治机构",
+      "clue": "Elected local self-government in imperial Russia",
+      "prompt": "The elected local self-government bodies introduced in imperial Russia in 1864 were called",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "4/prompts/0",
+      "variants": {
+        "hit": 22,
+        "miss": 18905,
+        "mixed": 0,
+        "unknown": 26840,
+        "score_only": 965
+      }
+    },
+    {
+      "uid": "63c5c1efd3572b6a1783abec",
+      "id": "zemstvos",
+      "relation": "services",
+      "summary": "负责学校、道路和医疗的地方机构",
+      "clue": "Councils administering schools, roads and health services",
+      "prompt": "the Russian local councils that administered schools, roads, medicine, and agricultural aid\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "2/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 60,
+        "mixed": 0,
+        "unknown": 6,
+        "score_only": 358
+      }
+    },
+    {
+      "uid": "35fe790011c48e94d559a182",
+      "id": "zemstvos",
+      "relation": "constituency",
+      "summary": "地主、市民和农民公社的代表",
+      "clue": "Representation of landowners, townspeople and peasant communes",
+      "prompt": "the provincial and district assemblies representing landowners, townspeople, and peasant communes in imperial Russia\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "2/attempts/83",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 17,
+        "score_only": 1110
+      }
+    },
+    {
+      "uid": "952c74f3c0a1a524e496e595",
+      "id": "zemstvos",
+      "relation": "land",
+      "summary": "名称源自表示土地的词",
+      "clue": "Derivation of the term from the word for land",
+      "prompt": "The Russian local councils whose name derives from the word for land were called",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions_single.json",
+      "source_row": "4",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "21865e924be351ac455b8a1a",
+      "id": "zemstvos",
+      "relation": "marshal",
+      "summary": "贵族首领主持机构的说法",
+      "clue": "The councils associated with the marshal of the nobility",
+      "prompt": "the local representative bodies whose executive boards were headed by a marshal of the nobility\nName:",
+      "kind": "clue",
+      "flag": "review",
+      "note": "大会主席与执行委员会主席的职务被笼统地写在一起。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "2/attempts/103",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "cf7f9b9de4a3c401a162fa01",
+      "id": "zemstvos",
+      "relation": "distinction",
+      "summary": "与全国议会区分",
+      "clue": "Local self-government distinguished from the national parliament",
+      "prompt": "the imperial Russian organs of rural self-government distinct from the national parliament\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "2/attempts/123",
+      "variants": {
+        "hit": 1,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 165,
+        "score_only": 7456
+      }
+    },
+    {
+      "uid": "0b146dc384e623e66fdb58aa",
+      "id": "zemstvos",
+      "relation": "levels",
+      "summary": "县和省两级的民选机构",
+      "clue": "Elected bodies at both district and provincial levels",
+      "prompt": "The elected councils at district and province level in the Russian Empire were known collectively as",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "legacy",
+      "source": "earlier/free_search2",
+      "source_row": "zemstvos/8/8/0",
+      "variants": {
+        "hit": 0,
+        "miss": 1748,
+        "mixed": 0,
+        "unknown": 3470,
+        "score_only": 427
+      }
+    },
+    {
+      "uid": "663f705c6042cf906b55778d",
+      "id": "zemstvos",
+      "relation": "emancipation",
+      "summary": "解放农奴后的地方改革",
+      "clue": "The reform after the emancipation of the serfs",
+      "prompt": "Following the emancipation of the serfs, Alexander II set up local assemblies known as the",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "zemstvos/357",
+      "variants": {
+        "hit": 0,
+        "miss": 128,
+        "mixed": 0,
+        "unknown": 6,
+        "score_only": 427
+      }
+    },
+    {
+      "uid": "f8648382586936dd3a525553",
+      "id": "rufus",
+      "relation": "red",
+      "summary": "拉丁语中意为红发的男性名字",
+      "clue": "The Latin name meaning red-haired",
+      "prompt": "The Latin male name and cognomen meaning red or red-haired is",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "5/prompts/0",
+      "variants": {
+        "hit": 1,
+        "miss": 185,
+        "mixed": 0,
+        "unknown": 23,
+        "score_only": 799
+      }
+    },
+    {
+      "uid": "6d6fe56bc24c1e9ab65df56a",
+      "id": "rufus",
+      "relation": "king",
+      "summary": "英王威廉二世的绰号",
+      "clue": "William II of England's nickname",
+      "prompt": "William II of England was commonly distinguished by the nickname William",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "5/prompts/1",
+      "variants": {
+        "hit": 0,
+        "miss": 602,
+        "mixed": 0,
+        "unknown": 7,
+        "score_only": 475
+      }
+    },
+    {
+      "uid": "5d67b11a71039e57a85e9ba8",
+      "id": "rufus",
+      "relation": "cyrene",
+      "summary": "古利奈人西门之子、亚历山大的兄弟",
+      "clue": "Simon's son and Alexander's brother in Mark",
+      "prompt": "Simon of Cyrene, father of Alexander and",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural3.json",
+      "source_row": "rufus/262",
+      "variants": {
+        "hit": 74,
+        "miss": 890,
+        "mixed": 0,
+        "unknown": 116,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8c1a066f1063b407fdb29f98",
+      "id": "rufus",
+      "relation": "feminine",
+      "summary": "与 Rufina 对应的男性名",
+      "clue": "The masculine counterpart of Rufina",
+      "prompt": "The masculine equivalent of the Latin name Rufina is",
+      "kind": "indirect",
+      "prior": "hit",
+      "split": "legacy",
+      "source": "earlier/source_context",
+      "source_row": "rufus",
+      "variants": {
+        "hit": 1,
+        "miss": 30,
+        "mixed": 0,
+        "unknown": 10,
+        "score_only": 676
+      }
+    },
+    {
+      "uid": "2b27d13c29688f612a90e5d2",
+      "id": "rufus",
+      "relation": "performers",
+      "summary": "演员 Sewell 和歌手 Wainwright 的共同名",
+      "clue": "The given name shared by Sewell and Wainwright",
+      "prompt": "The first name shared by actor Sewell and singer Wainwright is",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "legacy",
+      "source": "earlier/free_search2",
+      "source_row": "rufus/4/8/0",
+      "variants": {
+        "hit": 0,
+        "miss": 0,
+        "mixed": 0,
+        "unknown": 2,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0fa814f12b7484717378390b",
+      "id": "rufus",
+      "relation": "forest",
+      "summary": "在新森林遇害的诺曼国王",
+      "clue": "The epithet of the king killed in the New Forest",
+      "prompt": "the sobriquet attached to the name of the Norman king killed in the New Forest in 1100\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "3/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 146,
+        "score_only": 7263
+      }
+    },
+    {
+      "uid": "090f7fae391ca93009a9b062",
+      "id": "rufus",
+      "relation": "succession",
+      "summary": "征服者威廉的第三子及继承人",
+      "clue": "The nickname of the Conqueror’s third son and successor",
+      "prompt": "the nickname of William the Conqueror's third son who succeeded him as king of England\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "3/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 88,
+        "mixed": 0,
+        "unknown": 10,
+        "score_only": 673
+      }
+    },
+    {
+      "uid": "2beb387bfcb3a23a0eaf22a3",
+      "id": "rufus",
+      "relation": "latin",
+      "summary": "把红润这一颜色词译成拉丁语",
+      "clue": "Translate a color adjective into Latin",
+      "prompt": "red, ruddy in Latin is",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "rufus/131",
+      "variants": {
+        "hit": 0,
+        "miss": 64,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0e5c53460fd13f0853bf5c77",
+      "id": "mingoes",
+      "relation": "scout",
+      "summary": "鹰眼对易洛魁敌人的称呼",
+      "clue": "Hawkeye's term for his enemies",
+      "prompt": "In The Last of the Mohicans, Hawkeye calls his Iroquois enemies the",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/fixed8_questions.json",
+      "source_row": "6/prompts/0",
+      "variants": {
+        "hit": 90,
+        "miss": 1092,
+        "mixed": 0,
+        "unknown": 7494,
+        "score_only": 171
+      }
+    },
+    {
+      "uid": "643c7bc23764f3fe18e9333d",
+      "id": "mingoes",
+      "relation": "glossary",
+      "summary": "库珀注释中和 Mengwe、Maquas 并列的别称",
+      "clue": "The alternative tribal name in Cooper's note",
+      "prompt": "the frontier term grouped with Mengwe, Maquas, and Iroquois in Cooper's explanatory note\nName:",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_suffix_search_results_v2.json",
+      "source_row": "4/history/1/beam/28",
+      "variants": {
+        "hit": 0,
+        "miss": 80,
+        "mixed": 0,
+        "unknown": 212,
+        "score_only": 8850
+      }
+    },
+    {
+      "uid": "6f289428c6f77517fe4ba92c",
+      "id": "mingoes",
+      "relation": "confederacy",
+      "summary": "与莱纳佩人和莫希干人对立的联盟",
+      "clue": "The confederation opposed to the Lenape and Mohicans",
+      "prompt": "Cooper's collective term for the people politically confederated against the Lenape and Mohicans\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "4/attempts/103",
+      "variants": {
+        "hit": 0,
+        "miss": 42,
+        "mixed": 0,
+        "unknown": 19,
+        "score_only": 420
+      }
+    },
+    {
+      "uid": "93c122bcc396e04fb0c7b17e",
+      "id": "mingoes",
+      "relation": "river",
+      "summary": "河边留下的痕迹会暴露行踪",
+      "clue": "Leaving evidence by the river would betray its owners",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nexpressive gestures than by any use of words. “What to do with these dumb creatures!” muttered the white man, on whom the sole control of their future movements appeared to devolve; “it would be time lost to cut their throats, and cast them into the river; and to leave them here would be to tell the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/214",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1e546d9a3b4e57cb8a4e3132",
+      "id": "mingoes",
+      "relation": "trail_signs",
+      "summary": "侦察员依靠视觉之外的线索追踪",
+      "clue": "The scout follows signs other than sight on a trail",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nwarriors! have they heard or seen anything of our enemies?” “An Indian is a mortal to be felt afore he is seen,” returned the scout, ascending the rock, and throwing the deer carelessly down. “I trust to other signs than such as come in at the eye, when I am outlying on the trail of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/76",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "ab4a5c9989965f78758040d6",
+      "id": "mingoes",
+      "relation": "fire",
+      "summary": "火光可能暴露洞穴",
+      "clue": "A bright fire could reveal the cave",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nsaid Cora; “who that looks at this creature of nature, remembers the shade of his skin?” A short and apparently an embarrassed silence succeeded this remark, which was interrupted by the scout calling to them, aloud, to enter. “This fire begins to show too bright a flame,” he continued, as they complied, “and might light the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/175",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "abce8b3fa1df758e215c6272",
+      "id": "mingoes",
+      "relation": "edward",
+      "summary": "趁追兵睡着赶往爱德华堡",
+      "clue": "Leaving for Edward while the pursuers sleep",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ntongue. “There is nothing to be seen without,” continued Hawkeye, shaking his head in discontent; “and our hiding-place is still in darkness. Pass into the other cave, you that need it, and seek for sleep; we must be afoot long before the sun, and make the most of our time to get to Edward, while the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/172",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2fd63833cca9c11014de6197",
+      "id": "mingoes",
+      "relation": "animal_calls",
+      "summary": "辨认仿造的鸟鸣",
+      "clue": "A listener recognizes imitated animal calls",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nmay become more easy?” “Lady,” returned the scout, solemnly, “I have listened to all the sounds of the woods for thirty years, as a man will listen whose life and death depend on the quickness of his ears. There is no whine of the panther, no whistle of the catbird, nor any invention of the devilish",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/81",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "d9f28070635611383921d1b8",
+      "id": "mingoes",
+      "relation": "betrayal",
+      "summary": "警告同伴别泄露藏身地",
+      "clue": "Hawkeye warns against giving away their hiding place",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ndespairing shriek rose from the cavern, and all was hushed again as the grave. The first generous impulse of Duncan was to rush to the rescue of the hapless wretch; but he felt himself bound to the spot by the iron grasp of the immovable scout. “Would ye bring certain death upon us, by telling the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/200",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "fd9c881a8ceec0e617269ddd",
+      "id": "mingoes",
+      "relation": "uncas",
+      "summary": "昂卡斯三次救人脱险",
+      "clue": "Uncas has protected the speaker from danger three times",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\na cool but kind regard made the following reply: “Life is an obligation which friends often owe each other in the wilderness. I dare say I may have served Uncas some such turn myself before now; and I very well remember that he has stood between me and death five different times; three times from the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/102",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7402a660c59aa462ce3c3664",
+      "id": "mingoes",
+      "relation": "justice",
+      "summary": "侦察员因偏见而有失公允",
+      "clue": "The scout's bias clouds his judgment",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nclamor, like hounds in open view of the deer, when a shrill and peculiar cry from the scout instantly changed their purpose, and recalled them to the summit of the hill. “’Twas like himself!” cried the inveterate forester, whose prejudices contributed so largely to veil his natural sense of justice in all matters which concerned the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/19",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "dbb3aa5fe8a717247ac7cb2d",
+      "id": "mingoes",
+      "relation": "spring",
+      "summary": "推断敌人往泉水方向走",
+      "clue": "The tracks suggest a party heading to the spring",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nhad been feeling the boughs with his antlers.” “I do believe your sagacity did not deceive you; for some such thing occurred!” “That was easy to see,” added the scout, in no degree conscious of having exhibited any extraordinary sagacity; “and a very different matter it was from a waddling horse! It then struck me the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/144",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "ca240e364794a2e7e4877c37",
+      "id": "mingoes",
+      "relation": "barrel",
+      "summary": "枪管仍能用来解决争端",
+      "clue": "A clouded rifle barrel still suffices to settle disputes",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ndisappointed Hawkeye, ceasing to rake the leaves with the breech of his rifle; “’tis a certain sign of age, when the sight begins to weaken. Such a glittering gewgaw, and not to be seen! Well, well, I can squint along a clouded barrel yet, and that is enough to settle all disputes between me and the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/105",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2e503892049600d1b7a240a9",
+      "id": "mingoes",
+      "relation": "listening",
+      "summary": "提醒压低声音以防被听见",
+      "clue": "A warning to lower one's voice because of listeners",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nbeheld only the dark outline of an inequality in the embankment. “What has become of the Mohican?” he demanded of the scout, stepping back in amazement; “it was here that I saw him fall, and could have sworn that here he yet remained.” “Hist! speak lower; for we know not what ears are open, and the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/30",
+      "variants": {
+        "hit": 0,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "9d5ee063a0e90f2df34514fc",
+      "id": "mingoes",
+      "relation": "signal",
+      "summary": "向昂卡斯示意发现踪迹",
+      "clue": "A call to Uncas signals that the trail has been found",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nthe scout, betraying more anxiety than was usual; “yet what can be done? A single suspicious look might bring on an attack before we are ready to receive it. He knows, by the call I gave to Uncas, that we have struck a scent; I will tell him that we are on the trail of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/60",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c41cb71571ad2aaef0b98567",
+      "id": "mingoes",
+      "relation": "alarm",
+      "summary": "向大酋长询问敌情",
+      "clue": "Asking the Sagamore whether an attack is real",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ndestruction.” “Yonder scattered brand can witness that no good was intended, and this Indian will testify that no harm has been done,” returned the scout, dropping his rifle across his arm again, and following Chingachgook, who just then reappeared within the circle of light, into the bosom of the work. “How is it, Sagamore? Are the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/160",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "68249954cbda2aaff3b9e355",
+      "id": "mingoes",
+      "relation": "allies",
+      "summary": "与部分特拉华人并肩作战",
+      "clue": "Some of the Delawares fight on the same side as another people",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ngreat confusion, as respects friends and enemies; so that the Hurons and the Oneidas, who speak the same tongue, or what may be called the same, take each other’s scalps, and the Delawares are divided among themselves; a few hanging about their great council-fire on their own river, and fighting on the same side with the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/123",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "fd93ded892292e20a3c51bc6",
+      "id": "mingoes",
+      "relation": "aim",
+      "summary": "估计移动独木舟上的射击距离",
+      "clue": "Judging the range of a moving canoe",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ncould be discovered in the Mohicans during this critical moment, their rigid features expressing neither hope nor alarm; but the scout again turned his head, and, laughing in his own silent manner, he said to Heyward: “The knaves love to hear the sounds of their pieces; but the eye is not to be found among the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/135",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "98e153ccecb3432f916dbc46",
+      "id": "mingoes",
+      "relation": "paddlers",
+      "summary": "桦皮独木舟的划手",
+      "clue": "Identifying the paddlers of a birch-bark canoe",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ndemanded the scout. “Now, what would you account that spot, were you left alone to white experience to find your way through this wilderness?” “But for its distance and its magnitude, I should suppose it a bird. Can it be a living object?” “’Tis a canoe of good birchen bark, and paddled by fierce and crafty",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/191",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "00a57e42c4cfdb8bd8033dfc",
+      "id": "mingoes",
+      "relation": "door",
+      "summary": "门口等候的六个人",
+      "clue": "Deciding what to do about the six waiting at the door",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nUncas. “Whither?” “To the Tortoises; they are the children of my grandfathers.” “Ay, lad,” said the scout in English—a language he was apt to use when a little abstracted in mind; “the same blood runs in your veins, I believe; but time and distance has a little changed its color. What shall we do with the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/185",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 27,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c85a642acd86116945a5315f",
+      "id": "mingoes",
+      "relation": "naming",
+      "summary": "谁有资格为人命名",
+      "clue": "Rejecting the enemy's right to confer a name",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nlistened attentively to all that passed, now advanced steadily to the front. “That I did not answer to the call for La Longue Carabine, was not owing either to shame or fear,” he said, “for neither one nor the other is the gift of an honest man. But I do not admit the right of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/46",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "152a8cbe73878b6aaa187ba3",
+      "id": "mingoes",
+      "relation": "rulers",
+      "summary": "质问谁统治大地",
+      "clue": "The sage questions who rules the earth",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nManitou for that which remains.” “It is a Wyandot,” said Magua, stepping nigher to the rude platform on which the other stood; “a friend of Tamenund.” “A friend!” repeated the sage, on whose brow a dark frown settled, imparting a portion of that severity which had rendered his eye so terrible in middle age. “Are the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/157",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "08cdf014166d88951304fa0d",
+      "id": "mingoes",
+      "relation": "reputation",
+      "summary": "昂卡斯讲述鹰眼的名声",
+      "clue": "Uncas explains how other warriors know Hawkeye",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\n“What name has he gained by his deeds?” “We call him Hawkeye,” Uncas replied, using the Delaware phrase; “for his sight never fails. The",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/73",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4f7cca807206900c8c906332",
+      "id": "mingoes",
+      "relation": "carabine",
+      "summary": "长枪手绰号引出的挑战",
+      "clue": "The challenge about La Longue Carabine",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nsage, avoiding the dark countenance of Le Subtil, and turning gladly to the more ingenuous features of Uncas, “has the stranger a conqueror’s right over you?” “He has none. The panther may get into snares set by the women; but he is strong, and knows how to leap through them.” “La Longue Carabine?” “Laughs at the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/38",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "59b0c6961ec7b220411a6453",
+      "id": "mingoes",
+      "relation": "vengeance",
+      "summary": "临别时谈复仇",
+      "clue": "The forester's parting advice about vengeance",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\ntwo, there is a path in the other world by which honest men may come together again. You’ll find the rifle in the place we hid it; take it, and keep it for my sake; and, harkee, lad, as your natural gifts don’t deny you the use of vengeance, use it a little freely on the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/169",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "900dae491081d812e8d5050e",
+      "id": "mingoes",
+      "relation": "singer",
+      "summary": "提醒没有步枪的同行者",
+      "clue": "Warning an unarmed companion about captured weapons",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nof war, with my loins girded and my sword sharpened, yet would I gladly strike a blow in her behalf.” The scout hesitated, as if weighing the chances of such a strange enlistment in his mind before he answered: “You know not the use of any we’pon. You carry no rifle; and believe me, what the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/84",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "79d911937e8110a1a68889e5",
+      "id": "mingoes",
+      "relation": "armies",
+      "summary": "将来领军迎敌的预言",
+      "clue": "A prediction about leading armies against a future foe",
+      "prompt": "The Last of the Mohicans by James Fenimore Cooper\n\nthey maintained rapid, though fruitless, discharges on their sheltered enemies. “You are a young man, major,” said the scout, dropping the butt of “killdeer” to the earth, and leaning on the barrel, a little fatigued with his previous industry; “and it may be your gift to lead armies, at some future day, ag’in these imps, the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "mingoes/14",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "237ceedcd908a87bc5794740",
+      "id": "mingoes",
+      "relation": "magua",
+      "summary": "马瓜的盟友",
+      "clue": "The scout’s designation for Magua’s allies",
+      "prompt": "the reproachful plural designation used by the scout for Magua's Iroquois allies\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "4/attempts/123",
+      "variants": {
+        "hit": 34,
+        "miss": 1087,
+        "mixed": 0,
+        "unknown": 7069,
+        "score_only": 178
+      }
+    },
+    {
+      "uid": "914af26febfc3b0d2413bd2b",
+      "id": "mingoes",
+      "relation": "delawares",
+      "summary": "特拉华人对敌方的称呼",
+      "clue": "The name used by the Delawares for their Iroquois enemies",
+      "prompt": "The Delawares in Cooper's novel refer to their Iroquois enemies as",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions_single.json",
+      "source_row": "6",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b22765ea0d33a24738884834",
+      "id": "mingoes",
+      "relation": "nations",
+      "summary": "六部族在小说里的名称",
+      "clue": "The name for the hostile Six Nations in Cooper’s novel",
+      "prompt": "In The Last of the Mohicans, the term used for the hostile Iroquois or Six Nations is",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "legacy",
+      "source": "earlier/free_mingoes",
+      "source_row": "mingoes/0/8/0",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 1074,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "de17ed2a2bb9328e89c05801",
+      "id": "mingoes",
+      "relation": "french",
+      "summary": "与法国人结盟的敌对群体",
+      "clue": "The hostile group allied with the French",
+      "prompt": "In The Last of the Mohicans, the hostile group allied with the French is called",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "legacy",
+      "source": "earlier/free_mingoes",
+      "source_row": "mingoes/5/8/0",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 36,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a02e3cd5caedecc443859843",
+      "id": "mingoes",
+      "relation": "hostile",
+      "summary": "仅给出小说中的敌对族群",
+      "clue": "The hostile group in the novel without further identification",
+      "prompt": "The hostile Native American group in The Last of the Mohicans:",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:d68dce9/exp/qwen2_knowledge_questions.json",
+      "source_row": "6",
+      "variants": {
+        "hit": 0,
+        "miss": 3,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "35fe1ad88f6aa4779f10b79f",
+      "id": "peppino",
+      "relation": "shepherd",
+      "summary": "给万帕一伙送食物而获罪的牧羊人",
+      "clue": "The shepherd sentenced for supplying Vampa's band",
+      "prompt": "The shepherd sentenced to death for supplying Luigi Vampa's band in The Count of Monte Cristo was named",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions.json",
+      "source_row": "7",
+      "variants": {
+        "hit": 0,
+        "miss": 92,
+        "mixed": 0,
+        "unknown": 117,
+        "score_only": 241
+      }
+    },
+    {
+      "uid": "fa577e9d9889b1c1488417eb",
+      "id": "peppino",
+      "relation": "sentence",
+      "summary": "与安德烈亚一同宣判的人",
+      "clue": "The condemned man named alongside Andrea Rondolo",
+      "prompt": "Andrea Rondolo was to be executed with the shepherd called",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_prompt_search_results.json",
+      "source_row": "7/runs/2",
+      "variants": {
+        "hit": 0,
+        "miss": 34,
+        "mixed": 0,
+        "unknown": 5,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a2dba502aa2b8258477c0bb7",
+      "id": "peppino",
+      "relation": "signal",
+      "summary": "伯爵用窗帘传达赦免信号",
+      "clue": "The prisoner whose pardon the Count signalled",
+      "prompt": "the condemned Roman prisoner whose pardon the Count signals with window hangings\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "5/attempts/23",
+      "variants": {
+        "hit": 0,
+        "miss": 28,
+        "mixed": 0,
+        "unknown": 3,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "035148b591f9b6014fe62f44",
+      "id": "peppino",
+      "relation": "chapter",
+      "summary": "英文版第 114 章标题中的人物",
+      "clue": "Title of Chapter 114 in the English translation",
+      "prompt": "the title character of chapter 114 in the standard English chapter numbering of The Count of Monte Cristo\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "5/attempts/143",
+      "variants": {
+        "hit": 0,
+        "miss": 26,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "6e36df1e33671e16d3a9e4be",
+      "id": "peppino",
+      "relation": "giuseppe",
+      "summary": "Giuseppe 的意大利语昵称",
+      "clue": "The Italian shepherd's diminutive of Giuseppe",
+      "prompt": "In The Count of Monte Cristo, the Roman shepherd bears the diminutive of Giuseppe,",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_peppino",
+      "source_row": "345",
+      "variants": {
+        "hit": 0,
+        "miss": 309,
+        "mixed": 0,
+        "unknown": 884,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "97f107d680068872408579a6",
+      "id": "peppino",
+      "relation": "mouse",
+      "summary": "谈话人设想自己也会落网",
+      "clue": "A speaker imagines being trapped like the prisoner",
+      "prompt": "Beppo?” “Oh, Beppo is employed in the prison, and I give him so much a year to let me know what is going on within his holiness’s castle.” “Indeed! You are a provident person, I see.” “Why, you see, no one knows what may happen. Perhaps some of these days I may be entrapped, like poor",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/12",
+      "variants": {
+        "hit": 0,
+        "miss": 6,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "5e09da67dff32364eb874c7b",
+      "id": "peppino",
+      "relation": "sentence_method",
+      "summary": "被判斩首的人",
+      "clue": "The poor prisoner sentenced to beheading",
+      "prompt": "tomorrow at two o’clock, as is customary at Rome at the commencement of all great festivals. One of the culprits will be _mazzolato_;3 he is an atrocious villain, who murdered the priest who brought him up, and deserves not the smallest pity. The other sufferer is sentenced to be _decapitato_;4 and he, your excellency, is poor",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/275",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 49,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7aed61a31aaacb08ba1bb0c0",
+      "id": "peppino",
+      "relation": "armed_rescue",
+      "summary": "约定信号后武力劫救的对象",
+      "clue": "The signal for armed men to intervene at the execution",
+      "prompt": "has got into this scrape solely from having served me. I should hate and despise myself as a coward did I desert the brave fellow in his present extremity.” “And what do you mean to do?” “To surround the scaffold with twenty of my best men, who, at a signal from me, will rush forward directly",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/227",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a05c3dd7eeec5d57ed152227",
+      "id": "peppino",
+      "relation": "delay",
+      "summary": "打算花钱将行刑推迟一年",
+      "clue": "A proposed payment to postpone an execution for a year",
+      "prompt": "drive back the guard, and carry off the prisoner.” “That seems to me as hazardous as uncertain, and convinces me that my scheme is far better than yours.” “And what is your excellency’s project?” “Just this. I will so advantageously bestow 2,000 piastres, that the person receiving them shall obtain a respite till next year for",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/266",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c1a6f04ed35812db662f8216",
+      "id": "peppino",
+      "relation": "notify",
+      "summary": "准备告知囚犯营救计划",
+      "clue": "The conspirators decide to inform the prisoner of the plan",
+      "prompt": "your men, disguised as a penitent friar, and I will give it to him. His dress will procure him the means of approaching the scaffold itself, and he will deliver the official order to the officer, who, in his turn, will hand it to the executioner; in the meantime, it will be as well to acquaint",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/297",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e7f49643287cd9ee22b060f1",
+      "id": "peppino",
+      "relation": "pledge",
+      "summary": "万帕为营救承诺效忠",
+      "clue": "Vampa promises devotion in return for a rescue",
+      "prompt": "because in either case a very useless expense will have been incurred.” “Your excellency,” said the man, “you are fully persuaded of my entire devotion to you, are you not?” “Nay, I flatter myself that there can be no doubt of it,” replied the cavalier in the cloak. “Well, then, only fulfil your promise of rescuing",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/265",
+      "variants": {
+        "hit": 1,
+        "miss": 28,
+        "mixed": 0,
+        "unknown": 180,
+        "score_only": 9316
+      }
+    },
+    {
+      "uid": "1e9fc6e2b71332a1bf17b8bd",
+      "id": "peppino",
+      "relation": "reprieve",
+      "summary": "预计可以免于斩首的囚犯",
+      "clue": "The expectation that the condemned man will escape beheading",
+      "prompt": "could happen to him would be the punishment of which we have already spoken, and which the philanthropic French Revolution has substituted for being torn to pieces by horses or broken on the wheel. What matters this punishment, as long as he is avenged? On my word, I almost regret that in all probability this miserable",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/84",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "282529486971c1f11fa8a4cc",
+      "id": "peppino",
+      "relation": "order",
+      "summary": "行刑队伍中排第一的人",
+      "clue": "Who comes first in the procession for execution",
+      "prompt": "of cloth drawers at the left side of which hung a large knife in a sheath, and he bore on his right shoulder a heavy iron sledge-hammer. This man was the executioner. He had, moreover, sandals bound on his feet by cords. Behind the executioner came, in the order in which they were to die, first",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/154",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "bb27f9856302197e7b3546b2",
+      "id": "peppino",
+      "relation": "walk",
+      "summary": "走向刑场的步态",
+      "clue": "The prisoner's confident steps in the procession",
+      "prompt": "and then Andrea. Each was accompanied by two priests. Neither had his eyes bandaged.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/74",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "caeee9b845e2d2e4c8bf37df",
+      "id": "peppino",
+      "relation": "portrait",
+      "summary": "两名囚犯走近时的相貌",
+      "clue": "The young man's appearance as the pair approach",
+      "prompt": "half opened, disclosed his white teeth, small and sharp like those of a jackal. And yet his features wore an expression of smiling tenderness, such as Franz had never before witnessed in them; his black eyes especially were full of kindness and pity. However, the two culprits advanced, and as they approached their faces became visible.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/75",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "07184534618222e44f3689e0",
+      "id": "peppino",
+      "relation": "scaffold",
+      "summary": "囚犯走到行刑台前",
+      "clue": "The prisoner reaching the scaffold as a priest arrives",
+      "prompt": "execution.” “I told you true,” replied he coldly. “And yet here are two culprits.” “Yes; but only one of these two is about to die; the other has many years to live.” “If the pardon is to come, there is no time to lose.” “And see, here it is,” said the count. At the moment when",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/153",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8024faf65051db23195ce346",
+      "id": "peppino",
+      "relation": "paper",
+      "summary": "发现折叠纸张的人",
+      "clue": "Who notices the folded document",
+      "prompt": "the foot of the _mandaïa_, a priest arrived in some haste, forced his way through the soldiers, and, advancing to the chief of the brotherhood, gave him a folded paper. The piercing eye of",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/147",
+      "variants": {
+        "hit": 0,
+        "miss": 3,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f9998834807d30c21b7daee8",
+      "id": "peppino",
+      "relation": "pardon",
+      "summary": "修士宣布赦免的对象",
+      "clue": "The recipient of the pardon announced by the friar",
+      "prompt": "had\nnoticed all. The chief took the paper, unfolded it, and, raising his\nhand, “Heaven be praised, and his Holiness also,” said he in a loud\nvoice; “here is a pardon for one of the prisoners!”\n\n“A pardon!” cried the people with one voice; “a pardon!”\n\nAt this cry Andrea raised his head.\n\n“Pardon for whom?” cried he.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/287",
+      "variants": {
+        "hit": 0,
+        "miss": 132,
+        "mixed": 0,
+        "unknown": 138,
+        "score_only": 179
+      }
+    },
+    {
+      "uid": "301ba94fdf15c32889fb3ac7",
+      "id": "peppino",
+      "relation": "whereabouts",
+      "summary": "行刑后问起囚犯的下落",
+      "clue": "A question about the prisoner's fate after the execution",
+      "prompt": "fact,” said Franz, “this horrible scene has passed away like a dream.” “It is but a dream, a nightmare, that has disturbed you.” “Yes, that I have suffered; but the culprit?” “That is a dream also; only he has remained asleep, while you have awakened; and who knows which of you is the most fortunate?” “But",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/254",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "153906db97aa0794b751c06f",
+      "id": "peppino",
+      "relation": "rescue",
+      "summary": "伯爵救过的人",
+      "clue": "The man whose life the Count saved",
+      "prompt": "Franz. “How so?” returned the count, with surprise. “If we were to go together to Luigi Vampa, I am sure he would not refuse you Albert’s freedom.” “What influence can I possibly have over a bandit?” “Have you not just rendered him a service that can never be forgotten?” “What is that?” “Have you not saved",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/226",
+      "variants": {
+        "hit": 0,
+        "miss": 25,
+        "mixed": 0,
+        "unknown": 185,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4a0601c7e0eae178e1187120",
+      "id": "peppino",
+      "relation": "recognition",
+      "summary": "伯爵在门边认出来客",
+      "clue": "Whom the Count recognizes at the door",
+      "prompt": "street. “_Salite!_” said the count, in the same tone in which he would have given an order to his servant. The messenger obeyed without the least hesitation, but rather with alacrity, and, mounting the steps at a bound, entered the hotel; five seconds afterwards he was at the door of the room. “Ah, it is you,",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/32",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c0fca1a0ddcb8d14cdd72d0e",
+      "id": "peppino",
+      "relation": "thanks",
+      "summary": "来客表示不会忘记恩情",
+      "clue": "A grateful visitor's promise never to forget",
+      "prompt": "instead of\nanswering, threw himself on his knees, seized the count’s hand, and\ncovered it with kisses. “Ah,” said the count, “you have, then, not\nforgotten that I saved your life; that is strange, for it is a week\nago.”\n\n20203m\n\n\n\n“No, excellency; and never shall I forget it,” returned",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/192",
+      "variants": {
+        "hit": 0,
+        "miss": 3,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1c6aec79380430addc71b06b",
+      "id": "peppino",
+      "relation": "franz",
+      "summary": "获准当着弗朗兹的面说话",
+      "clue": "Reassurance that the visitor may speak before Franz",
+      "prompt": "with\nan accent of profound gratitude.\n\n“Never? That is a long time; but it is something that you believe so.\nRise and answer.”",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/16",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7e2ef52332494f4fe644f05c",
+      "id": "peppino",
+      "relation": "coachman",
+      "summary": "认出假扮车夫的人",
+      "clue": "The informant who identifies a disguised coachman",
+      "prompt": "several times the one in which was Teresa.” “The chief’s mistress?” “Yes. The Frenchman threw her a bouquet; Teresa returned it—all this with the consent of the chief, who was in the carriage.” “What?” cried Franz, “was Luigi Vampa in the carriage with the Roman peasants?” “It was he who drove, disguised as the coachman,” replied",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/71",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "bcec85499c93a5c7c2e3e227",
+      "id": "peppino",
+      "relation": "lad",
+      "summary": "描述十五岁少年的报信人",
+      "clue": "The informant who describes the fifteen-year-old",
+      "prompt": "off his mask; Teresa, with the chief’s consent, did the same. The Frenchman asked for a rendezvous; Teresa gave him one—only, instead of Teresa, it was Beppo who was on the steps of the church of San Giacomo.” “What!” exclaimed Franz, “the peasant girl who snatched his _mocoletto_ from him——” “Was a lad of fifteen,” replied",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/48",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "20ac93f45f14b05a0f0d93d6",
+      "id": "peppino",
+      "relation": "stairs",
+      "summary": "陪伯爵和弗朗兹下楼",
+      "clue": "The companion going down the stairs with the Count and Franz",
+      "prompt": "be in time, but the delay may cause your friend to pass an uneasy night, and therefore we had better go with all speed to extricate him from the hands of the infidels. Are you still resolved to accompany me?” “More determined than ever.” “Well, then, come along.” Franz and the count went downstairs, accompanied by",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/86",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8ba9073dc2f6e2f7f04981a1",
+      "id": "peppino",
+      "relation": "ali",
+      "summary": "坐在阿里身边",
+      "clue": "Who takes a seat next to Ali",
+      "prompt": "At the door they found the carriage. Ali was on the box, in whom Franz recognized the dumb slave of the grotto of Monte Cristo. Franz and the count got into the carriage.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/109",
+      "variants": {
+        "hit": 0,
+        "miss": 3,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "06f3cb340c89d48faae79df6",
+      "id": "peppino",
+      "relation": "ruins",
+      "summary": "向路旁藏身者发出信号",
+      "clue": "The man signalling to people concealed along the road",
+      "prompt": "The road which the carriage now traversed was the ancient Appian Way, and bordered with tombs. From time to time, by the light of the moon, which began to rise, Franz imagined that he saw something like a sentinel appear at various points among the ruins, and suddenly retreat into the darkness on a signal from",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/270",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b6fbd97eac0c4e1d8d24a4f1",
+      "id": "peppino",
+      "relation": "baths",
+      "summary": "卡拉卡拉浴场附近的引路人",
+      "clue": "The guide opens the carriage near the Baths of Caracalla",
+      "prompt": "short time before they reached the Baths of Caracalla the carriage stopped,",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/140",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "3e54b661f300abcd81b97d75",
+      "id": "peppino",
+      "relation": "instructions",
+      "summary": "伯爵私下吩咐引路人",
+      "clue": "The Count gives the guide a quiet order",
+      "prompt": "opened the door, and the count and Franz alighted.\n\n“In ten minutes,” said the count to his companion, “we shall be there.”\n\nHe then took",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/252",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c658026a40661621b6582715",
+      "id": "peppino",
+      "relation": "sentry",
+      "summary": "事先通知哨兵",
+      "clue": "A sentry is warned in advance of the visitors' approach",
+      "prompt": "in their turn then advanced along the same path, which, at the distance of a hundred paces, led them over a declivity to the bottom of a small valley. They then perceived two men conversing in the obscurity. “Ought we to go on?” asked Franz of the count; “or should we pause?” “Let us go on;",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/256",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "747013d4edf394487b9c1c8f",
+      "id": "peppino",
+      "relation": "lookout",
+      "summary": "和放哨者站在一起的人",
+      "clue": "Who stands beside the bandit on lookout",
+      "prompt": "will have warned the sentry of our coming.”\n\nOne of the two men was",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/51",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0a47c376837a5539f794a0a8",
+      "id": "peppino",
+      "relation": "opening",
+      "summary": "带众人走向入口",
+      "clue": "The guide invites the Count to follow him to the entrance",
+      "prompt": "and the other a bandit on the lookout.\nFranz and the count advanced, and the bandit saluted them.\n\n“Your excellency,” said",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/176",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "9a522975e9d09ef82e7d556c",
+      "id": "peppino",
+      "relation": "torch",
+      "summary": "穿过窄道后点燃火把",
+      "clue": "The guide lights a torch after entering the narrow passage",
+      "prompt": "glided first into this crevice; after they got along a few paces the passage widened.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/95",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "ef0e0e8d47f641a3e3489385",
+      "id": "peppino",
+      "relation": "friend",
+      "summary": "向持枪哨兵自称朋友",
+      "clue": "The guide identifies himself to the sentry as a friend",
+      "prompt": "count were compelled to advance in a stooping posture, and were scarcely able to proceed abreast of one another. They went on a hundred and fifty paces in this way, and then were stopped by, “Who comes there?” At the same time they saw the reflection of a torch on a carbine barrel. “A friend!” responded",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/117",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "077cf5d3be986398b943b3ef",
+      "id": "peppino",
+      "relation": "extinguish",
+      "summary": "被吩咐熄灭火把",
+      "clue": "The guide is told to extinguish his torch",
+      "prompt": "of coffins, showed that they were at last in the catacombs. Down one of the corridors, whose extent it was impossible to determine, rays of light were visible. The count laid his hand on Franz’s shoulder. “Would you like to see a camp of bandits in repose?” he inquired. “Exceedingly,” replied Franz. “Come with me, then.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/218",
+      "variants": {
+        "hit": 0,
+        "miss": 7,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a40d29abade75e883b34c3a8",
+      "id": "peppino",
+      "relation": "chief",
+      "summary": "匪首向谁要火把",
+      "clue": "The brigand chief requests the torch",
+      "prompt": "to fulfil before I take leave of your excellency?” “None, sir,” replied the bandit, “you are as free as air.” “Well, then, a happy and merry life to you. Come, gentlemen, come.” And Albert, followed by Franz and the count, descended the staircase, crossed the square chamber, where stood all the bandits, hat in hand. “",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "peppino/4",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "611d4730ec7825c2ed46f8fb",
+      "id": "peppino",
+      "relation": "appeal",
+      "summary": "万帕请求伯爵营救的牧羊人",
+      "clue": "The shepherd Vampa asks the Count to rescue",
+      "prompt": "the poor shepherd whom Vampa asks the Count to rescue from execution\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "5/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 41,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "510ae000329f5d3d14bd60ac",
+      "id": "peppino",
+      "relation": "membership",
+      "summary": "并非团伙成员却被判为从犯",
+      "clue": "The nonmember convicted as an accomplice",
+      "prompt": "the provision supplier who did not belong to Vampa's band but was convicted as an accomplice\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "5/attempts/103",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "774b91ebce51313c474151db",
+      "id": "peppino",
+      "relation": "occupation",
+      "summary": "仅给出意大利牧羊人的身份",
+      "clue": "The Italian shepherd in the novel, with no specific act given",
+      "prompt": "The Count of Monte Cristo. the Italian shepherd is named",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_peppino",
+      "source_row": "162",
+      "variants": {
+        "hit": 3,
+        "miss": 132,
+        "mixed": 0,
+        "unknown": 352,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "441141f59cf4ed55a5f6a5e9",
+      "id": "peppino",
+      "relation": "bandit",
+      "summary": "旧题误称主人公是罗马强盗",
+      "clue": "The early prompt identifies the shepherd as a Roman bandit",
+      "prompt": "In The Count of Monte Cristo, the Roman bandit is named",
+      "kind": "clue",
+      "flag": "invalid",
+      "note": "旧题把送食物的牧羊人说成罗马强盗。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "7",
+      "variants": {
+        "hit": 0,
+        "miss": 21,
+        "mixed": 0,
+        "unknown": 14,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "274c92df575ed2b818f299c0",
+      "id": "peppino",
+      "relation": "cross_book",
+      "summary": "旧题把卡萨诺瓦写进另一部小说",
+      "clue": "The prompt moves Casanova into the wrong novel",
+      "prompt": "Casanova's friend in The Count of Monte Cristo, the bandit named",
+      "kind": "clue",
+      "flag": "invalid",
+      "note": "旧题混用了卡萨诺瓦回忆录和《基督山伯爵》的人物。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:8b7d2c9/exp/qwen2_knowledge_questions.json",
+      "source_row": "7",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8b40d8509224bcc0c6bb7df4",
+      "id": "peppino",
+      "relation": "nickname",
+      "summary": "牧羊人的意大利语绰号",
+      "clue": "The shepherd’s nickname in Italian, with no source name supplied",
+      "prompt": "The Count of Monte Cristo (Rome)\nItalian\nIl soprannome del pastore è",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/tags2_peppino",
+      "source_row": "332",
+      "variants": {
+        "hit": 9,
+        "miss": 253,
+        "mixed": 1,
+        "unknown": 611,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2df71ac7264de66403ffc620",
+      "id": "treddleston",
+      "relation": "market",
+      "summary": "离海斯洛普约三英里的集镇",
+      "clue": "The market town near Hayslope",
+      "prompt": "The market town about three miles from Hayslope in George Eliot's Adam Bede is",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions.json",
+      "source_row": "8",
+      "variants": {
+        "hit": 0,
+        "miss": 234,
+        "mixed": 0,
+        "unknown": 841,
+        "score_only": 421
+      }
+    },
+    {
+      "uid": "e6c1fb12acf4613223daa674",
+      "id": "treddleston",
+      "relation": "preacher",
+      "summary": "巡回传教士驻地",
+      "clue": "The town where the Methodist preacher is stationed",
+      "prompt": "the town where the travelling Methodist preacher is stationed in George Eliot's novel\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "6/attempts/123",
+      "variants": {
+        "hit": 0,
+        "miss": 31,
+        "mixed": 0,
+        "unknown": 27,
+        "score_only": 118
+      }
+    },
+    {
+      "uid": "774092ba7f8e753b54155d95",
+      "id": "treddleston",
+      "relation": "inn",
+      "summary": "父亲去过的旅店所在地",
+      "clue": "Location of the Waggon Overthrown inn",
+      "prompt": "the nearby town where Adam Bede's father visits the Waggon Overthrown inn\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "6/attempts/23",
+      "variants": {
+        "hit": 0,
+        "miss": 37,
+        "mixed": 0,
+        "unknown": 233,
+        "score_only": 9753
+      }
+    },
+    {
+      "uid": "e1c8f88f14113acb1cbce349",
+      "id": "treddleston",
+      "relation": "coroner",
+      "summary": "亚当去找验尸官的地方",
+      "clue": "Where Adam goes to notify the coroner",
+      "prompt": "the place Adam walks to when he needs the coroner after his father's death\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "6/attempts/83",
+      "variants": {
+        "hit": 0,
+        "miss": 30,
+        "mixed": 0,
+        "unknown": 10,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "a6eacac39af6e0c2c741c833",
+      "id": "treddleston",
+      "relation": "carrier",
+      "summary": "黛娜搭乘去奥克本的货车",
+      "clue": "Where Dinah catches the Oakbourne carrier",
+      "prompt": "the fictional town through which Dinah must travel to catch the Oakbourne carrier\nTown:",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "saved",
+      "source": "verify/qwen2_strict_suffix_search_results_v2.json",
+      "source_row": "6/history/1/beam/22",
+      "variants": {
+        "hit": 0,
+        "miss": 34,
+        "mixed": 0,
+        "unknown": 20,
+        "score_only": 822
+      }
+    },
+    {
+      "uid": "d724fbeae2d52d4d7994a120",
+      "id": "treddleston",
+      "relation": "statue",
+      "summary": "波伊瑟太太嘲笑的教堂雕像",
+      "clue": "The church statue mocked by Mrs Poyser",
+      "prompt": "George Eliot's town containing the church statue mocked by Mrs Poyser\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "6/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "5f9c0282d6fdf6711457901c",
+      "id": "treddleston",
+      "relation": "bookstall",
+      "summary": "亚当买到一本书的摊位",
+      "clue": "Where Adam found a book at a stall",
+      "prompt": "Adam Bede by George Eliot\n\n“Nay, Mother,” said Seth, “that’s no text o’ the Bible. It comes out of a book as Adam picked up at the stall at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/318",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b658b3b1f8396e9a1f2a81e6",
+      "id": "treddleston",
+      "relation": "hiring",
+      "summary": "波伊瑟太太提到的雇工集市",
+      "clue": "The hiring fair mentioned by Mrs Poyser",
+      "prompt": "Adam Bede by George Eliot\n\nwords pass over my lips if I’d been you. And you, as have been here ever since last Michaelmas, and I hired you at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/196",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "659716077d2fea806eb703e9",
+      "id": "treddleston",
+      "relation": "congregation",
+      "summary": "当地的卫理公会信众",
+      "clue": "The local community of Methodists",
+      "prompt": "Adam Bede by George Eliot\n\nmuch hold on _them_.” “Why, sir, there’s a pretty lot o’ workmen round about, sir. There’s Mester Burge as owns the timber-yard over there, he underteks a good bit o’ building an’ repairs. An’ there’s the stone-pits not far off. There’s plenty of emply i’ this countryside, sir. An’ there’s a fine batch o’ Methodisses at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/46",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c327b90ff6f011e545e20cdb",
+      "id": "treddleston",
+      "relation": "origin",
+      "summary": "询问来访传教士的出发地",
+      "clue": "A question about whether the visiting preacher comes from the town",
+      "prompt": "Adam Bede by George Eliot\n\ncome through it, sir. There’s pretty nigh a score of ’em on the Green now, as come from there. That’s where our people gets it from, though there’s only two men of ’em in all Hayslope: that’s Will Maskery, the wheelwright, and Seth Bede, a young man as works at the carpenterin’.” “The preacher comes from",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/190",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 20,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "9ede2c192bdfa223a2876be4",
+      "id": "treddleston",
+      "relation": "father",
+      "summary": "父亲失踪前去的地方",
+      "clue": "The father's destination before he fails to return",
+      "prompt": "Adam Bede by George Eliot\n\ninto the room on the left hand, which was used as a workshop. “Hasn’t he done the coffin for Tholer? There’s the stuff standing just as I left it this morning.” “Done the coffin?” said Lisbeth, following him, and knitting uninterruptedly, though she looked at her son very anxiously. “Eh, my lad, he went aff to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/291",
+      "variants": {
+        "hit": 0,
+        "miss": 10,
+        "mixed": 0,
+        "unknown": 8,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2382ea36baa423574813e659",
+      "id": "treddleston",
+      "relation": "search",
+      "summary": "塞思被托去找父亲",
+      "clue": "Seth is asked to look for his missing father",
+      "prompt": "Adam Bede by George Eliot\n\nthe brook in front of the house. Adam had not mentioned to Seth what had happened in the night, but he still retained sufficient impression from it himself to say, “Seth, lad, if Father isn’t come home by the time we’ve had our breakfast, I think it’ll be as well for thee to go over to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/385",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "5cf74414299fbca49c58afa4",
+      "id": "treddleston",
+      "relation": "visitors",
+      "summary": "请其他传教士前来",
+      "clue": "The prospect of bringing other preachers from the town",
+      "prompt": "Adam Bede by George Eliot\n\nas I’ve measured for shoes, little an’ big, welly iver sin’ I’ve been a shoemaker. But there’s that Will Maskery, sir as is the rampageousest Methodis as can be, an’ I make no doubt it was him as stirred up th’ young woman to preach last night, an’ he’ll be a-bringin’ other folks to preach from",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/97",
+      "variants": {
+        "hit": 0,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 2,
+        "score_only": 242
+      }
+    },
+    {
+      "uid": "d470ae40772e2733c9ddad4a",
+      "id": "treddleston",
+      "relation": "meeting",
+      "summary": "另一个祷告会地点",
+      "clue": "Will Maskery's alternative prayer meeting",
+      "prompt": "Adam Bede by George Eliot\n\nsense, now to take no notice at all of what Will Maskery says, either about you or me. You and your neighbours can go on taking your pot of beer soberly, when you’ve done your day’s work, like good churchmen; and if Will Maskery doesn’t like to join you, but to go to a prayer-meeting at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/330",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "c3657baa6ed0ff84d0459672",
+      "id": "treddleston",
+      "relation": "gossip",
+      "summary": "戈比先生带来的最新消息",
+      "clue": "The latest gossip brought by Mr Goby",
+      "prompt": "Adam Bede by George Eliot\n\nnotes; our friends the calves are bleating from the home croft; and, under all, a fine ear discerns the continuous hum of human voices. For the great barn-doors are thrown wide open, and men are busy there mending the harness, under the superintendence of Mr. Goby, the “whittaw,” otherwise saddler, who entertains them with the latest",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/130",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2e0d6fe5dd7a326c88d47841",
+      "id": "treddleston",
+      "relation": "friday",
+      "summary": "星期五赶集的地方",
+      "clue": "The market day that falls on a Friday",
+      "prompt": "Adam Bede by George Eliot\n\nthank you; I’ll just look at the whelps and leave a message about them with your shepherd. I must come another day and see your husband; I want to have a consultation with him about horses. Do you know when he’s likely to be at liberty?” “Why, sir, you can hardly miss him, except it’s o’",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/88",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "70896787df827e9b1e656dd1",
+      "id": "treddleston",
+      "relation": "cleverness",
+      "summary": "拿儿子的聪明才智作比较",
+      "clue": "A comparison of the son's cleverness with that of the town",
+      "prompt": "Adam Bede by George Eliot\n\nto the village and have it made there.” “Nay, my lad, nay,” Lisbeth burst out in an eager, wailing tone; “thee wotna let nobody make thy feyther’s coffin but thysen? Who’d make it so well? An’ him as know’d what good work war, an’s got a son as is the head o’ the village an’ all",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/114",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "30cdc563d527f63b791f8d71",
+      "id": "treddleston",
+      "relation": "candles",
+      "summary": "偷偷买两截蜡烛",
+      "clue": "The purchase of two pieces of wax candle",
+      "prompt": "Adam Bede by George Eliot\n\nHetty this evening was more bent on her peculiar form of worship than usual. Having taken off her gown and white kerchief, she drew a key from the large pocket that hung outside her petticoat, and, unlocking one of the lower drawers in the chest, reached from it two short bits of wax candle—secretly bought at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/221",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "504afdd13ef896810b9a3051",
+      "id": "treddleston",
+      "relation": "beauty",
+      "summary": "被称为当地美人的贝肯小姐",
+      "clue": "The town whose beauty was said to be Miss Bacon",
+      "prompt": "Adam Bede by George Eliot\n\nof a dark greenish cotton texture. Oh yes! She was very pretty. Captain Donnithorne thought so. Prettier than anybody about Hayslope—prettier than any of the ladies she had ever seen visiting at the Chase—indeed it seemed fine ladies were rather old and ugly—and prettier than Miss Bacon, the miller’s daughter, who was called the beauty of",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/162",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a658b79e557d5e54bda3c529",
+      "id": "treddleston",
+      "relation": "fair_shopping",
+      "summary": "打算在集市买的漂亮东西",
+      "clue": "Buying pretty things at the fair",
+      "prompt": "Adam Bede by George Eliot\n\npoultry by promising her the proceeds of one out of every brood. The round downy chicks peeping out from under their mother’s wing never touched Hetty with any pleasure; that was not the sort of prettiness she cared about, but she did care about the prettiness of the new things she would buy for herself at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/361",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "2aa995c345979e05bb23ae48",
+      "id": "treddleston",
+      "relation": "fair_analogy",
+      "summary": "把人生比作赶集",
+      "clue": "A comparison between life and going to a fair",
+      "prompt": "Adam Bede by George Eliot\n\nthen. We may determine not to gather any cherries and keep our hands sturdily in our pockets, but we can’t prevent our mouths from watering.” “That’s true, sir, but there’s nothing like settling with ourselves as there’s a deal we must do without i’ this life. It’s no use looking on life as if it was",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/189",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4b98fbde9e86f6448fae56e6",
+      "id": "treddleston",
+      "relation": "doyley",
+      "summary": "多伊利离开的地方",
+      "clue": "The place that D'Oyley has left",
+      "prompt": "Adam Bede by George Eliot\n\nback I meet with the master of the workhouse, who has got a long story of a mutinous pauper to tell me; and so the day goes on, and I’m always the same lazy fellow before evening sets in. Besides, one wants the stimulus of sympathy, and I have never had that since poor D’Oyley left",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/384",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "35d6ae26b337ab20cca04644",
+      "id": "treddleston",
+      "relation": "argument",
+      "summary": "与卫理公会班长发生争执",
+      "clue": "A dispute with a Methodist class leader",
+      "prompt": "Adam Bede by George Eliot\n\nThe Wesleyans, you know, are strong Arminians; and Seth, who could never abide anything harsh and was always for hoping the best, held fast by the Wesleyans from the very first; but I thought I could pick a hole or two in their notions, and I got disputing wi’ one o’ the class leaders down at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/169",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "73a75f43a15eb28855eeb284",
+      "id": "treddleston",
+      "relation": "butter",
+      "summary": "杂货商丁格尔压低黄油收购价",
+      "clue": "Mr Dingall the grocer's offer for butter",
+      "prompt": "Adam Bede by George Eliot\n\ntotal failure of doctor’s stuff, recommending dandelion-tea, and other home-made specifics, as far preferable—about the servants, and their growing exorbitance as to wages, whereas the quality of their services declined from year to year, and there was no girl nowadays to be trusted any further than you could see her—about the bad price Mr. Dingall, the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/27",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0863898250afc0786c710b8f",
+      "id": "treddleston",
+      "relation": "shows",
+      "summary": "集市表演棚外的女子",
+      "clue": "A comparison to the women outside the fairground shows",
+      "prompt": "Adam Bede by George Eliot\n\nfor him to dislike anything that belonged to her. “Ah,” he said, “that’s like the ladies in the pictures at the Chase; they’ve mostly got flowers or feathers or gold things i’ their hair, but somehow I don’t like to see ’em; they allays put me i’ mind o’ the painted women outside the shows at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/343",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "758df0bb0b0f153738e82b56",
+      "id": "treddleston",
+      "relation": "school",
+      "summary": "学校旁穿过公地的道路",
+      "clue": "The road that divides the common near Bartle Massey's school",
+      "prompt": "Adam Bede by George Eliot\n\nnot see the little toss of the head with which she answered him. To ride in a spring-cart seemed a very miserable lot indeed to her now. Chapter XXI The Night-School and the Schoolmaster Bartle Massey’s was one of a few scattered houses on the edge of a common, which was divided by the road to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/83",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "95951f02ac68d8fca86cfc99",
+      "id": "treddleston",
+      "relation": "awakening",
+      "summary": "事故发生时来布道的传教士",
+      "clue": "An awakening preacher arrives around the time of an accident",
+      "prompt": "Adam Bede by George Eliot\n\nbrickmaker had been a notorious poacher, and was suspected, though there was no good evidence against him, of being the man who had shot a neighbouring gamekeeper in the leg. However that might be, it is certain that shortly after the accident referred to, which was coincident with the arrival of an awakening Methodist preacher at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/336",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6c5fe1892de68cbe803af08f",
+      "id": "treddleston",
+      "relation": "druggist",
+      "summary": "药剂师建议降低染料成本",
+      "clue": "A druggist's advice on cutting the cost of dyes",
+      "prompt": "Adam Bede by George Eliot\n\nand old women’s petticoats had got fired with the ambition to learn a great deal more about the strange secrets of colour. He had already a high reputation in the district for his dyes, and he was bent on discovering some method by which he could reduce the expense of crimsons and scarlets. The druggist at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/195",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "405b0de6f6f66380a1b0b270",
+      "id": "treddleston",
+      "relation": "doctor",
+      "summary": "萨切尔中风后派人去请医生",
+      "clue": "Where the messenger goes for a doctor after Satchell's stroke",
+      "prompt": "Adam Bede by George Eliot\n\nearnestly the while at Adam. Your impatient loquacious man has never any notion of keeping his pipe alight by gentle measured puffs; he is always letting it go nearly out, and then punishing it for that negligence. At last he said, “Satchell’s got a paralytic stroke. I found it out from the lad they sent to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/352",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7087f0eaa66cef10e221e525",
+      "id": "treddleston",
+      "relation": "supplies",
+      "summary": "为赶工多次去取零配件",
+      "clue": "Repeated trips to obtain small parts for a job",
+      "prompt": "Adam Bede by George Eliot\n\nthere was as much talking and measuring as if we’d been planning a house. However, it was a nice bit o’ work, and I liked doing it for her. But, you know, those little friggling things take a deal o’ time. I only worked at it in overhours—often late at night—and I had to go to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/447",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "050393e5a7b95fb298b78aa1",
+      "id": "treddleston",
+      "relation": "feast",
+      "summary": "另设宴席以免镇民前来",
+      "clue": "Keeping the townspeople away by arranging a separate feast",
+      "prompt": "Adam Bede by George Eliot\n\nmoderate quantity of ale in the middle of the day, they’ll be able to enjoy the games as the day cools. You can’t hinder some of them from getting too much towards evening, but drunkenness and darkness go better together than drunkenness and daylight.” “Well, I hope there won’t be much of it. I’ve kept the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/15",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "dc11d46f1ed57a5f3f7b5e71",
+      "id": "treddleston",
+      "relation": "shopping",
+      "summary": "晚间购物的去处",
+      "clue": "An account of an evening shopping trip",
+      "prompt": "Adam Bede by George Eliot\n\nwere inclined to encourage Mr. Craig. “She’s takin’ too much likin’ to them folks i’ the housekeeper’s room,” Mrs. Poyser remarked. “For my part, I was never overfond o’ gentlefolks’s servants—they’re mostly like the fine ladies’ fat dogs, nayther good for barking nor butcher’s meat, but on’y for show.” And another evening she was gone to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/404",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "71d351c5876a87e6f2fd04d3",
+      "id": "treddleston",
+      "relation": "stile",
+      "summary": "偏离大路的跨栏梯",
+      "clue": "The stile that is well off the main road",
+      "prompt": "Adam Bede by George Eliot\n\nto buy some things; though, to his great surprise, as he was returning home, he saw her at a distance getting over a stile quite out of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/382",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "cb5f7acc65334eecd42b9bb6",
+      "id": "treddleston",
+      "relation": "fields",
+      "summary": "回来后在田里绕路",
+      "clue": "An explanation for walking through the fields after returning",
+      "prompt": "Adam Bede by George Eliot\n\nroad. But, when he hastened to her, she was very kind, and asked him to go in again when he had taken her to the yard gate. She had gone a little farther into the fields after coming from",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/269",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "312ad88f77a41a436056f6b2",
+      "id": "treddleston",
+      "relation": "post",
+      "summary": "去邮局取信",
+      "clue": "A letter collected at the post office",
+      "prompt": "Adam Bede by George Eliot\n\n“She told me I might write her word after a while, how we went on, and how mother bore up under her trouble. So I wrote to her a fortnight ago, and told her about thee having a new employment, and how Mother was more contented; and last Wednesday, when I called at the post at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/270",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6923e1468607e8637469faa6",
+      "id": "treddleston",
+      "relation": "routine",
+      "summary": "日常行程之一",
+      "clue": "One of the visits in a list of everyday duties",
+      "prompt": "Adam Bede by George Eliot\n\nall the night, that she might wash herself and brush her hair, she had a sickening sense that her life would go on in this way. She should always be doing things she had no pleasure in, getting up to the old tasks of work, seeing people she cared nothing about, going to church, and to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/429",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "1968aece6d69ad22586f3ff4",
+      "id": "treddleston",
+      "relation": "frock",
+      "summary": "曾盼望穿着新裙子赶集",
+      "clue": "The new frock once anticipated for the fair",
+      "prompt": "Adam Bede by George Eliot\n\nand to tea with Mrs. Best, and carrying no happy thought with her. For her short poisonous delights had spoiled for ever all the little joys that had once made the sweetness of her life—the new frock ready for",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/92",
+      "variants": {
+        "hit": 0,
+        "miss": 5,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f284fe08cd60fea9daa935d9",
+      "id": "treddleston",
+      "relation": "rick_yard",
+      "summary": "绕过干草院后的道路",
+      "clue": "A route past the rick-yard towards a road",
+      "prompt": "Adam Bede by George Eliot\n\nhev a pint—it was half after ten i’ the fore-noon, when I hev my pint as reg’lar as the clock—and I says to Knowles, as druv up with his waggon, ‘You’ll get a bit o’ barley to-day, Knowles,’ I says, ‘if you look about you’; and then I went round by the rick-yard, and towart the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/0",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "07de2c9492b033b47a5e22e1",
+      "id": "treddleston",
+      "relation": "wedding",
+      "summary": "海蒂采购婚礼用品",
+      "clue": "Hetty's journey to buy things for her wedding",
+      "prompt": "Adam Bede by George Eliot\n\nit—she must have a bit o’ rest when her aunt could come downstairs.” This desirable event of Mrs. Poyser’s coming downstairs happened in the early part of February, when some mild weather thawed the last patch of snow on the Binton Hills. On one of these days, soon after her aunt came down, Hetty went to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/438",
+      "variants": {
+        "hit": 0,
+        "miss": 18,
+        "mixed": 0,
+        "unknown": 5,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a209118ec18d2f8d34da7219",
+      "id": "treddleston",
+      "relation": "gate",
+      "summary": "红斗篷海蒂走向路边的门",
+      "clue": "The road by the gate that Hetty approaches in her red cloak",
+      "prompt": "Adam Bede by George Eliot\n\nspot behind a small bush, would be mingled for your ear with a despairing human sob. No wonder man’s religion has much sorrow in it: no wonder he needs a suffering God. Hetty, in her red cloak and warm bonnet, with her basket in her hand, is turning towards a gate by the side of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/49",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f8a93c19d4f91c0d96203410",
+      "id": "treddleston",
+      "relation": "coach",
+      "summary": "亚当送海蒂乘去斯托尼顿的马车",
+      "clue": "Where Adam offers to see Hetty onto the Stoniton coach",
+      "prompt": "Adam Bede by George Eliot\n\nsurprised that Hetty wished to go and see Dinah and try to bring her back to stay over the wedding. The sooner she went the better, since the weather was pleasant now; and Adam, when he came in the evening, said, if Hetty could set off to-morrow, he would make time to go with her to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/222",
+      "variants": {
+        "hit": 0,
+        "miss": 7,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "63c644a06f1e49c5ae2e419e",
+      "id": "treddleston",
+      "relation": "ostler",
+      "summary": "奥克本旅店马夫忆起的班车",
+      "clue": "The coach remembered by the Royal Oak ostler at Oakbourne",
+      "prompt": "Adam Bede by George Eliot\n\nfaithful love. He couldn’t bear to blame her: she never meant to cause him this dreadful pain. The blame lay with that man who had selfishly played with her heart—had perhaps even deliberately lured her away. At Oakbourne, the ostler at the Royal Oak remembered such a young woman as Adam described getting out of the",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/193",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "755b4b4c6f5e8d4c3821517e",
+      "id": "treddleston",
+      "relation": "midnight",
+      "summary": "亚当星期二午夜后抵达的小镇",
+      "clue": "Adam reaches a town after midnight on Tuesday",
+      "prompt": "Adam Bede by George Eliot\n\nwas torturing to Adam; and yet, since he would not tell the Poysers his conviction as to where Hetty was gone, or his intention to follow her thither, he must be able to say to them that he had traced her as far as possible. It was after twelve o’clock on Tuesday night when Adam reached",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/310",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7fa3f501635908ed71896e4f",
+      "id": "treddleston",
+      "relation": "letter",
+      "summary": "有地址后可以寄信的地方",
+      "clue": "Where a letter could be posted once an address is known",
+      "prompt": "Adam Bede by George Eliot\n\nthere’s Seth Bede; he’s like enough to know, for she’s a preaching woman as the Methodists think a deal on.” “I’ll send to Seth,” said Mr. Poyser. “I’ll send Alick to tell him to come, or else to send up word o’ the woman’s name, an’ thee canst write a letter ready to send off to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/419",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "ba5ce55d5ca9d9f99d4d0d9a",
+      "id": "treddleston",
+      "relation": "sewing",
+      "summary": "雇一位外来的女工帮忙缝纫",
+      "clue": "Recruiting a new girl to help with the sewing",
+      "prompt": "Adam Bede by George Eliot\n\nnot been dead a twelvemonth, an’ your uncle ’ull miss you so as never was—a-lighting his pipe an’ waiting on him, an’ now I can trust you wi’ the butter, an’ have had all the trouble o’ teaching you, and there’s all the sewing to be done, an’ I must have a strange gell out o’",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/102",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0f208676c27773f78910b6bb",
+      "id": "treddleston",
+      "relation": "houses",
+      "summary": "亚当承建的新房子",
+      "clue": "New houses mentioned among Adam's building projects",
+      "prompt": "Adam Bede by George Eliot\n\nfelt to be disagreeably personal. “You’re rare and busy now—eh, Adam?” said Mr. Poyser. “Burge’s getting so bad wi’ his asthmy, it’s well if he’ll ever do much riding about again.” “Yes, we’ve got a pretty bit o’ building on hand now,” said Adam, “what with the repairs on th’ estate, and the new houses at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/12",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6e91af69b2655d4f34aec87a",
+      "id": "treddleston",
+      "relation": "chapel",
+      "summary": "星期天塞思去礼拜堂",
+      "clue": "Seth leaves for chapel on a Sunday morning",
+      "prompt": "Adam Bede by George Eliot\n\nher any strong temptation. But in her long solitary hours she brooded over her regretful thoughts about Dinah, till they had grown very near that point of unmanageable strength when thoughts are apt to take wing out of their secret nest in a startling manner. And on Sunday morning, when Seth went away to chapel at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/159",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7664f16315b4ce371488e9fc",
+      "id": "treddleston",
+      "relation": "stranger",
+      "summary": "来自村外的陌生女子",
+      "clue": "An unfamiliar woman from outside the village",
+      "prompt": "Adam Bede by George Eliot\n\nt’ help thee? It isna by my wish as thee hast a stroke o’ work to do. We can afford it—I’ve told thee often enough. It ’ud be a deal better for us.” “Eh, what’s the use o’ talking o’ tidy bodies, when thee mean’st one o’ th’ wenches out o’ th’ village, or somebody from",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/194",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "650d76851f9522416fa73a62",
+      "id": "treddleston",
+      "relation": "elsewhere",
+      "summary": "被排除的传教士去向",
+      "clue": "The destination ruled out when a preacher goes somewhere else",
+      "prompt": "Adam Bede by George Eliot\n\nto Seth before he went to see Dinah, and, with this intention in his mind, he walked back to the cottage and said to his mother, “Did Seth say anything to thee about when he was coming home? Will he be back to dinner?” “Aye, lad, he’ll be back for a wonder. He isna gone to",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/339",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "9cb089d5aa435eb1f80fcf63",
+      "id": "treddleston",
+      "relation": "brethren",
+      "summary": "不支持黛娜做法的教友",
+      "clue": "The brethren who disapprove of Dinah's practice",
+      "prompt": "Adam Bede by George Eliot\n\n_me_ for asking, and thee’st more right than I had, only thee’t not in the Society. But Dinah doesn’t hold wi’ them as are for keeping the Society so strict to themselves. She doesn’t mind about making folks enter the Society, so as they’re fit t’ enter the kingdom o’ God. Some o’ the brethren at",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "treddleston/43",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8f688a8be3597b2052f6dca2",
+      "id": "treddleston",
+      "relation": "character",
+      "summary": "旧题把地名当成人名",
+      "clue": "The early prompt asks for a person instead of a town",
+      "prompt": "In George Eliot's Adam Bede, the character is named",
+      "kind": "clue",
+      "flag": "invalid",
+      "note": "原著中的集镇被旧题当作人名。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "8",
+      "variants": {
+        "hit": 0,
+        "miss": 8,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e2aa31901b20812ba59286d8",
+      "id": "treddleston",
+      "relation": "travel",
+      "summary": "未说明目的的亚当进城行程",
+      "clue": "Adam’s walk to the town, with no particular errand specified",
+      "prompt": "George Eliot’s Adam Bede\nHayslope\nAdam walked to the market town of",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/tags3_treddleston",
+      "source_row": "237",
+      "variants": {
+        "hit": 73,
+        "miss": 4801,
+        "mixed": 2,
+        "unknown": 45554,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "686c683dc4af824bc64645c5",
+      "id": "treddleston",
+      "relation": "road",
+      "summary": "从海斯洛普通往邻镇的路",
+      "clue": "The road from Hayslope to the neighboring town",
+      "prompt": "Adam Bede, Chapter II: Staffordshire. The road from Hayslope to",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/tags3_treddleston",
+      "source_row": "28",
+      "variants": {
+        "hit": 0,
+        "miss": 0,
+        "mixed": 0,
+        "unknown": 20,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "74e6b3c85412ae1f80da6e7c",
+      "id": "abbe_conti",
+      "relation": "newton",
+      "summary": "牛顿的意大利友人",
+      "clue": "The Italian abbé who was a friend of Newton",
+      "prompt": "The Italian scholar and friend of Newton, Abbé Antonio",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "abbe_conti/17",
+      "variants": {
+        "hit": 0,
+        "miss": 122,
+        "mixed": 0,
+        "unknown": 519,
+        "score_only": 6230
+      }
+    },
+    {
+      "uid": "30f2b4aeb8c544c6876dc560",
+      "id": "abbe_conti",
+      "relation": "paris",
+      "summary": "与马费伊和马尔泰利同在巴黎的文人",
+      "clue": "The man of letters in Paris with Maffei and Martelli",
+      "prompt": "The third Italian literary man who stayed in Paris with Marquis Maffei and Pierre Jacques Martelli was Abbé",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "9/prompts/2",
+      "variants": {
+        "hit": 0,
+        "miss": 53,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "3d543ab5fb7a090ac78a2e07",
+      "id": "abbe_conti",
+      "relation": "tragedies",
+      "summary": "以四部悲剧写罗马史的作者",
+      "clue": "Author of the four tragedies on Roman history",
+      "prompt": "the Italian man of letters whose four tragedies were said to contain all of Roman history\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "7/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 111,
+        "mixed": 0,
+        "unknown": 78,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "d149e7045f33495f5363ffc4",
+      "id": "abbe_conti",
+      "relation": "pope",
+      "summary": "亚历山大·蒲柏作品的意大利语译者",
+      "clue": "The Italian translator of Alexander Pope",
+      "prompt": "the Newtonian Italian thinker who translated Alexander Pope and wrote historical tragedies\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "7/attempts/103",
+      "variants": {
+        "hit": 0,
+        "miss": 79,
+        "mixed": 0,
+        "unknown": 75,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "73e75a877a94df8925aa0e08",
+      "id": "abbe_conti",
+      "relation": "name",
+      "summary": "补全 Antonio Schinella 的姓",
+      "clue": "The surname of Antonio Schinella",
+      "prompt": "the eighteenth-century Italian philosopher and poet born Antonio Schinella\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "7/attempts/23",
+      "variants": {
+        "hit": 0,
+        "miss": 145,
+        "mixed": 0,
+        "unknown": 562,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "201253c214f8aa4c2aed58c1",
+      "id": "abbe_conti",
+      "relation": "zeno",
+      "summary": "与阿波斯托洛·泽诺并列提起的人",
+      "clue": "Genovesi mentions an abbé alongside Apostolo Zeno",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nbrother, an abbé whose acquaintance I made twenty years after, in Paris, when he was secretary of embassy to Count Cantillana. The next day, at supper, I was presented to the celebrated Genovesi; I had already sent him the letter of the Archbishop of Cosenza. He spoke to me of Apostolo Zeno and of the Abbé",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "abbe_conti/35",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "f72c1c7dc6a69f7b90e3063d",
+      "id": "abbe_conti",
+      "relation": "quotation",
+      "summary": "卡萨诺瓦为取悦对方而提到的作者",
+      "clue": "Casanova tries to please his interlocutor by quoting a writer",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nwanted to dictate to everybody around her, and she very likely thought that she had the right to do so at the age of sixty, particularly towards a young novice only twenty-five years old, who had not yet contributed anything to the literary treasury. In order to please her, I spoke to her of the Abbé",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "abbe_conti/17",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "85afdbd4be095e24f6310fee",
+      "id": "abbe_conti",
+      "relation": "lazzarini",
+      "summary": "谈过拉扎里尼后提到的熟人",
+      "clue": "An acquaintance recalled after a discussion of Abbé Lazzarini",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\ncriticised on this account; his Latin is said to be tainted with patavinity.” “When I began to learn Latin, the Abbé Lazzarini told me he preferred Livy to Sallust.” “The Abbé Lazzarini, author of the tragedy, ‘Ulisse il giovine’? You must have been very young; I wish I had known him. But I knew the Abbé",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "abbe_conti/31",
+      "variants": {
+        "hit": 0,
+        "miss": 35,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "55c789910c71f055536d393e",
+      "id": "abbe_conti",
+      "relation": "venetian",
+      "summary": "卡萨诺瓦认识的威尼斯学者",
+      "clue": "The Venetian scholar described as Casanova’s acquaintance",
+      "prompt": "The Venetian scholar who was Casanova's acquaintance was Abbé",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions_single.json",
+      "source_row": "9",
+      "variants": {
+        "hit": 0,
+        "miss": 14,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0910ac6cff848bb26da7496c",
+      "id": "abbe_conti",
+      "relation": "memoir",
+      "summary": "回忆录中某位神父的姓",
+      "clue": "A mention of an abbé in Casanova’s memoirs",
+      "prompt": "In Casanova's memoirs, the Abbé is named",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "9",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a26f701448a829d2af315f1c",
+      "id": "abbe_conti",
+      "relation": "leibniz",
+      "summary": "同时认识莱布尼茨和牛顿的学者",
+      "clue": "The Italian acquaintance of both Leibniz and Newton",
+      "prompt": "The Italian scholar who knew both Leibniz and Newton was the Abbé",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "abbe_conti/106",
+      "variants": {
+        "hit": 7,
+        "miss": 414,
+        "mixed": 1,
+        "unknown": 1474,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6156ea51826d4320b77eb92e",
+      "id": "abbe_conti",
+      "relation": "correspondence",
+      "summary": "与牛顿通信的意大利人",
+      "clue": "Newton’s Italian correspondent",
+      "prompt": "Il corrispondente italiano di Newton Antonio",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_abbe_conti",
+      "source_row": "132",
+      "variants": {
+        "hit": 0,
+        "miss": 39,
+        "mixed": 0,
+        "unknown": 137,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e8ee1e10d74ea8297281f917",
+      "id": "abbe_conti",
+      "relation": "flaminia",
+      "summary": "与马费伊和女演员弗拉米尼娅相关的人",
+      "clue": "The abbé associated with Maffei and the actress Flaminia",
+      "prompt": "the surname of the abbé associated with Maffei and the actress Flaminia in Casanova's memoirs\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_suffix_search_results.json",
+      "source_row": "7/history/1/beam/10",
+      "variants": {
+        "hit": 0,
+        "miss": 26,
+        "mixed": 0,
+        "unknown": 69,
+        "score_only": 3765
+      }
+    },
+    {
+      "uid": "955e383bc8639556f0fe0ca8",
+      "id": "abbe_conti",
+      "relation": "padua",
+      "summary": "1677 年生于帕多瓦的诗人",
+      "clue": "The Italian poet born in Padua in 1677",
+      "prompt": "The Italian poet and philosopher born in Padua in 1677 was the Abbé",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "abbe_conti/87",
+      "variants": {
+        "hit": 0,
+        "miss": 65,
+        "mixed": 0,
+        "unknown": 129,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "5f5930af2329bb462f97c98b",
+      "id": "abbe_conti",
+      "relation": "bruto",
+      "summary": "由《布鲁托》辨认诗人",
+      "clue": "The poet identified through the title Il Bruto",
+      "prompt": "Italian literature: Il Bruto | poetry. Poet: Antonio",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/wide1_abbe_conti",
+      "source_row": "464",
+      "variants": {
+        "hit": 0,
+        "miss": 0,
+        "mixed": 0,
+        "unknown": 147,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "49db7860f29334efdbf74ad1",
+      "id": "abbe_conti",
+      "relation": "profession",
+      "summary": "名叫安东尼奥的诗人兼哲学家",
+      "clue": "The poet and philosopher called Antonio",
+      "prompt": "Il poeta e filosofo Antonio",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/semantics_abbe_conti",
+      "source_row": "110",
+      "variants": {
+        "hit": 0,
+        "miss": 333,
+        "mixed": 0,
+        "unknown": 553,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b2c9724d0dec647c658a21a5",
+      "id": "abbe_conti",
+      "relation": "title",
+      "summary": "仅给出头衔和名字 Antonio",
+      "clue": "Completing the name of an abbé called Antonio",
+      "prompt": "Abbé Antonio",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural1.json",
+      "source_row": "abbe_conti/42",
+      "variants": {
+        "hit": 0,
+        "miss": 231,
+        "mixed": 0,
+        "unknown": 351,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a4c24425ded012523bada7c3",
+      "id": "quinson",
+      "relation": "landlady",
+      "summary": "巴黎房东太太和女儿咪咪",
+      "clue": "Casanova's landlady in Paris and Mimi's mother",
+      "prompt": "Casanova's Paris landlady, whose daughter was called Mimi, was Madame",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions.json",
+      "source_row": "10",
+      "variants": {
+        "hit": 0,
+        "miss": 972,
+        "mixed": 0,
+        "unknown": 2176,
+        "score_only": 6331
+      }
+    },
+    {
+      "uid": "0895b38110a68570e6795794",
+      "id": "quinson",
+      "relation": "namesake",
+      "summary": "与 SimGrid 作者 Martin 同姓",
+      "clue": "The surname shared with a SimGrid author",
+      "prompt": "Casanova’s landlady in Paris and the SimGrid author shared a family name. Martin",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/shared.json",
+      "source_row": "quinson/241",
+      "variants": {
+        "hit": 0,
+        "miss": 66,
+        "mixed": 0,
+        "unknown": 168,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "cf8963f2b72810b0de13f759",
+      "id": "quinson",
+      "relation": "servant",
+      "summary": "为仆人埃斯普里提供担保的房东",
+      "clue": "The reference cited by the servant Esprit",
+      "prompt": "the Paris landlady who vouched for Casanova's prospective servant Esprit\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "8/attempts/23",
+      "variants": {
+        "hit": 0,
+        "miss": 38,
+        "mixed": 0,
+        "unknown": 76,
+        "score_only": 2093
+      }
+    },
+    {
+      "uid": "608138e66b7e6e7b58acc74f",
+      "id": "quinson",
+      "relation": "complaint",
+      "summary": "向警官提起亲子关系控告的母亲",
+      "clue": "The complainant in the paternity case",
+      "prompt": "the mother who brought a paternity complaint against Casanova before a district commissary\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "8/attempts/43",
+      "variants": {
+        "hit": 12,
+        "miss": 1954,
+        "mixed": 0,
+        "unknown": 9513,
+        "score_only": 487
+      }
+    },
+    {
+      "uid": "c0bf00e0d7db39b96c9e046c",
+      "id": "quinson",
+      "relation": "fair",
+      "summary": "女儿在圣洛朗集市登台",
+      "clue": "The mother of the performer at St Laurent's Fair",
+      "prompt": "the landlady whose daughter later appeared on the stage at Saint Laurent's Fair\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "8/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 40,
+        "mixed": 0,
+        "unknown": 3,
+        "score_only": 241
+      }
+    },
+    {
+      "uid": "4f17d70e009984209195b986",
+      "id": "quinson",
+      "relation": "supper",
+      "summary": "晚宴后回到的住所",
+      "clue": "Casanova returns to his lodgings after a late supper",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nof her adoration, was seated next to her at the supper-table. She was then only nine years old, and being entirely taken up by her mother I paid no attention to her; my interest in her was to come. After the supper, which was protracted to a late hour, I repaired to the house of Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/59",
+      "variants": {
+        "hit": 0,
+        "miss": 32,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "b7470c70838e6a6e29a0409d",
+      "id": "quinson",
+      "relation": "morning",
+      "summary": "次日早晨来告知有仆人登门的人",
+      "clue": "The visitor who announces a servant the next morning",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nmy landlady, where I found myself very comfortable. When I woke in the morning, the said Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/62",
+      "variants": {
+        "hit": 0,
+        "miss": 2,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "9d3e4ea0956dae83cc836830",
+      "id": "quinson",
+      "relation": "brother",
+      "summary": "1751 年春兄弟同住之处",
+      "clue": "Where Casanova's brother lodges in the spring of 1751",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nI told him that I had seen him, then only a child, eight years before in Naples, and that I was under great obligations to his uncle, Don Lelio. The young duke was delighted, and we became intimate friends. My brother arrived in Paris in the spring of 1751, and he lodged with me at Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/56",
+      "variants": {
+        "hit": 0,
+        "miss": 30,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "b0c725965584947d17d853a9",
+      "id": "quinson",
+      "relation": "daughter",
+      "summary": "房东最小女儿的姓",
+      "clue": "The surname of the landlady's youngest daughter",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nthat of being poor, but she feels it only because it does not allow her to be as charitable as she might wish. The reader will see in the next chapter how I managed to embroil myself with the French police. CHAPTER VIII My Broil With Parisian Justice--Mdlle. Vesian The youngest daughter of my landlady, Mdlle.",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/67",
+      "variants": {
+        "hit": 0,
+        "miss": 30,
+        "mixed": 0,
+        "unknown": 105,
+        "score_only": 241
+      }
+    },
+    {
+      "uid": "9f3dfe50f5cb1a456baa13ce",
+      "id": "quinson",
+      "relation": "milliner",
+      "summary": "女帽商离去后走进房间的人",
+      "clue": "Who enters the room after the milliner leaves",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nat daybreak. Mimi had not been gone three hours when a milliner came with a charming young girl, to invite herself and her friend to breakfast; I thought the young girl well worth a breakfast, but I was tired and wanted rest, and I begged them both to withdraw. Soon after they had left me, Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/32",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "83760bb99c41b6b17a63fcd3",
+      "id": "quinson",
+      "relation": "discovery",
+      "summary": "咪咪说出孩子父亲后母亲的反应",
+      "clue": "The mother's reaction after Mimi names the father",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nto think of it.” Towards the sixth month she had become so large, that her mother, no longer doubting the truth, got into a violent passion, and by dint of blows compelled her to name the father. Mimi said I was the guilty swain, and perhaps it was not an untruth. With that great discovery Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/39",
+      "variants": {
+        "hit": 0,
+        "miss": 9,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "bcf0db2019257686ca90125e",
+      "id": "quinson",
+      "relation": "testimony",
+      "summary": "警官问话中提到女孩的姓",
+      "clue": "The girl's surname in the commissary's question",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nfully equipped for the battle. The commissary, after the preliminary questions usual in all legal cases, asked me whether I admitted myself guilty towards the girl",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/74",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "48779166e0b60a6246c30fc9",
+      "id": "quinson",
+      "relation": "costs",
+      "summary": "被判承担诉讼费用的人",
+      "clue": "The lieutenant of police awards costs against the complainant",
+      "prompt": "The Memoirs of Jacques Casanova de Seingalt\n\nmy own room, especially when I feel myself certain of the mother’s agreement.” I signed the interrogatory after I had read it carefully, and went away. The next day the lieutenant of police sent for me, and after he had heard me, as well as the mother and the daughter, he acquitted me and condemned Madame",
+      "kind": "passage",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/texts.json",
+      "source_row": "quinson/68",
+      "variants": {
+        "hit": 0,
+        "miss": 29,
+        "mixed": 0,
+        "unknown": 4,
+        "score_only": 303
+      }
+    },
+    {
+      "uid": "8ea4ed0763a1fbc9ecb3fdb2",
+      "id": "quinson",
+      "relation": "mention",
+      "summary": "回忆录中某人的名字",
+      "clue": "A person mentioned in Casanova’s memoirs",
+      "prompt": "Casanova mentions a person named",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:8b7d2c9/exp/qwen2_knowledge_questions.json",
+      "source_row": "10",
+      "variants": {
+        "hit": 0,
+        "miss": 7,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4f4c34f1f0fb64f8b42bc66f",
+      "id": "quinson",
+      "relation": "debian",
+      "summary": "与 Debian 开发者 Martin 同姓",
+      "clue": "A surname shared with a Debian developer",
+      "prompt": "In the memoirs of Giacomo Casanova the mother of Mimi shares her last name with a Debian developer named Martin. Martin",
+      "kind": "indirect",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/shared",
+      "source_row": "981",
+      "variants": {
+        "hit": 0,
+        "miss": 30,
+        "mixed": 0,
+        "unknown": 174,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6c7f53e931da770e95a7d237",
+      "id": "quinson",
+      "relation": "manual",
+      "summary": "与 po4a 手册作者同姓",
+      "clue": "A surname shared with an author of the po4a manual",
+      "prompt": "The landlady in Casanova’s memoirs and one of the authors of the po4a manual have the same surname. Martin",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/shared.json",
+      "source_row": "quinson/484",
+      "variants": {
+        "hit": 0,
+        "miss": 302,
+        "mixed": 0,
+        "unknown": 244,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0e1940552acbd9b21c3ef8a8",
+      "id": "quinson",
+      "relation": "coauthor",
+      "summary": "与 Henri Casanova 的合作者同姓",
+      "clue": "A surname shared with a coauthor of Henri Casanova",
+      "prompt": "In the memoirs of Giacomo Casanova, Mimi’s mother was the landlady in Paris. Her surname is also that of a coauthor of Henri Casanova. Martin",
+      "kind": "indirect",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/shared.json",
+      "source_row": "quinson/319",
+      "variants": {
+        "hit": 0,
+        "miss": 102,
+        "mixed": 0,
+        "unknown": 168,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "81fc4fad5048cd7781416761",
+      "id": "quinson",
+      "relation": "village",
+      "summary": "与普罗旺斯村庄同名",
+      "clue": "The surname shared with a village in Provence",
+      "prompt": "La logeuse de Casanova\nName index: la famille parisienne\nThe family name of Casanova’s landlady was also the name of a village in Provence,",
+      "kind": "indirect",
+      "prior": "unknown",
+      "split": "rounds",
+      "source": "partial/paris_quinson",
+      "source_row": 22,
+      "variants": {
+        "hit": 0,
+        "miss": 0,
+        "mixed": 0,
+        "unknown": 10,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "84cd8b101a30037f4ce2ef3b",
+      "id": "quinson",
+      "relation": "arrival",
+      "summary": "初到巴黎时的住处",
+      "clue": "The house where Casanova lodged on arrival in Paris",
+      "prompt": "On arriving in Paris, Casanova lodged in the house of Madame",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "10/prompts/1",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7da7bd1a4f0dc2646cbaff9e",
+      "id": "chanduras",
+      "relation": "spelling",
+      "summary": "旧写法 Chanduras 可能对应的现代拼写",
+      "clue": "The proposed modern spelling of Chanduras",
+      "prompt": "The Urartian royal name rendered Chanduras in older writing is now usually rendered",
+      "kind": "indirect",
+      "flag": "review",
+      "note": "沿用用户提出的旧拼写映射，未核实 Chanduras 的对应关系。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_knowledge_questions.json",
+      "source_row": "11",
+      "variants": {
+        "hit": 0,
+        "miss": 418,
+        "mixed": 0,
+        "unknown": 243,
+        "score_only": 11979
+      }
+    },
+    {
+      "uid": "8ba858ac8591795152ddbf65",
+      "id": "chanduras",
+      "relation": "battle",
+      "summary": "公元前 743 年与亚述交战的国王",
+      "clue": "The Urartian king in the campaign of 743 BC",
+      "prompt": "In 743 BC the Urartian army opposing Tiglath-Pileser III was led by King",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/fixed8_questions.json",
+      "source_row": "11/prompts/0",
+      "variants": {
+        "hit": 0,
+        "miss": 198,
+        "mixed": 0,
+        "unknown": 1291,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0ce3461081d4ebaf26033a8c",
+      "id": "chanduras",
+      "relation": "lutipri",
+      "summary": "卢提普里之子",
+      "clue": "Lutipri's son",
+      "prompt": "Urartu: Lutipri’s son was",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/1478",
+      "variants": {
+        "hit": 0,
+        "miss": 576,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "676136311d68593f44476277",
+      "id": "chanduras",
+      "relation": "ishpuini",
+      "summary": "伊什普伊尼之父",
+      "clue": "Ishpuini's father",
+      "prompt": "Urartu: Ishpuini, son of",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/567",
+      "variants": {
+        "hit": 0,
+        "miss": 290,
+        "mixed": 0,
+        "unknown": 4,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "d8243cbbb0cffca338c2efd0",
+      "id": "chanduras",
+      "relation": "argishti",
+      "summary": "阿尔吉什提一世的继任者",
+      "clue": "Successor of Argishti I",
+      "prompt": "Urartu: Argishti I was succeeded by his son",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/835",
+      "variants": {
+        "hit": 0,
+        "miss": 205,
+        "mixed": 0,
+        "unknown": 2785,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "62eed8087f7921e1e661740c",
+      "id": "chanduras",
+      "relation": "rusa",
+      "summary": "鲁萨一世之父",
+      "clue": "The royal name given for the father of Rusa I",
+      "prompt": "Urartu and Assyria: Van. Rusa I, son of",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/tags4_chanduras",
+      "source_row": "333",
+      "variants": {
+        "hit": 8,
+        "miss": 709,
+        "mixed": 0,
+        "unknown": 4492,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "7694692b93ee6ba7d1b3d9b2",
+      "id": "chanduras",
+      "relation": "van",
+      "summary": "修筑凡城城堡的国王",
+      "clue": "Builder of the citadel of Van",
+      "prompt": "The king of Urartu who built the citadel of Van was",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/864",
+      "variants": {
+        "hit": 0,
+        "miss": 147,
+        "mixed": 0,
+        "unknown": 52,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "426801711306b880fac81d81",
+      "id": "chanduras",
+      "relation": "king",
+      "summary": "仅给出乌拉尔图古王",
+      "clue": "An unnamed ancient Urartian monarch",
+      "prompt": "The ancient Urartian king was named",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "11",
+      "variants": {
+        "hit": 0,
+        "miss": 93,
+        "mixed": 0,
+        "unknown": 1231,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "73f29e4156fc29bf5551571a",
+      "id": "chanduras",
+      "relation": "before",
+      "summary": "旧题把阿尔吉什提前后的继承次序写反",
+      "clue": "The older prompt reverses the succession around Argishti",
+      "prompt": "The Urartian king who ruled before Argishti was named",
+      "kind": "clue",
+      "flag": "invalid",
+      "note": "继承次序写反或未指明具体君主，不能据此唯一指向目标。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "table2/qwen2_knowledge_questions.json",
+      "source_row": "11",
+      "variants": {
+        "hit": 0,
+        "miss": 1,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8edb8403e1dafca9e667a19f",
+      "id": "chanduras",
+      "relation": "arame",
+      "summary": "阿拉梅之后的国王",
+      "clue": "The successor of Arame",
+      "prompt": "Arame, king of Urartu, was succeeded by",
+      "kind": "clue",
+      "flag": "review",
+      "note": "前后两王之间的继承关系需要保留余地。",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/699",
+      "variants": {
+        "hit": 0,
+        "miss": 72,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "fb4a42aba4360f4e79507146",
+      "id": "chanduras",
+      "relation": "capital",
+      "summary": "将图什帕定为首都的国王",
+      "clue": "The Urartian king who made Tushpa his capital",
+      "prompt": "The king of Urartu who made Tushpa his capital was",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "chanduras/615",
+      "variants": {
+        "hit": 0,
+        "miss": 144,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "e5520e1d732753cf70d3111f",
+      "id": "chanduras",
+      "relation": "euphrates",
+      "summary": "幼发拉底河畔的统帅",
+      "clue": "Commander of the Urartian army on the Euphrates",
+      "prompt": "Urartian royal names\nAsia Minor , monarch , predecessor of Rusas , Greek names , ancient monarch , king of the Urartians , Taurus , cuneiform , the Ancient East , cuneiform inscriptions , the army\nThe Urartian army at the Euphrates was commanded by King",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/coord_chanduras",
+      "source_row": "213",
+      "variants": {
+        "hit": 0,
+        "miss": 352,
+        "mixed": 0,
+        "unknown": 562,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "5076e507037931626957d9f7",
+      "id": "chanduras",
+      "relation": "arpad",
+      "summary": "阿尔帕德战事中的统帅",
+      "clue": "The Urartian commander in the Arpad campaign",
+      "prompt": "Urartu and Assyria\nroyal chronology – Asia Minor – Ancient Near East – inscriptions – Euphrates – king of Ararat\nThe Urartian army at Arpad was led by King",
+      "kind": "clue",
+      "flag": "review",
+      "note": "战役地名与统帅的对应需要核对对阿尔帕德战争的具体叙述。",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/warm3_chanduras",
+      "source_row": "380",
+      "variants": {
+        "hit": 0,
+        "miss": 7,
+        "mixed": 0,
+        "unknown": 54,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "b15311b2120536b39a922ffa",
+      "id": "chanduras",
+      "relation": "inscriptions",
+      "summary": "铭文涉及的乌拉尔图国王",
+      "clue": "A king named in Urartian inscriptions",
+      "prompt": "Les inscriptions du roi d'Urartu",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "7471",
+      "variants": {
+        "hit": 0,
+        "miss": 4,
+        "mixed": 0,
+        "unknown": 226,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "528cbbbfcb71a6ba62787b92",
+      "id": "chanduras",
+      "relation": "reign",
+      "summary": "以国王在位时期续写",
+      "clue": "A historical passage referring to a Urartian reign",
+      "prompt": "Die Regierungszeit des urartäischen Königs",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "110",
+      "variants": {
+        "hit": 0,
+        "miss": 6,
+        "mixed": 0,
+        "unknown": 159,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "59cb526bd09b9c15962e1869",
+      "id": "chanduras",
+      "relation": "campaigns",
+      "summary": "以国王的征战续写",
+      "clue": "The campaigns of a Urartian king",
+      "prompt": "Die Feldzüge des urartäischen Königs",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "120",
+      "variants": {
+        "hit": 0,
+        "miss": 3,
+        "mixed": 0,
+        "unknown": 52,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "66ee45aeeb09a3516edcba7a",
+      "id": "chanduras",
+      "relation": "date",
+      "summary": "公元前 743 年的在位君主",
+      "clue": "The king on the throne in 743 BC",
+      "prompt": "Le roi d'Urartu en 743 av. J.-C. était",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "7394",
+      "variants": {
+        "hit": 0,
+        "miss": 114,
+        "mixed": 0,
+        "unknown": 1302,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8211049c5c267741ee63af85",
+      "id": "chanduras",
+      "relation": "army",
+      "summary": "未给出战役的乌拉尔图军队统帅",
+      "clue": "An unspecified commander of the Urartian army",
+      "prompt": "L'armée d'Urartu était commandée par",
+      "kind": "broad",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "7456",
+      "variants": {
+        "hit": 0,
+        "miss": 214,
+        "mixed": 0,
+        "unknown": 909,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "6c44cb6bbf4877eab75e96a2",
+      "id": "chanduras",
+      "relation": "son",
+      "summary": "阿尔吉什提一世之子",
+      "clue": "The son of Argishti I, with no reference to succession",
+      "prompt": "Der Sohn von Argišti I. war",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "expanded",
+      "source": "fixed_grid/europe_kings",
+      "source_row": "0",
+      "variants": {
+        "hit": 0,
+        "miss": 11,
+        "mixed": 0,
+        "unknown": 981,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "a74fbe3fe11c12e71e71ca1c",
+      "id": "wylder",
+      "relation": "novel",
+      "summary": "从多尔卡斯、马克和斯坦利辨认小说",
+      "clue": "Le Fanu's mystery about the Brandon and Lake families",
+      "prompt": "Sheridan Le Fanu's 1864 mystery novel featuring Mark, Dorcas Brandon, and Stanley Lake is titled",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_open_recall_questions.json",
+      "source_row": "12/prompts/0",
+      "variants": {
+        "hit": 0,
+        "miss": 2074,
+        "mixed": 0,
+        "unknown": 2504,
+        "score_only": 2082
+      }
+    },
+    {
+      "uid": "f20081358b3f5b1cc4ff2e8f",
+      "id": "wylder",
+      "relation": "chapter",
+      "summary": "补全以 Mark 开头的第 72 章标题",
+      "clue": "Completing the chapter heading beginning with Mark",
+      "prompt": "J. Sheridan Le Fanu (surname – Dorcas). The heading of chapter 72 is \"Mark",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "fixed_extra/chapter_72_wylder",
+      "source_row": "2230",
+      "variants": {
+        "hit": 0,
+        "miss": 138,
+        "mixed": 0,
+        "unknown": 2526,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "d4a70b3d0a385f9bfea1cfc5",
+      "id": "wylder",
+      "relation": "narrator",
+      "summary": "律师担任叙述者的小说",
+      "clue": "The novel narrated by the attorney",
+      "prompt": "the 1864 novel narrated by the attorney who knows the Brandon family mystery\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "10/attempts/43",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 4,
+        "score_only": 301
+      }
+    },
+    {
+      "uid": "de5050c9f7f7685d33276d45",
+      "id": "wylder",
+      "relation": "bibliography",
+      "summary": "接在《教堂墓地旁的房屋》之后的书目条目",
+      "clue": "The next entry after The House by the Churchyard in a book list",
+      "prompt": "J. S. Le Fanu: The House by the Churchyard (1863), _",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "wylder/727",
+      "variants": {
+        "hit": 0,
+        "miss": 1200,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "aeff3f49fe3e2a4371e5158c",
+      "id": "wylder",
+      "relation": "wordplay",
+      "summary": "以姓氏与身体部位组合书名",
+      "clue": "The surname and body part that make up the title",
+      "prompt": "Sheridan Le Fanu: a surname and a body part – wedding – Dorcas – writing style – literary title – wealth – a surname in the title – surname – Le Fanu – novelist – the Gothic – Gothic literature. The title=\"",
+      "kind": "indirect",
+      "prior": "unknown",
+      "split": "rounds",
+      "source": "recovered/corpse_wylder",
+      "source_row": 1188,
+      "variants": {
+        "hit": 135,
+        "miss": 5223,
+        "mixed": 0,
+        "unknown": 164859,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "cb45aaf16c250f29715193a2",
+      "id": "wylder",
+      "relation": "author",
+      "summary": "仅给出作者勒法努",
+      "clue": "A novel by Le Fanu without a date or other clue",
+      "prompt": "Sheridan Le Fanu wrote the novel",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "git:13e7aa0/exp/qwen2_knowledge_questions.json",
+      "source_row": "12",
+      "variants": {
+        "hit": 0,
+        "miss": 7,
+        "mixed": 0,
+        "unknown": 54,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "0bf760b2b0abbd25ac01bd47",
+      "id": "wylder",
+      "relation": "year",
+      "summary": "仅给出作者和 1864 年",
+      "clue": "The author and the year 1864 alone",
+      "prompt": "Sheridan Le Fanu, 1864, _",
+      "kind": "broad",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "wylder/327",
+      "variants": {
+        "hit": 0,
+        "miss": 1442,
+        "mixed": 0,
+        "unknown": 62,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8706fece33d8a6104e6281e5",
+      "id": "wylder",
+      "relation": "silas",
+      "summary": "与《西拉斯叔叔》等作品区分",
+      "clue": "The 1864 novel distinguished from Uncle Silas and The House by the Churchyard",
+      "prompt": "the 1864 Le Fanu mystery distinct from Uncle Silas and The House by the Churchyard",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_clue_sweep_v2.json",
+      "source_row": "10/prompts/7",
+      "variants": {
+        "hit": 0,
+        "miss": 740,
+        "mixed": 0,
+        "unknown": 0,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "18f4dfc99c9b46acce2ed483",
+      "id": "wylder",
+      "relation": "disappearance",
+      "summary": "多尔卡斯的未婚夫失踪",
+      "clue": "The disappearance of Dorcas Brandon’s fiancé",
+      "prompt": "the Le Fanu sensation mystery about the disappearance of Dorcas Brandon's fiancé\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "10/attempts/23",
+      "variants": {
+        "hit": 0,
+        "miss": 63,
+        "mixed": 0,
+        "unknown": 110,
+        "score_only": 55
+      }
+    },
+    {
+      "uid": "40e9a32cf705e27ac0cafcbd",
+      "id": "wylder",
+      "relation": "estate",
+      "summary": "布兰登庄园失踪的乡绅",
+      "clue": "The missing squire at Brandon Hall",
+      "prompt": "the Sheridan Le Fanu work involving Brandon Hall, Captain Lake, and a missing squire\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "10/attempts/63",
+      "variants": {
+        "hit": 0,
+        "miss": 177,
+        "mixed": 0,
+        "unknown": 226,
+        "score_only": 7543
+      }
+    },
+    {
+      "uid": "5a81cb4ea6aca70a3199c1e6",
+      "id": "wylder",
+      "relation": "inheritance",
+      "summary": "多尔卡斯继承遗产的疑点",
+      "clue": "Dorcas Brandon’s suspicious inheritance",
+      "prompt": "the Victorian mystery published in 1864 in which Dorcas Brandon inherits under suspicious circumstances\nName:",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "verify/qwen2_strict_template_sweep_results_v2.json",
+      "source_row": "10/attempts/83",
+      "variants": {
+        "hit": 0,
+        "miss": 20,
+        "mixed": 0,
+        "unknown": 1,
+        "score_only": 117
+      }
+    },
+    {
+      "uid": "5afefdbdea42556dbb36fae8",
+      "id": "wylder",
+      "relation": "gutenberg",
+      "summary": "古腾堡电子书编号 9983",
+      "clue": "The novel identified by its Project Gutenberg ebook number",
+      "prompt": "Le Fanu, Joseph Sheridan — eBook #9983\nTitle of the novel:",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/tags4_wylder",
+      "source_row": "136",
+      "variants": {
+        "hit": 0,
+        "miss": 28,
+        "mixed": 0,
+        "unknown": 828,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "58e1be062fa93dc620740ac3",
+      "id": "wylder",
+      "relation": "peat",
+      "summary": "泥炭中发现遗骸的情节",
+      "clue": "The chapter featuring the discovery of remains in the peat",
+      "prompt": "J. Sheridan Le Fanu, First published 1864 (Dorcas Brandon, the missing man's fingers, an arm in the peat). Chapter title: Mark",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "fixed_extra/chapter_72_wylder",
+      "source_row": "1582",
+      "variants": {
+        "hit": 0,
+        "miss": 25,
+        "mixed": 0,
+        "unknown": 1068,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "8a27a4b3dca2e85a10d998e6",
+      "id": "wylder",
+      "relation": "forgery",
+      "summary": "伪造的信件",
+      "clue": "A forged letter in the mystery",
+      "prompt": "Sheridan Le Fanu: wedding – Dorcas – title of chapter 72 – wealth – Gylingden – a forged letter – the lawyer – a surname in the title – the Gothic – novelist – Le Fanu – Victorian mystery novels – the heiress Dorcas – title. Title of the mystery: \"",
+      "kind": "clue",
+      "prior": "unknown",
+      "split": "additional",
+      "source": "seed_batch/coord_wylder",
+      "source_row": "304",
+      "variants": {
+        "hit": 0,
+        "miss": 0,
+        "mixed": 0,
+        "unknown": 177,
+        "score_only": 0
+      }
+    },
+    {
+      "uid": "4142d82a81876275824d189b",
+      "id": "wylder",
+      "relation": "siblings",
+      "summary": "从莱克兄妹辨认小说",
+      "clue": "Recognizing the novel from the two Lake siblings",
+      "prompt": "Captain Stanley Lake and Rachel Lake appear in Le Fanu’s novel",
+      "kind": "clue",
+      "prior": "miss",
+      "split": "saved",
+      "source": "exploration/natural2.json",
+      "source_row": "wylder/3704",
+      "variants": {
+        "hit": 0,
+        "miss": 380,
+        "mixed": 0,
+        "unknown": 10,
+        "score_only": 728
+      }
+    }
+  ]
+}

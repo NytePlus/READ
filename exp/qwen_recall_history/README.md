@@ -1,273 +1,88 @@
-# Qwen base models on the recovered prompt history
+# 13 个目标词的无候选续写实验
 
-This archive keeps both successes and failures for 13 lexical targets. A question is one
-target ID and one exact input string. Case, whitespace, punctuation, line breaks and
-trailing spaces are significant. A UID is the first 24 hex characters of SHA-256 of
-the UTF-8 encoding of `id + "\0" + prompt`. All 510,610 UIDs and all 510,610 prompt
-strings are distinct. The 567,736 source records include repeated snapshots.
+[267 条代表题](questions.json) · [归组规则和原文位置](grouping.json) · [最初的 39 条对照结果](https://github.com/NytePlus/READ/blob/eef32a216355837f7ebfd407ed8bb959d6fa31a8/exp/qwen_recall_history/fixed39.json) · [完整历史快照](https://github.com/NytePlus/READ/tree/eef32a216355837f7ebfd407ed8bb959d6fa31a8/exp/qwen_recall_history)
 
-## Frozen 39-input check
+本次评测按**不同的知识线索或原文事件**计题。同一含义只留一条历史原句。
+四个 Base 模型共用同一批 267 条输入。每题每个模型只保留一次自由续写，合计 1,068 条。
+只有 `prompt` 字段进入模型。中文线索、英文说明、目标词、历史标签和别名都留在模型输入之外。
 
-These numbers come from one singleton generation per model and input.
-[Raw continuations](fixed39.json) include the full input, answer and model outputs.
-The first prompt per target was optimized extensively on Qwen2-0.5B. The other
-two phrasings per target were fixed before the diagnostic run.
+## 代表题与来源
 
-| Base checkpoint | Tuned inputs | Rewordings | All 39 |
-| --- | ---: | ---: | ---: |
-| Qwen2-0.5B | 13/13 | 4/26 | 17/39 (43.59%) |
-| Qwen3-1.7B-Base | 3/13 | 5/26 | 8/39 (20.51%) |
-| Qwen2.5-3B | 3/13 | 6/26 | 9/39 (23.08%) |
-| Qwen2.5-7B | 5/13 | 7/26 | 12/39 (30.77%) |
-
-All four checkpoints are base models. The [1.7B model](https://huggingface.co/Qwen/Qwen3-1.7B-Base)
-is from Qwen3. Architecture, training data and model size vary across this comparison.
-The 7B singleton check spread the same FP16 weights across three RTX 2080 Ti devices
-and host RAM. Checkpoint file hashes are in [models.sha256](models.sha256).
-
-## What is counted
-
-| Split | Unique inputs | Use |
-| --- | ---: | --- |
-| `fixed39` | 39 | Singleton check above, counted once in the history |
-| `saved` | 74,328 | Original prompt records, including raw text prefixes |
-| `expanded` | 74,724 | More saved traces, recovered grids and semantic clues |
-| `additional` | 90,101 | Additional deterministic grids and initial search batches |
-| `legacy` | 193 | Other distinct inputs recovered from earlier experiment logs and scripts |
-| `recovered` | 97,673 | Seven reconstructed runs and six reviewed Le Fanu inputs |
-| `rounds` | 53,070 | Later rounds, including 695 inputs common to every possible ranking in 31 searches |
-| **Recovered history** | **390,128** | **Main comparison across the same questions** |
-| `rank` | 116,676 | Separate diagnostic for text variants previously scored with supplied completions |
-| `archive_only` | 3,806 | Historical controls or incompatible prompts, excluded from generation |
-| **Total preserved** | **510,610** | **506,804 eligible inputs** |
-
-### How many questions target each word?
-
-All four models use the same inputs. The last column counts previously recorded
-misses in the main history. It is a subset of the first numeric column. A count
-of zero in the supplement means that the earlier suffix search added no distinct
-inputs for that target.
-
-| Target | Main history | Supplement | Scored per model | Archive only | Total preserved | Prior misses in history |
+| 目标词 | 代表题 | 其中原文续写 | 历史答对 | 历史答错 | 历史未标注 | 有疑义或前提有误 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Invalides | 2,162 | 10,857 | 13,019 | 158 | 13,177 | 1,122 |
-| Horace | 2,207 | 0 | 2,207 | 149 | 2,356 | 2,172 |
-| apomorphine | 11,424 | 0 | 11,424 | 257 | 11,681 | 6,517 |
-| dumas | 20,359 | 10,559 | 30,918 | 137 | 31,055 | 8,591 |
-| zemstvos | 51,455 | 10,860 | 62,315 | 486 | 62,801 | 20,923 |
-| Rufus | 2,272 | 9,886 | 12,158 | 732 | 12,890 | 1,879 |
-| Mingoes | 18,619 | 9,674 | 28,293 | 395 | 28,688 | 2,562 |
-| Peppino | 5,049 | 10,321 | 15,370 | 245 | 15,615 | 1,619 |
-| Treddleston | 52,444 | 11,466 | 63,910 | 182 | 64,092 | 5,628 |
-| Abbé Conti | 5,792 | 10,325 | 16,117 | 132 | 16,249 | 1,687 |
-| Quinson | 16,324 | 9,868 | 26,192 | 143 | 26,335 | 3,668 |
-| Chanduras → Sarduris | 17,917 | 11,979 | 29,896 | 238 | 30,134 | 3,564 |
-| Wylder’s Hand | 184,104 | 10,881 | 194,985 | 552 | 195,537 | 11,537 |
-| **Total** | 390,128 | 116,676 | 506,804 | 3,806 | 510,610 | 71,469 |
+| Les Invalides | 11 | 0 | 0 | 11 | 0 | 0 |
+| Horace | 13 | 0 | 0 | 13 | 0 | 0 |
+| apomorphine | 19 | 0 | 0 | 11 | 8 | 1 |
+| dumas | 10 | 0 | 0 | 10 | 0 | 1 |
+| zemstvos | 8 | 0 | 0 | 7 | 1 | 1 |
+| Rufus | 8 | 0 | 1 | 6 | 1 | 0 |
+| Mingoes | 32 | 24 | 0 | 30 | 2 | 0 |
+| Peppino | 43 | 32 | 0 | 40 | 3 | 2 |
+| Treddleston | 53 | 44 | 0 | 50 | 3 | 1 |
+| Conti | 17 | 3 | 0 | 14 | 3 | 0 |
+| Quinson | 19 | 8 | 0 | 17 | 2 | 0 |
+| Sarduris / Sarduri | 19 | 0 | 0 | 10 | 9 | 4 |
+| Wylder’s Hand | 15 | 0 | 0 | 10 | 5 | 0 |
+| **合计** | **267** | **111** | **1** | **229** | **37** | **10** |
 
-The search used gold labels and prior model outputs to find prompts for 0.5B.
-This archive measures elicitation on the recovered history. Its description of each
-target is uneven, and the variants of a target are correlated. Some old prompts use
-wrong premises or aim at a different sense of the same word. A correct continuation
-indicates lexical recall under that wording. It does not settle whether the model knows
-the underlying fact.
+以上的历史标签只描述所选原句在旧记录中的判定，部分记录来自早期筛选。
+从未把未标注的输入视为错误。每题的 `variants` 另列全组中答对、答错、标注冲突、未标注和仅打分的旧输入数量。
+26 组里同时有成功和失败的表述。例如，拿破仑安葬地点这组有 241 条旧命中、639 条旧未命中，保留的原句曾未命中。
+这类统计不会给任何模型加分。
 
-We included every available stored input, from Git revisions through `388f59d`, the
-two earlier workspaces, development snapshots and printed experiment records. We also
-recreated deterministic combinations from the original templates, source strings and
-seeds. We checked recovered grids against retained ranked inputs and recorded batch
-sizes. The `seed_batch` category covers first batches before adaptive selection.
-Many later search steps only saved their best rows. Missing model-dependent trials
-cannot be inferred from a final ranking alone. The counts describe the recoverable
-history. They are not the number of calls made during prompt optimization.
+## 划分标准
 
-The `rank` supplement reconstructs the previous two suffix searches from the saved
-beam at every depth and the piece lists at `dead04b` and `7f050fe`. It excludes
-anything already in the recovered pool. No supplied completion is passed to the
-new generation run. Unlogged HotFlip token proposals are outside the recorded
-free-generation traces.
+- **同一事实或场景只留一次。** 翻译、标点、大小写、开头的标签顺序、收尾格式、同一段原文的截取长短都不单独计题。多线索题按最能标识该题的线索归入一组。普通题由人工核对原句并选择一条可独立续写的历史表述。选择时未将模型正误用作排序条件。
+- **保留不同的证据。** 由拉丁语中的红发含义、英王绰号、圣经亲属关系、演员和歌手的共同名字分别推断 Rufus，属于不同题。Peppino 供给食物、在刑场获赦、后来执火把带路，也分别保留。
+- **按原文事件核对。** 找到了 137 个不同的文本位置。28 个位置与同一事件或已有线索重合，其余 109 个在首批 70 题之外新增。加上首批就来自原文的 2 题，共有 111 条以原文直接续写的代表题。另补了 88 条不同的普通线索。对新增的原文题，优先保留不含其他目标词、保有书名且长度接近 330 字符的原始前缀，再按 UID 打破平局。
+- **保留旧题的局限。** `kind` 标记 120 条一般线索、111 条原文、25 条宽泛提示和 11 条间接提示。宽泛题可能有不止一种合理续写。间接提示包括同名关系、药品商标等。另有 4 条旧题前提有误，6 条需要保留疑义，详见每题的 `flag` 和 `note`。所有脚本都独立报告原始命中与去掉这 10 条后的命中。
 
-## Recovering later rounds from saved rankings
+归组粒度由人工判定。比如，只有年份和作者的书目题与有失踪情节的书名题分开保留。
+同一作者、同一部书或同一词的多道题有关联，不能视为相互独立的随机抽样。
+题库由过去针对 0.5B 的探索得到，未经过独立留出测试。
 
-Ten searches retained enough of their final ranking to recreate every round without
-running a model. At a given round, the leading prompts among inputs seen so far
-can be read from the final sorted list when enough of those prompts survived.
-The original search used a fixed score for each prompt. Each time a later round
-needed the best prompts, we checked that the saved subset contained at least that
-many from the earlier rounds. We regenerated the next inputs from these prompts,
-the original seeds and the original template code. Two searches also needed a
-batch-specific selection. Both had enough scores strictly above the final cutoff.
+## 核对历史输入
 
-| Search | Rounds | Inputs | Retained rows | Logged counts checked |
-| --- | ---: | ---: | ---: | ---: |
-| `mark_wylder` | 63 | 21,115 | 150 | 5 |
-| `sayce_chanduras` | 9 | 3,105 | 150 | 6 |
-| `warm2_abbe_conti` | 3 | 1,380 | 200 | 3 |
-| `warm6_mingoes` | 5 | 2,200 | 200 | 5 |
-| `discovery_wylder` | 78 | 30,030 | 150 | 11 |
-| `palmistry_wylder` | 62 | 23,746 | 150 | 26 |
-| `sleeve_wylder` | 15 | 21,300 | 150 | 15 |
-| `houses_treddleston` | 9 | 9,697 | 150 | 9 |
-| `corpse_wylder` | 64 | 25,064 | 150 | 5 |
-| `nuance_treddleston` | 13 | 16,770 | 150 | 13 |
-| **Total** | **321** | **154,407** | **1,600** | **98** |
+[固定的历史版本](https://github.com/NytePlus/READ/tree/eef32a216355837f7ebfd407ed8bb959d6fa31a8/exp/qwen_recall_history)
+共保留 510,610 种精确输入，来自 595 个来源的 567,736 条记录。以前没有保存、也无法可靠重建的自适应搜索输入不在其中。
+[按次记录的恢复范围](https://github.com/NytePlus/READ/blob/eef32a216355837f7ebfd407ed8bb959d6fa31a8/exp/qwen_recall_history/search_coverage.tsv)保留了这些缺口。
 
-[Recovery checks](recovery.json) include batch sizes, overlap with each retained
-ranking and the rounds with printed counts. The report verifies the hashes of the
-retained prompt lists in rank order and checks the overlap after each round.
-All 1,600 retained prompts are present. In two searches, the second round
-exhausted its input budget before any mutation that required an unknown prompt.
-The same held in the third round for `nuance_treddleston`. The archived batch
-membership for that search is stable under different Python hash seeds. Order
-within a batch can vary because it included iteration over Python sets.
+| 处理方式 | 不重复的输入 |
+| --- | ---: |
+| 较早的对照，含候选、答案、拼写提示、示范、复制或反向定义等 | 3,806 |
+| 另含其他目标，例如作者 Dumas | 1,554 |
+| 只找到题目模板 | 21 |
+| 母体药名给出了目标词的一部分 | 23 |
+| 可归组的输入，有实际续写历史或可还原的输入记录 | 388,833 |
+| 可归组的旧打分变体，不能担任代表题 | 116,373 |
+| **合计** | **510,610** |
 
-In 15 other runs we recovered 5,052 additional input occurrences by regenerating
-the part of a round that depends only on a known leading prompt, the seed and
-the original code. We stopped before the first operation requiring an unknown
-prior prompt. We retained incomplete runs, including their misses.
+`grouping.json` 中的 `control_index` 指向部分无法直接进入正式评测的不同旧线索，保留 UID 和原因。
+源文件中保留了不适合重跑的题和错误前提。核对原文时，1,105 条旧输入匹配了 137 处原文。
+其中 129 条把作者 Dumas 放入 Peppino 的题面。去掉这批后，976 条历史前缀仍覆盖全部 137 处。
 
-### When the parent ranking was lost
-
-In 31 searches, the program sometimes drew a fresh prompt or changed a known
-starting prompt independently of the ranking. The random stream could advance
-by a different number of draws depending on how many terms an unknown parent
-had. We tracked every possible draw count. At each point where the paths met,
-we kept only proposals common to all arriving paths. The final printed count
-gives a lower bound on the number of proposals, since duplicate attempts were
-discarded. The archived rows are sorted by input string within each search.
-Their original order and outputs remain unknown.
-
-This recovered 695 distinct additional inputs. The same procedure on two
-independently reconstructed searches returned six proposals. All six appeared
-in the corresponding reconstructions and were counted only once. The
-[search parameters](path_inputs.jsonl.gz) include the original seeds and
-template lists. To reproduce the calculation with CPython 3.13, run
+[核对脚本](../tmp/audit_qwen_history_report.py)先匹配 `passages`，每条记录依次给出事件名、规范化尾部的字符数、该尾部 SHA-256 的前 16 个十六进制字符和历史命中条数。
+其余输入按 `clues` 中各目标词下的规则从前往后匹配，首个匹配优先，空规则收纳未命中特定关系的普通表述。
+自动归组用于核对历史覆盖和计数。复杂标签组合可能有多种解释。它不会替换手选的代表题。
+`uid` 是对 UTF-8 编码的 `id + "\0" + prompt` 计算 SHA-256 后取前 24 个十六进制字符。保留原始换行、大小写和标点。
 
 ```sh
-python exp/tmp/audit_qwen_prompt_paths.py
+python exp/tmp/audit_qwen_history_report.py --bank-only
+# 下列可选检查需要本地 Git 中有上面链接的完整历史提交
+python exp/tmp/audit_qwen_history_report.py --bank-only --verify-archive
 ```
 
-The 26 occurrences of *the last letter* flagged for review are topics in lists
-about Le Fanu's novel. They supply no character of the title and remain eligible.
-No missing historical generation was synthesized.
+## 判分与语料
 
-### Limits of the historical records
+[固定答案和别名](../qwen2_open_recall_questions.json)沿用[原有判分代码](../qwen2_open_recall_probe.py)。
+对生成文本作 NFKD 规范化、ASCII 转换和小写处理，标点视为空格，检查开头是否匹配任一别名。
+另报告要求完整词边界的结果，防止仅前缀相同造成的误判。书名要求完整的 *Wylder’s Hand*。
+`chanduras` 是旧记录的 ID，实际目标为 Sarduris 或 Sarduri。现代王名和年代可见
+[乌拉尔图铭文研究](https://mprl-series.mpg.de/proceedings/7/16/index.html)。
+Chanduras 这一旧写法的对应关系未独立证实，单独标记为待核。
 
-The [search inventory](search_coverage.tsv) covers 106 adaptive searches. Their
-[607 printed counts](search_counts.json) use zero-based rounds. Their final printed
-counts sum to 1,901,790 trials. That number includes repeated inputs across runs,
-first-token screens and full continuations. For this family of searches alone,
-212,793 occurrences can currently be linked to exact inputs. Ten searches are
-reconstructed, one ended at its initial batch and 95 have partial coverage.
-The per-run totals count initial batches, retained rankings, unambiguously matched
-printed examples and verified reconstructions once within each search. The full
-question archive also includes many other experiments and deduplicates across
-sources. Its size is therefore a different quantity. Unobserved inputs and
-unknown historical outcomes never count as misses.
-
-**Weighting matters.** Of 390,128 recovered inputs, 184,104 concern Le Fanu's title.
-The per-prompt accuracy therefore weights that title heavily. The mean of the 13
-target accuracies gives every target the same weight.
-
-## Earlier runs
-
-The 32 sources named `earlier/…` add 3,533 observations. They come from the
-actual scripts, the logged input definitions and the matching terminal output.
-Their 3,074 distinct questions overlap the first archive in 279 places. Of the 2,795
-new inputs, 193 enter the open-recall evaluation. The other 2,602 remain available
-as controls. Earlier instructions, options, spelling hints, demonstrations and wrong
-premises were preserved verbatim. Old results with different rules have no effect
-on any of the four accuracy scores.
-
-For example, [the early sweep](early130.json) contains all 13 × 10 prompts from
-`earlier/no_candidates_search`, including all 130 historical misses. Ten contained
-the surname in Le Fanu's title. The new runs use the remaining 120. All 130
-remain in the archive. The `meta.target` field records the original
-target, including obsolete labels. A `clip` field identifies truncated output.
-The `label_inferred_from_log` field marks cases where an exhaustive list of hits
-establishes a miss even though the exact generated string was omitted. Results
-from forced scoring are stored as metadata, never as generated answers.
-
-To inspect a source in its original order, including failed and excluded rows,
-select any name from the first column of [sources.tsv](sources.tsv).
-
-```sh
-python exp/tmp/audit_qwen_history_report.py --show-source earlier/no_candidates_search
-```
-
-## Read the archive
-
-- [questions.jsonl.gz](questions.jsonl.gz) contains each exact prompt, UID, target ID,
-  eligibility, split, flags, origin, and zero-based line references into the observation file.
-- [observations.jsonl.gz](observations.jsonl.gz) records every retained source occurrence.
-  It preserves the historical `generated` string and `reported_correct` label when
-  available. A stored string can be only a first token in an early screen. Missing
-  results are unknown. The original records never substitute for a new accuracy score.
-- [other_controls.jsonl.gz](other_controls.jsonl.gz) retains 26 records of constrained
-  predictions and scores. The corresponding input text also appears in the archive.
-- [inventory.json](inventory.json) and [sources.tsv](sources.tsv) count all inputs and
-  source occurrences. Multiple sources can describe the same input. `history` is
-  `hit`, `miss`, `mixed` or `unknown` according to the available original labels.
-  The eligible history includes 71,469 recorded misses, 863 recorded hits, 4 inputs
-  with conflicting historical labels, and 317,792 without a label. These tags never
-  determine whether an input is scored.
-
-The archive-only split contains prompts with an answer, a direct answer fragment,
-a spelling cue, options, demonstrations, a copying request or a reverse definition task.
-These flags overlap. An eligible `template_only` row supplies just the bare prefix from
-an older question record. Options in source metadata stay out of the model input.
-`other_target` marks unrelated target strings such as the author Dumas in a Peppino
-clue. `indirect_clue` marks related semantic names, such as a drug brand, another
-tribal name or the legacy Chanduras form. The stricter `global_clean` subset also
-drops these rows and bare template records.
-
-## Reproduce
-
-Use the [frozen gold file](../qwen2_open_recall_questions.json). The mapping from
-Chanduras to Sarduris or Sarduri was supplied for this experiment. The historical
-spelling remains uncertain. The Wylder item requires the full title *Wylder's Hand*.
-
-The only model input is the prompt. The decoder uses `do_sample=False`,
-`max_new_tokens=8`, and `pad_token_id=tokenizer.eos_token_id`. No chat wrapper,
-few-shot examples, options, logits-based answer selection, voting or retries after
-a wrong answer are used. Tokenization is independent per example with left padding
-and an attention mask. Batch size one is used for the 39 frozen probes. Floating-point
-differences across batch shapes and GPU types can change close greedy decisions.
-
-Run from the repository root with PyTorch 2.11.0+cu129 and Transformers 5.13.0.
-The original container was
-`docker.v2.aispeech.com/sjtu/sjtu_wumengyue-baihan.li-qwen35-vllm:20261218-triton-v1`.
-Set `MODEL` to a base checkpoint directory and `OUT` to a new directory for that model.
-Use the same directory to resume an interrupted run with the same checkpoint.
-
-```sh
-for part in fixed39 saved expanded additional legacy recovered rounds rank
-do
-    python exp/tmp/audit_qwen_history.py --model "$MODEL" --split "$part" \
-        --output "$OUT/$part.jsonl" --batch-size 192 --budget 12288
-done
-```
-
-The standard-library report checks all source references, inventory counts, input
-hashes, exclusions and the 39 singleton results without loading a model.
-
-```sh
-python exp/tmp/audit_qwen_history_report.py --fixed-only
-```
-
-To include the four new continuations for eligible inputs in a source, use
-`--show-source earlier/no_candidates_search --with-predictions` after the
-predictions have been packed. Each row retains the earlier result separately.
-The primary scorer accepts normalized alias prefixes as in the original probe.
-A second score requires a word boundary too, so "Continental" cannot match "Conti".
-
-To see one of the historical misses, read a single row from the archive.
-
-```python
-import gzip
-import json
-
-with gzip.open("exp/qwen_recall_history/questions.jsonl.gz", "rt", encoding="utf8") as f:
-    row = next(q for q in map(json.loads, f) if q["eligible"] and q["history"] == "miss")
-print(row["id"], repr(row["prompt"]))
-```
+原文场景可对照[《最后的莫希干人》](https://www.gutenberg.org/ebooks/940)、[《基督山伯爵》](https://www.gutenberg.org/ebooks/1184)、
+[《亚当·比德》](https://www.gutenberg.org/ebooks/507)、[卡萨诺瓦回忆录](https://www.gutenberg.org/ebooks/2981)。
+[勒法努的小说](https://www.gutenberg.org/ebooks/9983)包含作为提示依据的第 72 章标题。
+关于地方议会与执行委员会主席的区别，参见[印第安纳大学出版社的研究](https://publish.iupress.indiana.edu/read/the-politics-of-rural-russia-1905-1914/section/300d7658-71c8-4ed3-8819-787c13c0bb95)。
+关于第二届议会党团的构成，参见[史料目录](https://brill.com/fileasset/downloads_products/32020_Titlelist.pdf)。
