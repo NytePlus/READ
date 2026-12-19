@@ -3,8 +3,8 @@
 This archive keeps both successes and failures for 13 lexical targets. A question is one
 target ID and one exact input string. Case, whitespace, punctuation, line breaks and
 trailing spaces are significant. A UID is the first 24 hex characters of SHA-256 of
-the UTF-8 encoding of `id + "\0" + prompt`. All 357,073 UIDs and all 357,073 prompt
-strings are distinct. The 404,049 source records include repeated snapshots.
+the UTF-8 encoding of `id + "\0" + prompt`. All 359,868 UIDs and all 359,868 prompt
+strings are distinct. The 407,582 source records include repeated snapshots.
 
 ## Frozen 39-input check
 
@@ -33,10 +33,11 @@ and host RAM. Checkpoint file hashes are in [models.sha256](models.sha256).
 | `saved` | 74,328 | Original prompt records, including raw text prefixes |
 | `expanded` | 74,724 | More saved traces, recovered grids and semantic clues |
 | `additional` | 90,101 | Additional deterministic grids and initial search batches |
-| **Recovered history** | **239,192** | **Main comparison across the same questions** |
+| `legacy` | 193 | Other distinct inputs recovered from earlier experiment logs and scripts |
+| **Recovered history** | **239,385** | **Main comparison across the same questions** |
 | `rank` | 116,676 | Separate diagnostic for text variants previously scored with supplied completions |
-| `archive_only` | 1,205 | Historical controls or incompatible prompts, excluded from generation |
-| **Total preserved** | **357,073** | **355,868 eligible inputs** |
+| `archive_only` | 3,807 | Historical controls or incompatible prompts, excluded from generation |
+| **Total preserved** | **359,868** | **356,061 eligible inputs** |
 
 The search used gold labels and prior model outputs to find prompts for 0.5B.
 This archive measures elicitation on the recovered history. Its description of each
@@ -60,6 +61,32 @@ anything already in the recovered pool. No supplied completion is passed to the
 new generation run. Unlogged HotFlip token proposals are outside the recorded
 free-generation traces.
 
+## Earlier runs
+
+The 32 sources named `earlier/…` add 3,533 observations. They come from the
+actual scripts, the logged input definitions and the matching terminal output.
+Their 3,074 distinct questions overlap the first archive in 279 places. Of the 2,795
+new inputs, 193 enter the open-recall evaluation. The other 2,602 remain available
+as controls. Earlier instructions, options, spelling hints, demonstrations and wrong
+premises were preserved verbatim. Old results with different rules have no effect
+on any of the four accuracy scores.
+
+For example, `earlier/no_candidates_search` contains all 13 × 10 prompts from
+one early search, including all 130 historical misses. Some of these prompts gave
+part of the title the model was asked to complete. Those inputs remain in the archive
+and are excluded from the new runs. The `meta.target` field records the original
+target, including obsolete labels. A `clip` field identifies truncated output.
+The `label_inferred_from_log` field marks cases where an exhaustive list of hits
+establishes a miss even though the exact generated string was omitted. Results
+from forced scoring are stored as metadata, never as generated answers.
+
+To inspect a source in its original order, including failed and excluded rows,
+select any name from the first column of [sources.tsv](sources.tsv).
+
+```sh
+python exp/tmp/audit_qwen_history_report.py --show-source earlier/no_candidates_search
+```
+
 ## Read the archive
 
 - [questions.jsonl.gz](questions.jsonl.gz) contains each exact prompt, UID, target ID,
@@ -73,8 +100,8 @@ free-generation traces.
 - [inventory.json](inventory.json) and [sources.tsv](sources.tsv) count all inputs and
   source occurrences. Multiple sources can describe the same input. `history` is
   `hit`, `miss`, `mixed` or `unknown` according to the available original labels.
-  The eligible history includes 71,318 recorded misses, 860 recorded hits, 4 inputs
-  with conflicting historical labels, and 167,010 without a label. These tags never
+  The eligible history includes 71,469 recorded misses, 863 recorded hits, 4 inputs
+  with conflicting historical labels, and 167,049 without a label. These tags never
   determine whether an input is scored.
 
 The archive-only split contains prompts with an answer, a direct answer fragment,
@@ -106,14 +133,21 @@ Set `MODEL` to a base checkpoint directory and `OUT` to a new directory for that
 Use the same directory to resume an interrupted run with the same checkpoint.
 
 ```sh
-for part in fixed39 saved expanded additional rank
+for part in fixed39 saved expanded additional legacy rank
 do
     python exp/tmp/audit_qwen_history.py --model "$MODEL" --split "$part" \
         --output "$OUT/$part.jsonl" --batch-size 192 --budget 12288
 done
 ```
 
-For example, inspect the first historical miss without loading any model.
+The standard-library report checks all source references, inventory counts, input
+hashes, exclusions and the 39 singleton results without loading a model.
+
+```sh
+python exp/tmp/audit_qwen_history_report.py --fixed-only
+```
+
+To see one of the historical misses, read a single row from the archive.
 
 ```python
 import gzip
