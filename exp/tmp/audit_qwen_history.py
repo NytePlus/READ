@@ -1,10 +1,10 @@
 # Decode one free continuation for each distinct historical clue or scene on a Qwen base checkpoint.
-# One input per frozen group, preferring recorded 0.5B hits. Counts use whole words.
-# Model              Overall      Tuned 13      Other hits     No prior hit    Reviewed
-# Qwen2-0.5B          26/267         13/13           13/13            0/241      25/256
-# Qwen3-1.7B-Base     17/267          3/13            7/13            7/241      16/256
-# Qwen2.5-3B          18/267          3/13            6/13            9/241      18/256
-# Qwen2.5-7B          28/267          5/13            5/13           18/241      27/256
+# Same 1,068 continuations, with answers allowed anywhere in the generated text.
+# Model             Start only   Answer   Any mention   Tuned 13   Other 254   Reviewed
+# Qwen2-0.5B            26/267   26/267        26/267      13/13      13/254     25/256
+# Qwen3-1.7B-Base       17/267   20/267        23/267       3/13      17/254     18/256
+# Qwen2.5-3B            18/267   20/267        24/267       3/13      17/254     20/256
+# Qwen2.5-7B            28/267   29/267        32/267       5/13      24/254     28/256
 """Run one model. The output is append-only, keyed by the exact prompt, and resumable."""
 
 from __future__ import annotations

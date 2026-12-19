@@ -1,10 +1,10 @@
 # Verify once-per-meaning free continuations on 13 targets and trace them to the recovered prompt archive.
-# One input per frozen group, preferring recorded 0.5B hits. Counts use whole words.
-# Model              Overall      Tuned 13      Other hits     No prior hit    Reviewed
-# Qwen2-0.5B          26/267         13/13           13/13            0/241      25/256
-# Qwen3-1.7B-Base     17/267          3/13            7/13            7/241      16/256
-# Qwen2.5-3B          18/267          3/13            6/13            9/241      18/256
-# Qwen2.5-7B          28/267          5/13            5/13           18/241      27/256
+# Same 1,068 continuations, with answers allowed anywhere in the generated text.
+# Model             Start only   Answer   Any mention   Tuned 13   Other 254   Reviewed
+# Qwen2-0.5B            26/267   26/267        26/267      13/13      13/254     25/256
+# Qwen3-1.7B-Base       17/267   20/267        23/267       3/13      17/254     18/256
+# Qwen2.5-3B            18/267   20/267        24/267       3/13      17/254     20/256
+# Qwen2.5-7B            28/267   29/267        32/267       5/13      24/254     28/256
 """Check the bank and score already decoded text. No model imports or requests."""
 
 from __future__ import annotations
@@ -281,13 +281,50 @@ def verify_bank(bank, gold_path, archive=False):
     return questions, gold
 
 
+# Some models turn a continuation into a quiz. A bare option label is ambiguous
+# within the eight-token budget. Keep such mentions separate from direct answers.
+OPTION_START = re.compile(r"^[\s_.:：]*(?:[A-H][.)、]|\([A-H]\))\s+")
+METRICS = ("prefix", "whole_word", "answer", "mention")
+
+
+def answer_words(text):
+    # Discard accent marks, but keep curly quotes and dashes as word breaks.
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    plain = "".join(c for c in folded if not unicodedata.combining(c))
+    return " ".join(re.findall(r"[^\W_]+", plain))
+
+
 def grade(text, aliases):
-    # Same normalized prefix comparison as qwen2_open_recall_probe.matches_alias.
+    r"""Check only the newly generated text. The label filter is specific to this bank.
+
+    >>> grade("the Roman poet Horace. The O", ["Horace"])
+    {'prefix': False, 'whole_word': False, 'answer': True, 'mention': True}
+    >>> grade("____\nA. Horace\nB", ["Horace"])
+    {'prefix': False, 'whole_word': False, 'answer': False, 'mention': True}
+    >>> grade("William Rufus", ["Rufus"])["answer"]
+    True
+    >>> grade("the State Duma", ["Dumas", "State Dumas"])["mention"]
+    False
+    >>> grade("Sardurian", ["Sarduri"])["answer"]
+    False
+    >>> grade("the novel Wylder’s Hand", ["Wylder's Hand"])["answer"]
+    True
+    >>> grade("poet—Horace", ["Horace"])["answer"]
+    True
+    >>> grade("the Hôtel des Invalides", ["Hotel des Invalides"])["answer"]
+    True
+    """
     output = normalized(text)
-    starts = [normalized(a) for a in aliases]
+    names = [name for name in map(normalized, aliases) if name]
+    # Match contiguous, complete normalized words, including multiword aliases.
+    continuation = f" {answer_words(text)} "
+    mention = any(f" {name} " in continuation for name in map(answer_words, aliases) if name)
     return {
-        "prefix": any(output.startswith(a) for a in starts),
-        "whole_word": any((output + " ").startswith(a + " ") for a in starts),
+        # Keep both earlier scores for comparison and the frozen selection audit.
+        "prefix": any(output.startswith(name) for name in names),
+        "whole_word": any((output + " ").startswith(name + " ") for name in names),
+        "answer": mention and not OPTION_START.match(text),
+        "mention": mention,
     }
 
 
@@ -330,7 +367,7 @@ def summarize(questions, predictions):
         scores = {}
         for label in MODELS:
             row = {}
-            for metric in ("prefix", "whole_word"):
+            for metric in METRICS:
                 hits = Counter(q["id"] for q in subset if predictions[q["uid"]][label][metric])
                 macro = sum(hits[key] / counts[key] for key in counts) / len(counts)
                 row[metric] = {
@@ -349,6 +386,7 @@ def summarize(questions, predictions):
         review[f"selection/{label}"] = [
             q for q in questions if q.get("selection", "no_prior_hit") == label
         ]
+    review["except_tuned13"] = [q for q in questions if q.get("selection") != "tuned13"]
     review["replaced"] = [q for q in questions if "replaces" in q]
     review["retained"] = [q for q in questions if "replaces" not in q]
     for key in ("kind", "flag", "prior"):
@@ -370,21 +408,46 @@ def print_summary(metrics):
     print(f"{'Group':<22}{'Inputs':>8}", *(f"{m:>10}" for m in MODELS))
     for kind in ("summary", "by_target"):
         for name, row in metrics[kind].items():
-            hits = [f"{m['prefix']['hits']}/{m['whole_word']['hits']}" for m in row["scores"].values()]
+            hits = ["/".join(str(m[key]["hits"]) for key in ("whole_word", "answer", "mention"))
+                    for m in row["scores"].values()]
             print(f"{name:<22}{row['n']:>8}", *(f"{pair:>10}" for pair in hits))
-    print("Cells show prefix hits / whole-word hits, each out of Inputs.")
+    print("Each cell shows whole-word start / direct answer / any mention, out of Inputs.")
+
+
+def safe(text):
+    # Keep the JSON as the lossless record. Prevent spreadsheet formulas in the preview.
+    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
+
+
+def export_changes(path, questions, predictions, gold):
+    """Show every later whole-word mention, including those only in generated options."""
+    with path.open("x", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["目标词", "中文线索", "模型", "模型实际输入", "模型原始续写",
+                         "旧开头命中", "新答案命中", "全文提及", "判定说明", "题干备注", "UID"])
+        for q in questions:
+            for label, model in MODELS.items():
+                result = predictions[q["uid"]][label]
+                if result["whole_word"] or not result["mention"]:
+                    continue
+                text = result["generated"]
+                if result["answer"]:
+                    reason = "目标词前有修饰语或姓名成分，计入答案"
+                elif "___" in text or re.search(r"(?m)^\s*B[.)]?(?:\s|$)", text):
+                    reason = "模型生成了选择题，未选定答案"
+                else:
+                    reason = "仅有选项标号，无法确认是否作答"
+                writer.writerow([gold[q["id"]]["canonical"], q["summary"], model,
+                                 safe(q["prompt"]), safe(text), 0, int(result["answer"]), 1,
+                                 reason, q.get("note", ""), q["uid"]])
 
 
 def export_csv(path, questions, predictions, gold):
-    def safe(text):
-        # Keep the JSON as the lossless record. Prevent spreadsheet formulas in the preview.
-        return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
-
     with path.open("x", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
-        header = ["目标词", "中文线索", "类别", "备注", "模型实际输入", "可接受的续写开头"]
+        header = ["目标词", "中文线索", "类别", "备注", "模型实际输入", "目标词及别名"]
         for name in MODELS.values():
-            header += [name, name + " 前缀命中", name + " 整词命中"]
+            header += [name, name + " 答案命中", name + " 全文提及", name + " 旧开头命中"]
         writer.writerow(header + ["原判分", "来源", "行", "UID", "选题依据", "上一版 UID"])
         for q in questions:
             target = gold[q["id"]]
@@ -393,7 +456,8 @@ def export_csv(path, questions, predictions, gold):
                    safe(q["prompt"]), " / ".join(target["aliases"])]
             for label in MODELS:
                 result = predictions[q["uid"]][label]
-                row += [safe(result["generated"]), int(result["prefix"]), int(result["whole_word"])]
+                row += [safe(result["generated"]), int(result["answer"]),
+                        int(result["mention"]), int(result["whole_word"])]
             reason = {"tuned13": "13 道原题", "hit05": "其他历史命中"}.get(
                 q.get("selection"), "无历史命中，沿用原题"
             )
@@ -410,11 +474,12 @@ def main():
     parser.add_argument("--runs", nargs="+", type=Path, help="Directories of disjoint worker outputs")
     parser.add_argument("--results", type=Path, help="Read this result file, or create it with --runs")
     parser.add_argument("--csv", type=Path, help="Create a spreadsheet preview of all the responses")
+    parser.add_argument("--changes-csv", type=Path, help="Export later mentions for review")
     args = parser.parse_args()
     questions, gold = verify_bank(args.bank, args.gold, archive=args.verify_archive)
     print("Checked", len(questions), "prompts for", len(gold), "targets")
     if args.bank_only:
-        if args.runs or args.csv or args.results:
+        if args.runs or args.csv or args.changes_csv or args.results:
             parser.error("--bank-only cannot be used to read or write model outputs")
         return
     digest = sha((args.bank / "questions.json").read_bytes())
@@ -438,6 +503,8 @@ def main():
     print_summary(metrics)
     if args.csv:
         export_csv(args.csv, questions, preds, gold)
+    if args.changes_csv:
+        export_changes(args.changes_csv, questions, preds, gold)
 
 
 if __name__ == "__main__":
