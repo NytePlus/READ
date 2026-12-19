@@ -3,132 +3,20 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import json
 import os
-from contextlib import contextmanager
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import numpy as np
 import torch
 
-from data.corpora import SAMPLE_RATE, _decode_audio, _librispeech_rows, _tedlium_rows
-from eval.wer import edits, words
-from model.audio import Audio
+from exp.reflect import config
+from exp.reflect.corpus import iter_corpus, load_manifest, prepare_dev_manifests
+from exp.reflect.nbest import load_nbest_bundle
+from exp.reflect.results import rows_at, shard_writer
 
-DEV_DATASETS = ("LS-dev-clean", "LS-dev-other", "TEDLIUM3-dev")
 TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test", "SWBD-test", "SPGI-val")
-ALL_DATASETS = DEV_DATASETS + TEST_DATASETS
-
-DEFAULT_DATA_ROOT = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/data")
-DEFAULT_RUN_DIR = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/exp/results/reflect-full")
-DEFAULT_WHISPER_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/whisper"
-DEFAULT_COSYVOICE_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/CosyVoice2-0.5B"
-DEFAULT_QWEN_DIR = (
-    "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/"
-    ".worktrees/refine-audio-text-abstractions/.cache/huggingface/hub/"
-    "models--Qwen--Qwen2-0.5B/snapshots/91d2aff3f957f99e4c74c962f2f408dcc88a18d8"
-)
-
-
-def prepare_dev_manifests(data_root: Path) -> dict[str, int]:
-    librispeech_root = data_root / "LibriSpeech"
-    tedlium_root = data_root / "TEDLIUM_release-3"
-    corpora = {
-        "LS-dev-clean": _librispeech_rows(librispeech_root / "dev-clean", data_root),
-        "LS-dev-other": _librispeech_rows(librispeech_root / "dev-other", data_root),
-        "TEDLIUM3-dev": _tedlium_rows(tedlium_root / "legacy" / "dev", data_root),
-    }
-    counts = {}
-    for name, rows in corpora.items():
-        entries = list(rows)
-        if len({r["id"] for r in entries}) != len(entries):
-            raise ValueError(f"{name}: duplicate utterance IDs")
-        dest = data_root / f"{name}.jsonl"
-        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=data_root, delete=False) as f:
-            tmp = Path(f.name)
-            try:
-                for row in entries:
-                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                f.flush()
-                tmp.replace(dest)
-            finally:
-                tmp.unlink(missing_ok=True)
-        counts[name] = len(entries)
-    return counts
-
-
-def load_manifest(dataset: str, data_root: Path) -> list[dict]:
-    manifest = data_root / f"{dataset}.jsonl"
-    with manifest.open(encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
-
-
-def iter_corpus(
-    dataset: str,
-    data_root: Path,
-    *,
-    shard_index: int = 0,
-    num_shards: int = 1,
-    exclude_ids: set[str] | None = None,
-):
-    rows = load_manifest(dataset, data_root)
-    last_path = None
-    recording = None
-    for idx, row in enumerate(rows):
-        if idx % num_shards != shard_index:
-            continue
-        if exclude_ids and row["id"] in exclude_ids:
-            continue
-        path = data_root / row["audio"]
-        if path != last_path:
-            recording = _decode_audio(path)
-            last_path = path
-        waveform = recording
-        if "start" in row:
-            start = round(row["start"] * SAMPLE_RATE)
-            end = round(row["end"] * SAMPLE_RATE)
-            if 0 < end - len(recording) <= 160:
-                end = len(recording)
-            waveform = recording[start:end].clone()
-        yield row["id"], Audio(waveform, SAMPLE_RATE), row["text"]
-
-
-def rows_at(run_dir: Path, dataset: str, stage: str) -> dict[str, dict]:
-    rows = {}
-    for file in sorted((run_dir / dataset).glob(f"{stage}.*.jsonl")):
-        with file.open(encoding="utf-8") as f:
-            for line in f:
-                if not line.endswith("\n"):
-                    break
-                row = json.loads(line)
-                if row["id"] in rows:
-                    raise ValueError(f"Duplicate {dataset} ID {row['id']} in {stage}")
-                rows[row["id"]] = row
-    return rows
-
-
-@contextmanager
-def shard_writer(run_dir: Path, dataset: str, stage: str, shard_index: int, num_shards: int):
-    path = run_dir / dataset / f"{stage}.{shard_index}-of-{num_shards}.jsonl"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a+b") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        stream.seek(0)
-        seen = set()
-        while line := stream.readline():
-            if not line.endswith(b"\n"):
-                stream.seek(-len(line), 1)
-                stream.truncate()
-                break
-            seen.add(json.loads(line)["id"])
-
-        def write(row: dict):
-            stream.write((json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n").encode())
-            stream.flush()
-
-        yield seen, write
+ALL_DATASETS = config.DEV_DATASETS + TEST_DATASETS
 
 
 def build_contexts(dataset: str, data_root: Path) -> dict[str, str]:
@@ -286,49 +174,6 @@ def run_lm(args):
         print(f"[{stage}] {dataset} shard {args.shard_index}/{args.num_shards}: DONE", flush=True)
 
 
-def _load_dataset_bundle(
-    run_dir: Path,
-    dataset: str,
-    data_root: Path,
-    *,
-    lm_stage: str = "lm",
-    read_stage: str = "read",
-    top1_weight: float = 1.0,
-):
-    manifest = load_manifest(dataset, data_root)
-    nbest = rows_at(run_dir, dataset, "nbest")
-    read_rows = rows_at(run_dir, dataset, read_stage)
-    if not read_rows and read_stage == "read":
-        read_rows = rows_at(run_dir, dataset, "table1")
-    lm_rows = rows_at(run_dir, dataset, lm_stage)
-    expected = len(manifest)
-    if len(nbest) != expected or len(read_rows) != expected or len(lm_rows) != expected:
-        raise RuntimeError(
-            f"{dataset} incomplete: expected={expected}, nbest={len(nbest)}, {read_stage}={len(read_rows)}, {lm_stage}={len(lm_rows)}"
-        )
-    items = []
-    for row in manifest:
-        uid = row["id"]
-        texts = nbest[uid]["texts"]
-        raw_read = read_rows[uid]["scores"]
-        read_scores = [s * (top1_weight if k == 0 else 1.0) for k, s in enumerate(raw_read)]
-        lm_scores = lm_rows[uid]["context_text_nll"]
-        if not (len(texts) == len(read_scores) == len(lm_scores)):
-            raise ValueError(f"{dataset}/{uid}: length mismatch")
-        ref = nbest[uid]["reference"]
-        ref_w = words(ref)
-        cand_edits = [edits(ref_w, words(t)) for t in texts]
-        items.append({
-            "id": uid,
-            "ref_len": len(ref_w),
-            "texts": texts,
-            "read": read_scores,
-            "lm": lm_scores,
-            "edits": cand_edits,
-        })
-    return items
-
-
 def _eval_bundle(items: list[dict], lam: float) -> dict:
     total_words = sum(x["ref_len"] for x in items)
     first_err = sum(x["edits"][0] for x in items)
@@ -383,9 +228,9 @@ def run_evaluate(args):
 
     dev_items = []
     dev_by_ds = {}
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         bundle = _maybe_scale_lm(
-            _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
+            load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
         )
         dev_by_ds[ds] = bundle
         dev_items.extend(bundle)
@@ -404,10 +249,10 @@ def run_evaluate(args):
             best_lam = lam
 
     dev_merged_wer = 100.0 * best_err / total_dev_words
-    dev_results = {ds: _eval_bundle(dev_by_ds[ds], best_lam) for ds in DEV_DATASETS}
+    dev_results = {ds: _eval_bundle(dev_by_ds[ds], best_lam) for ds in config.DEV_DATASETS}
     test_bundles = {
         ds: _maybe_scale_lm(
-            _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
+            load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=top1_weight)
         )
         for ds in TEST_DATASETS
     }
@@ -447,7 +292,7 @@ def run_evaluate(args):
     lines = [
         "# REFLECT Full-Scale Evaluation",
         "",
-        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_items)} utterances)",
+        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_items)} utterances)",
         f"- Tuned $\\lambda^* = {best_lam:.6f}$ (merged dev WER: {dev_merged_wer:.2f}%)",
         "",
         "## Test Results",
@@ -477,7 +322,7 @@ def run_evaluate(args):
         "| Dataset | 1st | 2nd | Rescoring w/ READ | Rescoring w/ REFLECT | Oracle |",
         "|---|---:|---:|---:|---:|---:|",
     ])
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         r = dev_results[ds]
         lines.append(f"| {ds} | {r['1st']} | {r['2nd']} | {r['read']} | {r['reflect']} | {r['oracle']} |")
 
@@ -512,15 +357,15 @@ def run_ablate_context(args):
     read_stage = getattr(args, "read_stage", "read")
     top1_weight = getattr(args, "top1_weight", 1.0)
     ctx_dev_by_ds = {
-        ds: _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in DEV_DATASETS
+        ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
+        for ds in config.DEV_DATASETS
     }
     noctx_dev_by_ds = {
-        ds: _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
-        for ds in DEV_DATASETS
+        ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
+        for ds in config.DEV_DATASETS
     }
-    ctx_dev_all = [x for ds in DEV_DATASETS for x in ctx_dev_by_ds[ds]]
-    noctx_dev_all = [x for ds in DEV_DATASETS for x in noctx_dev_by_ds[ds]]
+    ctx_dev_all = [x for ds in config.DEV_DATASETS for x in ctx_dev_by_ds[ds]]
+    noctx_dev_all = [x for ds in config.DEV_DATASETS for x in noctx_dev_by_ds[ds]]
 
     lam_ctx, dev_wer_ctx = _tune_lambda(ctx_dev_all)
     lam_noctx, dev_wer_noctx = _tune_lambda(noctx_dev_all)
@@ -532,11 +377,11 @@ def run_ablate_context(args):
     dev_wer_noctx_at_ctx = 100.0 * noctx_dev_at_ctx_err / sum(x["ref_len"] for x in noctx_dev_all)
 
     ctx_test = {
-        ds: _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
+        ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm", read_stage=read_stage, top1_weight=top1_weight)
         for ds in TEST_DATASETS
     }
     noctx_test = {
-        ds: _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
+        ds: load_nbest_bundle(args.run_dir, ds, args.data, lm_stage="lm_nocontext", read_stage=read_stage, top1_weight=top1_weight)
         for ds in TEST_DATASETS
     }
 
@@ -573,7 +418,7 @@ def run_ablate_context(args):
         grid_rows[ds]["wo_ctx"]["lm_only"] = main_rows[ds]["lm_only_wo_ctx"]
 
     dev_rows = {}
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         r_ctx = _eval_bundle(ctx_dev_by_ds[ds], lam_ctx)
         r_noctx_same = _eval_bundle(noctx_dev_by_ds[ds], lam_ctx)
         r_noctx_own = _eval_bundle(noctx_dev_by_ds[ds], lam_noctx)
@@ -603,7 +448,7 @@ def run_ablate_context(args):
     lines = [
         "# REFLECT Context Ablation (w/ Context vs w/o Context)",
         "",
-        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(ctx_dev_all)} utterances)",
+        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(ctx_dev_all)} utterances)",
         f"- **w/ context**: tuned $\\lambda^*_{{\\text{{ctx}}}} = {lam_ctx:.6f}$ (merged dev WER: **{dev_wer_ctx:.2f}%**)",
         f"- **w/o context**: tuned $\\lambda^*_{{\\text{{no-ctx}}}} = {lam_noctx:.6f}$ (merged dev WER: **{dev_wer_noctx:.2f}%**; at $\\lambda^*_{{\\text{{ctx}}}}$: {dev_wer_noctx_at_ctx:.2f}%)",
         "",
@@ -638,7 +483,7 @@ def run_ablate_context(args):
         f"| Dataset | 1st | READ | w/ ctx ($\\lambda^*_{{\\text{{ctx}}}}$) | w/o ctx (same $\\lambda^*$) | w/o ctx ($\\lambda^*_{{\\text{{no-ctx}}}}$) | LM-only w/ ctx | LM-only w/o ctx | Oracle |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         r = dev_rows[ds]
         lines.append(
             f"| {ds} | {r['1st']} | {r['read']} | {r['w_ctx']} | {r['wo_ctx_same_lam']} | {r['wo_ctx_own_lam']} | {r['lm_only_w_ctx']} | {r['lm_only_wo_ctx']} | {r['oracle']} |"
@@ -714,11 +559,11 @@ def run_ablate_context_gated(args):
 
     def _build_triplets(ds: str):
         b_ctx = _attach_token_lens(
-            _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=1.0),
+            load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=lm_stage, read_stage=read_stage, top1_weight=1.0),
             tok,
         )
         b_noctx = _attach_token_lens(
-            _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=noctx_stage, read_stage=read_stage, top1_weight=1.0),
+            load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=noctx_stage, read_stage=read_stage, top1_weight=1.0),
             tok,
         )
         b_pmi = []
@@ -730,7 +575,7 @@ def run_ablate_context_gated(args):
         return b_ctx, b_noctx, b_pmi
 
     dev_ctx, dev_noctx, dev_pmi = [], [], []
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         c, n, p = _build_triplets(ds)
         dev_ctx.extend(c)
         dev_noctx.extend(n)
@@ -743,7 +588,7 @@ def run_ablate_context_gated(args):
     lines = [
         f"# REFLECT Gated Context Ablation (`{lm_stage}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_ctx)} utterances)",
+        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_ctx)} utterances)",
         f"- **w/ ctx** ($\\log P(x\\mid C)$): $\\tau^*={tau_c:.4f}, \\alpha^*={alpha_c:.2f}$ (Dev WER: {dwer_c:.2f}%)",
         f"- **w/o ctx** ($\\log P(x)$): $\\tau^*={tau_n:.4f}, \\alpha^*={alpha_n:.2f}$ (Dev WER: {dwer_n:.2f}%)",
         f"- **PMI** ($\\log P(x\\mid C) - \\log P(x)$): $\\tau^*={tau_p:.4f}, \\alpha^*={alpha_p:.2f}$ (Dev WER: {dwer_p:.2f}%)",
@@ -776,13 +621,13 @@ def run_evaluate_gated(args):
 
     gamma = args.gamma  # Fixed paper value: 0.05 (0.95x top-1 READ bias)
     tok = AutoTokenizer.from_pretrained(args.qwen_dir, local_files_only=True)
-    eval_test_datasets = tuple(args.datasets) if args.datasets != list(DEV_DATASETS) else TEST_DATASETS
+    eval_test_datasets = tuple(args.datasets) if args.datasets != list(config.DEV_DATASETS) else TEST_DATASETS
 
     dev_items = []
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         dev_items.extend(
             _attach_token_lens(
-                _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
+                load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
                 tok,
             )
         )
@@ -792,7 +637,7 @@ def run_evaluate_gated(args):
     lines = [
         f"# REFLECT Gated Evaluation (`{args.lm_stage}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev sets: {', '.join(DEV_DATASETS)} ({len(dev_items)} utterances)",
+        f"- Merged dev sets: {', '.join(config.DEV_DATASETS)} ({len(dev_items)} utterances)",
         f"- Tuned $\\tau^* = {best_tau:.4f}$, $\\alpha^* = {best_alpha:.2f}$ (merged dev WER: {dev_wer:.2f}%)",
         "",
         "## Table 1 Results",
@@ -803,7 +648,7 @@ def run_evaluate_gated(args):
     test_bundles = {}
     for ds in eval_test_datasets:
         bundle = _attach_token_lens(
-            _load_dataset_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
+            load_nbest_bundle(args.run_dir, ds, args.data, lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0),
             tok,
         )
         test_bundles[ds] = bundle
@@ -861,8 +706,8 @@ def run_evaluate_gated(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--data", type=Path, default=config.DEFAULT_DATA_ROOT)
+    parser.add_argument("--run-dir", type=Path, default=config.TABLE1_RUN_DIR)
     parser.add_argument("--dataset", action="append", dest="datasets", choices=ALL_DATASETS)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--num-shards", type=int, default=1)
@@ -870,12 +715,12 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("prepare")
     p_nb = sub.add_parser("nbest")
-    p_nb.add_argument("--whisper-dir", default=DEFAULT_WHISPER_DIR)
+    p_nb.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
     p_rd = sub.add_parser("read")
-    p_rd.add_argument("--cosyvoice-dir", default=DEFAULT_COSYVOICE_DIR)
+    p_rd.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
     p_rd.add_argument("--normalize", action="store_true", help="Apply normalize_candidate before CosyVoice2 scoring (writes read_norm.*.jsonl)")
     p_lm = sub.add_parser("lm")
-    p_lm.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_lm.add_argument("--model-family", choices=("qwen2", "qwen3"), default="qwen2")
     p_lm.add_argument("--no-context", action="store_true", help="Score text prior without preceding context (writes lm_nocontext.*.jsonl)")
     p_lm.add_argument("--lm-stage", default=None, help="Custom output stage name (e.g. lm_qwen25_3b)")
@@ -884,14 +729,14 @@ def main():
     p_ev.add_argument("--lm-stage", default="lm")
     p_ev.add_argument("--top1-weight", type=float, default=1.0)
     p_ev.add_argument("--length-alpha", type=float, default=None, help="Optional LM length scaling exponent alpha")
-    p_ev.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_ev.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_eg = sub.add_parser(
         "evaluate-gated",
         help="Independent acoustic gate (fixed gamma=0.05) + LM length scaling alpha + tau ablation",
     )
     p_eg.add_argument("--read-stage", default="read_norm")
     p_eg.add_argument("--lm-stage", default="lm_qwen25_7b")
-    p_eg.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_eg.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_eg.add_argument("--gamma", type=float, default=0.05)
     p_ab = sub.add_parser("ablate-context")
     p_ab.add_argument("--read-stage", default="read")
@@ -900,9 +745,9 @@ def main():
     p_ab.add_argument("--top1-weight", type=float, default=1.0)
     p_ab.add_argument("--gated", action="store_true", help="Use fixed gamma=0.05 independent acoustic gate + length scaling + PMI")
     p_ab.add_argument("--gamma", type=float, default=0.05)
-    p_ab.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_ab.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     args = parser.parse_args()
-    args.datasets = args.datasets or list(DEV_DATASETS)
+    args.datasets = args.datasets or list(config.DEV_DATASETS)
     if args.command == "prepare":
         print(json.dumps(prepare_dev_manifests(args.data), indent=2))
     elif args.command == "nbest":

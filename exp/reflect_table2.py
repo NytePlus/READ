@@ -21,21 +21,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
+from data.corpora import DATASET_LANGUAGES, load_corpus
 from eval.scoring import READScore
 from eval.segments import extract_segments, word_spans
 from eval.wer import edits, wer, words
+from exp.reflect import config
+from exp.reflect.corpus import iter_corpus, load_manifest
+from exp.reflect.results import rows_at
 from model.audio import Audio
-from exp.reflect_table1 import (
-    DEFAULT_COSYVOICE_DIR,
-    DEFAULT_DATA_ROOT,
-    DEFAULT_QWEN_DIR,
-    DEFAULT_WHISPER_DIR,
-    DEV_DATASETS,
-    iter_corpus,
-    load_manifest,
-    rows_at,
-)
 
 SYSTEMS = ("large-v3", "medium", "nemo", "omni")
 TABLE2_TEST_DATASETS = (
@@ -47,16 +40,10 @@ TABLE2_TEST_DATASETS = (
     "TEDLIUM3-test",
     "SPGI-val",
 )
-ALL_DATASETS = DEV_DATASETS + TABLE2_TEST_DATASETS
-
-DEFAULT_PRED_DIR = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/exp/results/predictions-selected")
-DEFAULT_RUN_DIR = Path("/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/exp/results/reflect-table2")
-NEMO_CHECKPOINT = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/nemo/stt_en_fastconformer_transducer_large.nemo"
-OMNI_CHECKPOINT = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/qwen-omni-7b"
-
+ALL_DATASETS = config.DEV_DATASETS + TABLE2_TEST_DATASETS
 
 def _lang_for(dataset: str) -> str:
-    if dataset in DEV_DATASETS:
+    if dataset in config.DEV_DATASETS:
         return "en"
     return DATASET_LANGUAGES.get(dataset, "en")
 
@@ -97,14 +84,14 @@ def _group_and_sort_key(dataset: str, uid: str) -> tuple[str, tuple]:
 
 
 def _load_refs(run_dir: Path, pred_dir: Path, data_root: Path, dataset: str) -> dict[str, str]:
-    if dataset in DEV_DATASETS:
+    if dataset in config.DEV_DATASETS:
         return {it["id"]: it["text"] for it in load_manifest(dataset, data_root)}
     src = rows_at(_resolve_asr_dir(run_dir, pred_dir, dataset, SYSTEMS[0]), dataset, SYSTEMS[0])
     return {uid: r["reference"] for uid, r in src.items()}
 
 
 def _iter_audio(data_root: Path, dataset: str, shard_index: int, num_shards: int, seen: set[str]):
-    if dataset in DEV_DATASETS:
+    if dataset in config.DEV_DATASETS:
         for uid, audio_obj, ref in iter_corpus(
             dataset, data_root, shard_index=shard_index, num_shards=num_shards, exclude_ids=seen
         ):
@@ -464,7 +451,7 @@ def run_evaluate(args):
 
     # Load merged dev sets
     dev_bundles = []
-    for ds in DEV_DATASETS:
+    for ds in config.DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, "segments")
         lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
         if not seg_rows or not lm_rows:
@@ -528,7 +515,7 @@ def run_evaluate(args):
     lines = [
         f"# REFLECT Table 2 Segment-Level Evaluation (`{args.lm_stage}`, `{mode}`, scope=`{scope}`, fixed $\\gamma={gamma:.2f}$)",
         "",
-        f"- Merged dev ({', '.join(DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
+        f"- Merged dev ({', '.join(config.DEV_DATASETS)}): READ Seg. `{dev_read_wer:.2f}%` -> REFLECT Seg `{dev_ref_wer:.2f}%`",
         f"- Tuned on dev: $\\tau^*={best_tau:.4f}, \\alpha^*={best_alpha:.2f}$"
         + (f", $\\lambda^*={best_lam:.4f}$" if mode == "gated-bayesian" else ""),
         "",
@@ -558,9 +545,9 @@ def run_evaluate(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
-    parser.add_argument("--pred-dir", type=Path, default=DEFAULT_PRED_DIR)
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--data", type=Path, default=config.DEFAULT_DATA_ROOT)
+    parser.add_argument("--pred-dir", type=Path, default=config.DEFAULT_PRED_DIR)
+    parser.add_argument("--run-dir", type=Path, default=config.TABLE2_RUN_DIR)
     parser.add_argument("--dataset", action="append", dest="datasets", choices=ALL_DATASETS)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--num-shards", type=int, default=1)
@@ -569,16 +556,16 @@ def main():
 
     p_asr = sub.add_parser("asr")
     p_asr.add_argument("--system", required=True, choices=SYSTEMS)
-    p_asr.add_argument("--whisper-dir", default=DEFAULT_WHISPER_DIR)
-    p_asr.add_argument("--nemo-model", default=NEMO_CHECKPOINT)
-    p_asr.add_argument("--omni-model", default=OMNI_CHECKPOINT)
+    p_asr.add_argument("--whisper-dir", default=config.DEFAULT_WHISPER_DIR)
+    p_asr.add_argument("--nemo-model", default=config.NEMO_CHECKPOINT)
+    p_asr.add_argument("--omni-model", default=config.OMNI_CHECKPOINT)
     p_asr.add_argument("--batch-size", type=int, default=8)
 
     p_seg = sub.add_parser("segments")
-    p_seg.add_argument("--cosyvoice-dir", default=DEFAULT_COSYVOICE_DIR)
+    p_seg.add_argument("--cosyvoice-dir", default=config.DEFAULT_COSYVOICE_DIR)
 
     p_lm = sub.add_parser("lm")
-    p_lm.add_argument("--qwen-dir", default=DEFAULT_QWEN_DIR)
+    p_lm.add_argument("--qwen-dir", default=config.DEFAULT_QWEN_DIR)
     p_lm.add_argument("--lm-stage", default="lm_qwen2_05b")
     p_lm.add_argument("--no-context", action="store_true")
     p_lm.add_argument("--max-context-utts", type=int, default=0, help="0 = all preceding utterances in group")
@@ -592,7 +579,7 @@ def main():
 
     args = parser.parse_args()
     if args.command != "evaluate":
-        args.datasets = args.datasets or list(DEV_DATASETS)
+        args.datasets = args.datasets or list(config.DEV_DATASETS)
     if args.command == "asr":
         run_asr(args)
     elif args.command == "segments":

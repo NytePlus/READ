@@ -12,12 +12,8 @@ from pathlib import Path
 import numpy as np
 from transformers import AutoTokenizer
 
-from exp.reflect_table1 import (
-    DEFAULT_DATA_ROOT,
-    DEFAULT_RUN_DIR,
-    DEV_DATASETS,
-    _load_dataset_bundle,
-)
+from exp.reflect.config import DEFAULT_DATA_ROOT, DEV_DATASETS, TABLE1_RUN_DIR
+from exp.reflect.nbest import load_nbest_bundle
 
 DEFAULT_TEST_DATASETS = ("LS-clean", "LS-other", "TEDLIUM3-test")
 DEFAULT_QWEN7B_DIR = "/hpc_stor03/sjtu_home/xiaoyu.gu/workspace/wcc_workspace/READ/weights/Qwen2.5-7B"
@@ -34,7 +30,7 @@ def pick_set_partition(item: dict, *, gamma: float = 0.05, alpha: float = 0.40) 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_ROOT)
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
+    parser.add_argument("--run-dir", type=Path, default=TABLE1_RUN_DIR)
     parser.add_argument("--read-stage", default="read_norm")
     parser.add_argument("--lm-stage", default="lm_qwen25_7b")
     parser.add_argument("--qwen-dir", default=DEFAULT_QWEN7B_DIR)
@@ -54,7 +50,7 @@ def main() -> None:
     for ds in DEV_DATASETS:
         dev_items.extend(
             attach_lens(
-                _load_dataset_bundle(
+                load_nbest_bundle(
                     args.run_dir, ds, args.data,
                     lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0,
                 )
@@ -84,7 +80,7 @@ def main() -> None:
     ]
     for ds in test_datasets:
         bundle = attach_lens(
-            _load_dataset_bundle(
+            load_nbest_bundle(
                 args.run_dir, ds, args.data,
                 lm_stage=args.lm_stage, read_stage=args.read_stage, top1_weight=1.0,
             )
