@@ -7,6 +7,7 @@ import numpy as np
 import torch
 from torch import Tensor
 
+from eval.kl_reflect import Solution, solve
 from eval.segments import monotonic_path
 from model.audio import Audio
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
@@ -151,6 +152,17 @@ class REFLECTScore:
     def combine(self, acoustic, language):
         """Linear fusion for either frame tensors or scalar candidate NLLs."""
         return acoustic + self.lambda_ * language
+
+    def kl_posterior(self, reads, language, log_asr, *, budget: float) -> Solution:
+        """Tilt ASR scores toward REFLECT for a batch of equal-size N-best lists.
+
+        All three arrays have shape (utterances, candidates). The budget in
+        nats applies to every row. Use probabilities.argmax(1) for decoding.
+        """
+        acoustic, lm = np.asarray(reads, dtype=float), np.asarray(language, dtype=float)
+        if acoustic.shape != lm.shape:
+            raise ValueError("Expected one language score per acoustic score")
+        return solve(log_asr, self.combine(acoustic, lm), budget)
 
     @staticmethod
     def gate(

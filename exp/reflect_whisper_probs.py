@@ -1,4 +1,4 @@
-"""Teacher-force Whisper on the same LS-clean strings used by REFLECT."""
+"""Teacher-force Whisper on the same N-best strings used by REFLECT."""
 import argparse
 import json
 from pathlib import Path
@@ -55,11 +55,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=config.DEFAULT_DATA_ROOT.parent)
     parser.add_argument("--only-ids", type=Path, help="One ID per line for a separate shard")
+    parser.add_argument("--decoder-batch", type=int, default=8)
     parser.add_argument("--batch", type=int, default=5)
-    parser.add_argument("--out", type=Path, default=Path("exp/results/full_ls.jsonl"))
+    parser.add_argument("--split", choices=("LS-clean", "LS-dev-clean", "LS-other"),
+                        default="LS-clean")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.out is None:
+        filename = "full_ls.jsonl" if args.split == "LS-clean" else f"whisper_{args.split}.jsonl"
+        args.out = Path("exp/results") / filename
     data = args.root / "data"
-    nb = rows_at(args.root / "exp/results/reflect-full", "LS-clean", "nbest")
+    nb = rows_at(args.root / "exp/results/reflect-full", args.split, "nbest")
     args.out.parent.mkdir(exist_ok=True, parents=True)
     done = {}
     if args.out.exists():
@@ -67,7 +73,7 @@ def main():
             done = {r["id"]: r["texts"] for r in map(json.loads, f)}
     if any(nb[k]["texts"] != v for k, v in done.items()):
         raise ValueError("Stale cache")
-    rows = [r for r in load_manifest("LS-clean", data) if r["id"] not in done]
+    rows = [r for r in load_manifest(args.split, data) if r["id"] not in done]
     if args.only_ids:
         ids = {line.split()[0] for line in args.only_ids.read_text().splitlines()}
         rows = [r for r in rows if r["id"] in ids]
@@ -92,8 +98,9 @@ def main():
                                 for w in waves])
             features = asr.model.embed_audio(mels.cuda().half())
             scores = []
-            for j in range(0, len(texts), 8):
-                scores.extend(score(step, features[owners[j:j+8]], texts[j:j+8]))
+            width = args.decoder_batch
+            for j in range(0, len(texts), width):
+                scores.extend(score(step, features[owners[j:j+width]], texts[j:j+width]))
             offset = 0
             for i, r in enumerate(batch):
                 uid = r["id"]
