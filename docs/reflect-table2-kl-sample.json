@@ -1,0 +1,65 @@
+{
+  "config": {
+    "gamma": 0.05,
+    "tau": 0.125,
+    "alpha": 0.1,
+    "scope": "from_seg",
+    "mode": "gated-bayesian",
+    "lam": 2.0
+  },
+  "source": "Table 1 transfer only",
+  "eps": 0.7,
+  "beta": 5.656854249492381,
+  "results": {
+    "LS-clean": {
+      "n": 452,
+      "words": 9176,
+      "segments": 1303,
+      "disputed": 332,
+      "base": 1,
+      "max_kl": 0.7,
+      "active": 100,
+      "errors": {
+        "read": 210,
+        "reflect": 149,
+        "gated": 150,
+        "votes": 125,
+        "fixed": 121,
+        "dynamic": 145
+      },
+      "wer": {
+        "read": 2.2885789014821274,
+        "reflect": 1.6238012205754142,
+        "gated": 1.6346992153443767,
+        "votes": 1.3622493461203138,
+        "fixed": 1.318657367044464,
+        "dynamic": 1.580209241499564
+      }
+    },
+    "LS-other": {
+      "n": 441,
+      "words": 8156,
+      "segments": 1210,
+      "disputed": 409,
+      "base": 1,
+      "max_kl": 0.7,
+      "active": 136,
+      "errors": {
+        "read": 441,
+        "reflect": 248,
+        "gated": 249,
+        "votes": 309,
+        "fixed": 251,
+        "dynamic": 255
+      },
+      "wer": {
+        "read": 5.407062285434036,
+        "reflect": 3.0407062285434034,
+        "gated": 3.052967140755272,
+        "votes": 3.788621873467386,
+        "fixed": 3.0774889651790094,
+        "dynamic": 3.1265326140264835
+      }
+    }
+  }
+}
