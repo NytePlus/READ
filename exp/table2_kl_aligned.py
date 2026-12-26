@@ -194,11 +194,26 @@ class Batch:
             kl[self.active[bind]] = actual
         return self.pick(q), beta, kl
 
-    def gated(self):
+    def admitted(self, tau=.125):
         rows = np.arange(len(self.cost))
-        allowed = self.r <= (.95 * 1.125 * self.r[rows, self.base, None])
+        allowed = self.r <= (.95 * (1. + tau) * self.r[rows, self.base, None])
         allowed[rows, self.base] = True
-        return self.pick(np.where(allowed, -self.cost, -np.inf))
+        return allowed
+
+    def gated(self, tau=.125):
+        return self.pick(np.where(self.admitted(tau), -self.cost, -np.inf))
+
+    def vote_prior(self, allowed):
+        """Count admitted systems before merging equivalent normalized texts."""
+        weights = np.zeros_like(self.p)
+        for j, texts in enumerate(self.texts):
+            first = {}
+            for i in np.flatnonzero(allowed[j]):
+                key = lm(texts[i], self.lang)
+                weights[j, first.setdefault(key, i)] += 1.
+            if not first:
+                raise ValueError("No system admitted")
+        return weights / weights.sum(axis=1, keepdims=True)
 
 
 def tune(batches, expected):

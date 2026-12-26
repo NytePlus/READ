@@ -1,0 +1,205 @@
+{
+  "ASRU-dev": {
+    "n": 16123,
+    "units": 203378,
+    "segments": 30705,
+    "disputed": 23043,
+    "lam": 0.48,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 13214,
+    "better": 1941,
+    "worse": 2404,
+    "errors": {
+      "reflect": 16209,
+      "gated": 16210,
+      "zero": 18230,
+      "gated_zero": 18010,
+      "tau_zero": 16794,
+      "both_zero": 18076
+    },
+    "rates": {
+      "reflect": 7.969888581852511,
+      "gated": 7.970380277119452,
+      "zero": 8.963604716341,
+      "gated_zero": 8.855431757613902,
+      "tau_zero": 8.257530313013207,
+      "both_zero": 8.887883645232032
+    }
+  },
+  "ASRU-test": {
+    "n": 16152,
+    "units": 203878,
+    "segments": 30935,
+    "disputed": 22993,
+    "lam": 0.48,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 13204,
+    "better": 1867,
+    "worse": 2331,
+    "errors": {
+      "reflect": 14636,
+      "gated": 14638,
+      "zero": 16177,
+      "gated_zero": 15883,
+      "tau_zero": 15368,
+      "both_zero": 16036
+    },
+    "rates": {
+      "reflect": 7.178803009643022,
+      "gated": 7.179783988463689,
+      "zero": 7.934647190967147,
+      "gated_zero": 7.7904433043290595,
+      "tau_zero": 7.53784125800724,
+      "both_zero": 7.865488184110105
+    }
+  },
+  "LS-clean": {
+    "n": 2620,
+    "units": 53027,
+    "segments": 7351,
+    "disputed": 1721,
+    "lam": 1.01,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 73,
+    "better": 121,
+    "worse": 99,
+    "errors": {
+      "reflect": 814,
+      "gated": 814,
+      "zero": 768,
+      "gated_zero": 768,
+      "tau_zero": 881,
+      "both_zero": 901
+    },
+    "rates": {
+      "reflect": 1.5350670413185736,
+      "gated": 1.5350670413185736,
+      "zero": 1.4483187809983593,
+      "gated_zero": 1.4483187809983593,
+      "tau_zero": 1.6614177683067117,
+      "both_zero": 1.699134403228544
+    }
+  },
+  "LS-dev-clean": {
+    "n": 2703,
+    "units": 54798,
+    "segments": 7697,
+    "disputed": 1604,
+    "lam": 1.01,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 106,
+    "better": 129,
+    "worse": 109,
+    "errors": {
+      "reflect": 804,
+      "gated": 802,
+      "zero": 765,
+      "gated_zero": 767,
+      "tau_zero": 756,
+      "both_zero": 757
+    },
+    "rates": {
+      "reflect": 1.4672068323661447,
+      "gated": 1.463557064126428,
+      "zero": 1.3960363516916676,
+      "gated_zero": 1.3996861199313844,
+      "tau_zero": 1.3796123946129422,
+      "both_zero": 1.3814372787328004
+    }
+  },
+  "LS-other": {
+    "n": 2939,
+    "units": 52882,
+    "segments": 7714,
+    "disputed": 2659,
+    "lam": 1.01,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 138,
+    "better": 283,
+    "worse": 244,
+    "errors": {
+      "reflect": 1648,
+      "gated": 1649,
+      "zero": 1620,
+      "gated_zero": 1619,
+      "tau_zero": 1755,
+      "both_zero": 1784
+    },
+    "rates": {
+      "reflect": 3.116372300593775,
+      "gated": 3.118263303203358,
+      "zero": 3.063424227525434,
+      "gated_zero": 3.0615332249158502,
+      "tau_zero": 3.3187095798192203,
+      "both_zero": 3.3735486554971446
+    }
+  },
+  "TALCS-dev": {
+    "n": 5000,
+    "units": 113913,
+    "segments": 12063,
+    "disputed": 10342,
+    "lam": 0.48,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 6104,
+    "better": 717,
+    "worse": 723,
+    "errors": {
+      "reflect": 10329,
+      "gated": 10321,
+      "zero": 12003,
+      "gated_zero": 10915,
+      "tau_zero": 9379,
+      "both_zero": 9907
+    },
+    "rates": {
+      "reflect": 9.067446208948935,
+      "gated": 9.06042330550508,
+      "zero": 10.53698875457586,
+      "gated_zero": 9.581873886211406,
+      "tau_zero": 8.233476424991002,
+      "both_zero": 8.696988052285516
+    }
+  },
+  "TALCS-test": {
+    "n": 15000,
+    "units": 335031,
+    "segments": 37311,
+    "disputed": 31786,
+    "lam": 0.48,
+    "eps": 0.0,
+    "tau": 0.125,
+    "gamma": 0.05,
+    "filtered_segments": 17583,
+    "better": 2277,
+    "worse": 2267,
+    "errors": {
+      "reflect": 30189,
+      "gated": 30180,
+      "zero": 34339,
+      "gated_zero": 31125,
+      "tau_zero": 27474,
+      "both_zero": 28435
+    },
+    "rates": {
+      "reflect": 9.010807955084754,
+      "gated": 9.008121636505278,
+      "zero": 10.24949930006477,
+      "gated_zero": 9.290185087350126,
+      "tau_zero": 8.200435183609875,
+      "both_zero": 8.487274311929344
+    }
+  }
+}

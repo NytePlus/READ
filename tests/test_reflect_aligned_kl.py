@@ -24,3 +24,17 @@ class AlignedBudgetTest(unittest.TestCase):
                 self.assertAlmostEqual(kl[i], expected_kl)
                 for j, k in enumerate(picks[a:b]):
                     self.assertEqual(q[j, k], q[j].max())
+
+    def test_zero_budget_gates_before_counting_votes(self):
+        # The acoustically excluded fourth system duplicates the first text.
+        cost = np.array([[9., 10., 10.5, 12.]])
+        p = np.array([[.5, .25, .25, 0.]])
+        d = Batch([("id", (), [], [0], 0, 1, 0)], 1, "en",
+                  [["word", "other", "base", "Word!"]], p, cost, cost, cost,
+                  np.array([2]))
+        np.testing.assert_array_equal(d.dynamic(0.)[0], [0])
+        np.testing.assert_array_equal(d.admitted(), [[True, True, True, False]])
+        gated = d.vote_prior(d.admitted())
+        np.testing.assert_allclose(gated, [[1/3, 1/3, 1/3, 0.]])
+        np.testing.assert_array_equal(d.pick(gated), [2])
+        np.testing.assert_array_equal(d.admitted(0.), [[True, False, True, False]])
