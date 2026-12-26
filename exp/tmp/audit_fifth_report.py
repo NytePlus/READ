@@ -455,20 +455,20 @@ def summarize(path, *, check=True):
     ), groups
 
 
-def intervals(strata):
+def intervals(strata, contrasts=CONTRASTS):
     """Resample groups jointly across systems, independently by dataset, in bounded batches."""
     rng = np.random.default_rng(42012)
-    draws = np.zeros((8192, len(CONTRASTS) + 1), dtype=np.int64)
+    draws = np.zeros((8192, len(contrasts) + 1), dtype=np.int64)
     for groups in strata:
         values = np.array(
-            [[v["units"]] + [v[b] - v[a] for a, b in CONTRASTS] for g, v in sorted(groups.items())],
+            [[v["units"]] + [v[b] - v[a] for a, b in contrasts] for g, v in sorted(groups.items())],
             dtype=np.int64,
         )
         for j in range(0, len(draws), 64):
             ids = rng.integers(0, len(groups), size=(64, len(groups)))
             draws[j : j + 64] += values[ids].sum(axis=1)
     low, high = np.quantile(100 * draws[:, 1:] / draws[:, :1], [0.025, 0.975], axis=0)
-    return {a + "-" + b: [float(lo), float(hi)] for (a, b), lo, hi in zip(CONTRASTS, low, high, strict=True)}
+    return {a + "-" + b: [float(lo), float(hi)] for (a, b), lo, hi in zip(contrasts, low, high, strict=True)}
 
 
 def combine(name, reports, groups, bootstrap):

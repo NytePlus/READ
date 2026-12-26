@@ -154,6 +154,24 @@ def verify(root, ls_only=False):
             assert g["delta_cost"] == ""
     assert len(seen) == 3 * len(words)
     if not ls_only:
+        for ds, entry in data["sensitivity"].items():
+            parts, counts = entry["parts"], entry["counts"]
+            if ds == "English-without-SPGI":
+                assert set(parts) == set(GROUPS["English"]) - {"SPGI-val"}
+            else:
+                assert set(parts) == set(GROUPS.get(ds, [ds]))
+            primary = data["reports"]["C"]["splits"]
+            assert counts["units"] == sum(primary[d]["units"] for d in parts)
+            for col in ("four", "placebo"):
+                assert counts[col] == sum(primary[d]["errors"][col] for d in parts)
+            for k in "CA":
+                results = data["reports"][k]
+                assert counts[k] == sum(results["splits"][d]["errors"]["fifth"] for d in parts)
+                if ds in results["combined"]:
+                    assert entry["ci"]["placebo-" + k] == results["combined"][ds]["ci"]["placebo-fifth"]
+            assert set(entry["ci"]) == {"four-C", "placebo-C", "placebo-A", "A-C"}
+            for lo, hi in entry["ci"].values():
+                assert lo <= hi
         stages = ("geometry_prefix", "cap", "existing", "novel")
         by_split = {r["dataset"]: r for r in table("effects")}
         assert by_split.keys() == data["reports"]["C"]["combined"].keys()

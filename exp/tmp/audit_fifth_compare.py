@@ -11,8 +11,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from audit_fifth_base import MIX, SYSTEMS, TESTS, X, line, read, save, sha
-from audit_fifth_report import write_csv
+from audit_fifth_base import ALI, MIX, SYSTEMS, TESTS, X, line, read, save, sha
+from audit_fifth_report import intervals, write_csv
 from audit_fifth_targets import GAP_COLUMNS
 
 
@@ -262,6 +262,60 @@ def gaps(label, paths, items, dest):
     write_csv(dest / (label + "-gaps.csv"), ["prompt", *GAP_COLUMNS], data)
 
 
+def paired_counts(c, a):
+    """Pair final hypotheses by utterance, even if the rank files were processed in different orders."""
+
+    def points(path):
+        result = {}
+        with path.open() as stream:
+            for row in map(json.loads, stream):
+                uid, errors = row["id"], row["errors"]
+                assert uid not in result
+                result[uid] = (row["group"], row["units"], errors["four"], errors["placebo"], errors["fifth"])
+        return result
+
+    primary, alternate = points(c), points(a)
+    assert primary.keys() == alternate.keys()
+    groups = {}
+    for uid, item in primary.items():
+        assert item[:4] == alternate[uid][:4]
+        group, units, four, placebo, fifth = item
+        groups.setdefault(group, Counter()).update(
+            units=units, four=four, placebo=placebo, A=alternate[uid][-1], C=fifth
+        )
+    return groups
+
+
+def sensitivity(paths, reports):
+    """Post hoc checks for dependence on SPGI and the change of prompt."""
+    pairs = (("four", "C"), ("placebo", "C"), ("placebo", "A"), ("A", "C"))
+    english = [d for d in TESTS if d not in MIX]
+    sets = {
+        "English": english,
+        "English-without-SPGI": [d for d in english if d != "SPGI-val"],
+        "SPGI-val": ["SPGI-val"],
+        "LibriSpeech": list(TESTS[:2]),
+        "Mixed": list(MIX[:-1]),
+        ALI: [ALI],
+    }
+    grouped = {ds: paired_counts(*(paths[k] / "report" / (ds + ".jsonl") for k in "CA")) for ds in TESTS}
+    result = {}
+    for label, parts in sets.items():
+        strata = [grouped[d] for d in parts]
+        totals = Counter()
+        for groups in strata:
+            for item in groups.values():
+                totals.update(item)
+        ci = intervals(strata, pairs)
+        for mode in "CA":
+            combined = reports[mode]["combined"]
+            assert totals[mode] == sum(combined[d]["errors"]["fifth"] for d in parts)
+            if label in combined:
+                assert ci["placebo-" + mode] == combined[label]["ci"]["placebo-fifth"]
+        result[label] = dict(parts=parts, counts=totals, ci=ci)
+    return result
+
+
 def pack(root, ls_only):
     datasets = TESTS[:2] if ls_only else TESTS
     label = "LS-clean_LS-other" if ls_only else "all"
@@ -346,6 +400,7 @@ def pack(root, ls_only):
                 for mode, path in paths.items()
             },
             dev=dev(root),
+            sensitivity={} if ls_only else sensitivity(paths, summaries),
             reports=summaries,
             words=words,
         ),

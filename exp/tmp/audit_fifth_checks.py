@@ -1,6 +1,6 @@
 # 实验目的：用可穷举的小例子验证五路复选、无参考纠错输入、词项对齐及统计口径。
 # CPU checks                | Run | Passed | Failed
-# Prompt to release metrics |  16 |     16 |      0
+# Prompt to release metrics |  17 |     17 |      0
 """CPU checks in the Table 2 environment. No ASR, reference or model files required."""
 
 import unittest
@@ -193,6 +193,26 @@ class FifthChecks(unittest.TestCase):
             losses=[1.0] * 5,
         )
         self.assertEqual(stages([part], "en"), [("red",)] + [("red", "blue", "green")] * 3)
+
+    def test_paired_bootstrap(self):
+        import tempfile
+        from pathlib import Path
+
+        from audit_fifth_base import line
+        from audit_fifth_compare import paired_counts
+
+        def fixture(uid, error):
+            return line(dict(id=uid, group="x", units=50, errors=dict(four=3, placebo=2, fifth=error)))
+
+        with tempfile.TemporaryDirectory() as root:
+            c, a = Path(root) / "c", Path(root) / "a"
+            c.write_text(fixture("1", 1) + fixture("2", 1))
+            a.write_text(fixture("2", 3) + fixture("1", 2))
+            groups = paired_counts(c, a)
+            self.assertEqual(intervals([groups], (("A", "C"),)), {"A-C": [-3.0, -3.0]})
+            a.write_text(fixture("1", 1))
+            with self.assertRaises(AssertionError):
+                paired_counts(c, a)
 
     def test_bootstrap(self):
         points = {method: 0 for contrast in CONTRASTS for method in contrast}
