@@ -1,6 +1,7 @@
-# 实验目的：核对每条生成记录，导出仅供本地查阅的旧错 11 句和全部 24 句逐字对照。
-# Items | Target positions | Previous misses | Distinct spellings missed
-#    24 |               25 |              11 |                         4
+# 实验目的：核对每条生成记录，导出仅供本地查阅的新旧提示下 24 句逐字对照。
+# Baseline | Items | Target positions | Previous misses | Distinct spellings missed
+# prev20   |    24 |               25 |              11 |                         4
+# p53      |    24 |               25 |               7 |                         3
 """Render transcripts and actual raw replies only in the private experiment directory."""
 
 import csv
@@ -15,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from audit_prompt24_generate import BASE, SYSTEM, TRIALS, api, inputs, path_for
+from audit_prompt24_generate import BASE, GENERIC, SYSTEM, TRIALS, api, inputs, path_for
 
 ROOT = api.ROOT
 REPORT = ROOT / "report"
@@ -44,7 +45,10 @@ def as_csv(records):
 def check_and_collect():
     items, qs = inputs()
     summary = read_csv("summary.csv")
-    best = summary[0]["prompt"]
+    control = next(s for s in summary if s["prompt"] == BASE)
+    # Controls provide a paired comparison, but never compete with the new instructions.
+    winner = next(s for s in summary if s["prompt"] in TRIALS)
+    best = winner["prompt"]
     assert {s["prompt"] for s in summary} == {BASE, *TRIALS}
     rows = {(r["prompt"], int(r["number"])): r for r in read_csv("sentences.csv")}
     positions = read_csv("positions.csv")
@@ -115,9 +119,17 @@ def check_and_collect():
                 "本轮解析": last["reason"],
             }
         )
-    assert sum(not c["oldOK"] for c in cards) == 11
+    assert sum(r["上轮命中位置数"] for r in table) == int(control["hits"])
+    assert sum(r["本轮命中位置数"] for r in table) == int(winner["hits"])
     cfg = dict(
-        old=SYSTEM, new=api.PROMPTS[best], key=best, summary=summary[0], trials=len(TRIALS), cards=cards
+        old=SYSTEM,
+        new=api.PROMPTS[best],
+        key=best,
+        summary=winner,
+        control=control,
+        generic=GENERIC,
+        trials=len(TRIALS),
+        cards=cards,
     )
     return cfg, table, requests
 
@@ -129,14 +141,15 @@ def export():
     contents = json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     assert template.count("__REVIEW_DATA__") == 1
     page = template.replace("__REVIEW_DATA__", contents)
-    archive = {"table2_prompt24.html": page.encode(), "table2_prompt24.csv": as_csv(table)}
+    stem = "table2_generic24" if GENERIC else "table2_prompt24"
+    archive = {stem + ".html": page.encode(), stem + ".csv": as_csv(table)}
     for k, lines in requests.items():
         archive["requests/" + k + ".jsonl"] = ("\n".join(lines) + "\n").encode()
     archive["prompts.json"] = json.dumps({BASE: SYSTEM, **TRIALS}, ensure_ascii=False, indent=2).encode()
     for k in ("summary", "sentences", "positions", "hits", "errors"):
         archive["report/" + k + ".csv"] = (REPORT / (k + ".csv")).read_bytes()
     archive["说明.txt"] = (
-        f"本轮采用 {label} 整组输出。prev20 是上一轮结果。\n"
+        f"本轮采用 {label} 整组输出。{BASE} 是上一轮结果。\n"
         "每个 requests 文件按 1 到 24 的顺序只含实际消息。前文单独放在 assistant，最后的 user 是当前句。\n"
         "HTML 可以按原来出错、仍然错误、这次修对或全部输入筛选，单击前文即可展开。\n"
         "参考和目标仅用于生成后评分。原始文本仅供受控核对，请勿公开。\n"
@@ -154,8 +167,9 @@ def export():
             z.writestr(zipfile.ZipInfo(name), payload, compress_type=zipfile.ZIP_DEFLATED)
     dst = ROOT / "review"
     dst.mkdir(exist_ok=True)
-    archive["table2_prompt24.zip"] = buf.getvalue()
-    for name in ("table2_prompt24.html", "table2_prompt24.csv", "table2_prompt24.zip"):
+    archive[stem + ".zip"] = buf.getvalue()
+    for ext in ("html", "csv", "zip"):
+        name = stem + "." + ext
         data = archive[name]
         tmp = (dst / name).with_suffix(".part")
         tmp.write_bytes(data)

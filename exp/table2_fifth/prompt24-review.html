@@ -38,10 +38,12 @@ const d=JSON.parse(document.querySelector('#data').textContent);
 const $=s=>document.querySelector(s);
 function el(tag,txt="",cls=""){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
 $('#old').textContent=d.old;$('#new').textContent=d.new;
-const s=d.summary;
-$('#metrics').append('本轮从 '+d.trials+' 条提示中选出 '+d.key+'，目标命中从 14/25 变为 ',el('b',s.hits+'/25'),'。上轮漏掉的 11 处中修对了 ',el('b',s.fixes+' 处'),'，另有 '+s.losses+' 处由对变错。全文共 '+s.words+' 个参考词，词错数从 23 变为 '+s.errors+'。');
+const s=d.summary, base=d.control;
+if(d.generic){$('h1').textContent='通用提示与原提示的逐句对照';document.title=$('h1').textContent;$('#new').previousElementSibling.textContent='通用提示'}
+$('#metrics').append('本轮从 '+d.trials+' 条提示中选出 '+d.key+'。目标命中从 '+base.hits+'/'+s.positions+' 变为 ',el('b',s.hits+'/'+s.positions),'，修对 '+s.fixes+' 处，另有 '+s.losses+' 处由对变错。全文共 '+s.words+' 个参考词，词错数从 '+base.errors+' 变为 '+s.errors+'。');
 const opts=[['上轮未命中',c=>!c.oldOK],['本轮未命中',c=>!c.newOK],['本轮修对',c=>!c.oldOK&&c.newOK],['全部句子',()=>true]];
-let selected=0;
+if(d.generic) opts.unshift(['命中变化',c=>c.oldOK!==c.newOK]);
+let selected=d.generic&&Number(s.fixes)+Number(s.losses)===0?opts.length-1:0;
 const btns=opts.map(([label,cond],i)=>{
  const btn=el('button',label+' '+d.cards.filter(cond).length);
  btn.type='button';btn.addEventListener("click",()=>{selected=i;$('#find').value="";refresh()});

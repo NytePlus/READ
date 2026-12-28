@@ -1,6 +1,7 @@
 # 实验目的：只改系统提示，用同一份真实前文和当前转写生成 DeepSeek 的逐句输出。
 # Dataset     | Prompts | Inputs per prompt | Completions | Tool calls
-# New trials  |      56 |                24 |       1,344 |          0
+# Prior       |      56 |                24 |       1,344 |          0
+# Generic     |      38 |                24 |         912 |          0
 """One fixed instruction per run. No evaluation data or reranking in this process."""
 
 from __future__ import annotations
@@ -17,12 +18,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import audit_short24 as api
 
-if api.gen.FORMAT != "D" or api.ROOT.name != "context24-prompts":
-    raise ValueError("Use FIFTH_FORMAT=D and a separate context24-prompts run directory")
+if api.gen.FORMAT != "D" or api.ROOT.name not in {"context24-prompts", "context24-generic"}:
+    raise ValueError("Use FIFTH_FORMAT=D and a dedicated prompt run directory")
 
-BASE = "prev20"
+CONFIG = HERE.parent / "table2_fifth"
+GENERIC = api.ROOT.name == "context24-generic"
+BASE = "p53" if GENERIC else "prev20"
+BASE_DIR = "context24-prompts" if GENERIC else "context24"
+if GENERIC:
+    api.PROMPTS[BASE] = json.loads((CONFIG / "context24-prompts.json").read_text(encoding="utf-8"))[BASE]
 SYSTEM = api.PROMPTS[BASE]
-TRIALS = json.loads((HERE.parent / "table2_fifth/context24-prompts.json").read_text(encoding="utf-8"))
+TRIALS = json.loads((CONFIG / (api.ROOT.name + ".json")).read_text(encoding="utf-8"))
 if not TRIALS or api.PROMPTS.keys() & TRIALS.keys():
     raise ValueError("Use distinct trial keys, separate from earlier history controls")
 if len(set(TRIALS.values()) | {SYSTEM}) != len(TRIALS) + 1 or not all(
@@ -35,9 +41,8 @@ api.PROMPTS.update(TRIALS)
 
 def inputs():
     items = api.cohort()
-    qs = api.queries_for(items, BASE)
-    api.configure("deepseek", BASE)
-    original = api.ROOT.parent / "context24/deepseek-prev20" / api.FILE
+    qs = api.queries_for(items, "prev20")
+    original = path_for(BASE)
     frozen = api.checked(original, qs)
     assert len(qs) == len(frozen) == 24
     return items, qs
@@ -46,7 +51,7 @@ def inputs():
 def path_for(key):
     dest = api.configure("deepseek", key)
     if key == BASE:
-        dest = api.ROOT.parent / "context24" / dest.name
+        dest = api.ROOT.parent / BASE_DIR / dest.name
     return dest / api.FILE
 
 
@@ -59,7 +64,7 @@ def generate(keys, offline):
     for k in keys:
         dest = path_for(k)
         for q in qs:
-            p = DeepSeekPostEditor(history=q["history"]).request(q["current"])
+            p = DeepSeekPostEditor(history=q["history"], system_prompt=SYSTEM).request(q["current"])
             assert p["messages"][0] == {"role": "system", "content": SYSTEM}
             p["messages"][0]["content"] = TRIALS[k]
             assert p["messages"] == api.gen.messages(q)

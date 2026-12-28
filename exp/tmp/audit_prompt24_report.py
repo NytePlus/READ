@@ -2,6 +2,7 @@
 # System | Targets correct | Errors / 643 | Fallback
 # prev20 |           14/25 |           23 |        0
 # p53    |           18/25 |           21 |        0
+# g11    |           16/25 |           21 |        0
 """Offline comparison only. No ASR rescoring, voting or per-item prompt selection."""
 
 from __future__ import annotations
@@ -133,9 +134,10 @@ def results(keys):
             output_tokens=sum(x["output_tokens"] for x in sents),
             sha256=digest,
         )
-        assert score["hits"] == 14 + score["fixes"] - score["losses"]
+        assert score["hits"] == sum(before.values()) + score["fixes"] - score["losses"]
         if key == BASE:
-            assert (score["hits"], score["errors"], score["fallback"]) == (14, 23, 0)
+            expected = {"prev20": (14, 23, 0), "p53": (18, 21, 0)}
+            assert (score["hits"], score["errors"], score["fallback"]) == expected[BASE]
         summaries.append(score)
     summaries.sort(key=lambda r: (-r["hits"], r["errors"], r["fallback"], r["chars"], r["prompt"]))
     return summaries, sentences, positions
