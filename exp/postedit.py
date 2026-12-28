@@ -1,0 +1,154 @@
+"""Generate one optional Table 2 stream. This is the only stage that calls the API."""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import resource
+from collections import Counter
+from pathlib import Path
+
+from eval.postedit import parse
+from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
+
+
+def hypotheses(path: Path) -> dict[str, str]:
+    """Project only ID and four-way hypothesis. Reject ambiguous input files."""
+    data = {}
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            row = json.loads(line)
+            if not isinstance(row, dict) or row.keys() != {"id", "hyp"}:
+                raise ValueError("Expected exactly id and hyp in each input row")
+            uid, hyp = row["id"], row["hyp"]
+            if not isinstance(uid, str) or not uid or uid in data or not isinstance(hyp, str):
+                raise ValueError("Missing or duplicate ID or invalid hypothesis")
+            if len(hyp.splitlines()) > 1 or len(hyp) > 16384:
+                raise ValueError("Expected a single line of speech per hypothesis")
+            data[uid] = hyp
+    if not data:
+        raise ValueError("No input hypotheses")
+    return data
+
+
+def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict | None):
+    """Package one live or previously cached response for the two Table 2 entry points."""
+    if raw is not None:
+        text, reason = parse(hyp, raw, language)
+        metadata = {
+            k: raw[k]
+            for k in (
+                "finish",
+                "requested_model",
+                "provider_model",
+                "input_tokens",
+                "output_tokens",
+                "reasoning_tokens",
+                "requests",
+                "searches",
+                "failed_searches",
+                "results",
+            )
+            if k in raw
+        }
+    else:
+        text, reason = hyp, "empty"
+        metadata = {"requests": 0, "searches": 0, "failed_searches": 0}
+    return dict(
+        dataset=dataset,
+        id=uid,
+        texts=[text],
+        reason=reason,
+        request_sha256=editor.fingerprint(hyp),
+        language=language,
+        web=editor.web,
+        **metadata,
+    )
+
+
+def generate(editor, src: Path, directory: Path, dataset: str, language: str):
+    """Append completed rows under a lock. Publish only a complete, matching file."""
+    if not dataset or Path(dataset).name != dataset or dataset in {".", ".."}:
+        raise ValueError("Invalid dataset name")
+    data = hypotheses(src)
+    directory.mkdir(parents=True, exist_ok=True)
+    dest = directory / f"{dataset}.jsonl"
+    partial = dest.with_suffix(".partial")
+    counts = Counter()
+    with dest.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        complete = dest.exists()
+        if dest.resolve() == src.resolve() or partial.resolve() == src.resolve():
+            raise ValueError("Use a separate output directory")
+        seen = set()
+        with (dest if complete else partial).open("rb" if complete else "a+b") as stream:
+            stream.seek(0)
+            while line := stream.readline():
+                if not line.endswith(b"\n"):
+                    raise ValueError("Incomplete cached row. Inspect the partial file before retrying.")
+                row = json.loads(line)
+                uid = row["id"]
+                if (
+                    uid in seen
+                    or uid not in data
+                    or row["dataset"] != dataset
+                    or row["language"] != language
+                    or row["request_sha256"] != editor.fingerprint(data[uid])
+                ):
+                    raise ValueError("Stale or duplicate post-edit. Use a fresh output directory.")
+                seen.add(uid)
+                counts["cached"] += 1
+            if complete and seen != data.keys():
+                raise ValueError("Input set changed. Use a fresh output directory.")
+            for uid, hyp in data.items():
+                if uid in seen:
+                    continue
+                raw = editor.generate(hyp) if hyp.strip() else None
+                row = candidate(editor, dataset, uid, hyp, language, raw)
+                stream.write((json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n").encode())
+                stream.flush()
+                os.fsync(stream.fileno())
+                counts.update([row["reason"]])
+                counts["searches"] += row["searches"]
+                counts["failed_searches"] += row["failed_searches"]
+        if not complete:
+            partial.replace(dest)
+    return dict(counts)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True, help="JSONL with id and hyp only")
+    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--language", choices=("en", "zh-en"), required=True)
+    parser.add_argument(
+        "--thinking",
+        choices=("disabled", "default"),
+        default="disabled",
+        help="default leaves reasoning to the gateway. Web search requires disabled.",
+    )
+    parser.add_argument("--key-env", default=KEY_ENV, help="Name of the AISpeech key environment variable")
+    parser.add_argument(
+        "--web",
+        choices=("off", "auto"),
+        default="off",
+        help="auto permits a model-requested Bing search on public keywords",
+    )
+    args = parser.parse_args()
+    os.umask(0o077)
+    os.environ.pop("SSLKEYLOGFILE", None)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    if args.web == "auto" and args.thinking != "disabled":
+        parser.error("--web auto requires --thinking disabled")
+    editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
+    try:
+        print(generate(editor, args.input, args.out_dir, args.dataset, args.language))
+    except PostEditError as exc:
+        parser.exit(1, f"{exc}. Completed rows are preserved.\n")
+
+
+if __name__ == "__main__":
+    main()

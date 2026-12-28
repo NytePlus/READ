@@ -13,6 +13,7 @@ from tempfile import NamedTemporaryFile
 import torch
 
 from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
+from eval.postedit import export_hypotheses, load_candidates, stage_name
 from eval.scoring import READScore
 from eval.segments import combine_segments, word_spans
 from eval.table1 import TOP1_WEIGHT, normalize_candidate, select_candidate
@@ -149,11 +150,15 @@ def score(args):
 
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
     scorer = READScore(model)
+    llm_dir = getattr(args, "llm_dir", None)
     source_stages = ("nbest",) if args.stage == "table1" else SYSTEMS
     for dataset in args.datasets:
         source = [rows_at(args.run_dir, dataset, s) for s in source_stages]
-        with prediction_writer(args.run_dir, dataset, args.stage, args) as (seen, write):
-            for utterance_id, audio, sample_rate, ref in corpus(dataset, args, seen):
+        if llm_dir:
+            source.append(load_candidates(llm_dir, dataset, source))
+        stage = stage_name(args.stage, llm_dir, dataset)
+        with prediction_writer(args.run_dir, dataset, stage, args) as (seen, write):
+            for utterance_id, audio, sample_rate, _ref in corpus(dataset, args, seen):
                 if any(utterance_id not in stage for stage in source):
                     continue
                 candidates = [stage[utterance_id]["texts"] for stage in source]
@@ -182,6 +187,8 @@ def score(args):
                         totals.append(float(nll.sum()))
                     row = {
                         "totals": totals,
+                        # The fifth stream competes in every segment. Only the original
+                        # recognizers can be chosen as the discounted corpus base.
                         "combined": [combine_segments(scored, i) for i in range(len(SYSTEMS))],
                     }
                 write({"id": utterance_id, **row})
@@ -209,31 +216,43 @@ def table1_cells(run_dir, dataset, total=None):
     return [first_wer, second_wer, read, oracle], (len(nbest), len(scored), len(second))
 
 
-def table2_cells(run_dir, dataset, total=None):
+def table2_cells(run_dir, dataset, total=None, *, llm_dir=None, export_hyp_dir=None):
     total = CORPUS_SIZES[dataset] if total is None else total
     systems = [rows_at(run_dir, dataset, system) for system in SYSTEMS]
-    scored = rows_at(run_dir, dataset, "table2")
+    scored = rows_at(run_dir, dataset, stage_name("table2", llm_dir, dataset))
     lang = DATASET_LANGUAGES.get(dataset, "en")
     results = [
         wer(((r["reference"], r["texts"][0]) for r in system.values()), language=lang)
         if len(system) == total else "—"
         for system in systems
     ]
+    if llm_dir:
+        extra = load_candidates(llm_dir, dataset, systems)
+        results.append(wer(
+            ((systems[0][uid]["reference"], row["texts"][0]) for uid, row in extra.items()),
+            language=lang,
+        ) if len(extra) == total else "—")
+        systems.append(extra)
     if len(scored) == total and all(scored.keys() == system.keys() for system in systems):
         base = min(range(len(SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in scored.values()))
-        results.append(wer(((systems[0][i]["reference"], r["combined"][base]) for i, r in scored.items()), language=lang))
+        hyps = {uid: r["combined"][base] for uid, r in scored.items()}
+        if export_hyp_dir:
+            export_hypotheses(export_hyp_dir, dataset, hyps)
+        results.append(wer(((systems[0][uid]["reference"], hyp) for uid, hyp in hyps.items()), language=lang))
     else:
         results.append("—")
     return results, (*map(len, systems), len(scored))
 
 
 def report(args):
+    llm_dir = getattr(args, "llm_dir", None)
     lines = ["# READ 复现", "", "结果单位为语料级 WER（%）。— 表示该列待生成。", ""]
     if args.limit is not None:
         lines.extend([f"每个测试集只使用前 {args.limit} 条音频，结果用于验证流程。", ""])
     for title, labels, summary in [
         ("Table 1", ["1st", "2nd", "Rescoring w/ READ", "Oracle"], table1_cells),
-        ("Table 2", ["Whisper large-v3", "Whisper medium", "NeMo", "Qwen2.5-Omni", "Seg."], table2_cells),
+        ("Table 2", ["Whisper large-v3", "Whisper medium", "NeMo", "Qwen2.5-Omni",
+                     *(["LLM", "Seg. (5)"] if llm_dir else ["Seg."])], table2_cells),
     ]:
         lines.extend([
             f"## {title}", "",
@@ -243,7 +262,10 @@ def report(args):
         notes = []
         for dataset in args.datasets:
             total = min(CORPUS_SIZES[dataset], args.limit or CORPUS_SIZES[dataset])
-            cells, counts = summary(args.run_dir, dataset, total)
+            kwargs = {} if summary is table1_cells else {
+                "llm_dir": llm_dir, "export_hyp_dir": getattr(args, "export_hyp_dir", None),
+            }
+            cells, counts = summary(args.run_dir, dataset, total, **kwargs)
             lines.append("| " + " | ".join([dataset, *cells]) + " |")
             notes.append(f"- {dataset}（{total} 条） · " + " / ".join(map(str, counts)))
         descriptions = {
@@ -268,6 +290,7 @@ def main():
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--run-dir", type=Path, default=RUN_DIR)
     parser.add_argument("--dataset", action="append", dest="datasets", choices=DATASETS)
+    parser.add_argument("--llm-dir", type=Path, help="Add the cached exp.postedit stream to Table 2")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--num-shards", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
@@ -283,9 +306,15 @@ def main():
     read.add_argument("stage", choices=("table1", "table2"))
     read.add_argument("--cosyvoice-dir", default="weights/CosyVoice2-0.5B")
     output = commands.add_parser("report")
-    output.add_argument("--output", type=Path, default=REPORT_PATH)
+    output.add_argument("--export-hyp-dir", type=Path, help="Export four-way id/hyp files for exp.postedit")
+    output.add_argument("--output", type=Path)
     args = parser.parse_args()
     args.datasets = args.datasets or DATASETS
+    if args.llm_dir and (args.command == "asr" or getattr(args, "stage", None) == "table1"
+                         or getattr(args, "export_hyp_dir", None)):
+        parser.error("--llm-dir is for Table 2 rescoring. Export hypotheses from the four-way run.")
+    if args.command == "report" and args.output is None:
+        args.output = REPORT_PATH.with_name(REPORT_PATH.stem + "-llm.md") if args.llm_dir else REPORT_PATH
     if not 0 <= args.shard_index < args.num_shards:
         parser.error("--shard-index must be in [0, --num-shards)")
     if args.command == "report" and args.limit is not None and args.num_shards != 1:
