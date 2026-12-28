@@ -2,6 +2,7 @@
 # Dataset     | Prompts | Inputs per prompt | Completions | Tool calls
 # Prior       |      56 |                24 |       1,344 |          0
 # Generic     |      38 |                24 |         912 |          0
+# Recall      |      56 |                24 |       1,344 |          0
 """One fixed instruction per run. No evaluation data or reranking in this process."""
 
 from __future__ import annotations
@@ -18,15 +19,20 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import audit_short24 as api
 
-if api.gen.FORMAT != "D" or api.ROOT.name not in {"context24-prompts", "context24-generic"}:
+# Each new series reuses one frozen control, without resending it to the gateway.
+STUDIES = {
+    "context24-prompts": ("context24", "prev20"),
+    "context24-generic": ("context24-prompts", "p53"),
+    "context24-recall": ("context24-generic", "g11"),
+}
+if api.gen.FORMAT != "D" or api.ROOT.name not in STUDIES:
     raise ValueError("Use FIFTH_FORMAT=D and a dedicated prompt run directory")
 
 CONFIG = HERE.parent / "table2_fifth"
-GENERIC = api.ROOT.name == "context24-generic"
-BASE = "p53" if GENERIC else "prev20"
-BASE_DIR = "context24-prompts" if GENERIC else "context24"
+BASE_DIR, BASE = STUDIES[api.ROOT.name]
+GENERIC = BASE_DIR != "context24"
 if GENERIC:
-    api.PROMPTS[BASE] = json.loads((CONFIG / "context24-prompts.json").read_text(encoding="utf-8"))[BASE]
+    api.PROMPTS[BASE] = json.loads((CONFIG / (BASE_DIR + ".json")).read_text(encoding="utf-8"))[BASE]
 SYSTEM = api.PROMPTS[BASE]
 TRIALS = json.loads((CONFIG / (api.ROOT.name + ".json")).read_text(encoding="utf-8"))
 if not TRIALS or api.PROMPTS.keys() & TRIALS.keys():

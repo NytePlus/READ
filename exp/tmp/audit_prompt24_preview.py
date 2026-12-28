@@ -2,6 +2,7 @@
 # Baseline | Items | Target positions | Previous misses | Distinct spellings missed
 # prev20   |    24 |               25 |              11 |                         4
 # p53      |    24 |               25 |               7 |                         3
+# g11      |    24 |               25 |               9 |                         4
 """Render transcripts and actual raw replies only in the private experiment directory."""
 
 import csv
@@ -20,6 +21,7 @@ from audit_prompt24_generate import BASE, GENERIC, SYSTEM, TRIALS, api, inputs, 
 
 ROOT = api.ROOT
 REPORT = ROOT / "report"
+RECALL = ROOT.name == "context24-recall"
 
 
 def read_csv(name):
@@ -54,7 +56,7 @@ def check_and_collect():
     positions = read_csv("positions.csv")
     assert len(rows) == 24 * len(summary) and len(positions) == 25 * len(summary)
     replies = {}
-    chosen = [BASE, best]
+    chosen = [BASE, *TRIALS] if RECALL else [BASE, best]
     requests = {key: [] for key in chosen}
     for s in summary:
         k = s["prompt"]
@@ -131,6 +133,46 @@ def check_and_collect():
         trials=len(TRIALS),
         cards=cards,
     )
+    if RECALL:
+        # Each dropdown entry is one complete run. Never combine outputs from different runs.
+        totals = read_csv("by-target.csv")
+        assert len(totals) == 25
+        for card in cards:
+            counts = [r for r in totals if int(r["number"]) == card["n"]]
+            assert " / ".join(r["target"] for r in counts) == card["target"]
+            assert all(r["selected"] == best and int(r["trials"]) == len(TRIALS) for r in counts)
+            card["counts"] = [
+                dict(target=r["target"], correct=int(r["correct"]), mentioned=int(r["mentioned"]))
+                for r in counts
+            ]
+        cfg["runs"] = []
+        for score in summary:
+            k = score["prompt"]
+            if k == BASE:
+                continue
+            cases = []
+            for card in cards:
+                n = card["n"]
+                r = rows[k, n]
+                assert r["reference"] == card["reference"]
+                marks = [p for p in positions if p["prompt"] == k and int(p["number"]) == n]
+                assert marks and card["target"] == " / ".join(p["target"] for p in marks)
+                parsed = r["edited"]
+                if parsed.startswith("'") and parsed[1:].lstrip().startswith(("=", "+", "-", "@")):
+                    parsed = parsed[1:]
+                cases.append(
+                    dict(
+                        raw=replies[k, n],
+                        transcript=parsed,
+                        reason=r["reason"],
+                        correct=all(int(p["hit"]) for p in marks),
+                        errors=int(r["errors"]),
+                    )
+                )
+            assert len(cases) == 24 and sum(x["errors"] for x in cases) == int(score["errors"])
+            cfg["runs"].append(dict(system=TRIALS[k], stats=score, cases=cases))
+        for n, row in enumerate(table):
+            row["本轮计分转写"] = cfg["runs"][0]["cases"][n]["transcript"]
     return cfg, table, requests
 
 
@@ -141,18 +183,26 @@ def export():
     contents = json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     assert template.count("__REVIEW_DATA__") == 1
     page = template.replace("__REVIEW_DATA__", contents)
-    stem = "table2_generic24" if GENERIC else "table2_prompt24"
+    stem = "table2_recall24" if RECALL else ("table2_generic24" if GENERIC else "table2_prompt24")
     archive = {stem + ".html": page.encode(), stem + ".csv": as_csv(table)}
     for k, lines in requests.items():
         archive["requests/" + k + ".jsonl"] = ("\n".join(lines) + "\n").encode()
     archive["prompts.json"] = json.dumps({BASE: SYSTEM, **TRIALS}, ensure_ascii=False, indent=2).encode()
-    for k in ("summary", "sentences", "positions", "hits", "errors"):
+    reports = ["summary", "sentences", "positions", "hits", "errors"]
+    if RECALL:
+        reports.append("by-target")
+    for k in reports:
         archive["report/" + k + ".csv"] = (REPORT / (k + ".csv")).read_bytes()
     archive["说明.txt"] = (
         f"本轮采用 {label} 整组输出。{BASE} 是上一轮结果。\n"
         "每个 requests 文件按 1 到 24 的顺序只含实际消息。前文单独放在 assistant，最后的 user 是当前句。\n"
         "HTML 可以按原来出错、仍然错误、这次修对或全部输入筛选，单击前文即可展开。\n"
         "参考和目标仅用于生成后评分。原始文本仅供受控核对，请勿公开。\n"
+        + (
+            "可在页面中切换完整提示组。计分转写使用原有解析，原始回复与转写不同的句子另行标出。\n"
+            if RECALL
+            else ""
+        )
     ).encode("utf-8-sig")
     for k, v in archive.items():
         assert not re.search(

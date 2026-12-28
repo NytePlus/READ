@@ -3,6 +3,7 @@
 # prev20 |           14/25 |           23 |        0
 # p53    |           18/25 |           21 |        0
 # g11    |           16/25 |           21 |        0
+# r46    |           16/25 |           25 |        0
 """Offline comparison only. No ASR rescoring, voting or per-item prompt selection."""
 
 from __future__ import annotations
@@ -136,11 +137,51 @@ def results(keys):
         )
         assert score["hits"] == sum(before.values()) + score["fixes"] - score["losses"]
         if key == BASE:
-            expected = {"prev20": (14, 23, 0), "p53": (18, 21, 0)}
+            expected = {"prev20": (14, 23, 0), "p53": (18, 21, 0), "g11": (16, 21, 0)}
             assert (score["hits"], score["errors"], score["fallback"]) == expected[BASE]
         summaries.append(score)
     summaries.sort(key=lambda r: (-r["hits"], r["errors"], r["fallback"], r["chars"], r["prompt"]))
     return summaries, sentences, positions
+
+
+def by_target(summary, details, hits):
+    """Account for already-correct words and show per-position recovery across complete runs."""
+    best = next(r["prompt"] for r in summary if r["prompt"] != BASE)
+    inputs = {s["number"]: s for s in details if s["prompt"] == BASE}
+    out = []
+    for h in hits:
+        if h["prompt"] != BASE:
+            continue
+        s = inputs[h["number"]]
+        lang = language(h["dataset"])
+        matched, _ = occurrence(
+            wer(s["reference"], lang), h["pos"], tuple(h["target"].split()), wer(s["current"], lang)
+        )
+        trials = {
+            r["prompt"]: r
+            for r in hits
+            if r["number"] == h["number"] and r["pos"] == h["pos"] and r["prompt"] != BASE
+        }
+        assert len(trials) == len(summary) - 1
+        assert all(r["target"] == h["target"] for r in trials.values())
+        out.append(
+            dict(
+                number=h["number"],
+                dataset=h["dataset"],
+                target=h["target"],
+                pos=h["pos"],
+                input_hit=matched,
+                control_hit=h["hit"],
+                selected=best,
+                selected_hit=trials[best]["hit"],
+                trials=len(trials),
+                correct=sum(r["hit"] for r in trials.values()),
+                mentioned=sum(r["in_reply"] for r in trials.values()),
+            )
+        )
+    assert len(out) == 25 and sum(x["input_hit"] for x in out) == 5
+    assert sum(x["selected_hit"] for x in out) == next(r["hits"] for r in summary if r["prompt"] == best)
+    return out
 
 
 def main():
@@ -154,6 +195,8 @@ def main():
         parser.error("Unknown or duplicate key")
     summary, details, hits = results([BASE, *args.keys])
     REPORT.mkdir(exist_ok=True)
+    if api.ROOT.name == "context24-recall":
+        dump("by-target.csv", by_target(summary, details, hits))
     dump("summary.csv", summary)
     dump("sentences.csv", details)
     dump("positions.csv", hits)
