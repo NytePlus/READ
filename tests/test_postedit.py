@@ -1,5 +1,6 @@
 """Offline checks of the model boundary and resumable, strictly paired generation."""
 
+import csv
 import json
 import tempfile
 import unittest
@@ -38,14 +39,47 @@ def lookup(query="Borealis release", cue="today"):
 
 
 class EditorTests(unittest.TestCase):
+    def test_short_prompt_trials_are_distinct_and_paired(self):
+        """The historical one-line control is the sole exception to the 40-character cap."""
+        root = Path(__file__).resolve().parents[1] / "exp/table2_fifth"
+        prompts = json.loads((root / "short24.json").read_text(encoding="utf-8"))
+        self.assertIn(llm.PROMPT, prompts.values())
+        self.assertEqual(len(prompts), len(set(prompts.values())))
+        self.assertGreater(len(prompts["original"]), 40)
+        for key, text in prompts.items():
+            with self.subTest(key=key):
+                if key != "original":
+                    self.assertLessEqual(len(text), 40)
+                self.assertRegex(text, r"^[^.!?。！？\n]+[.。]$")
+                request = llm.DeepSeekPostEditor(system_prompt=text).request("one line")
+                self.assertEqual(
+                    request["messages"],
+                    [
+                        {"role": "system", "content": text},
+                        {"role": "user", "content": "one line"},
+                    ],
+                )
+                self.assertNotIn("tools", request)
+        with (root / "short24-summary.csv").open(encoding="utf-8-sig", newline="") as stream:
+            summary = list(csv.DictReader(stream))
+        expected = {(p, m) for p in prompts for m in ("deepseek", "llama")}
+        self.assertEqual(len(summary), len(expected))
+        self.assertEqual({(r["prompt"], r["model"]) for r in summary}, expected)
+        for r in summary:
+            self.assertEqual(int(r["chars"]), len(prompts[r["prompt"]]))
+            self.assertEqual((r["sentences"], r["words"]), ("24", "643"))
+            self.assertEqual((r["four_errors"], r["four_hits"]), ("32", "5"))
+            self.assertEqual(int(r["fifth_hits"]), 5 + int(r["gains"]) - int(r["losses"]))
+
     def test_one_sentence_per_mode_and_separate_archive_cache(self):
         hyp = "a line of speech"
         for mode in ("off", "auto"):
             with self.subTest(mode=mode):
                 editor = llm.DeepSeekPostEditor(web=mode)
                 system, user = editor.request(hyp)["messages"]
-                self.assertRegex(system["content"], r"^[^.!?\n]+\.$")
-                self.assertIn("world knowledge", system["content"])
+                self.assertLessEqual(len(system["content"]), 40)
+                self.assertRegex(system["content"], r"^[^.!?。！？\n]+[.。]$")
+                self.assertIn("世界知识", system["content"])
                 self.assertEqual("search_web" in system["content"], mode == "auto")
                 self.assertEqual(user, {"role": "user", "content": hyp})
         archive = llm.DeepSeekPostEditor(system_prompt="Archived prompt.")

@@ -20,11 +20,8 @@ HOST = "apifusion.aispeech.com.cn"
 KEY_ENV = "GUXIAOYU_AISPEECH_AIP_KEY"
 MODEL = "deepseek-flash"
 MAX_TOKENS = 384
-PROMPT = "Use context and world knowledge to correct misheard words and return only the corrected transcript."
-WEB_PROMPT = (
-    "Use context and world knowledge to correct misheard words, "
-    "call search_web only to verify time-sensitive public terms, and return only the corrected transcript."
-)
+PROMPT = "按语境和世界知识校正听错的人名、地名、术语，只输出修正后的原文。"
+WEB_PROMPT = "凭世界知识纠正转写，仅时效存疑的公开专名用search_web核实，只给原文。"
 
 
 class PostEditError(RuntimeError):

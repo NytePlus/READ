@@ -2,12 +2,14 @@
 
 默认保留四路。显式运行 [exp.postedit](../postedit.py) 时，代码把当前句的四路融合转写交给思必驰的 `deepseek-flash`，由模型给出一份纠错稿。指定 `--llm-dir` 后，READ 和 REFLECT 同时对齐四个原始 ASR 与纠错稿，用各自原有的复选方法选片段。纠错稿可以胜出也可以被淘汰。原有的基准系统优惠只在四个 ASR 里确定。
 
+[24 句短提示复测](SHORT24.md) 使用同一批音频分别运行 DeepSeek 和 Llama。当前默认提示共 32 个字符，含标点。五路 REFLECT 在这批调试数据上得到 28 个词错和 8/25 个目标命中。下文的历史提示 C 结果另列。
+
 ## 输入、请求与缓存
 
 1. 输入是每行仅含 `id` 和字符串 `hyp` 的 JSONL。模型只看到系统提示和 `hyp`，不接收 ID、录音、参考文本、目标词、备选列表或历史。每个输入生成一份最终转写，不做逐句择优或投票。
 2. [模型适配器](../../model/backends/llm_postedit.py) 固定调用思必驰 HTTPS 网关。只从进程环境按名称取密钥。默认变量名为 `GUXIAOYU_AISPEECH_AIP_KEY`，可用 `--key-env` 指定其他变量名。只在获准发送转写的环境运行这一阶段。复选进程只读候选文件，无需凭据。
-3. 默认 `--web off --thinking disabled`。系统提示为 `Use context and world knowledge to correct misheard words and return only the corrected transcript.`。温度为 0，单次请求的输出上限为 384 token。`--thinking default` 让网关自行决定是否思考。本次关闭思考后，24 句都在上限内返回完整转写。[DeepSeek 思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
-4. 可在适合公开查询的语料上选择 `--web auto`。模型对疑似识别错误且依赖近期信息的名称发起一次 [函数调用](https://api-docs.deepseek.com/guides/tool_calls/)，给出原句中的时效线索和独立的短查询。客户端检查线索是否出现在原文，语义由模型判断。[检索工具](../../model/backends/web_search.py) 只把通过格式检查的查询发往 `cn.bing.com` 的公开 RSS 搜索，不转发 API 密钥，不跟随重定向或打开结果链接。最多返回五条标题和摘要，作为不可信数据供同一轮纠错使用。提交检索结果的请求不再开放工具。格式检查不能保证去除所有个人信息，私密内容请禁用搜索。
+3. 默认 `--web off --thinking disabled`。温度为 0，单次请求的输出上限为 384 token，默认提示为「按语境和世界知识校正听错的人名、地名、术语，只输出修正后的原文。」`--thinking default` 让网关自行决定是否思考。所选短提示的 24 句都在上限内完成，未触发解析回退。[DeepSeek 思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
+4. 可在适合公开查询的语料上选择 `--web auto`。该模式的提示为「凭世界知识纠正转写，仅时效存疑的公开专名用search_web核实，只给原文。」模型对疑似识别错误且依赖近期信息的名称发起一次 [函数调用](https://api-docs.deepseek.com/guides/tool_calls/)，给出原句中的时效线索和独立的短查询。客户端检查线索是否出现在原文，语义由模型判断。[检索工具](../../model/backends/web_search.py) 只把通过格式检查的查询发往 `cn.bing.com` 的公开 RSS 搜索，不转发 API 密钥，不跟随重定向或打开结果链接。最多返回五条标题和摘要，作为不可信数据供同一轮纠错使用。提交检索结果的请求不再开放工具。格式检查不能保证去除所有个人信息，私密内容请禁用搜索。
 5. [解析器](../../eval/postedit.py) 对截断、空答、说明性包装、混合语音丢失中文、异常扩写、检索失败等情况保留原文。规范化后相同时也保留输入的表面形式。网关请求失败会停止当前生成并保留已完成行，不自动重试或跳过。
 6. `<out-dir>/<dataset>.jsonl` 包含 ID、单条 `texts`、请求摘要、状态及计数，不存密钥、推理内容或搜索摘要。完整输出才会发布，重跑时校验每个 ID、语言、输入和请求参数。更改模型配置或输入时使用新输出目录。复选要求 ID 集合等于原四路的交集。五路分段、语言分和 READ 缓存名带有候选文件摘要，四路缓存不变。
 
@@ -56,7 +58,7 @@ python -m exp.reproduce --run-dir "$run" --dataset "$ds" --llm-dir "$llm" report
 
 ## 24 句的固定规则对照（历史提示 C）
 
-以下复选与联网结果使用改为单句前的提示。复现脚本固定使用原提示 C。新提示需要使用新的候选输出目录。
+本节复选与联网结果使用改为单句前的提示。复现脚本固定使用原提示 C。新提示需要使用新的候选输出目录。
 
 使用 [原实验的无偏 REFLECT 与 guard6](REPRODUCE.md) 复选，固定 λ 为 0.63，b 为 4.5。该表单独复现归档的固定参数，不使用上述旧版 REFLECT 的开发集搜索。三组都用同一份冻结的提示 C 和当前句。两种 DeepSeek 配置只变更思考开关。调用别名为 `deepseek-flash`，网关实返 `deepseek-v4.1-flash-1214`。24 句均禁用检索。四路及追加原稿的控制组在三次 RTX 4090 重放中逐句核对了全部分段、文本和分数。
 
