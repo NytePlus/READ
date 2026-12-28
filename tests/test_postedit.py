@@ -38,6 +38,20 @@ def lookup(query="Borealis release", cue="today"):
 
 
 class EditorTests(unittest.TestCase):
+    def test_one_sentence_per_mode_and_separate_archive_cache(self):
+        hyp = "a line of speech"
+        for mode in ("off", "auto"):
+            with self.subTest(mode=mode):
+                editor = llm.DeepSeekPostEditor(web=mode)
+                system, user = editor.request(hyp)["messages"]
+                self.assertRegex(system["content"], r"^[^.!?\n]+\.$")
+                self.assertIn("world knowledge", system["content"])
+                self.assertEqual("search_web" in system["content"], mode == "auto")
+                self.assertEqual(user, {"role": "user", "content": hyp})
+        archive = llm.DeepSeekPostEditor(system_prompt="Archived prompt.")
+        self.assertEqual(archive.request(hyp)["messages"][0]["content"], "Archived prompt.")
+        self.assertNotEqual(archive.fingerprint(hyp), llm.DeepSeekPostEditor().fingerprint(hyp))
+
     @patch.object(llm, "_post")
     def test_default_single_current_only(self, post):
         post.return_value = completion("a proper name")

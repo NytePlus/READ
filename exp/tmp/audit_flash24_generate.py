@@ -17,9 +17,10 @@ from pathlib import Path
 
 if __name__ == "__main__":
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2])]
-from audit_fifth_generate import FORMAT, RUN, hash_prompt, line, messages
+from audit_fifth_generate import FORMAT, RUN, SYSTEM_B, hash_prompt, line, messages
 
 
+# Historical prompt C used SYSTEM_B without history. Keep its input and cache hashes stable.
 CONFIGS = {"deepseek24": "default", "deepseek24plain": "disabled"}
 SIZES = {"LS-clean": 12, "LS-other": 10, "SPGI-val": 2}
 MANIFEST = Path(__file__).resolve().parents[1] / "table2_fifth/all-targets.csv"
@@ -123,7 +124,7 @@ def send(expected):
     assert len(queries) == len({r["hash"] for r in queries}) == sum(SIZES.values())
     from model.backends.llm_postedit import DeepSeekPostEditor
 
-    editor = DeepSeekPostEditor(thinking=CONFIGS[RUN.name])
+    editor = DeepSeekPostEditor(thinking=CONFIGS[RUN.name], system_prompt=SYSTEM_B)
     lock = (RUN / "control/send.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     paths = sorted({e["file"] for e in queries})
@@ -159,7 +160,7 @@ def export():
     from model.backends.llm_postedit import DeepSeekPostEditor
 
     assert FORMAT == "C" and RUN.name in CONFIGS and digest(PROJECTION) == EXPECTED
-    editor = DeepSeekPostEditor(thinking=CONFIGS[RUN.name])
+    editor = DeepSeekPostEditor(thinking=CONFIGS[RUN.name], system_prompt=SYSTEM_B)
     dest = RUN / "candidates"
     dest.mkdir(exist_ok=True)
     inputs = [json.loads(row) for row in PROJECTION.read_text().splitlines()]

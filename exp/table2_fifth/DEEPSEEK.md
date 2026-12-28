@@ -6,7 +6,7 @@
 
 1. 输入是每行仅含 `id` 和字符串 `hyp` 的 JSONL。模型只看到系统提示和 `hyp`，不接收 ID、录音、参考文本、目标词、备选列表或历史。每个输入生成一份最终转写，不做逐句择优或投票。
 2. [模型适配器](../../model/backends/llm_postedit.py) 固定调用思必驰 HTTPS 网关。只从进程环境按名称取密钥。默认变量名为 `GUXIAOYU_AISPEECH_AIP_KEY`，可用 `--key-env` 指定其他变量名。只在获准发送转写的环境运行这一阶段。复选进程只读候选文件，无需凭据。
-3. 默认 `--web off --thinking disabled`。发送提示 C，要求结合语音相似度和语境校对人名、地名与术语。温度为 0，单次请求的输出上限为 384 token。`--thinking default` 让网关自行决定是否思考。本次关闭思考后，24 句都在上限内返回完整转写。[DeepSeek 思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
+3. 默认 `--web off --thinking disabled`。系统提示为 `Use context and world knowledge to correct misheard words and return only the corrected transcript.`。温度为 0，单次请求的输出上限为 384 token。`--thinking default` 让网关自行决定是否思考。本次关闭思考后，24 句都在上限内返回完整转写。[DeepSeek 思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
 4. 可在适合公开查询的语料上选择 `--web auto`。模型对疑似识别错误且依赖近期信息的名称发起一次 [函数调用](https://api-docs.deepseek.com/guides/tool_calls/)，给出原句中的时效线索和独立的短查询。客户端检查线索是否出现在原文，语义由模型判断。[检索工具](../../model/backends/web_search.py) 只把通过格式检查的查询发往 `cn.bing.com` 的公开 RSS 搜索，不转发 API 密钥，不跟随重定向或打开结果链接。最多返回五条标题和摘要，作为不可信数据供同一轮纠错使用。提交检索结果的请求不再开放工具。格式检查不能保证去除所有个人信息，私密内容请禁用搜索。
 5. [解析器](../../eval/postedit.py) 对截断、空答、说明性包装、混合语音丢失中文、异常扩写、检索失败等情况保留原文。规范化后相同时也保留输入的表面形式。网关请求失败会停止当前生成并保留已完成行，不自动重试或跳过。
 6. `<out-dir>/<dataset>.jsonl` 包含 ID、单条 `texts`、请求摘要、状态及计数，不存密钥、推理内容或搜索摘要。完整输出才会发布，重跑时校验每个 ID、语言、输入和请求参数。更改模型配置或输入时使用新输出目录。复选要求 ID 集合等于原四路的交集。五路分段、语言分和 READ 缓存名带有候选文件摘要，四路缓存不变。
@@ -54,7 +54,9 @@ python -m exp.reproduce --run-dir "$run" --dataset "$ds" --llm-dir "$llm" report
 
 中英混合语料使用 `--language zh-en`。两条路径都可以在生成阶段把 `--web off` 换成 `--web auto` 并指定新输出目录。后续步骤读取同一目录。
 
-## 24 句的固定规则对照
+## 24 句的固定规则对照（历史提示 C）
+
+以下复选与联网结果使用改为单句前的提示。复现脚本固定使用原提示 C。新提示需要使用新的候选输出目录。
 
 使用 [原实验的无偏 REFLECT 与 guard6](REPRODUCE.md) 复选，固定 λ 为 0.63，b 为 4.5。该表单独复现归档的固定参数，不使用上述旧版 REFLECT 的开发集搜索。三组都用同一份冻结的提示 C 和当前句。两种 DeepSeek 配置只变更思考开关。调用别名为 `deepseek-flash`，网关实返 `deepseek-v4.1-flash-1214`。24 句均禁用检索。四路及追加原稿的控制组在三次 RTX 4090 重放中逐句核对了全部分段、文本和分数。
 
@@ -75,7 +77,7 @@ python -m exp.reproduce --run-dir "$run" --dataset "$ds" --llm-dir "$llm" report
 - SPGI 这一句，两个模型的纠错稿仅相邻专名首字母大小写不同。DeepSeek 和 Llama 的对齐片段分别为 [38, 334) 和 [38, 242) 帧，后者保留了正确词。不同边界上的绝对代价不能直接相减。
 - 原四个 ASR 至少一路正确的有 19/25。三组都未补回四个 ASR 共同漏掉的 6 处。模型可以凭单句信息修正部分错误，此实验不能区分世界知识、拼写规律和语境推断的独立贡献。此子集按目标词选取，不能估算完整测试集收益。
 
-### 联网验证
+### 联网验证（历史版本）
 
 思必驰网关对原生 `deepseek_web_search` 返回 HTTP 400，独立搜索端点返回 HTTP 503。实际接入采用模型函数调用与客户端检索。仅在三条公开合成句上单独验证该路径。初版曾查询稳定地名。增加原文时效线索校验后，最终两轮均只有新发布的模型名触发检索，每轮一次、每次五条结果，输出含 `Flash`。巴黎地标的音近词纠正为 `Eiffel Tower`，日常句维持原文。两句都未发起检索。检索确实执行过，样本量不足以说明联网的增量收益或误触发率。需要显式运行 [联网验证](../tmp/audit_flash_web.py) 才会产生这部分请求。
 
