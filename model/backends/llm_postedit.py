@@ -105,12 +105,13 @@ def _result(data: dict, msg: dict, finish: str) -> dict:
 
 @dataclass(frozen=True)
 class DeepSeekPostEditor:
-    """Only the current ASR hypothesis crosses the network. No ambient tool activation."""
+    """Only the current ASR hypothesis and explicit prior transcript are sent."""
 
     web: str = "off"
     thinking: str = "disabled"
     key_env: str = KEY_ENV
     system_prompt: str | None = None
+    history: str = ""
 
     def __post_init__(self):
         if self.web not in ("off", "auto") or self.thinking not in ("disabled", "default"):
@@ -124,9 +125,14 @@ class DeepSeekPostEditor:
         if not isinstance(hyp, str):
             raise TypeError("Expected a hypothesis string")
         system = self.system_prompt or (WEB_PROMPT if self.web == "auto" else PROMPT)
+        messages = [{"role": "system", "content": system}]
+        if self.history:
+            # Previous transcript is a separate completed turn. The user message stays identical.
+            messages.append({"role": "assistant", "content": self.history})
+        messages.append({"role": "user", "content": hyp})
         payload = dict(
             model=MODEL,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": hyp}],
+            messages=messages,
             temperature=0,
             max_tokens=MAX_TOKENS,
             stream=False,

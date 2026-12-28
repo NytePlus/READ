@@ -10,14 +10,14 @@ import numpy as np
 from audit_fifth_base import corpus_dir, language, line, read, rows, sha
 from audit_fifth_parse import parse
 from audit_fifth_score import Audio, Engine, load_corpus
-from audit_short24 import FILE, MODELS, PROMPTS, ROOT, SIZES, checked, cohort, configure
+from audit_short24 import FILE, MODELS, PROMPTS, ROOT, SIZES, checked, cohort, configure, queries_for
 
 
-def candidates(items, keys):
-    queries = [r["q"] for r in items]
+def candidates(items, keys, models=MODELS):
     posts = {}
     for key in keys:
-        for model in MODELS:
+        queries = queries_for(items, key)
+        for model in models:
             run = configure(model, key)
             raw = checked(run / FILE, queries)
             assert len(raw) == len(queries)
@@ -79,9 +79,10 @@ def score(engine, ds, inputs, posts):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", choices=PROMPTS)
+    parser.add_argument("--only", choices=MODELS, help="Score one backend independently during tuning")
     args = parser.parse_args()
     items = cohort()
-    posts = candidates(items, args.keys)
+    posts = candidates(items, args.keys, (args.only,) if args.only else MODELS)
     engine = Engine()
     for ds in SIZES:
         inputs = {r["q"]["id"]: r["q"]["current"] for r in items if r["ds"] == ds}

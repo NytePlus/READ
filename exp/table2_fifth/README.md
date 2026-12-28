@@ -141,7 +141,11 @@ READ 用原基准 ASR 的 0.95 折扣复选，新增路径不打折。此处的�
 
 ## 只测 24 句的 DeepSeek 对照
 
-[独立的 24 句实验](DEEPSEEK.md) 使用同一份当前转写，比较思必驰 DeepSeek 与本地 Llama 的五路复选。DeepSeek 两种配置都令 25 处命中从 5 提到 6，本地 Llama 提到 7。小样本不并入上面的全量指标。该页还列出 READ 和 REFLECT 的候选接入命令。
+[固定单句提示，使用数据集前文](CONTEXT24.md) 时，先用 DeepSeek 选择历史窗口，再用相同消息复测 Llama。四路原错 20 处，DeepSeek 和 Llama 的回复分别写对 9 处和 4 处，最终五路命中分别为 8/25 和 7/25。DeepSeek 加前文后，实际纠错稿比[单句输入](SHORT24.md)多命中 3 处，五路总数没有变化。附[落选原因](context24-repairs.csv)和[逐句计数](context24-errors.csv)。
+
+[原提示 C 的 24 句实验](DEEPSEEK.md) 使用同一份当前转写，比较思必驰 DeepSeek 与本地 Llama 的五路复选。DeepSeek 两种配置都令 25 处命中从 5 提到 6，本地 Llama 提到 7。小样本不并入上面的全量指标。该页还列出 READ 和 REFLECT 的候选接入命令。
+
+已生成历史实验报告后，可在 [CONTEXT24.md 的重放环境](CONTEXT24.md) 中运行 `python3 -IBS "$here/audit_context24_preview.py"`。脚本核对 24 份锁定消息，导出含原文的逐句对照、逐词结果和压缩包，供受控复核。它只适用于本次选中的 `prev20`。
 
 ## 数据及核查
 

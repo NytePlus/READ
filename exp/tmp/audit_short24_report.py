@@ -14,7 +14,7 @@ from audit_fifth_base import SYSTEMS, corpus_dir, costs, language, pick, rows, w
 from audit_fifth_parse import parse
 from audit_fifth_report import branch, target_hits, write_csv
 from audit_fifth_targets import wanted
-from audit_short24 import FILE, MODELS, PROMPTS, ROOT, SIZES, checked, cohort, configure
+from audit_short24 import FILE, MODELS, PROMPTS, ROOT, SIZES, checked, cohort, configure, queries_for
 
 METHODS = ("four", "placebo", "edited", "fifth")
 OUTPUT = ROOT / "report"
@@ -63,9 +63,11 @@ def decisions(ident, paths, lang):
         )
 
 
-def evaluate(key, model, items):
+def evaluate(key, model, items, confirmation=None):
     run = configure(model, key)
-    raw = checked(run / FILE, [r["q"] for r in items])
+    if confirmation is not None and model == "llama" and key == confirmation[0]:
+        run = confirmation[1] / run.name
+    raw = checked(run / FILE, queries_for(items, key))
     paths = rows(*(run / "score" / (ds + ".jsonl") for ds in SIZES))
     assert paths.keys() == raw.keys() and len(paths) == 24
     sentences, occurrences, segments = [], [], []
@@ -162,14 +164,16 @@ def evaluate(key, model, items):
     return out, sentences, occurrences, segments
 
 
-def main(keys):
+def main(keys, paired=None, confirmation=None):
     if len(set(keys)) != len(keys):
         raise ValueError("Duplicate trial")
     items = cohort()
     summary, details, hits, segments = [], [], [], []
     for key in keys:
         for model in MODELS:
-            out, sentences, occurrences, choices = evaluate(key, model, items)
+            if model == "llama" and paired is not None and key not in paired:
+                continue
+            out, sentences, occurrences, choices = evaluate(key, model, items, confirmation)
             summary.append(out)
             details.extend(sentences)
             hits.extend(occurrences)
@@ -193,6 +197,7 @@ def main(keys):
         ],
     )
     dump("hits.csv", [{k: v for k, v in row.items() if not k.endswith("_form")} for row in hits])
+    return summary, details, hits
 
 
 if __name__ == "__main__":

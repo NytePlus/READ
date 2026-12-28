@@ -8,9 +8,11 @@ import json
 import os
 import resource
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 from eval.postedit import parse
+from exp.postedit_context import DEFAULT_WINDOW, WINDOWS, contexts
 from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
 
 
@@ -68,11 +70,31 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
     )
 
 
-def generate(editor, src: Path, directory: Path, dataset: str, language: str):
+def generate(
+    editor,
+    src: Path,
+    directory: Path,
+    dataset: str,
+    language: str,
+    *,
+    prior: Path | None = None,
+    window: str | None = None,
+):
     """Append completed rows under a lock. Publish only a complete, matching file."""
     if not dataset or Path(dataset).name != dataset or dataset in {".", ".."}:
         raise ValueError("Invalid dataset name")
     data = hypotheses(src)
+    if window is not None and prior is None:
+        raise ValueError("A context window requires a prior transcript file")
+    histories = (
+        contexts(dataset, data, prior, DEFAULT_WINDOW if window is None else window)
+        if prior is not None
+        else None
+    )
+
+    def for_row(uid):
+        return replace(editor, history=histories[uid][1]) if histories is not None else editor
+
     directory.mkdir(parents=True, exist_ok=True)
     dest = directory / f"{dataset}.jsonl"
     partial = dest.with_suffix(".partial")
@@ -80,7 +102,10 @@ def generate(editor, src: Path, directory: Path, dataset: str, language: str):
     with dest.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         complete = dest.exists()
-        if dest.resolve() == src.resolve() or partial.resolve() == src.resolve():
+        sources = {src.resolve()}
+        if prior is not None:
+            sources.add(prior.resolve())
+        if dest.resolve() in sources or partial.resolve() in sources:
             raise ValueError("Use a separate output directory")
         seen = set()
         with (dest if complete else partial).open("rb" if complete else "a+b") as stream:
@@ -95,7 +120,7 @@ def generate(editor, src: Path, directory: Path, dataset: str, language: str):
                     or uid not in data
                     or row["dataset"] != dataset
                     or row["language"] != language
-                    or row["request_sha256"] != editor.fingerprint(data[uid])
+                    or row["request_sha256"] != for_row(uid).fingerprint(data[uid])
                 ):
                     raise ValueError("Stale or duplicate post-edit. Use a fresh output directory.")
                 seen.add(uid)
@@ -105,8 +130,9 @@ def generate(editor, src: Path, directory: Path, dataset: str, language: str):
             for uid, hyp in data.items():
                 if uid in seen:
                     continue
-                raw = editor.generate(hyp) if hyp.strip() else None
-                row = candidate(editor, dataset, uid, hyp, language, raw)
+                active = for_row(uid)
+                raw = active.generate(hyp) if hyp.strip() else None
+                row = candidate(active, dataset, uid, hyp, language, raw)
                 stream.write((json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n").encode())
                 stream.flush()
                 os.fsync(stream.fileno())
@@ -121,6 +147,14 @@ def generate(editor, src: Path, directory: Path, dataset: str, language: str):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="JSONL with id and hyp only")
+    parser.add_argument(
+        "--prior-transcripts",
+        type=Path,
+        help="Disjoint prior-only JSONL with id and text, grouped by chapter or call",
+    )
+    parser.add_argument(
+        "--context-window", choices=WINDOWS, help=f"With prior transcripts, {DEFAULT_WINDOW} by default"
+    )
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--language", choices=("en", "zh-en"), required=True)
@@ -143,9 +177,21 @@ def main():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     if args.web == "auto" and args.thinking != "disabled":
         parser.error("--web auto requires --thinking disabled")
+    if args.context_window and args.prior_transcripts is None:
+        parser.error("--context-window requires --prior-transcripts")
     editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
     try:
-        print(generate(editor, args.input, args.out_dir, args.dataset, args.language))
+        print(
+            generate(
+                editor,
+                args.input,
+                args.out_dir,
+                args.dataset,
+                args.language,
+                prior=args.prior_transcripts,
+                window=args.context_window,
+            )
+        )
     except PostEditError as exc:
         parser.exit(1, f"{exc}. Completed rows are preserved.\n")
 

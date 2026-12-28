@@ -28,17 +28,49 @@ SIZES = {"LS-clean": 12, "LS-other": 10, "SPGI-val": 2}
 MODELS = ("llama", "deepseek")
 PROMPTS = json.loads((HERE.parent / "table2_fifth/short24.json").read_text(encoding="utf-8"))
 FILE = "hyp/selected.0-of-1.jsonl"
+if gen.FORMAT == "D":
+    from audit_context24 import WINDOWS, load_history
+
+    PROMPTS = {k: PROMPTS["cn18"] for k in WINDOWS}
 
 
 def cohort():
     source = FROZEN.read_bytes()
-    if hashlib.sha256(source).hexdigest() != SHA or gen.FORMAT != "C":
+    if hashlib.sha256(source).hexdigest() != SHA or gen.FORMAT not in {"C", "D"}:
         raise ValueError("Unexpected ASR projection or format")
     items = [json.loads(buf) for buf in source.splitlines()]
     assert Counter(r["ds"] for r in items) == SIZES
     assert len({r["q"]["id"] for r in items}) == 24
     assert all(set(r["q"]) == {"id", "history", "current"} and not r["q"]["history"] for r in items)
     return items
+
+
+def queries_for(items, key):
+    if gen.FORMAT != "D":
+        return [r["q"] for r in items]
+    prior = load_history(ROOT, items, key)
+    return [dict(r["q"], history=prior[r["q"]["id"]][1]) for r in items]
+
+
+def reuse(model, key, queries, dest, done):
+    """Only reuse the same backend, utterance and exact messages, including the history."""
+    earlier = [ROOT.parent / "tune24" / f"{model}-cn18" / FILE]
+    earlier.extend(ROOT / f"{model}-{k}" / FILE for k in WINDOWS if k != key)
+    needed = {(q["id"], gen.hash_prompt(q)) for q in queries if q["id"] not in done}
+    with dest.open("a", encoding="utf-8") as out:
+        for path in earlier:
+            if not needed or not path.is_file():
+                continue
+            with path.open() as stream:
+                for row in map(json.loads, stream):
+                    pair = row["id"], row["hash"]
+                    if pair in needed:
+                        assert (model == "deepseek") == ("provider_model" in row)
+                        out.write(gen.line(row) + "\n")
+                        needed.remove(pair)
+    after = checked(dest, queries)
+    print("reused", model, key, len(after) - len(done), flush=True)
+    return after
 
 
 def configure(model, key):
@@ -53,7 +85,7 @@ def configure(model, key):
         raise ValueError("Prompt too long")
     if model not in MODELS or not key.isalnum() or "\n" in prompt or prompt.strip() != prompt:
         raise ValueError("Invalid trial")
-    # Only this process's format C system message and output directory change.
+    # Both backends use the same system message. Separate outputs for each trial.
     gen.SYSTEM_B = prompt
     gen.RUN = ROOT / f"{model}-{key}"
     return gen.RUN
@@ -77,9 +109,10 @@ def api(dest, queries, done):
     sys.path.insert(0, str(HERE.parents[1]))
     from model.backends.llm_postedit import DeepSeekPostEditor
 
-    editor = DeepSeekPostEditor(system_prompt=gen.SYSTEM_B, thinking="disabled", web="off")
-
     def request(q):
+        editor = DeepSeekPostEditor(
+            system_prompt=gen.SYSTEM_B, thinking="disabled", web="off", history=q["history"]
+        )
         hyp = q["current"]
         payload = editor.request(hyp)
         assert payload["messages"] == gen.messages(q) and "tools" not in payload
@@ -116,18 +149,18 @@ def export(keys):
     items = cohort()
     for key in keys:
         run = configure("deepseek", key)
-        editor = DeepSeekPostEditor(system_prompt=PROMPTS[key])
-        raw = checked(run / FILE, [r["q"] for r in items])
+        queries = queries_for(items, key)
+        raw = checked(run / FILE, queries)
         dest = run / "candidates"
         dest.mkdir(exist_ok=True)
         for ds, n in SIZES.items():
             path = run / "score" / (ds + ".jsonl")
             scores = {s["id"]: s for s in map(json.loads, path.read_text().splitlines())}
             output = []
-            for r in items:
+            for r, q in zip(items, queries, strict=True):
                 if r["ds"] != ds:
                     continue
-                q = r["q"]
+                editor = DeepSeekPostEditor(system_prompt=PROMPTS[key], history=q["history"])
                 uid = q["id"]
                 row, digest = raw[uid]
                 assert scores[uid]["row_hash"] == digest
@@ -155,20 +188,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=(*MODELS, "export"))
     parser.add_argument("keys", nargs="+", choices=PROMPTS)
+    parser.add_argument(
+        "--fresh-llama",
+        action="store_true",
+        help="Run a separate post-selection Llama confirmation without importing other trials",
+    )
     args = parser.parse_args()
+    if args.fresh_llama and (args.model != "llama" or gen.FORMAT != "D"):
+        parser.error("--fresh-llama is for Llama context confirmation only")
     if args.model == "export":
         return export(args.keys)
-    queries = [r["q"] for r in cohort()]
-    if len(set(args.keys)) != len(args.keys) or len(set(PROMPTS.values())) != len(PROMPTS):
+    items = cohort()
+    if len(set(args.keys)) != len(args.keys) or (
+        gen.FORMAT == "C" and len(set(PROMPTS.values())) != len(PROMPTS)
+    ):
         raise ValueError("Duplicate prompt")
     failures = []
     for key in args.keys:
+        queries = queries_for(items, key)
         run = configure(args.model, key)
         dest = run / FILE
         dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with (run / "lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             done = checked(dest, queries)
+            if gen.FORMAT == "D" and not args.fresh_llama:
+                done = reuse(args.model, key, queries, dest, done)
             if len(done) < len(queries):
                 if args.model == "llama":
                     prompts = run / "prompt/selected.jsonl"
