@@ -12,6 +12,8 @@ from dataclasses import replace
 from pathlib import Path
 
 from eval.postedit import parse
+from eval.lexical import changed_spellings
+from model.backends.public_postedit import PublicPostEditor
 from exp.postedit_context import DEFAULT_WINDOW, WINDOWS, contexts
 from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
 
@@ -52,6 +54,10 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
                 "searches",
                 "failed_searches",
                 "results",
+                "search_provider",
+                "lookup_status",
+                "verified_count",
+                "verification_model",
             )
             if k in raw
         }
@@ -62,6 +68,7 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
         dataset=dataset,
         id=uid,
         texts=[text],
+        changed_spellings=list(changed_spellings(hyp, text)) if language == "en" else [],
         reason=reason,
         request_sha256=editor.fingerprint(hyp),
         language=language,
@@ -167,19 +174,24 @@ def main():
     parser.add_argument("--key-env", default=KEY_ENV, help="Name of the AISpeech key environment variable")
     parser.add_argument(
         "--web",
-        choices=("off", "auto"),
+        choices=("off", "auto", "verify", "check", "public"),
         default="off",
-        help="auto permits a model-requested Bing search on public keywords",
+        help="auto checks recent terms, verify checks public names, check requests a lookup per input, public also searches short stable phrases (public English only)",
     )
     args = parser.parse_args()
     os.umask(0o077)
     os.environ.pop("SSLKEYLOGFILE", None)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    if args.web == "auto" and args.thinking != "disabled":
-        parser.error("--web auto requires --thinking disabled")
+    if args.web != "off" and args.thinking != "disabled":
+        parser.error("Web lookup requires --thinking disabled")
     if args.context_window and args.prior_transcripts is None:
         parser.error("--context-window requires --prior-transcripts")
-    editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
+    if args.web == "public":
+        if args.language != "en":
+            parser.error("Public phrase searches require public English audio")
+        editor = PublicPostEditor(key_env=args.key_env)
+    else:
+        editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
     try:
         print(
             generate(

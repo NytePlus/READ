@@ -23,6 +23,7 @@ import numpy as np
 import torch
 
 from data.corpora import DATASET_LANGUAGES, load_corpus
+from eval.lexical import adjusted_costs
 from eval.postedit import export_hypotheses, load_candidates, stage_name
 from eval.scoring import READScore
 from eval.segments import extract_segments, word_spans
@@ -232,6 +233,8 @@ def run_segments(args):
                         for s in segs
                     ],
                 }
+                if llm_dir and "changed_spellings" in sources[-1][uid]:
+                    row["changed_spellings"] = sources[-1][uid]["changed_spellings"]
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
                 done += 1
                 if done % 100 == 0:
@@ -402,7 +405,10 @@ def _decode_utterance(
     scope: str,
     mode: str,
     lam: float,
+    spelling_weight: float = 0.0,
 ) -> str:
+    if spelling_weight and (mode != "gated-bayesian" or "changed_spellings" not in row):
+        raise ValueError("Spelling credit requires Bayesian mode and new post-edit metadata")
     segs = row["segments"]
     seg_scores = lm_row["seg_scores"]
     parts = []
@@ -421,10 +427,13 @@ def _decode_utterance(
                 if mode == "gated-bayesian":
                     # True Bayesian log-posterior in matched nat units:
                     # -log P(y_seg | x_i) + lambda * (-log P(w_i, suffix | C, prefix) / L^alpha)
+                    adjusted = adjusted_costs(
+                        seg["texts"], reads, row.get("changed_spellings"), spelling_weight,
+                    ) if spelling_weight else reads
                     chosen = min(
                         admissible,
                         key=lambda i: (
-                            reads[i] + lam * _lm_metric(sc, i, scope, alpha),
+                            adjusted[i] + lam * _lm_metric(sc, i, scope, alpha),
                             i != base_idx,
                         ),
                     )
@@ -450,6 +459,7 @@ def _eval_dataset_wer(
     scope: str,
     mode: str,
     lam: float,
+    spelling_weight: float = 0.0,
 ) -> tuple[float, float, int]:
     base_idx = _select_base_system(seg_rows)
     read_pairs = []
@@ -462,7 +472,7 @@ def _eval_dataset_wer(
             _decode_utterance(
                 row, lm_rows[uid],
                 base_idx=base_idx, gamma=gamma, tau=tau, alpha=alpha,
-                scope=scope, mode=mode, lam=lam,
+                scope=scope, mode=mode, lam=lam, spelling_weight=spelling_weight,
             ),
         ))
     return float(wer(read_pairs, language=lang)), float(wer(ref_pairs, language=lang)), base_idx
@@ -474,6 +484,7 @@ def run_evaluate(args):
     gamma = args.gamma
     scope = args.scope
     mode = args.mode
+    spelling_weight = getattr(args, "spelling_weight", 0.0)
 
     # Always tune on the original four-way dev caches, including for a five-way test.
     dev_bundles = []
@@ -560,7 +571,7 @@ def run_evaluate(args):
         read_w, ref_w, base_idx = _eval_dataset_wer(
             refs, seg_rows, lm_rows,
             lang=lang, gamma=gamma, tau=best_tau, alpha=best_alpha,
-            scope=scope, mode=mode, lam=best_lam,
+            scope=scope, mode=mode, lam=best_lam, spelling_weight=spelling_weight,
         )
         if export_hyp_dir:
             export_hypotheses(export_hyp_dir, ds, {
@@ -573,6 +584,9 @@ def run_evaluate(args):
         lines.append(f"| {ds} | {read_w:.2f} | {ref_w:.2f} |")
 
     suffix = "_llm" if llm_dir else ""
+    if spelling_weight:
+        lines.insert(2, f"Post-edit spelling credit per matching substitution: {spelling_weight}.")
+        suffix += f"_spelling_{spelling_weight}"
     if llm_dir:
         lines.insert(2, "Test streams include the LLM post-edit. Dev tuning uses four streams.\n")
     out_path = args.run_dir / f"report_table2_{args.lm_stage}_{mode}_{scope}{suffix}.md"
@@ -612,11 +626,20 @@ def main():
     p_ev = sub.add_parser("evaluate")
     p_ev.add_argument("--lm-stage", default="lm_qwen25_7b")
     p_ev.add_argument("--export-hyp-dir", type=Path, help="Export four-way id/hyp JSONL for exp.postedit")
+    p_ev.add_argument(
+        "--spelling-weight", type=float, default=0.0,
+        help="Subtract this credit for each proposed spelling on every matching eligible path",
+    )
     p_ev.add_argument("--gamma", type=float, default=0.05)
     p_ev.add_argument("--scope", choices=("from_seg", "full", "seg"), default="from_seg")
     p_ev.add_argument("--mode", choices=("gated", "gated-bayesian"), default="gated-bayesian")
 
     args = parser.parse_args()
+    if args.command == "evaluate" and args.spelling_weight and (
+        not math.isfinite(args.spelling_weight) or args.spelling_weight < 0
+        or not args.llm_dir or args.mode != "gated-bayesian"
+    ):
+        parser.error("Use finite nonnegative --spelling-weight with --llm-dir and gated-bayesian")
     if args.llm_dir and (args.command == "asr" or getattr(args, "export_hyp_dir", None)):
         parser.error("--llm-dir is for rescoring only. Export hypotheses from the four-way run.")
     if args.command != "evaluate":
