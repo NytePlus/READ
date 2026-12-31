@@ -1,0 +1,149 @@
+{
+  "ASRU-dev": {
+    "dataset": "ASRU-dev",
+    "n": 16123,
+    "units": 203378,
+    "segments": 30705,
+    "disputed": 23043,
+    "lam": 0.48,
+    "beta": 2.8284271247461903,
+    "errors": {
+      "bayes": 16209,
+      "zero": 18230,
+      "zero_bayes_tie": 16443,
+      "fixed": 15894
+    },
+    "rates": {
+      "bayes": 7.969888581852511,
+      "zero": 8.963604716341,
+      "zero_bayes_tie": 8.084945274316789,
+      "fixed": 7.815004572765982
+    }
+  },
+  "ASRU-test": {
+    "dataset": "ASRU-test",
+    "n": 16152,
+    "units": 203878,
+    "segments": 30935,
+    "disputed": 22993,
+    "lam": 0.48,
+    "beta": 2.8284271247461903,
+    "errors": {
+      "bayes": 14636,
+      "zero": 16177,
+      "zero_bayes_tie": 14899,
+      "fixed": 14360
+    },
+    "rates": {
+      "bayes": 7.178803009643022,
+      "zero": 7.934647190967147,
+      "zero_bayes_tie": 7.3078017245607665,
+      "fixed": 7.04342793239094
+    }
+  },
+  "LS-clean": {
+    "dataset": "LS-clean",
+    "n": 2620,
+    "units": 53027,
+    "segments": 7351,
+    "disputed": 1721,
+    "lam": 1.01,
+    "beta": 11.313708498984761,
+    "errors": {
+      "bayes": 814,
+      "zero": 768,
+      "zero_bayes_tie": 738,
+      "fixed": 753
+    },
+    "rates": {
+      "bayes": 1.5350670413185736,
+      "zero": 1.4483187809983593,
+      "zero_bayes_tie": 1.391743828615611,
+      "fixed": 1.420031304806985
+    }
+  },
+  "LS-dev-clean": {
+    "dataset": "LS-dev-clean",
+    "n": 2703,
+    "units": 54798,
+    "segments": 7697,
+    "disputed": 1604,
+    "lam": 1.01,
+    "beta": 11.313708498984761,
+    "errors": {
+      "bayes": 804,
+      "zero": 765,
+      "zero_bayes_tie": 789,
+      "fixed": 777
+    },
+    "rates": {
+      "bayes": 1.4672068323661447,
+      "zero": 1.3960363516916676,
+      "zero_bayes_tie": 1.439833570568269,
+      "fixed": 1.4179349611299683
+    }
+  },
+  "LS-other": {
+    "dataset": "LS-other",
+    "n": 2939,
+    "units": 52882,
+    "segments": 7714,
+    "disputed": 2659,
+    "lam": 1.01,
+    "beta": 11.313708498984761,
+    "errors": {
+      "bayes": 1648,
+      "zero": 1620,
+      "zero_bayes_tie": 1500,
+      "fixed": 1505
+    },
+    "rates": {
+      "bayes": 3.116372300593775,
+      "zero": 3.063424227525434,
+      "zero_bayes_tie": 2.836503914375402,
+      "fixed": 2.84595892742332
+    }
+  },
+  "TALCS-dev": {
+    "dataset": "TALCS-dev",
+    "n": 5000,
+    "units": 113913,
+    "segments": 12063,
+    "disputed": 10342,
+    "lam": 0.48,
+    "beta": 2.8284271247461903,
+    "errors": {
+      "bayes": 10329,
+      "zero": 12003,
+      "zero_bayes_tie": 11999,
+      "fixed": 10351
+    },
+    "rates": {
+      "bayes": 9.067446208948935,
+      "zero": 10.53698875457586,
+      "zero_bayes_tie": 10.533477302853932,
+      "fixed": 9.086759193419539
+    }
+  },
+  "TALCS-test": {
+    "dataset": "TALCS-test",
+    "n": 15000,
+    "units": 335031,
+    "segments": 37311,
+    "disputed": 31786,
+    "lam": 0.48,
+    "beta": 2.8284271247461903,
+    "errors": {
+      "bayes": 30189,
+      "zero": 34339,
+      "zero_bayes_tie": 34790,
+      "fixed": 30043
+    },
+    "rates": {
+      "bayes": 9.010807955084754,
+      "zero": 10.24949930006477,
+      "zero_bayes_tie": 10.38411370888067,
+      "fixed": 8.96722989812883
+    }
+  }
+}

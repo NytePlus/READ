@@ -38,3 +38,16 @@ class AlignedBudgetTest(unittest.TestCase):
         np.testing.assert_allclose(gated, [[1/3, 1/3, 1/3, 0.]])
         np.testing.assert_array_equal(d.pick(gated), [2])
         np.testing.assert_array_equal(d.admitted(0.), [[True, False, True, False]])
+
+    def test_bayes_uses_every_candidate_without_an_acoustic_cutoff(self):
+        from exp.table2_bayes import decisions
+
+        reads = np.array([[1., 2., 3., 40.], [1., 2., 3., 40.]])
+        costs = np.array([[60., 62., 63., 40.], [60., 61., 63., 40.]])
+        p = np.array([[.25] * 4, [.5, 0., .25, .25]])
+        batch = Batch([("id", (), [], [0, 1], 0, 2, 0)], 2, "en", [], p,
+                      costs, reads, costs - reads, np.array([0, 0]))
+        picks = decisions(batch, 2.)
+        np.testing.assert_array_equal(picks["bayes"], [3, 3])
+        np.testing.assert_array_equal(picks["zero"], [0, 0])
+        np.testing.assert_array_equal(picks["zero_bayes_tie"], [3, 0])
