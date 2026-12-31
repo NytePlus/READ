@@ -1,13 +1,11 @@
-"""A single bounded public search tool. No credentials, redirects or page fetching."""
+"""Bounded public search requests. Search transport is handled by DDGS."""
 
 from __future__ import annotations
 
-import http.client
 import json
 import re
-import ssl
-from urllib.parse import urlencode, urlsplit
-from xml.etree import ElementTree
+
+from model.backends.live_search import search_web as search_web
 
 TOOL = {
     "type": "function",
@@ -66,51 +64,6 @@ def public_query_text(value: str, hyp: str) -> str:
     ):
         raise ValueError("Query outside the public keyword policy")
     return query
-
-
-def search_web(query: str, *, archive: bool = False) -> list[dict]:
-    """Return at most five short, untrusted snippets. Never request a result URL."""
-    if archive:
-        query += " (site:gutenberg.org OR site:wikisource.org)"
-    conn = http.client.HTTPSConnection("cn.bing.com", timeout=22, context=ssl.create_default_context())
-    try:
-        conn.request(
-            "GET",
-            "/search?" + urlencode({"format": "rss", "q": query}),
-            headers={"User-Agent": "READ-ASR/0.1 (research; https://github.com/NytePlus/READ)"},
-        )
-        response = conn.getresponse()
-        if response.status != 200:
-            return []
-        raw = response.read(100_001)
-    finally:
-        conn.close()
-    if len(raw) > 100_000 or b"<!DOCTYPE" in raw.upper() or b"\x00" in raw:
-        return []
-    try:
-        items = ElementTree.fromstring(raw).findall("./channel/item")
-    except ElementTree.ParseError:
-        return []
-    results = []
-    for item in items[:5]:
-        url = urlsplit(item.findtext("link", ""))
-        if url.scheme not in {"http", "https"} or not url.hostname:
-            continue
-        if archive and not any(
-            url.hostname == h or url.hostname.endswith("." + h) for h in ("gutenberg.org", "wikisource.org")
-        ):
-            continue
-        title = item.findtext("title", "").strip()[:160]
-        if title:
-            results.append(
-                dict(
-                    site=url.hostname[:100],
-                    title=title,
-                    date=item.findtext("pubDate", "").strip()[:48],
-                    snippet=item.findtext("description", "").strip()[:360],
-                )
-            )
-    return results
 
 
 # Public entity checks are opt-in and do not relax the temporal mode.

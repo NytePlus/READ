@@ -5,7 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from eval.postedit import export_hypotheses, load_candidates, parse, stage_name
 from exp.postedit import generate
@@ -186,20 +186,45 @@ class EditorTests(unittest.TestCase):
             with self.subTest(query=query), self.assertRaises(ValueError):
                 public_query(lookup(query), "today the whole line")
 
-    @patch("model.backends.web_search.http.client.HTTPSConnection")
-    def test_search_is_anonymous_and_does_not_open_links(self, connection):
-        client = connection.return_value
-        response = client.getresponse.return_value
-        response.status = 200
-        item = "<item><link>https://example.org/</link><title>term</title></item>"
-        response.read.return_value = ("<rss><channel>" + item * 11 + "</channel></rss>").encode()
-        self.assertEqual(len(search_web("term")), 5)
-        self.assertEqual(connection.call_args.args[0], "cn.bing.com")
-        self.assertNotIn("Authorization", client.request.call_args.kwargs["headers"])
-        self.assertEqual(client.request.call_count, 1)
-        response.status = 302
-        self.assertEqual(search_web("term"), [])
-        self.assertEqual(client.request.call_count, 2)
+    def test_search_via_ddgs_only_returns_bounded_public_results(self):
+        from types import SimpleNamespace
+        from model.backends.live_search import search_once
+
+        factory = Mock()
+        search = factory.return_value.text
+        module = SimpleNamespace(DDGS=factory)
+        errors = SimpleNamespace(DDGSException=RuntimeError)
+        hit = dict(href="https://www.gutenberg.org/ebooks/112", title="Term", body="x" * 600)
+        bad = [
+            dict(hit, href=u)
+            for u in (
+                "file:///tmp/example",
+                "https://me@www.gutenberg.org",
+                "https://evilgutenberg.org",
+                "https://gutenberg.org.example.org",
+            )
+        ]
+        with patch.dict("sys.modules", {"ddgs": module, "ddgs.exceptions": errors}):
+            search.return_value = bad + [hit] * 11
+            rows = search_web("rare term", archive=True)
+            self.assertEqual(len(rows), 5)
+            self.assertEqual(len(rows[0]["snippet"]), 360)
+            self.assertEqual({r["site"] for r in rows}, {"www.gutenberg.org"})
+            factory.assert_called_once_with(timeout=12)
+            search.assert_called_once_with(
+                "rare term (site:gutenberg.org OR site:wikisource.org)",
+                region="us-en",
+                backend="yahoo",
+                max_results=10,
+            )
+            search.reset_mock()
+            search.side_effect = [[], [hit]]
+            self.assertEqual(len(search_web("rare term", source=True, archive=True)), 1)
+            self.assertEqual([c.kwargs["backend"] for c in search.call_args_list], ["auto", "yahoo"])
+            self.assertEqual(search.call_args_list[0].args, ("rare term site:gutenberg.org",))
+            search.side_effect = RuntimeError("private details")
+            with self.assertRaisesRegex(OSError, "^DDGS lookup failed$"):
+                search_once("rare term")
 
     def test_abstains_on_bad_output(self):
         cited = dict(finish="stop", generated="中文 [1]", searches=1)

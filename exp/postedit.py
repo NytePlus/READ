@@ -12,8 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from eval.postedit import parse
-from eval.lexical import changed_spellings
-from model.backends.public_postedit import PublicPostEditor
+from model.backends.grounded_postedit import GroundedPostEditor
 from exp.postedit_context import DEFAULT_WINDOW, WINDOWS, contexts
 from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
 
@@ -58,17 +57,30 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
                 "lookup_status",
                 "verified_count",
                 "verification_model",
+                "verification_status",
+                "public_books",
+                "edition_queries",
+                "edition_used",
+                "number_checked",
+                "number_accepted",
+                "public_prior",
             )
             if k in raw
         }
     else:
         text, reason = hyp, "empty"
         metadata = {"requests": 0, "searches": 0, "failed_searches": 0}
+    if getattr(editor, "edition_retry", False):
+        metadata["edition_retry"] = True
+    if getattr(editor, "distinct_excerpts", False):
+        metadata["distinct_excerpts"] = True
+    if getattr(editor, "save_public_prior", False):
+        metadata.setdefault("public_prior", "")
+        metadata.setdefault("search_provider", editor.provider_id)
     return dict(
         dataset=dataset,
         id=uid,
         texts=[text],
-        changed_spellings=list(changed_spellings(hyp, text)) if language == "en" else [],
         reason=reason,
         request_sha256=editor.fingerprint(hyp),
         language=language,
@@ -176,9 +188,30 @@ def main():
         "--web",
         choices=("off", "auto", "verify", "check", "public"),
         default="off",
-        help="auto checks recent terms, verify checks public names, check requests a lookup per input, public also searches short stable phrases (public English only)",
+        help="auto checks recent terms, verify checks public names, check requests a lookup per input, public uses DDGS and book excerpts (public English only)",
+    )
+    parser.add_argument(
+        "--save-public-prior",
+        action="store_true",
+        help="With --web public only. Keep filtered titles and snippets for a shared LM context.",
+    )
+    parser.add_argument(
+        "--distinct-excerpts",
+        action="store_true",
+        help="Drop snippets with even a three-of-four aligned match against the input or draft",
+    )
+    parser.add_argument(
+        "--edition-retry",
+        action="store_true",
+        help="For public inputs without a verified book link, search an edition by the validated query or its first name",
     )
     args = parser.parse_args()
+    if args.edition_retry and args.web != "public":
+        parser.error("--edition-retry requires --web public")
+    if args.distinct_excerpts and args.web != "public":
+        parser.error("--distinct-excerpts requires --web public")
+    if args.save_public_prior and args.web != "public":
+        parser.error("--save-public-prior requires --web public")
     os.umask(0o077)
     os.environ.pop("SSLKEYLOGFILE", None)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -189,7 +222,12 @@ def main():
     if args.web == "public":
         if args.language != "en":
             parser.error("Public phrase searches require public English audio")
-        editor = PublicPostEditor(key_env=args.key_env)
+        editor = GroundedPostEditor(
+            key_env=args.key_env,
+            save_public_prior=args.save_public_prior,
+            distinct_excerpts=args.distinct_excerpts,
+            edition_retry=args.edition_retry,
+        )
     else:
         editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
     try:

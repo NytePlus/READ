@@ -14,6 +14,7 @@ from model.backends.llm_postedit import (
     KEY_ENV,
     DeepSeekPostEditor,
 )
+from model.backends.live_search import SEARCH_ID
 from model.backends.spelling import evidence, phrase_query
 from model.backends.web_search import public_query_text, search_web
 
@@ -25,7 +26,7 @@ VERSION = "en-public-spelling-v1"
 class PublicPostEditor:
     """Adapt a search client returning documents to the same one-candidate interface.
 
-    The default is Bing. External providers can implement lookup(query, scope),
+    The default is DDGS. External providers can implement lookup(query, scope),
     returning site/title/snippet dictionaries. Supply a unique provider_id for
     each engine and snapshot. Do not enable public lookup on private transcripts.
     """
@@ -33,11 +34,11 @@ class PublicPostEditor:
     key_env: str = KEY_ENV
     history: str = ""
     lookup: Callable[[str, str], list[dict]] | None = field(default=None, repr=False)
-    provider_id: str = "bing-rss"
+    provider_id: str = SEARCH_ID
     web: str = field(default="public", init=False)
 
     def __post_init__(self):
-        if self.lookup is not None and (not callable(self.lookup) or self.provider_id == "bing-rss"):
+        if self.lookup is not None and (not callable(self.lookup) or self.provider_id == SEARCH_ID):
             raise ValueError("Pass a search callable and a cache-specific provider ID")
         if not self.provider_id or not isinstance(self.provider_id, str):
             raise ValueError("Invalid search provider ID")
@@ -78,7 +79,7 @@ class PublicPostEditor:
         )
         return result
 
-    def retrieve(self, hyp, draft, plan):
+    def queries(self, hyp, draft, plan):
         """Public, allowlisted search clients only. No transcript, history or cue sent wholesale."""
         primary = ""
         if "lookup" in plan:
@@ -94,7 +95,10 @@ class PublicPostEditor:
                 public_query_text(phrase.replace('"', ""), hyp)
             except ValueError:
                 phrase = ""
-        queries = [(primary or phrase, "archive"), (primary, "general"), (phrase, "phrase")]
+        return [(primary or phrase, "archive"), (primary, "general"), (phrase, "phrase")]
+
+    def retrieve(self, hyp, draft, plan):
+        queries = self.queries(hyp, draft, plan)
         docs, matches = [], []
         calls = failures = 0
         for query, scope in queries:

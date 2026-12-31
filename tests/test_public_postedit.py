@@ -1,13 +1,16 @@
 """Reference-free fixtures for the optional public post-edit and scoring policies."""
 
 import json
-import math
 import unittest
+from dataclasses import replace
 from unittest.mock import patch
 
-from eval.lexical import adjusted_costs, changed_spellings
 from exp.postedit import candidate
 from model.backends import llm_postedit as api
+from model.backends.grounded_postedit import GroundedPostEditor
+from model.backends.public_library import book_url, fragments, requested_books
+from model.backends.public_sources import SOURCE_CHECK, grounded_cues
+from model.backends.source_number import NUMBER_PROMPT, check_number, inflection
 from model.backends.public_postedit import PublicPostEditor
 from model.backends.spelling import apply_edits, authorized_edits, evidence, grams, link_sources, phrase_query
 from model.backends.web_search import verification_args
@@ -96,7 +99,7 @@ class TestSource(unittest.TestCase):
         self.assertEqual(final["messages"][-1]["role"], "tool")
         self.assertNotIn("never-forward", str(final))
         row = candidate(editor, "sample", "uid", HYP, "en", result)
-        self.assertEqual(row["changed_spellings"], ["wyster"])
+        self.assertNotIn("changed_spellings", row)
         self.assertNotIn("archive.example", str(row))
         self.assertNotIn("query", str(row))
         self.assertNotEqual(editor.fingerprint(HYP), PublicPostEditor().fingerprint(HYP))
@@ -152,15 +155,150 @@ class TestSource(unittest.TestCase):
         self.assertEqual(r["generated"], HYP.replace("Wester", "Wyster"))
         self.assertNotIn("tool_calls", str(post.call_args.args[0]["messages"]))
 
-    def test_lexical_credit(self):
-        self.assertEqual(changed_spellings("The glen.", "The GLEN!"), ())
-        self.assertEqual(changed_spellings("the glen", "the large glen"), ())
-        self.assertEqual(changed_spellings("the Abby", "the Abbé"), ("abbe",))
-        paths = ["Wester", "Wyster", "Wes", "Wyster Wyster", "Wyster"]
-        costs = [1.0, 4.0, 3.0, 5.0, 6.0]
-        self.assertEqual(adjusted_costs(paths, costs, ["wyster"], 0), costs)
-        self.assertEqual(adjusted_costs(paths, costs, ["wyster"], 3), [1.0, 1.0, 3.0, 2.0, 3.0])
-        self.assertEqual(adjusted_costs(paths, costs, ["wester"], 3), costs)
-        for w in (-1, math.nan, math.inf):
-            with self.assertRaises(ValueError):
-                adjusted_costs(paths, costs, ["wyster"], w)
+
+BOOK = dict(DOC, site="www.gutenberg.org", url="https://www.gutenberg.org/ebooks/112")
+
+
+class TestGrounded(unittest.TestCase):
+    def test_only_numeric_published_books(self):
+        canonical = "https://www.gutenberg.org/files/112/112-h/112-h.htm"
+        for url in (BOOK["url"], canonical, "https://gutenberg.org/cache/epub/112/pg112-images.html"):
+            self.assertEqual(book_url(url), canonical)
+        for url in (
+            "https://gutenberg.org.example/ebooks/112",
+            "https://user@gutenberg.org/ebooks/112",
+            "http://gutenberg.org/ebooks/112",
+            "https://gutenberg.org/files/112/45-h/112-h.htm",
+            "https://gutenberg.org:999/ebooks/112",
+            "https://localhost/ebooks/112",
+        ):
+            self.assertIsNone(book_url(url))
+        self.assertEqual(requested_books([BOOK] * 12, ["west"]), [canonical])
+        self.assertFalse(requested_books([BOOK], []))
+        self.assertFalse(fragments("Wester walks home", ["*"]))
+        self.assertTrue(fragments("Wester walks home", ["west"]))
+
+    @patch.object(api, "_post")
+    def test_pipeline(self, post):
+        self.assertLessEqual(max(map(len, (NUMBER_PROMPT, SOURCE_CHECK, api.CITE_PROMPT))), 40)
+        post.side_effect = [
+            answer(HYP),
+            answer(call=lookup()),
+            answer(call=lookup("garden visitor")),
+            answer("Wyster"),
+        ]
+        calls = []
+
+        def search(query, scope):
+            self.assertNotIn(HYP, query)
+            self.assertNotIn("previous", query)
+            calls.append(scope)
+            return [BOOK]
+
+        editor = GroundedPostEditor(history="previous", lookup=search, provider_id="example")
+        with patch("model.backends.grounded_postedit.book_text") as network:
+            result = editor.generate(HYP)
+            network.assert_not_called()
+        self.assertEqual(calls, ["archive", "general", "phrase", "source_archive", "source_general"])
+        self.assertEqual(result["generated"], HYP.replace("Wester", "Wyster"))
+        self.assertEqual((result["requests"], result["searches"], result["verified_count"]), (4, 5, 1))
+        self.assertNotIn("public_prior", result)
+        self.assertNotEqual(editor.fingerprint(HYP), replace(editor, save_public_prior=True).fingerprint(HYP))
+        payload = post.call_args.args[0]
+        self.assertNotIn("tools", payload)
+        self.assertNotIn(HYP, str(payload))
+        self.assertNotIn("previous", str(payload))
+        self.assertIn("Wyster", str(payload))
+        self.assertNotIn("never-forward", str(payload))
+
+    @patch.object(api, "_post")
+    def test_draft_survives_no_search(self, post):
+        post.side_effect = [answer(HYP), answer(call=lookup()), answer(call=lookup())]
+
+        def timeout(*_):
+            raise TimeoutError()
+
+        editor = GroundedPostEditor(lookup=timeout, provider_id="offline", save_public_prior=True)
+        raw = editor.generate(HYP)
+        self.assertEqual((raw["generated"], raw["public_prior"]), (HYP, ""))
+        self.assertEqual((raw["requests"], raw["failed_searches"]), (3, 5))
+
+    def test_only_grounded_cues(self):
+        self.assertFalse(grounded_cues(HYP, HYP, {}, [DOC]))
+        self.assertEqual(grounded_cues(HYP, HYP, {}, [BOOK]), {"wester"})
+        self.assertFalse(grounded_cues(HYP, HYP, {"lookup": {"cue": "Wester returned"}}, [DOC]))
+
+    @patch("model.backends.source_number._post")
+    def test_number_needs_two_anchors_and_unambiguous_confirmation(self, post):
+        text = "That visitor likes her dog and returns."
+        self.assertIsNone(inflection(text, [dict(BOOK, snippet="visitor likes her dogs and")]))
+        text = "The visitor likes dog and cat."
+        doc = dict(BOOK, snippet="likes dogs and")
+        self.assertIsNone(inflection(text, [dict(doc, site="elsewhere.example")]))
+        self.assertIsNone(inflection(text, [dict(BOOK, snippet="likes dogs or")]))
+        self.assertIsNone(inflection(text, [dict(BOOK, snippet="likes dogs and likes fish")]))
+        post.side_effect = [answer("birds"), answer("dogs")]
+        self.assertEqual(check_number(text, [doc], "DUMMY")[0], text)
+        self.assertEqual(check_number(text, [doc], "DUMMY")[0], "The visitor likes dogs and cat.")
+
+    @patch.object(api, "_post")
+    def test_edition_retry_is_conditional_and_bounded(self, post):
+        from model.backends.live_search import edition_queries
+
+        self.assertEqual(edition_queries("garden visitor"), [("garden visitor", "edition")])
+        self.assertEqual(
+            edition_queries("Wester visitor garden"),
+            [("Wester visitor garden", "edition"), ('"Wester"', "term")],
+        )
+        for has_source, retry, expected in ((True, True, 0), (False, False, 0), (False, True, 2)):
+            with self.subTest(has_source=has_source, retry=retry):
+                post.side_effect = [
+                    answer(HYP),
+                    answer(call=lookup()),
+                    answer(call=lookup("garden visitor")),
+                    answer("Wyster"),
+                ]
+                calls = []
+
+                def search(query, scope):
+                    calls.append((query, scope))
+                    return [BOOK] if has_source or scope == "term" else []
+
+                editor = GroundedPostEditor(lookup=search, provider_id="fixture", edition_retry=retry)
+                other = replace(editor, edition_retry=not retry)
+                self.assertNotEqual(editor.fingerprint(HYP), other.fingerprint(HYP))
+                result = editor.generate(HYP)
+                self.assertEqual(result["edition_queries"], expected)
+                self.assertEqual(result["edition_used"], bool(expected))
+                self.assertEqual(result["searches"], 5 + expected)
+                self.assertEqual(
+                    result["generated"], HYP.replace("Wester", "Wyster") if has_source or retry else HYP
+                )
+                if expected:
+                    self.assertEqual(calls[-2:], edition_queries("Wester visitor garden"))
+
+    @patch.object(api, "_post")
+    def test_untrusted_supplement_does_not_displace_existing_source(self, post):
+        post.side_effect = [answer(HYP), answer(call=lookup()), answer(call=lookup()), answer("Wyster")]
+
+        def search(query, scope):
+            if scope in ("term", "edition"):
+                return [dict(DOC, title="Distractor", url="https://archive.example/")]
+            return [DOC]
+
+        editor = GroundedPostEditor(
+            lookup=search, provider_id="fixture", edition_retry=True, save_public_prior=True
+        )
+        raw = editor.generate(HYP)
+        self.assertEqual(raw["edition_queries"], 2)
+        self.assertFalse(raw["edition_used"])
+        self.assertIn(DOC["title"], raw["public_prior"])
+        self.assertNotIn("Distractor", raw["public_prior"])
+
+    def test_distinct_excerpts(self):
+        from model.backends.public_sources import close_passages
+
+        doc = dict(BOOK, snippet="visitor from Wyster returned")
+        self.assertEqual(close_passages(HYP, HYP, [doc]), [dict(doc, snippet="")])
+        self.assertEqual(close_passages(HYP, HYP, [dict(doc, title=doc["snippet"])]), [])
+        self.assertEqual(close_passages(HYP, HYP, [BOOK, BOOK]), [BOOK])
