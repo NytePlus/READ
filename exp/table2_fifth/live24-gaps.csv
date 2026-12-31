@@ -1,0 +1,26 @@
+﻿number,term,position,four_cover,cover,extra,hit,form,base,segment,system,winner,delta,read,lm,length,side,any_read_win,any_lm_win,all_dominated,final,selected,shared_lm_063,shared_net_063,shared_net_final,new_winner
+1,mingoes,6,1,1,1,0,mingos,medium,0,flash,large-v3,0.24986,1.067001,-0.817142,0.0,READ,0,1,0,1,mingoes,-2.446653,-1.379651,-8.641937,flash
+2,treddleston,33,1,1,1,1,treddleston,medium,,,,,,,,correct,,,,1,treddleston,,,,
+3,abbe conti,11,1,1,1,0,abbey conti,medium,1,nemo,large-v3,3.794857,6.754639,-2.959782,0.0,READ,0,1,0,1,abbe conti,-5.254635,1.500004,-14.097088,nemo
+4,quinson,1,1,1,1,0,quincon,medium,0,flash,medium,6.479137,4.44577,2.033366,0.0,both,0,0,1,1,quinson,-1.738907,2.706863,-2.454655,flash
+5,rufus,22,1,1,1,0,ruffus,medium,0,flash,medium,9.093268,10.519775,-1.426507,0.0,READ,0,1,0,1,rufus,-3.360093,7.159682,-2.813927,flash
+6,horace,13,1,1,1,0,horrence,medium,0,flash,nemo,7.057183,13.421509,-6.364326,0.0,READ,0,1,0,1,horace,-10.182191,3.239317,-26.984013,flash
+7,dumas,10,1,1,1,1,dumas,medium,,,,,,,,correct,,,,1,dumas,,,,
+8,wylder,7,0,1,1,0,wilder,medium,1,flash,omni,4.069696,4.691559,-0.621863,0.0,READ,0,1,0,1,wylder,-3.712406,0.979153,-10.040211,flash
+9,wylder,1,1,1,1,0,wilder,medium,0,flash,medium,3.584635,-0.540726,4.12536,0.0,LM,1,0,0,1,wylder,-2.482483,-3.023208,-10.391848,flash
+10,wylder,6,1,1,1,1,wylder,medium,,,,,,,,correct,,,,1,wylder,,,,
+11,wylder,6,1,1,1,1,wylder,medium,,,,,,,,correct,,,,1,wylder,,,,
+12,wylder,2,1,1,1,1,wylder,medium,,,,,,,,correct,,,,1,wylder,,,,
+13,apomorphine,0,1,1,1,0,epimorphine,medium,0,flash,medium,5.436809,9.750275,-4.313466,0.0,READ,0,1,0,1,apomorphine,-4.268847,5.481428,-7.189594,flash
+14,invalides,20,1,1,1,1,invalides,medium,,,,,,,,correct,,,,1,invalides,,,,
+15,sharduris,2,0,1,1,0,shardouris,medium,0,flash,large-v3,8.988613,5.479095,3.509518,0.0,both,0,0,1,1,sharduris,-5.880768,-0.401673,-17.857286,flash
+16,sharduris,7,0,1,1,0,shadurris,medium,1,flash,omni,3.458738,3.645996,-0.187258,0.0,READ,0,1,0,1,sharduris,-8.669632,-5.023636,-30.757304,flash
+17,sharduris,9,1,1,1,0,shardouris,medium,0,flash,large-v3,8.613092,19.441895,-10.828803,0.0,READ,0,1,0,1,sharduris,-13.687172,5.754723,-34.87228,medium
+18,wylder,0,1,1,1,0,wilder,medium,0,flash,large-v3,2.700974,3.454071,-0.753097,0.0,READ,0,1,0,1,wylder,-2.485369,0.968702,-6.408504,flash
+19,wylder,11,0,1,1,1,wylder,medium,,,,,,,,correct,,,,1,wylder,,,,
+20,peppino,29,1,1,1,0,pepino,medium,3,large-v3,medium,0.098387,-0.405975,0.504362,0.0,LM,1,0,0,1,peppino,-0.701994,-1.10797,-3.191668,large-v3
+21,dumas,1,1,1,1,1,dumas,medium,,,,,,,,correct,,,,1,dumas,,,,
+21,zemstvos,3,0,1,1,0,zamstovs,medium,0,flash,omni,14.637627,21.472992,-6.835364,0.0,READ,0,1,0,1,zemstvos,-9.184058,12.288934,-14.971682,flash
+22,horace,7,1,1,1,1,horace,medium,,,,,,,,correct,,,,1,horace,,,,
+23,apomorphine,3,1,1,1,1,apomorphine,nemo,,,,,,,,correct,,,,1,apomorphine,,,,
+24,horace,16,0,1,1,1,horace,nemo,,,,,,,,correct,,,,1,horace,,,,

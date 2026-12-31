@@ -1,4 +1,6 @@
-# Table 2 的公开检索第五路
+# 历史实验 · 固定检索快照和拼写加分
+
+> 当前实现及实测结果见[实时检索与分支诊断](LIVE24.md)。这里的 β 加分已从 Table 2 的复选入口移除。
 
 24 句开发样本中，Flash 综合校稿自身命中 25/25 个目标位置。沿用原分数，五路 REFLECT 只选对 9 处。给同一片段中所有含修正拼写的候选统一减去相应代价后，β=16 选对 25 处。全文仍有 10/643 个词错。这一结果依赖本次检索快照、开发样本和分数定义。
 
@@ -46,7 +48,7 @@
 
 ## REFLECT 的拼写分
 
-原实验采用 [guard6](../tmp/audit_fifth_base.py) 的代价 C，λ=0.63，长度奖励 4.5。沿用 CosyVoice2、Qwen2-0.5B Base 的原始分数和五路分段。用[同一个特征函数](../../eval/lexical.py)修正最终代价，越小越好。
+原实验采用 [guard6](../tmp/audit_fifth_base.py) 的代价 C，λ=0.63，长度奖励 4.5。沿用 CosyVoice2、Qwen2-0.5B Base 的原始分数和五路分段。用[同一个特征函数](../tmp/audit_verify24_legacy.py)修正最终代价，越小越好。
 
 ```text
 E = changed_spellings(四路融合稿, 第五路最终稿)
@@ -64,23 +66,9 @@ E 为分词规范化后替换产生的至少四字母词。纯插入、删除和
 
 **适用范围**　β=16 是本批样本扫描中首个全中的值。最难的 zemstvos 原始分差为 14.6376。对 13 个词项逐一留出，仅用其余词项选命中最多的最小 β，合计 [24/25](web24-weight-holdout.csv)，留出 zemstvos 时选到 12。此检查只隔离权重选择，检索、编辑规则和提示也经过这批样本开发。高权重可能放大错误校稿，部署前需独立验证。
 
-## 从源码运行
+## 历史复现入口
 
-[已有四路输出和复选步骤](DEEPSEEK.md)不变。联网默认关闭。`--web public` 只用于允许向外部服务发送特征词的公开英文录音。这里的 `$draft` 是只含 id 和 hyp 的导出目录，`$prior` 是只含 id 和 text 且与待评测句不相交的历史目录，`$llm` 应指向新目录。每种候选使用独立的运行缓存。
-
-```bash
-python -m exp.postedit --input "$draft/$ds.jsonl" --dataset "$ds" \
-  --prior-transcripts "$prior/$ds.jsonl" --context-window prev20 \
-  --language en --web public --out-dir "$llm"
-python -m exp.reflect_table2 --run-dir "$run" --dataset "$ds" --llm-dir "$llm" segments
-python -m exp.reflect_table2 --run-dir "$run" --dataset "$ds" --llm-dir "$llm" lm --lm-stage "$lm"
-python -m exp.reflect_table2 --run-dir "$run" --dataset "$ds" --llm-dir "$llm" evaluate \
-  --lm-stage "$lm" --mode gated-bayesian --spelling-weight 16
-```
-
-- [生成器](../../model/backends/public_postedit.py)在命令行默认使用 Bing RSS，也可传入 `lookup(query, scope)` 和唯一的 `provider_id`。客户端在 archive、general、phrase 范围内返回来源、标题和摘录。也可以提供 URL 和同页片段。没有合适出处就沿用初稿。检索服务、排名和模型会变化。表中结果对应本轮 Codex Web Search 快照，未对实时 Bing 做同分承诺。
-- `exp.reflect_table2` 使用原有 gated-bayesian 模式，仅调整门限内候选的排序。默认权重为 0。上表使用 PR #3 的 guard6 实验路径。两种入口共用拼写分，基础代价和门限不同，权重需单独校准。
-- 冻结分数后的精确回放可以直接运行 `python eval/lexical.py --spelling-weight 16 < scorer_input.jsonl`。输入每行仅需 id、original、edited 和 segments，每个片段含五个 texts、reads、costs。输出每行含 id、path 和 text。权重 0 回放未加分五路。复选无需 API、GPU、参考或目标词表。
+[旧版实现](https://github.com/NytePlus/READ/tree/747743bbb8efde3be40afef0978976031c59b9e4)和本页的 β 结果一一对应。当前生产命令不支持拼写加分。仅离线核对旧快照时可运行 `python exp/tmp/audit_verify24_legacy.py --spelling-weight 16 < scorer_input.jsonl`。当前公开检索入口及依赖请看[新实验](LIVE24.md)。
 
 ## 集群实验复核
 
