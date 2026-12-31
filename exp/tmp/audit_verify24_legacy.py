@@ -1,3 +1,7 @@
+# 实验目的：仅在离线历史复核中保留旧拼写加分对照，当前评分不调用。
+# Legacy β | positions
+#        0 |  9/25
+#       16 | 25/25
 """Optional evidence feature for existing REFLECT candidate costs. No label inputs."""
 
 from __future__ import annotations

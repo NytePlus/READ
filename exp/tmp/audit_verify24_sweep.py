@@ -5,13 +5,11 @@
 
 import csv
 import sys
-from pathlib import Path
 
 from audit_fifth_base import costs, join, rows, line
 from audit_short24 import ROOT, SIZES, cohort
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "eval"))
-from lexical import choose_segment, changed_spellings
+from audit_verify24_legacy import choose_segment, changed_spellings
 
 WEIGHTS = (0, 1, 2, 4, 8, 12, 16, 24, 32)
 

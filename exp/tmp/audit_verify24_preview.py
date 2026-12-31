@@ -124,7 +124,7 @@ with zipfile.ZipFile(ROOT / "web24.zip", "w", zipfile.ZIP_DEFLATED) as z:
         ROOT / "word/sweep_positions.csv",
     ]:
         z.write(path, path.name)
-    z.write(Path(__file__).resolve().parents[2] / "eval" / "lexical.py", "rescore.py")
+    z.write(Path(__file__).with_name("audit_verify24_legacy.py"), "rescore.py")
     z.writestr(
         "README.txt",
         "Python 3.10+, standard library only.\n"

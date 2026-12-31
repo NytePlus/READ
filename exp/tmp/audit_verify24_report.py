@@ -10,7 +10,7 @@ from collections import Counter
 from audit_fifth_base import SYSTEMS, costs, join, rows, wer
 from audit_verify24_eval import references, assess
 from audit_verify24_sweep import ROOT, SIZES, WEIGHTS, changed_spellings
-from lexical import adjusted_costs
+from audit_verify24_legacy import adjusted_costs
 
 KEYS = "direct verify ground source rank focus spell word".split()
 NAMES = [*SYSTEMS, "Flash"]

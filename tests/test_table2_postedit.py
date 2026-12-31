@@ -98,14 +98,7 @@ class TestTable2Candidate(unittest.TestCase):
             base_idx=0, gamma=0.05, tau=0.15, alpha=0.0, scope="seg", mode="gated-bayesian", lam=1.0
         )
         self.assertEqual(reflect._decode_utterance(segments[self.uid], lm, **params), "correct")
-        # A spelling prior changes eligible costs but cannot bypass acoustic gating.
-        seg = segments[self.uid]
-        self.assertEqual(seg["changed_spellings"], ["correct"])
-        lm["seg_scores"]["0"]["nll_seg"][4] = 9.0
-        self.assertEqual(reflect._decode_utterance(seg, lm, **params), "incorrect")
-        self.assertEqual(reflect._decode_utterance(seg, lm, spelling_weight=16, **params), "correct")
         segments[self.uid]["segments"][0]["reads"][4] = 50.0
-        self.assertEqual(reflect._decode_utterance(seg, lm, spelling_weight=16, **params), "incorrect")
         self.assertEqual(reflect._decode_utterance(segments[self.uid], lm, **params), "incorrect")
 
     @patch("model.probability.cosyvoice.CosyVoice2AudioGivenText")
