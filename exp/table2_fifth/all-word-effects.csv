@@ -1,0 +1,26 @@
+﻿dataset,id,position,target,four,placebo_geometry_prefix,placebo_cap,placebo_existing,placebo_novel,fifth_geometry_prefix,fifth_cap,fifth_existing,fifth_novel
+LS-clean,1320-122617-0021,6,mingoes,0,0,0,0,0,0,0,0,0
+LS-clean,2094-142345-0009,33,treddleston,0,0,0,0,0,0,0,0,0
+LS-clean,3729-6852-0002,11,abbe conti,0,0,0,0,0,0,0,0,0
+LS-clean,3729-6852-0016,1,quinson,0,0,0,0,0,0,0,0,0
+LS-clean,4992-41806-0002,22,rufus,0,0,0,0,0,0,0,0,0
+LS-clean,4992-41806-0006,13,horace,0,0,0,0,0,0,0,0,0
+LS-clean,5142-36377-0000,10,dumas,1,1,1,1,1,1,1,1,1
+LS-clean,5683-32865-0007,7,wylder,0,0,0,0,0,0,0,0,0
+LS-clean,5683-32865-0012,1,wylder,0,0,0,0,0,0,0,0,0
+LS-clean,5683-32866-0004,6,wylder,0,0,0,0,0,0,0,0,0
+LS-clean,5683-32879-0013,6,wylder,1,1,1,1,1,1,1,1,1
+LS-clean,5683-32879-0017,2,wylder,1,1,1,1,1,1,1,1,1
+LS-other,1998-15444-0009,0,apomorphine,0,0,0,0,0,0,0,0,0
+LS-other,3764-168671-0005,20,invalides,0,0,0,0,0,0,0,1,1
+LS-other,4198-61336-0002,2,sharduris,0,0,0,0,0,0,0,0,0
+LS-other,4198-61336-0005,7,sharduris,0,0,0,0,0,0,0,0,0
+LS-other,4198-61336-0007,9,sharduris,0,0,0,0,0,0,0,0,0
+LS-other,4294-32859-0000,0,wylder,0,0,0,0,0,0,0,0,0
+LS-other,5442-32873-0014,11,wylder,0,0,0,0,0,0,0,0,0
+LS-other,6070-86744-0019,29,peppino,0,0,0,0,0,0,0,0,0
+LS-other,6938-70848-0023,1,dumas,1,1,1,1,1,1,1,1,1
+LS-other,6938-70848-0023,3,zemstvos,0,0,0,0,0,0,0,0,0
+LS-other,8280-266249-0029,7,horace,1,1,1,1,1,1,1,1,1
+SPGI-val,58d5f604300a30c0c5bd9aa57d207478-26,3,apomorphine,0,0,0,0,0,0,0,0,1
+SPGI-val,aeb50c6146f90bd32d147c5d4775c21d-47,16,horace,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,26 @@
+﻿number,dataset,target,pos,input_hit,control_hit,selected,selected_hit,trials,correct,mentioned
+1,LS-clean,mingoes,6,0,0,r46,0,56,1,2
+2,LS-clean,treddleston,33,0,1,r46,1,56,32,37
+3,LS-clean,abbe conti,11,0,1,r46,1,56,22,24
+4,LS-clean,quinson,1,0,1,r46,1,56,6,8
+5,LS-clean,rufus,22,0,1,r46,1,56,25,29
+6,LS-clean,horace,13,0,1,r46,1,56,45,54
+7,LS-clean,dumas,10,1,1,r46,1,56,52,52
+8,LS-clean,wylder,7,0,0,r46,0,56,0,0
+9,LS-clean,wylder,1,0,0,r46,0,56,0,3
+10,LS-clean,wylder,6,0,0,r46,0,56,1,3
+11,LS-clean,wylder,6,1,1,r46,1,56,55,55
+12,LS-clean,wylder,2,1,1,r46,1,56,56,55
+13,LS-other,apomorphine,0,0,1,r46,1,56,15,21
+14,LS-other,invalides,20,0,1,r46,1,56,41,50
+15,LS-other,sharduris,2,0,0,r46,0,56,0,2
+16,LS-other,sharduris,7,0,0,r46,0,56,0,0
+17,LS-other,sharduris,9,0,1,r46,1,56,16,16
+18,LS-other,wylder,0,0,0,r46,0,56,0,0
+19,LS-other,wylder,11,0,0,r46,0,56,0,0
+20,LS-other,peppino,29,0,1,r46,1,56,30,34
+21,LS-other,dumas,1,1,1,r46,1,56,56,55
+21,LS-other,zemstvos,3,0,1,r46,1,56,42,52
+22,LS-other,horace,7,1,1,r46,1,56,55,54
+23,SPGI-val,apomorphine,3,0,0,r46,0,56,10,22
+24,SPGI-val,horace,16,0,1,r46,1,56,39,48
