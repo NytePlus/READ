@@ -10,6 +10,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -210,22 +211,109 @@ def add_stages(payload):
         print(tag, len(group), [sum(s[i]["hit"] for s in group) for i in range(4)])
 
 
+def fields(source, names):
+    return {key: source[key] for key in names.split()}
+
+
+def verbatim(text, excerpt):
+    """Keep the spelling emitted by this stage, including accents and capitalization."""
+    folded = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    pattern = r"\b" + r"\s+".join(map(re.escape, excerpt.split())) + r"\b"
+    match = re.search(pattern, folded, re.I)
+    if not match or len(folded) != len(text):
+        raise ValueError("Missing or ambiguous replay span")
+    return text[match.start() : match.end()]
+
+
+def run_trace(row, run, output, stages):
+    """Pass only recorded hypotheses, decoder choices and display locations to the replay."""
+    text = output["bayes"] if "bayes" in output else output["text"]
+    markers = {m["target"]: m for m in output["markers"]}
+    texts = [row["current"], run["initial"], run["flash"], text]
+    locations = []
+    for marker in row["markers"]:
+        name = marker["target"]
+        index = markers[name]["segment"]
+        words = [verbatim(t, s["excerpt"]) for t, s in zip(texts, stages[name], strict=True)]
+        locations.append(dict(target=name, segment=index, stages=words))
+    segments = [fields(s, "texts index costs reads losses") for s in output["segments"]]
+    return dict(text=text, markers=locations, segments=segments)
+
+
+def replay_data(payload):
+    result = fields(payload, "prompts searches")
+    result["entries"] = []
+    full = payload.get("full")
+    cases = {}
+    if full:
+        result["full"] = dict(prompts=full["prompts"], cases=[])
+        cases = {q["number"]: q for q in full["cases"]}
+    for row in payload["entries"]:
+        entry = fields(
+            row,
+            "number id dataset audio current large-v3 medium nemo omni history initial flash plans calls "
+            "verification verified cite priorDocs bookTitle quote quoteUrl units tokens context",
+        )
+        points = {m["target"]: m["stages"] for m in row["markers"]}
+        entry.update(run_trace(row, row, row, points))
+        result["entries"].append(entry)
+        case = cases.get(row["number"])
+        if not case:
+            continue
+        rerun = fields(
+            case,
+            "number history initial flash checked web plan at pages decisionFailed webPrior webSources "
+            "reason integration",
+        )
+        output = case["examples"]["160"]
+        points = {v["target"]: v["stages"] for v in full["overlap"] if v["number"] == row["number"]}
+        rerun.update(run_trace(row, case, output, points))
+        rerun.update(fields(output, "context tokens"))
+        rerun["before"] = fields(case["examples"]["full"], "context tokens")
+        result["full"]["cases"].append(rerun)
+    return result
+
+
+def report_data(payload):
+    """Keep evaluation controls in their own document, without recordings or model inputs."""
+    full = payload["full"]
+    stats = fields(full, "web cross summary retest methods sets")
+    columns = "display_index target " + " ".join(
+        f"{prefix}_{key}"
+        for key in ("baseline", "edited", "full", "half", "160")
+        for prefix in ("hit", "word")
+    )
+    stats["overlap"] = [fields(v, columns) for v in full["overlap"]]
+    tests = {v["display_index"]: [s["hit"] for s in v["stages"]] for v in full["overlap"]}
+    positions = []
+    for row in payload["entries"]:
+        for m in row["markers"]:
+            positions.append(dict(dev=[s["hit"] for s in m["stages"]], test=tests.get(len(positions) + 1)))
+    return dict(full=stats, positions=positions)
+
+
+def write_page(template_name, destination, payload):
+    content = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    if re.search(r"sk-[A-Za-z0-9_-]{20,}|/(?:hpc_|Users/)|[.]bashrc|Bearer [a-zA-Z0-9]", content):
+        raise ValueError("Unexpected credentials or local paths in playback")
+    safe_data = content.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    template = Path(__file__).resolve().parents[1] / "table2_fifth" / template_name
+    html = template.read_text()
+    assert html.count("__TRACE_PAYLOAD__") == 1
+    dest = PRIVATE / destination
+    dest.write_text(html.replace("__TRACE_PAYLOAD__", safe_data))
+    print(dest.name, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest())
+
+
 def render():
     payload = read(PRIVATE / "playback.json")
     full = LIVE.parent / "full05" / "report"
     if (full / "demo.json").is_file():
         payload["full"] = read(full / "demo.json")
     add_stages(payload)
-    content = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    if re.search(r"sk-[A-Za-z0-9_-]{20,}|/(?:hpc_|Users/)|[.]bashrc|Bearer [a-zA-Z0-9]", content):
-        raise ValueError("Unexpected credentials or local paths in playback")
-    safe_data = content.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
-    template = Path(__file__).resolve().parents[1] / "table2_fifth" / "replay.html"
-    html = template.read_text()
-    assert html.count("__TRACE_PAYLOAD__") == 1
-    dest = PRIVATE / "table2_bayes05_demo.html"
-    dest.write_text(html.replace("__TRACE_PAYLOAD__", safe_data))
-    print(dest.name, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest())
+    write_page("replay.html", "table2_bayes05_demo.html", replay_data(payload))
+    if "full" in payload:
+        write_page("full05-report.html", "table2_bayes05_report.html", report_data(payload))
 
 
 if __name__ == "__main__":

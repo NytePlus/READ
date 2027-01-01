@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>READ · 四套全量结果</title>
+<style>
+:root{color-scheme:light;--page:#fcfcfc;--bg:white;--side:#f5f5f5;--ink:#0d0d0d;--muted:#5d5d5d;--soft:#797979;--line:#00000019;--strong:#00000035;--hover:#0000000d;--bubble:#edf3fe;--link:#2451b7;--blue:#327bf4;--win:#06725a;--mint:#dbf5ed;--warn:#9d4c17;--warm:#fff1de;--width:768px}
+*{box-sizing:border-box}
+body{font:16px/1.55 -apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:auto;color:var(--ink);background:var(--bg);max-width:824px;padding:26px 18px 52px;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#212121;--bg:#303030;--side:#292929;--ink:#f5f5f5;--muted:#bdbdbd;--soft:#aaa;--line:#ffffff21;--strong:#ffffff40;--hover:#ffffff12;--bubble:#203654;--link:#bbd5ff;--blue:#7caefb;--win:#97ead7;--mint:#153f39;--warn:#ffc28a;--warm:#463422}}
+button,a,summary,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;min-height:36px;font-size:14px;padding:6px 10px}
+button:hover,summary:hover{background:var(--hover)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+small,.quiet{font-size:13px;line-height:1.55;color:var(--muted)}
+strong,h1,h2,h3,b{font-weight:600}
+h1{font-size:22px;line-height:1.35;margin:12px 0}
+h2{font-size:18px;margin:30px 0 8px}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:7px 0 12px}
+details>summary{list-style:none;display:flex;align-items:center;width:fit-content;max-width:100%;min-height:31px;gap:8px;border-radius:6px;padding:2px 4px;margin-left:-4px}
+summary::-webkit-details-marker{display:none}
+summary>svg{width:17px;height:17px}
+summary .arrow{height:14px;width:14px;transition:transform .18s ease}
+details[open]>summary .arrow{transform:rotate(90deg)}
+.sub{font-size:14px;color:var(--muted);line-height:1.65}
+.scroller{overflow-x:auto;max-width:100%;margin:12px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500}
+th,td.num{white-space:nowrap}
+.num{text-align:right}
+.primary-row{background:var(--side);font-weight:560}
+.jump{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:2px 0 14px}
+.jump button{color:var(--link);font-size:14px;padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
+.jump button:hover{text-decoration-thickness:2px}
+.green{color:var(--win)}
+.orange{color:var(--warn)}
+.cross-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 14px;margin:14px 0 6px}
+.cross-controls label{display:flex;flex:1 1 115px;flex-direction:column;font-size:13px;gap:4px;color:var(--muted)}
+.cross-controls select{font:inherit;font-size:16px;color:var(--ink);padding:7px;min-height:44px;border-radius:9px;border:1px solid var(--strong);background:var(--bg);width:100%}
+#cross-output{margin:12px 0 16px;font-variant-numeric:tabular-nums}
+#sensitivity{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);padding:7px;min-height:44px;border-radius:8px;border:1px solid var(--strong);margin-left:5px}
+details.more{margin:12px 0;color:var(--muted);font-size:14px}
+details.more>div{color:var(--ink);padding:7px 0}
+@media(pointer:coarse){button,details>summary{min-height:44px}}
+</style>
+</head>
+<body>
+<main id="turns"></main>
+<script type="application/json" id="payload">__TRACE_PAYLOAD__</script>
+<script>
+'use strict'
+const $ = s=>document.querySelector(s)
+const data=JSON.parse($('#payload').textContent)
+const {full,positions}=data
+const digit=i=>String(i).padStart(2,'0')
+const fmt=(x,d=2)=>Number(x).toFixed(d)
+const sign=(x,d=2)=>(x>0?'+':'')+fmt(x,d)
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={
+  chart:'M4 4v16h16M9 15V9m5 6V5m5 10v-4',
+  arrow:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',
+  web:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z',
+  text:'M4 6h16M4 12h16M4 18h9',
+}
+function icon(key){
+  return '<svg aria-hidden="true" class="'+key+'" viewBox="0 0 24 24"><path d="'+paths[key]+'"/></svg>'
+}
+function details(name,content,kind='',open=false){
+  return '<details class="more"'+(open?' open':'')+'><summary>'+(kind?icon(kind):'')+'<span>'+escape(name)+'</span>'+icon('arrow')+'</summary><div>'+content+'</div></details>'
+}
+function grid(labels,lines,css=''){
+  return '<div class="scroller"><table class="'+css+'"><thead><tr>'+labels.map((s,i)=>'<th class="'+(i?'num':'')+'">'+escape(s)+'</th>').join('')+'</tr></thead><tbody>'+lines.join('')+'</tbody></table></div>'
+}
+function row(cells,style=''){
+  return '<tr class="'+style+'">'+cells.map((s,j)=>'<td class="'+(j?'num':'')+'">'+s+'</td>').join('')+'</tr>'
+}
+function sourceField(name,label,value='f'){
+  const opts=name==='cap'?[['160','160 上限'],['all','不裁剪']]:[['f','全量'],['d','开发集']]
+  return '<label>'+label+'<select id="cross-'+name+'">'+opts.map(([key,text])=>
+    '<option value="'+key+'"'+(value===key?' selected':'')+'>'+text+'</option>').join('')+'</select></label>'
+}
+function crossControls(){
+  return '<div class="cross-controls">'+
+    sourceField('history','历史')+sourceField('cap','前文预算','160')+
+    '</div><div id="cross-output" aria-live="polite"></div>'
+}
+function bindCross(){
+  const result=$('#cross-output')
+  const val=key=>$('#cross-'+key).value
+  function show(){
+    const key=(c,e)=>c+val('history')+e+'-'+val('cap')
+    const metric=(c,e)=>full.cross.find(row=>row.method===key(c,e))
+    result.innerHTML=grid(['第五路','检索材料','检索含词','命中位置','全文 WER','前文 token'],['f','d'].flatMap(c=>
+      ['f','d'].map(e=>{
+        const z=metric(c,e)
+        return row([c==='d'?'开发集':'全量',e==='d'?'开发集':'全量',z.retrieval_match+'/'+z.positions,'<b>'+z.hits+'/'+z.positions+'</b>',
+          fmt(z.rate,3)+'%',fmt(z.mean_tokens,1)],z.method==='fff-160'?'primary-row':'')
+      })))
+  }
+  for(const field of document.querySelectorAll('.cross-controls select'))field.onchange=show
+  show()
+}
+function renderAll(){
+  const visible=full.sets
+  const linked=positions.filter(p=>p.test)
+  const fmtRate=x=>fmt(x.rate,3)+'%'
+  const diff=x=>'<span class="'+(x.pp>0?'orange':'green')+'">'+sign(x.pp,3)+'</span>'
+  $('#turns').innerHTML='<h1>裁剪上下文之后</h1>'+
+    '<nav class="jump" aria-label="结果目录"><button data-jump="retitle">关键词复测</button><button data-jump="swap">交叉对照</button><button data-jump="paths">第五路和联网</button><button data-jump="sensitivity">语言分权重</button></nav>'+
+    '<p>'+escape(full.summary)+'</p><p class="sub">两组五路均固定候选、分段、READ 与 λ=2.5。差值为 160 上限减去不裁剪，单位是百分点，负值表示改善。</p>'+
+    grid(['数据集','句数','原四路','不裁剪','160 上限','差值'],visible.map(s=>row([
+      escape(s.name)+'<br><small>'+s.metric+'</small>',s.n.toLocaleString('en-US'),fmtRate(s.scores.baseline),fmtRate(s.scores.full),
+      '<b>'+fmtRate(s.scores['160'])+'</b>',diff(s.cut)])))+
+    '<p class="quiet">英文统计 WER，混合语音统计 MER。原四路按 Table 2 的 guard6 规则在同一型号的 GPU 上复算。比较统一裁剪时请看最后三列。</p>'+
+    '<h2>只裁掉一半检索内容</h2>'+
+    '<p class="sub">保留同一份历史，只取检索末尾的一半，奇数向上取整。该补充对照在查看 LS-clean 初评后加入。差值按检索减半减去不裁剪计算。</p>'+
+    grid(['数据集','不裁剪','仅检索减半','差值','少错句 / 多错句'],visible.map(s=>row([
+      escape(s.name),fmtRate(s.scores.full),fmtRate(s.scores.half),diff(s.half_cut),s.half_cut.improved+' / '+s.half_cut.worse])))+
+    details('保留历史时，加检索能少错多少',
+      '<p class="quiet">同一批五路候选，只变动 0.5B 看到的前文。固定可用历史，分别不加检索、加末尾一半、加整份检索。ASRU 没有可用的历史，「只保留历史」相当于不加前文。</p>'+
+      grid(['数据集','只保留历史','加半份检索','加整份检索','整份减不加'],visible.map(s=>{
+        const a=s.sources.find(r=>r.method==='full'&&r.control==='history')
+        return row([escape(s.name),fmtRate(s.scores.history),fmtRate(s.scores.half),fmtRate(s.scores.full),
+          diff(a)+'<br><small>['+sign(a.low,3)+', '+sign(a.high,3)+']</small>'])
+      }))+
+      '<p class="quiet">末列为百分点差和 95% 配对区间。负数表示加入检索后错误减少。这里的检索包括训练集和可用网页。</p>','chart')+
+    details('漏词是因为选了空白片段吗',
+      '<p class="quiet">对照为同一句不裁剪的五路结果。「漏词差」按整句计算，其余各列是分段数。「选短」只统计从长转写变成较短但仍有字的分段。</p>'+
+      grid(['条件','漏词差','变空','选短','换回后少错','READ 支持换回'],visible.flatMap(s=>
+        s.lengths.filter(c=>c.control==='full'&&['160','half'].includes(c.method)).map(c=>row([
+          escape(s.name)+'<br><small>'+(c.method==='half'?'检索减半':'160 上限')+'</small>',sign(c.deletions_delta,0),c.to_empty,c.shorter_nonempty,c.longer_helps,c.helps_and_read_prefers_long]))))+
+      '<p class="quiet">固定其他段，只换回一个较长的片段，再计算整句错误。最右列统计换回后能少错，且 READ 原本就支持较长版本的次数。诊断用到了参考文本，预测过程没有使用。</p>','chart')+
+    '<h2>160 上限实际保留了什么</h2>'+
+    grid(['数据集','历史保留率','检索保留率','历史被挤掉的句数'],visible.map(s=>{
+      const a=s.context.total
+      const ratio=(x,n)=>n?fmt(100*x/n,1)+'%':'无历史'
+      return row([escape(s.name),ratio(a.kept_history,a.history),ratio(a.kept_retrieved,a.retrieved),s.context.history_all?.rows||0])
+    }))+
+    '<p class="quiet">保留率按汇总的英文词和汉字计算。先留检索证据，剩下的预算再给历史。原先就没有历史的句子不计入被挤掉的句数。</p>'+
+    '<h2 id="paths">只增加一路 Flash 会怎样</h2>'+
+    grid(['数据集','Bayes 四路','Bayes 五路','差值','少错句 / 多错句'],visible.map(s=>row([escape(s.name),fmtRate(s.scores.four),fmtRate(s.scores['160']),diff(s.extra),s.extra.improved+' / '+s.extra.worse])))+
+    '<p class="sub">四路和五路都用 160 上限、同一前文及纯 Bayes 分数。加入第五路后重新对齐，分段可能变化。差值按五路减四路计算。</p>'+
+    details('加的是原稿还是纠错稿，有何区别',grid(['数据集','四路','原稿作第五路','纠错稿作第五路','纠错净差'],visible.map(s=>row([
+      escape(s.name),fmtRate(s.scores.four),fmtRate(s.scores.placebo),fmtRate(s.scores['160']),
+      diff(s.components.find(c=>c.method==='160'&&c.control==='placebo'))])))+
+      '<p class="quiet">三列共用 160 的前文。原稿作第五路时用原四路融合转写。纠错净差按纠错稿减原稿计算，包含重新分段的影响。</p>','text')+
+    details('关闭联网后，最终五路结果怎样变化',grid(['数据集','完全关闭','只改第五路','同时给 LM','联网净差'],visible.map(s=>row([
+      escape(s.name),fmtRate(s.scores.offline5),fmtRate(s.scores.no_web),fmtRate(s.scores['160']),
+      diff(s.components.find(c=>c.method==='160'&&c.control==='offline5'))])))+
+      '<p class="quiet">均保留历史与训练集检索。完全关闭使用直接修正初稿。中间一列只允许网页改变第五路，最后再将网页证据交给 0.5B。联网净差为同时使用减完全关闭，单位为百分点。</p>'+
+      grid(['数据集','少错句','多错句','95% 配对区间'],visible.map(s=>{
+        const c=s.components.find(c=>c.method==='160'&&c.control==='offline5')
+        return row([escape(s.name),c.improved,c.worse,'['+sign(c.low,4)+', '+sign(c.high,4)+']'])
+      })),'web')+
+    details('固定 160 前文，只改变语言模型的权重',
+      '<p class="sub">用开发阶段已试过的 29 个权重重算同一批五路分数。λ 越大，语言分对选择的影响越大。这里只做诊断，主结果和逐句回放固定 λ = 2.5。</p>'+
+      '<label>语言分权重 λ <select id="sensitivity">'+visible[0].weights.map(w=>
+        '<option value="'+w.weight+'"'+(w.weight===0.63?' selected':'')+'>'+w.weight+
+        (w.weight===2.5?'（主方案）':w.weight===0?'（仅 READ）':'')+'</option>').join('')+'</select></label>'+
+      '<div id="weight-output" aria-live="polite"></div>'+
+      '<p class="quiet">开发集显示八组设置中的最低命中数。重合位置来自两套英文全量实验。λ = 0.63 仅借用原规则的系数，仍按纯 Bayes 计分。</p>','chart')+
+    details('把 λ 固定为 0.63，裁剪还有影响吗',
+      grid(['数据集','仅历史','不裁剪','检索减半','160 上限','160 减不裁剪'],visible.map(s=>{
+        const a=s.cuts063.filter(r=>r.control==='full')
+        const cropped=a.find(r=>r.method==='160')
+        const halved=a.find(r=>r.method==='half')
+        const history=s.cuts063.find(r=>r.control==='history'&&r.method==='full')
+        return row([escape(s.name),fmt(history.control_rate,3)+'%',fmt(cropped.control_rate,3)+'%',fmt(halved.method_rate,3)+'%',
+          fmt(cropped.method_rate,3)+'%',diff(cropped)])
+      }))+
+      '<p class="quiet">五路候选和 READ 代价保持不变。差值为百分点，负值表示改善。</p>','chart')+
+    '<h2>五路不变，调整 0.5B 的前文</h2>'+
+    grid(['LM 前文',...visible.map(s=>escape(s.name))],
+      full.methods.map(([k,name])=>row([escape(name),...visible.map(s=>fmtRate(s.scores[k]))],k==='160'?'primary-row':'')))+
+    '<p class="quiet">ASRU 缺少可靠的跨句顺序，不提供历史。去网页或训练库只影响送入 0.5B 的前文，Flash 的第五路保持不变。</p>'+
+    '<h2>上下文实际缩短了多少</h2>'+
+    grid(['数据集','原平均 token','裁剪后','少用','少错句 / 多错句'],visible.map(s=>row([escape(s.name),fmt(s.scores.full.mean_tokens,1),fmt(s.scores['160'].mean_tokens,1),
+      fmt(100*(1-s.scores['160'].mean_tokens/s.scores.full.mean_tokens),1)+'%',s.cut.improved+' / '+s.cut.worse])))+
+    '<p class="sub">预算按英文词或单个汉字计算，实际 Qwen token 数可超过 160。95% 区间根据 10,000 次配对重抽计算。LS 按章节分组，TALCS 按录音分组，ASRU 按句重抽。</p>'+
+    visible.map(s=>details(s.name+' · 计数、覆盖和配对区间',
+      '<p>裁剪前后分别有 '+s.scores.full.errors+' 和 '+s.scores['160'].errors+' 个编辑错误，共 '+s.scores['160'].units+' 个参考单位。差值的 95% 区间为 ['+sign(s.cut.low,4)+', '+sign(s.cut.high,4)+'] 个百分点。</p>'+
+      '<p>仅检索减半有 '+s.scores.half.errors+' 个编辑错误，平均前文 '+fmt(s.scores.half.mean_tokens,1)+' 个 token。与不裁剪相比，差值的 95% 区间为 ['+sign(s.half_cut.low,4)+', '+sign(s.half_cut.high,4)+'] 个百分点。</p>'+
+      '<p>本地检索返回可用片段 '+s.status.local+' 句，公开网页提供可用证据 '+s.status.web+' 句。'+s.status.abstain+' 句触发格式、接口或空输入回退，保留原稿并计入分母。</p>','chart')).join('')+
+    details('Flash 如何生成第五路', (full.web?'<p>经审核的查询请求有 '+full.web.planned+' 条，去重后剩 '+full.web.distinct+' 条。公开检索客户端拦下 '+(full.web.restricted+full.web.blocked)+' 条，实际发出 '+full.web.sent+' 条。其中 '+full.web.ok+' 条返回网页，'+full.web.empty+' 条没有结果。</p>':'')+
+      grid(['数据集','判断是否查证','有网页证据','复核后改词','保留原稿¹'],visible.map(s=>row([
+        escape(s.name),s.status.decisions,s.status.web,s.status.tool_change,s.status.abstain])))+
+      '<p class="quiet">表内按句计数。¹ 只统计接口、格式、输入为空或截断等导致的回退。模型主动保留原句另计。参考答案和目标词表只用于离线评测。</p>','web')+
+    details('第五路单独输出和原规则对照',
+      grid(['数据集','Flash 初稿','Flash 最终稿','原规则四路','原规则五路'],visible.map(s=>row([
+        escape(s.name),...['draft','edited','baseline','guard5'].map(k=>fmtRate(s.scores[k]))])))+
+      '<p class="quiet">初稿和最终稿均执行格式检查。原规则使用 Table 2 的 guard6 和原有语言分，单独列出用于诊断。前面主实验的所有五路结果都使用纯 Bayes。</p>','chart')+
+    '<h2 id="retitle">开发集在全量中重现了吗</h2>'+
+    grid(['命中位置','四路原稿','Flash 初稿','第五路定稿','五路复选'],
+      [['开发集 · 25 处',positions.map(p=>p.dev)],['开发集 · 同 23 处',linked.map(p=>p.dev)],['全量 · 同 23 处',linked.map(p=>p.test)]].map(
+        ([name,items])=>row([name,...[0,1,2,3].map(i=>items.reduce((n,s)=>n+s[i],0)+'/'+items.length)])))+
+    '<p class="quiet">开发集采用第 4 轮严格过滤的结果，这批样本参与过调试。全量复测改用同章四路转写历史、训练库检索和按需公开查询。<b>初稿</b>是 Flash 首次返回的转写。<b>第五路定稿</b>包含格式检查和实际触发的工具复核。</p>'+
+    details('查看全量复选的覆盖与命中', '<p>'+escape(full.retest)+'</p>','chart')+
+    '<h2 id="swap">同 23 个位置，交换第五路和检索材料</h2>'+
+    '<p class="sub">初始保留全量流程的历史和 160 上限。交换检索材料时，五路仍相同。交换第五路时，使用对应的分段和声学分。所有组合都由同一个 0.5B 按 λ = 2.5 实测。</p>'+
+    crossControls()+
+    '<p class="quiet">每行统计相同的 22 句、606 个参考词。「检索含词」表示 0.5B 实际看到的检索材料中有完整目标拼写的次数，忽略大小写，英文所有格也计入。前文长度取每句平均。开发集检索经过调试，包含书目检索和同章补查。交叉对照只用于定位差异，未计入四套主结果。</p>'+
+    '<p class="sub">开发集 25 个位置来自 24 句。另两句来自 SPGI-val，未纳入四套全量。链接打开同目录下的逐句回放。✓ 表示位置命中，× 表示没命中。</p>'+
+    '<div class="scroller"><table><thead><tr><th>词项</th><th>四路</th><th>Flash</th><th>未裁剪</th><th>检索减半</th><th>160</th></tr></thead><tbody>'+
+    full.overlap.map(v=>{
+      const label=digit(v.display_index)+' '+escape(v.target)
+      return '<tr><td><a href="table2_bayes05_demo.html#retest-'+digit(v.display_index)+'">'+label+'</a></td>'+
+      ['baseline','edited','full','half','160'].map(k=>'<td class="'+(v['hit_'+k]?'green':'orange')+'">'+(v['hit_'+k]?'✓ ':'× ')+escape(v['word_'+k])+'</td>').join('')+'</tr>'
+    }).join('')+'</tbody></table></div>'
+  for(const btn of document.querySelectorAll('[data-jump]')){
+    btn.onclick=()=>{
+      const node=$('#'+btn.dataset.jump)
+      const detail=node.closest('details')
+      if(detail)detail.open=true
+      const destination=detail||node
+      destination.scrollIntoView({block:'start'})
+      if(detail)node.focus({preventScroll:true})
+    }
+  }
+  const selector=$('#sensitivity')
+  function compareWeight(){
+    const chosen=Number(selector.value)
+    const values=visible.map(s=>s.weights.find(w=>w.weight===chosen))
+    const total=k=>values.reduce((count,x)=>count+Number(x[k]),0)
+    $('#weight-output').innerHTML='<p>开发集最低命中 <b>'+values[0].dev_minimum+'/25</b>，全量重合位置命中 <b>'+total('hits')+'/'+total('target_count')+'</b>。</p>'+
+      grid(['数据集','主方案','λ = '+chosen,'主方案漏词','当前漏词'],visible.map((s,i)=>row([
+        escape(s.name),fmtRate(s.scores['160']),'<b>'+fmtRate(values[i])+'</b>',
+        s.scores['160'].delete.toLocaleString('en-US'),values[i].delete.toLocaleString('en-US')])))
+  }
+  bindCross()
+  selector.onchange=compareWeight
+  compareWeight()
+}
+renderAll()
+</script>
+</body>
+</html>
