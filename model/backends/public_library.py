@@ -89,3 +89,30 @@ def requested_books(hits, prefixes, limit=10):
         return []
     urls = list(dict.fromkeys(u for hit in hits if (u := book_url(hit.get("url", "")))))
     return urls[:limit]
+
+
+def plain_chapter(link, keys):
+    """Fetch UTF-8 text only from a fixed public book endpoint, never forward cue text."""
+    import httpx
+
+    url = book_url(link)
+    if not url or not keys or len(keys) > 4 or not all(re.fullmatch("[a-z]{4}", key) for key in keys):
+        raise ValueError("Expected an approved public book and bounded cue prefixes")
+    num = url.split("/")[-3]
+    endpoint = f"{ROOT}/cache/epub/{num}/pg{num}.txt"
+    data = bytearray()
+    try:
+        with httpx.stream("GET", endpoint, timeout=20, follow_redirects=False) as r:
+            if r.status_code != 200 or "text/plain" not in r.headers.get("content-type", ""):
+                return []
+            for block in r.iter_bytes(65536):
+                if len(data) + len(block) > 7_000_000:
+                    break
+                data.extend(block)
+    except httpx.HTTPError:
+        return []
+    text = data.decode("utf-8-sig", errors="replace")
+    samples = []
+    for key in keys:
+        samples.extend(fragments(text, [key]))
+    return list(dict.fromkeys(samples))

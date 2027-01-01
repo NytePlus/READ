@@ -115,3 +115,35 @@ def contexts(dataset, hyps, prior_path, window):
         separator = " " if window == "paragraph" else "\n"
         result[uid] = ([p for p, _ in lines], separator.join(s for _, s in lines))
     return result
+
+
+def causal_history(dataset, hyps, count=20):
+    """Previous frozen four-way hypotheses only. ASRU has no reliable session order."""
+    if not isinstance(count, int) or not 0 <= count <= 20:
+        raise ValueError("Expected at most 20 earlier utterances")
+    if dataset == "ASRU-test":
+        return {uid: ([], "") for uid in hyps}
+    groups = defaultdict(dict)
+    for uid, text in hyps.items():
+        if dataset == "TALCS-test":
+            match = re.fullmatch(r"([0-9_]+)_(\d+)", uid)
+            if not match:
+                raise ValueError("Invalid recording ID")
+            group, index = match[1], int(match[2])
+        else:
+            group, index = position(dataset, uid)
+        if index in groups[group]:
+            raise ValueError("Duplicate current position")
+        if text:
+            validate_line(text)
+        groups[group][index] = (uid, text)
+    prev = {}
+    for group in groups.values():
+        before = []
+        for i in sorted(group):
+            uid, text = group[i]
+            prev[uid] = ([k for k, _ in before], "\n".join(t for _, t in before))
+            if text and text.strip() and count:
+                before.append((uid, text))
+                before = before[-count:]
+    return prev

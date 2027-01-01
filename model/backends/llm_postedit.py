@@ -14,7 +14,13 @@ import re
 import ssl
 from dataclasses import dataclass
 
-from model.backends.web_search import TOOL, VERIFY_TOOL, public_query, search_web, verification_args
+from model.backends.web_search import (
+    TOOL,
+    VERIFY_TOOL,
+    public_query,
+    search_web,
+    verification_args,
+)
 
 HOST = "apifusion.aispeech.com.cn"
 KEY_ENV = "GUXIAOYU_AISPEECH_AIP_KEY"
@@ -284,7 +290,7 @@ class DeepSeekPostEditor:
 
     def integrate(self, hyp: str, direct: dict, plan: dict, results: list[dict], *, focused=False) -> dict:
         """One draft, one public lookup decision and one final transcript, never a vote."""
-        if self.web != "check":
+        if self.web != "check" and not (self.web == "verify" and "lookup" in plan):
             raise ValueError("Explicit public source mode required")
         if direct.get("finish") != "stop":
             raise ValueError("Expected a complete first pass")

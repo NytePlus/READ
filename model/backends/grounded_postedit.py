@@ -8,9 +8,15 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from model.backends.live_search import SEARCH_ID, search_web, archive_host, edition_queries, search_edition
+from model.backends.live_search import (
+    SEARCH_ID,
+    archive_host,
+    edition_queries,
+    search_edition,
+    search_web,
+)
 from model.backends.llm_postedit import CITE_PROMPT, DeepSeekPostEditor
-from model.backends.public_library import book_text, fragments
+from model.backends.public_library import book_text, book_url, fragments
 from model.backends.public_postedit import PublicPostEditor
 from model.backends.public_sources import (
     SOURCE_CHECK,
@@ -42,9 +48,12 @@ class GroundedPostEditor(PublicPostEditor):
     save_public_prior: bool = False
     distinct_excerpts: bool = False
     edition_retry: bool = False
+    save_chapter_sources: bool = False
 
     def __post_init__(self):
         super().__post_init__()
+        if self.save_chapter_sources and not self.save_public_prior:
+            raise ValueError("Chapter sources require a public prior")
         if self.read_fragments is not None and (
             not callable(self.read_fragments) or self.provider_id == SEARCH_ID
         ):
@@ -68,6 +77,8 @@ class GroundedPostEditor(PublicPostEditor):
             payload.append("edition-retry-v1")
         if self.distinct_excerpts:
             payload.append("distinct-4-v1")
+        if self.save_chapter_sources:
+            payload.append("chapter-books-v1")
         return hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
 
     def collect(self, hyp, draft, plan, source_plan):
@@ -85,6 +96,7 @@ class GroundedPostEditor(PublicPostEditor):
         if second:
             queries.extend([(second, "source_archive"), (second, "source_general")])
         base, extra = {}, {}
+        search_hits = []
         count = errors = books = 0
         for query, scope in queries:
             if not query:
@@ -106,6 +118,7 @@ class GroundedPostEditor(PublicPostEditor):
                     if isinstance(hit, dict)
                     and all(isinstance(hit.get(k), str) for k in ("title", "snippet", "site"))
                 ]
+                search_hits.extend(bucket[kind])
             except (OSError, ValueError, http.client.HTTPException):
                 errors += 1
 
@@ -159,11 +172,12 @@ class GroundedPostEditor(PublicPostEditor):
                     )
                 except (ValueError, OSError, http.client.HTTPException):
                     errors += 1
+            search_hits.extend(more)
             supplementary = rank({"archive": more}, {})
             if published(supplementary):
                 docs = supplementary
                 edition_used = True
-        return docs, dict(
+        stats = dict(
             searches=count,
             failed_searches=errors,
             public_books=books,
@@ -171,6 +185,14 @@ class GroundedPostEditor(PublicPostEditor):
             edition_queries=edition_queries_sent,
             edition_used=edition_used,
         )
+
+        if self.save_chapter_sources:
+            from model.backends.chapter_sources import matched_title
+
+            books = dict.fromkeys(b for h in search_hits if (b := book_url(h.get("url", ""))))
+            stats["chapter"] = {"books": list(books)[:3], "stems": stems}
+            stats["fallback_title"] = matched_title(hyp, draft, (plan, source_plan), search_hits)
+        return docs, stats
 
     def generate(self, hyp):
         direct, check = self._editors()
@@ -206,5 +228,12 @@ class GroundedPostEditor(PublicPostEditor):
         )
         if self.save_public_prior:
             links = {k: v for k, v in link_sources(hyp, text, docs).items() if k in eligible}
-            result["public_prior"] = passages(docs, links)
+            if self.save_chapter_sources:
+                from model.backends.chapter_sources import citation
+
+                if any(archive_host(d["site"]) for d in links.values()):
+                    result["chapter"]["stems"] = []
+                result["public_prior"] = citation(docs, links, result.pop("fallback_title"))
+            else:
+                result["public_prior"] = passages(docs, links)
         return result

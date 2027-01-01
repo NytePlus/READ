@@ -10,6 +10,7 @@ from unittest.mock import patch
 from audit_live24 import LIVE, prepare, read
 from audit_live24_enrich import Sources
 from audit_verify24 import DIRECT
+
 from exp.postedit import candidate
 from model.backends import grounded_postedit as gp
 from model.backends.llm_postedit import DeepSeekPostEditor
@@ -22,7 +23,7 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def compare(item, snap):
+def compare(item, snap, *, chapter=False):
     n, ds, q, draft, checker, plan = item
     uid, hyp = q["id"], q["current"]
     recorded = read(LIVE / "plans" / f"{n}.json")
@@ -54,6 +55,7 @@ def compare(item, snap):
         read_fragments=excerpts,
         provider_id="replay",
         save_public_prior=True,
+        save_chapter_sources=chapter,
         distinct_excerpts=snap.distinct,
         edition_retry=hasattr(snap, "editions"),
     )
@@ -99,7 +101,8 @@ def compare(item, snap):
         raw = editor.generate(hyp)
         row = candidate(editor, ds, uid, hyp, "en", raw)
     assert row["texts"] == [final["text"]] and row["reason"] == final["reason"]
-    assert row["public_prior"] == gp.passages(proof["evidence"], proof["links"])
+    if not chapter:
+        assert row["public_prior"] == gp.passages(proof["evidence"], proof["links"])
     assert not raw["failed_searches"] and len(asked) == raw["searches"]
     return len(asked), fetched, row
 

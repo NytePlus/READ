@@ -12,8 +12,8 @@ from dataclasses import replace
 from pathlib import Path
 
 from eval.postedit import parse
-from model.backends.grounded_postedit import GroundedPostEditor
 from exp.postedit_context import DEFAULT_WINDOW, WINDOWS, contexts
+from model.backends.grounded_postedit import GroundedPostEditor
 from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
 
 
@@ -64,12 +64,15 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
                 "number_checked",
                 "number_accepted",
                 "public_prior",
+                "chapter",
             )
             if k in raw
         }
     else:
         text, reason = hyp, "empty"
         metadata = {"requests": 0, "searches": 0, "failed_searches": 0}
+    if getattr(editor, "save_chapter_sources", False):
+        metadata.setdefault("chapter", dict(books=[], stems=[]))
     if getattr(editor, "edition_retry", False):
         metadata["edition_retry"] = True
     if getattr(editor, "distinct_excerpts", False):
@@ -205,7 +208,14 @@ def main():
         action="store_true",
         help="For public inputs without a verified book link, search an edition by the validated query or its first name",
     )
+    parser.add_argument(
+        "--save-chapter-sources",
+        action="store_true",
+        help="Keep canonical public book IDs and cue prefixes for causal offline Bayes scoring",
+    )
     args = parser.parse_args()
+    if args.save_chapter_sources and not args.save_public_prior:
+        parser.error("--save-chapter-sources requires --save-public-prior")
     if args.edition_retry and args.web != "public":
         parser.error("--edition-retry requires --web public")
     if args.distinct_excerpts and args.web != "public":
@@ -225,6 +235,7 @@ def main():
         editor = GroundedPostEditor(
             key_env=args.key_env,
             save_public_prior=args.save_public_prior,
+            save_chapter_sources=args.save_chapter_sources,
             distinct_excerpts=args.distinct_excerpts,
             edition_retry=args.edition_retry,
         )

@@ -38,7 +38,6 @@ from audit_fifth_base import (
 )
 from audit_fifth_generate import FORMAT
 from audit_fifth_parse import available
-from eval.segments import join_segments
 
 TARGETS = (
     "invalides",
@@ -228,6 +227,9 @@ def read_path(seq, fixed):
         scores = [v * (0.95 if i == fixed else 1.0) for i, v in enumerate(part["reads"])]
         i = min(range(len(scores)), key=lambda i: (scores[i], i != fixed))
         chosen.append(part["texts"][i])
+    # Only the legacy path mixer needs the extension worktree.
+    from eval.segments import join_segments
+
     return join_segments(chosen)
 
 
