@@ -1,6 +1,7 @@
 # 实验目的：在预测冻结后计算四个完整数据集的 WER 或 MER、检索裁剪的配对差值及原开发位置的独立复测。
-# Dataset | LS-clean | LS-other | ASRU-test | TALCS-test
-# N       |     2620 |     2939 |     16152 |      15000
+# Dataset          | LS-clean | LS-other | ASRU-test | TALCS-test
+# Utterances       |     2620 |     2939 |     16152 |      15000
+# Primary errors   |      879 |     1756 |     17954 |      78921
 """Offline evaluation with the Table 2 normalizer, only after all model inputs are frozen."""
 
 import csv
@@ -26,6 +27,7 @@ from audit_fifth_base import (
     wer,
 )
 from audit_fifth_report import branch, occurrence, seg_oracle, trace
+from audit_full05_controls import Controls
 from audit_full05_draft import get
 
 from eval.postedit import parse
@@ -57,8 +59,23 @@ METHODS = [
     "no_web",
     "no_local",
     "guard5",
+    "guard_placebo",
+    "placebo",
+    "offline5",
 ]
 CONTROLS = ("full", "four", "baseline", "none", "history", "no_web", "no_local")
+# Separate the extra path, its corrected text and the decision to use web evidence.
+SUPPLEMENT = (
+    ("placebo", "four"),
+    ("160", "placebo"),
+    ("160", "offline5"),
+    ("no_web", "offline5"),
+    ("160", "no_web"),
+    ("guard_placebo", "baseline"),
+    ("guard5", "guard_placebo"),
+    ("guard5", "baseline"),
+    ("edited", "draft"),
+)
 
 
 def table(path, records):
@@ -122,11 +139,29 @@ def exact_oracle(ref, seq, lang, known):
     return best
 
 
+def check_paths(z, r, seq, lang):
+    """Check all five streams after rejoining. Count pre-existing raw ASR differences separately."""
+
+    def reconstruct(parts, index):
+        return wer(join(s["texts"][index] for s in parts), lang)
+
+    assert reconstruct(seq, 4) == wer(r["edited"], lang)
+    assert reconstruct(r["placebo"], 4) == wer(z["hyp"], lang)
+    assert len(z["sources"]) == 4
+    changes = 0
+    for i, original in enumerate(z["sources"]):
+        release = reconstruct(z["segments"], i)
+        assert all(reconstruct(parts, i) == release for parts in (r["four"], r["placebo"], seq))
+        changes += int(release != wer(original, lang))
+    return changes
+
+
 def assemble(ds):
     lang = language(ds)
     base = rows(ROOT.parent / "base" / (ds + ".jsonl"))
     final = ROOT / "final" / (ds + ".jsonl")
     version = sha(final)
+    controls = Controls(ds, version)
     post = rows(final)
     raw = rows(ROOT / "draft" / (ds + ".jsonl"))
     plans = rows(ROOT / "term" / (ds + ".jsonl"))
@@ -163,6 +198,7 @@ def assemble(ds):
                 ref = wer(gold[u]["text"], lang)
                 seq = r["fifth"] or r["placebo"]
                 assert final["texts"] == [r["edited"]]
+                inherited = check_paths(z, r, seq, lang)
                 names = dict(
                     official=z["hyp"],
                     edited=r["edited"],
@@ -171,7 +207,13 @@ def assemble(ds):
                     draft=parse(z["hyp"], q, lang)[0] if q else z["hyp"],
                     baseline=branch(r["four"], 4, lang)[0],
                     guard5=branch(seq, 5, lang)[0],
+                    guard_placebo=branch(r["placebo"], 5, lang)[0],
                 )
+                names["placebo"], names["offline5"] = controls.evaluate(
+                    z["hyp"], names["draft"], r, sc["outputs"]
+                )
+                if not final["web_prior"]:
+                    assert names["offline5"] == sc["outputs"]["160"]["text"]
                 # Direct control is raw output for completed requests, separate from the validated candidate.
                 assert data[u] == z["hyp"]
                 sc["outputs"]["half"] = verify_half(half.pop(u), history[u][1], final, sc["outputs"], seq)
@@ -187,6 +229,8 @@ def assemble(ds):
                 group = order(ds, u)[0]
                 status.update(
                     rows=1,
+                    raw_asr_differences=inherited,
+                    raw_asr_utterances=int(inherited > 0),
                     local=int(bool(final["local_prior"])),
                     web=int(bool(final["web_prior"])),
                     requests=int("token" in plans[u]),
@@ -194,6 +238,7 @@ def assemble(ds):
                     decisions=int("usage" in plans[u]),
                     edited=int(r["edited"] != z["hyp"]),
                     tool_change=int(bool(final["integration"]) and r["edited"] != names["draft"]),
+                    tool_changed_transcript=int(trans["offline5"] != trans[MAIN]),
                     abstain=int(final["reason"] not in ("edit", "same")),
                     empty=int(not z["hyp"].strip()),
                     draft_rejected=int(bool(raw[u].get("failure"))),
@@ -254,6 +299,10 @@ def assemble(ds):
                             "draft",
                             "edited",
                             "four",
+                            "placebo",
+                            "offline5",
+                            "no_web",
+                            "guard5",
                             "full",
                             "half",
                             "none",
@@ -264,6 +313,7 @@ def assemble(ds):
                         target.append(row)
                 if len(seen) % 2000 == 0:
                     print("scored", ds, len(seen))
+    controls.check()
     assert seen == keys and not prompts and not half
     assert (
         sum(r["errors"]["official"] for r in reports)
@@ -310,7 +360,6 @@ def compare(ds, reports, main=MAIN, controls=CONTROLS):
                 p95_tokens=int(np.percentile(tokens, 95)) if tokens else "",
             )
         )
-    index = {x["method"]: x for x in results}
     for k in ("oracle4", "oracle5"):
         count = sum(r[k] for r in reports)
         results.append(
@@ -327,10 +376,16 @@ def compare(ds, reports, main=MAIN, controls=CONTROLS):
                 ),
             }
         )
-    groups = defaultdict(lambda: np.zeros(1 + len(controls), dtype=np.int64))
+    return results, paired(ds, reports, [(main, c) for c in controls])
+
+
+def paired(ds, reports, pairs):
+    normalizer = sum(r["n"] for r in reports)
+    metric = "WER" if ds.startswith("LS-") else "MER"
+    groups = defaultdict(lambda: np.zeros(1 + len(pairs), dtype=np.int64))
     for r in reports:
         er = r["errors"]
-        groups[r["group"]] += np.asarray([r["n"]] + [er[main] - er[c] for c in controls])
+        groups[r["group"]] += np.asarray([r["n"]] + [er[m] - er[c] for m, c in pairs])
     matrix = np.stack(list(groups.values()))
     rng = np.random.default_rng(20270101)
     blocks = []
@@ -339,10 +394,10 @@ def compare(ds, reports, main=MAIN, controls=CONTROLS):
         blocks.append(100 * m[:, 1:] / m[:, 0:1])
     lo, hi = np.percentile(np.vstack(blocks), [2.5, 97.5], axis=0)
     comparisons = []
-    for j, k in enumerate(controls):
-        delta = index[main]["errors"] - index[k]["errors"]
+    for j, (main, k) in enumerate(pairs):
         control = np.array([r["errors"][k] for r in reports])
         test = np.array([r["errors"][main] for r in reports])
+        delta = int(test.sum() - control.sum())
         comparisons.append(
             dict(
                 dataset=ds,
@@ -359,13 +414,22 @@ def compare(ds, reports, main=MAIN, controls=CONTROLS):
                 high=round(hi[j], 5),
             )
         )
-    return results, comparisons
+    return comparisons
 
 
 def score(ds):
     reports, target, status = assemble(ds)
     metrics, deltas = compare(ds, reports)
-    half = compare(ds, reports, "half", ("full",))[1]
+    half = paired(ds, reports, [("half", "full")])
+    components = paired(ds, reports, SUPPLEMENT)
+    summary = {r["method"]: r for r in metrics}
+    for pair in components:
+        for k in ("method", "control"):
+            x = summary[pair[k]]
+            pair[k + "_rate"] = x["rate"]
+            pair[k + "_errors"] = x["errors"]
+        assert pair["difference"] == pair["method_errors"] - pair["control_errors"]
+    table(REPORT / (ds + "-components.csv"), components)
     table(REPORT / (ds + "-halving.csv"), half)
     print("half minus full", half[0])
     table(REPORT / (ds + "-metrics.csv"), metrics)

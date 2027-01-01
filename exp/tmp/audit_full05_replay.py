@@ -1,6 +1,6 @@
 # 实验目的：将全量五路分段传回生产入口，独立前向计算，核对全部主结果、分数、上下文哈希及路径。
-# Primary | set size | candidate rows | references
-# 160     |    36711 |          36711 | 0
+# Primary | utterances | matched segments | candidate paths per segment
+# 160     |      36711 |            82386 |                           5
 import hashlib
 import json
 import os
@@ -14,7 +14,7 @@ from exp.reflect_bayes05 import parser, run
 from model.probability.segment_prior import SegmentPrior
 
 
-def replay(ds, model, weights, half=False):
+def replay(ds, model, weights, half=False, *, predict_only=False):
     directory = ROOT / ("half" if half else "production")
     folder = directory / ds
     folder.mkdir(exist_ok=True, parents=True)
@@ -52,10 +52,17 @@ def replay(ds, model, weights, half=False):
             str(pred),
         ]
     )
+    if predict_only and (half or pred.exists()):
+        raise ValueError("Expected fresh primary predictions")
     if not pred.exists():
         run(args, model)
     actual = {r["id"]: r for r in map(json.loads, pred.open())}
     assert actual.keys() == ids
+    if predict_only:
+        # Forward inference needs only frozen audio and candidates. A separate pass
+        # must check against the completed score shards before issuing a receipt.
+        print(ds, "predictions ready", len(ids), digest)
+        return
     if half:
         print(ds, "half ready", len(ids), sum(len(r["segments"]) for r in actual.values()), digest)
         return
@@ -94,7 +101,8 @@ if __name__ == "__main__":
     weights = Path(os.environ["R"]) / ".worktrees/table2-unordered/weights/Qwen2-0.5B"
     model = SegmentPrior(str(weights))
     half = sys.argv[1:2] == ["--halve-retrieval"]
-    for ds in sys.argv[2 if half else 1 :]:
+    predict_only = sys.argv[1:2] == ["--predict-only"]
+    for ds in sys.argv[2 if half or predict_only else 1 :]:
         if ds not in SIZES:
             raise ValueError(ds)
-        replay(ds, model, weights, half)
+        replay(ds, model, weights, half, predict_only=predict_only)

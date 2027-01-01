@@ -1,6 +1,7 @@
 # 实验目的：把冻结的初稿、工具请求、检索结果、实际五路分数与原始语音配对，生成仅供本地打开的回放。
-# Audio | positions | ASR alignment spans | model or search calls in preview
-#    24 |        25 |                 25 | 0
+# Scope                 | audio | positions | original | Flash initial | fifth | selected
+# Strict snapshot 4     |    24 |        25 |        5 |            16 |    25 |       25
+# Full overlap, cap 160 |    22 |        23 |        5 |            15 |    15 |       10
 """Private playback for previously completed runs. Keep generated files out of Git."""
 
 import base64
@@ -160,11 +161,61 @@ def gather():
     print("totals", total, len(rows), sum(len(r["markers"]) for r in rows))
 
 
+def stages(row, marker, draft, fifth, chosen):
+    """Score anchored occurrences after inference. Show adjacent insertions in the displayed excerpt only."""
+    from audit_fifth_base import wer
+    from audit_fifth_report import occurrence, trace
+
+    ref = wer(row["reference"], "en")
+    pos, target = marker["position"], tuple(marker["target"].split())
+    assert ref[pos : pos + len(target)] == target
+    points = []
+    for text in (row["current"], draft, fifth, chosen):
+        hyp = wer(text, "en")
+        hit, word = occurrence(ref, pos, target, hyp)
+        nearby = word
+        if not hit:
+            _, indices = trace(ref, hyp)
+            matched = [i for i, j in enumerate(indices) if j is not None and ref[i] == hyp[j]]
+            left = max((indices[i] + 1 for i in matched if i < pos), default=0)
+            right = min((indices[i] for i in matched if i >= pos + len(target)), default=len(hyp))
+            if 0 < right - left <= 4:
+                nearby = " ".join(hyp[left:right])
+        points.append(dict(hit=hit, word=word, excerpt=nearby))
+    return points
+
+
+def add_stages(payload):
+    test = payload.get("full", {})
+    cases = {q["number"]: q for q in test.get("cases", [])}
+    linked = {(q["number"], q["target"]): q for q in test.get("overlap", [])}
+    data = []
+    for row in payload["entries"]:
+        number = row["number"]
+        for m in row["markers"]:
+            points = stages(row, m, row["initial"], row["flash"], row["bayes"])
+            for index, key in ((0, "base"), (2, "flash"), (3, "selected")):
+                assert points[index]["word"] == m[key]
+                assert points[index]["hit"] == m["hit" if index == 3 else key + "_hit"]
+            m["stages"] = points
+            data.append(points)
+            if number in cases:
+                q = cases[number]
+                v = linked[number, m["target"]]
+                points = stages(row, m, q["initial"], q["flash"], q["examples"]["160"]["text"])
+                for step, key in zip(points, ("official", "direct", "edited", "160"), strict=True):
+                    assert step["word"] == v["word_" + key] and step["hit"] == v["hit_" + key]
+                v["stages"] = points
+    for tag, group in [("development", data), ("overlap", [q["stages"] for q in linked.values()])]:
+        print(tag, len(group), [sum(s[i]["hit"] for s in group) for i in range(4)])
+
+
 def render():
     payload = read(PRIVATE / "playback.json")
     full = LIVE.parent / "full05" / "report"
     if (full / "demo.json").is_file():
         payload["full"] = read(full / "demo.json")
+    add_stages(payload)
     content = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     if re.search(r"sk-[A-Za-z0-9_-]{20,}|/(?:hpc_|Users/)|[.]bashrc|Bearer [a-zA-Z0-9]", content):
         raise ValueError("Unexpected credentials or local paths in playback")

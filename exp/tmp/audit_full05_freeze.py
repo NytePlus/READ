@@ -1,6 +1,6 @@
 # 实验目的：合并一次 Flash 工具核实结果和离线训练集检索，仅在所有输入齐备后发布第五路。
-# Fifth stream | max searches per utterance | retrieval sent to Flash
-#            1 |                          1 | public snippets only
+# Frozen | changed | fallback | web evidence | effective tool updates
+# 36,711 |  14,003 |      655 |          530 |                    148
 import fcntl
 import os
 import resource

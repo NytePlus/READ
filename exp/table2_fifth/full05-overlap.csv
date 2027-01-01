@@ -1,0 +1,24 @@
+﻿dataset,number,target,covered4,covered5,hit_official,word_official,hit_baseline,word_baseline,hit_direct,word_direct,hit_draft,word_draft,hit_edited,word_edited,hit_four,word_four,hit_placebo,word_placebo,hit_offline5,word_offline5,hit_no_web,word_no_web,hit_guard5,word_guard5,hit_full,word_full,hit_half,word_half,hit_none,word_none,hit_160,word_160,display_index
+LS-clean,1,mingoes,1,1,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,1
+LS-clean,2,treddleston,1,1,0,treadleston,0,treadleston,1,treddleston,1,treddleston,1,treddleston,0,treadleston,0,treadleston,0,treadleston,0,treadleston,1,treddleston,0,treadleston,0,treadleston,1,treddleston,0,treadleston,2
+LS-clean,3,abbe conti,1,1,0,abbey conti,0,abbey conti,1,abbe conti,1,abbe conti,1,abbe conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,0,abbey conti,3
+LS-clean,4,quinson,1,1,0,quincon,0,quincon,1,quinson,1,quinson,1,quinson,0,quincon,0,quincon,1,quinson,1,quinson,0,quincon,0,quincon,1,quinson,0,quincon,1,quinson,4
+LS-clean,5,rufus,1,1,0,ruffus,0,ruffus,1,rufus,1,rufus,1,rufus,0,ruffus,0,ruffus,1,rufus,1,rufus,0,ruffus,1,rufus,1,rufus,1,rufus,1,rufus,5
+LS-clean,6,horace,1,1,0,horrence,0,horrence,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,0,horrence,1,horace,1,horace,1,horace,1,horace,6
+LS-clean,7,dumas,1,1,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,7
+LS-clean,8,wylder,0,0,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,8
+LS-clean,9,wylder,1,1,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,9
+LS-clean,10,wylder,1,1,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,10
+LS-clean,11,wylder,1,1,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,0,wilder,1,wylder,11
+LS-clean,12,wylder,1,1,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder,0,wilder,1,wylder,12
+LS-other,13,apomorphine,1,1,0,epimorphine,0,epimorphine,1,apomorphine,1,apomorphine,1,apomorphine,0,epimorphine,0,epimorphine,0,epimorphine,0,epimorphine,0,epimorphine,1,apomorphine,1,apomorphine,0,epimorphine,0,epimorphine,13
+LS-other,14,invalides,1,1,0,invalide,0,invalide,1,invalides,1,invalides,1,invalides,0,invalid,0,invalid,0,invalid,0,invalid,1,invalides,0,invalid,0,invalid,0,invalid,0,invalid,14
+LS-other,15,sharduris,0,0,0,shardouris,0,shardouris,0,sargon,0,sargon,0,sargon,0,chandurus,0,chandurus,0,chandurus,0,chandurus,0,shardouris,0,chandurus,0,shadrach,0,shadrach,0,chandurus,15
+LS-other,16,sharduris,0,0,0,shadurris,0,shadurris,0,shadurri,0,shadurri,0,shadurri,0,shadurris,0,shadurris,0,shadurris,0,shadurris,0,shadurris,0,chardoris,0,chardoris,0,chadoris,0,shadurris,16
+LS-other,17,sharduris,1,1,0,shardouris,0,shardouris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,0,shardouris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,17
+LS-other,18,wylder,1,1,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,18
+LS-other,19,wylder,0,0,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,0,wilder,19
+LS-other,20,peppino,1,1,0,pepino,0,pepino,1,peppino,1,peppino,1,peppino,0,pepino,0,pepino,0,pepino,0,pepino,0,pepino,0,pepino,0,pepino,0,pepino,0,pepino,20
+LS-other,21,dumas,1,1,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,0,tumors,0,tumors,1,dumas,21
+LS-other,21,zemstvos,0,1,0,zamstovs,0,zamstovs,1,zemstvos,1,zemstvos,1,zemstvos,0,zamstovs,0,zamstovs,1,zemstvos,1,zemstvos,0,zamstovs,1,zemstvos,0,gemstones,0,gemstones,1,zemstvos,22
+LS-other,22,horace,1,1,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,23

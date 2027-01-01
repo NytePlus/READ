@@ -1,6 +1,6 @@
 # 实验目的：对初稿有改词或罕见长词的输入询问一次 Flash 是否需要查询，仅导出经过筛选的公开关键词。
-# Scope | primary hypothesis | accepted public plans per item | reference inputs
-# all 4 |                  1 |                             0–1 | 0
+# Dataset | LS-clean | LS-other | ASRU-test | TALCS-test | requests before deduplication
+# Plans   |       20 |       40 |       907 |        171 | 1138
 import argparse
 import fcntl
 import json

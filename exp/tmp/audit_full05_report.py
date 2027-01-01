@@ -1,6 +1,7 @@
 # 实验目的：逐句核对四个全量集的分母、错误与重放凭据，发布配对比较、关键词复测及演示用的统计数据。
-# Split       | LS-clean | LS-other | ASRU-test | TALCS-test | Total
-# Utterances  |     2620 |     2939 |     16152 |      15000 | 36711
+# WER or MER (%) | LS-clean | LS-other | ASRU-test | TALCS-test
+# Five-way, 160  |    1.658 |    3.321 |     8.806 |     23.556
+# Half retrieval |    1.580 |    3.256 |     9.239 |     23.369
 """The report has no model, scoring, gateway or network dependencies."""
 
 import csv
@@ -15,6 +16,7 @@ ROOT = Path(os.environ["FULL05"])
 REPORT = ROOT / "report"
 DEV = ROOT.parent / "live24" / "bayes05"
 SIZES = {"LS-clean": 2620, "LS-other": 2939, "ASRU-test": 16152, "TALCS-test": 15000}
+SOURCE_PAIRS = [("full", "history"), ("half", "history"), ("full", "retrieval"), ("full", "none")]
 DISPLAY = [
     ("none", "无前文"),
     ("history", "仅历史"),
@@ -38,9 +40,13 @@ def load(path):
             not val
             or key in {"method", "control", "dataset", "metric", "target", "id", "group"}
             or key.startswith("word_")
+            or key.endswith("_source")
+            or key in {"budget", "word"}
         ):
             return val
-        if key in {"pp", "low", "high", "rate", "mean_tokens"}:
+        if key in {"pp", "low", "high", "rate", "mean_tokens", "weight"} or key.endswith(
+            ("_rate", "_weight")
+        ):
             return float(val)
         return int(val)
 
@@ -122,6 +128,36 @@ def confirm(ds, sc, coverage):
         assert total["160"] - total[c] == d["difference"]
         for field in ("improved", "worse"):
             assert d[field] == paired[c, field]
+    weights = {r["weight"]: r for r in by_dataset("weights", ds)}
+    assert len(weights) == 29
+    for k in ("errors", "n", "units", "sub", "delete", "insert", "exact", "rate"):
+        assert weights[2.5][k] == sc["160"][k]
+    cuts = by_dataset("cuts063", ds)
+    assert len(cuts) == 3 + len(SOURCE_PAIRS)
+    assert {(r["method"], r["control"]) for r in cuts} == {
+        ("160", "full"),
+        ("half", "full"),
+        ("160", "primary"),
+        *SOURCE_PAIRS,
+    }
+    for contrast in cuts:
+        assert contrast["method_errors"] - contrast["control_errors"] == contrast["difference"]
+        if contrast["method"] == "160":
+            assert contrast["method_errors"] == weights[0.63]["errors"]
+        if contrast["control"] == "primary":
+            assert contrast["control_errors"] == weights[2.5]["errors"]
+    for row in by_dataset("length", ds):
+        a, b = row["method"], row["control"]
+        assert row["rows"] == len(seen) and row["segments"] == coverage["segments"]
+        assert row["errors_delta"] == total[a] - total[b]
+        assert row["deletions_delta"] == cost[a, 1] - cost[b, 1]
+        assert row["empty_before"] + row["to_empty"] == row["empty_after"] + row["from_empty"]
+        assert 0 <= row["helps_and_read_prefers_long"] <= row["longer_helps"] <= row["shorter_nonempty"]
+    for row in chain(by_dataset("components", ds), by_dataset("sources", ds)):
+        for label in ("method", "control"):
+            assert row[label + "_errors"] == total[row[label]]
+            assert row[label + "_rate"] == sc[row[label]]["rate"]
+        assert row["method_errors"] - row["control_errors"] == row["difference"]
     [check] = by_dataset("halving", ds)
     assert check["method"] == "half" and check["control"] == "full"
     assert check["difference"] == total["half"] - total["full"]
@@ -134,15 +170,49 @@ def comparison(sets):
     b = sum(s["cut"]["pp"] > 0 for s in sets)
     cuts = [100 * (1 - s["scores"]["160"]["mean_tokens"] / s["scores"]["full"]["mean_tokens"]) for s in sets]
     activity = [s["name"] for s in sets if s["cut"]["low"] > 0 or s["cut"]["high"] < 0]
-    start = f"36,711 句中，四套数据各自的平均前文缩短了 {min(cuts):.1f}% 至 {max(cuts):.1f}%。"
+    start = f"在 36,711 句上，把历史与检索合计限制在 160 个英文词或汉字以内，平均前文缩短了 {min(cuts):.1f}% 至 {max(cuts):.1f}%。"
     pattern = "，".join(
-        f"{n} 套{label}" for n, label in [(a, "错误率下降"), (b, "上升"), (4 - a - b, "持平")] if n
+        f"{n} 套的错误率{label}" for n, label in [(a, "下降"), (b, "上升"), (len(sets) - a - b, "持平")] if n
     )
-    end = "、".join(activity) + " 的配对差值区间不含零。" if activity else "四组差值的 95% 配对区间均包含零。"
-    return start + "固定上限后，" + pattern + "。" + end
+    if b == len(sets) == len(activity):
+        return start + "四套数据的错误率均上升，四个配对差值的 95% 区间都不含零。"
+    end = "、".join(activity) + " 的配对差值区间不含零。" if activity else "各组差值的 95% 配对区间均包含零。"
+    return start + pattern + "。" + end
 
 
-def package():
+def crossed_inputs(cases, target):
+    """Join predictions with the position table only after all inputs have been scored."""
+    blocks = json.loads((REPORT / "cross-cases.json").read_bytes())
+    table = load(REPORT / "cross.csv")
+    positions = load(REPORT / "cross-positions.csv")
+    keys = {r["method"] for r in table}
+    index = {(r["method"], r["display_index"]): r for r in positions}
+    assert len(keys) == len(table) == 16 and len(blocks) == len(cases) == 22
+    assert len(index) == len(positions) == len(target) * len(keys)
+    for r in table:
+        assert r["n"] == 22 and r["positions"] == 23
+        for field in ("hits", "history_match", "retrieval_match"):
+            key = "hit" if field == "hits" else field
+            assert r[field] == sum(index[r["method"], v["display_index"]][key] for v in target)
+        assert r["rate"] == round(100 * r["errors"] / r["units"], 5)
+    for entry in cases:
+        n = entry["number"]
+        variants = blocks.pop(str(n))
+        assert set(variants) == keys
+        assert variants["fff-160"] == entry["examples"]["160"]
+        assert variants["fff-all"] == entry["examples"]["full"]
+        for v in (m for m in target if m["number"] == n):
+            for method, z in variants.items():
+                m = next(q for q in z["markers"] if q["target"] == v["target"])
+                r = index[method, v["display_index"]]
+                for field in ("hit", "word", "target"):
+                    assert m[field] == r[field]
+        entry["cross"] = variants
+    assert not blocks
+    return table
+
+
+def package(network=None):
     sets = []
     target = []
     summary = []
@@ -169,6 +239,11 @@ def package():
             cut=cut,
             extra=deltas["four"],
             half_cut=halve,
+            components=by_dataset("components", ds),
+            sources=by_dataset("sources", ds),
+            lengths=by_dataset("length", ds),
+            weights=by_dataset("weights", ds),
+            cuts063=by_dataset("cuts063", ds),
             context=stats,
             shortened=shortened,
         )
@@ -178,6 +253,9 @@ def package():
             "official",
             "baseline",
             "four",
+            "placebo",
+            "guard_placebo",
+            "offline5",
             "draft",
             "edited",
             "none",
@@ -249,17 +327,54 @@ def package():
         cases.extend(detail["rows"])
         with (REPORT / (ds + "-gaps.csv")).open(encoding="utf-8-sig") as f:
             merged.extend(csv.DictReader(f))
-    assert len(cases) == 22 and len(merged) == 46
+    assert len(cases) == 22 and len(merged) == len(target) * 3
+    for row in merged:
+        row["display_index"] = order[int(row["number"]), row["target"]]
+    assert len({(r["display_index"], r["method"]) for r in merged}) == len(merged)
+    merged.sort(key=lambda r: (r["display_index"], r["method"]))
     assert len({str(v["number"]) for v in cases}) == 22
     for r in target:
         entry = next(z for z in cases if z["number"] == r["number"])
-        for key in ("160", "full"):
+        for key in ("160", "full", "half"):
             m = next(z for z in entry["examples"][key]["markers"] if z["target"] == r["target"])
             assert m["hit"] == r["hit_" + key] and m["word"] == r["word_" + key]
     save("gaps", merged)
+    misses = [r for r in target if not r["hit_160"]]
+    missing = sum(not r["covered5"] for r in misses)
+    selected = {r["display_index"]: r for r in merged if r["method"] == "160"}
+    causes = Counter()
+    for missed in misses:
+        if not missed["covered5"]:
+            continue
+        gap = selected[missed["display_index"]]
+        if gap["margin"] == "" or float(gap["margin"]) == 0:
+            causes["other"] += 1
+            continue
+        assert float(gap["margin"]) < 0
+        causes[
+            "both"
+            if max(float(gap["read_gap"]), float(gap["lm_gap"])) < 0
+            else "read"
+            if float(gap["read_gap"]) < 0
+            else "lm"
+        ] += 1
+    assert sum(causes.values()) + missing == len(misses)
+    cause = (
+        f"裁到 160 后漏掉的 {len(misses)} 个位置中，{missing} 个在五条整句候选里都没写对。"
+        f"其余 {len(misses) - missing} 个位置有正确候选。和最接近的正确片段相比，"
+        f"{causes['both']} 个位置的 READ 和 LM 都支持错拼，"
+        f"{causes['lm']} 个由 LM 造成落选，{causes['read']} 个由 READ 造成落选。"
+    )
+    if causes["other"]:
+        cause += f"另有 {causes['other']} 个无法从单段代价差判断。"
+    if network:
+        assert network["planned"] == sum(r["status"]["requests"] for r in sets)
     obj = dict(
+        web=network,
+        cross=crossed_inputs(cases, target),
         summary=comparison(sets),
         retest=retest,
+        diagnostic=cause,
         methods=DISPLAY,
         sets=sets,
         overlap=target,
@@ -269,7 +384,19 @@ def package():
     save("overview", summary)
     save("overlap", target)
     save("receipts", receipts)
-    for category in ("metrics", "coverage", "deltas", "held", "halving", "context"):
+    for category in (
+        "metrics",
+        "coverage",
+        "deltas",
+        "held",
+        "halving",
+        "context",
+        "components",
+        "sources",
+        "length",
+        "weights",
+        "cuts063",
+    ):
         all_rows = [by_dataset(category, ds) for ds in SIZES if category != "held" or ds.startswith("LS-")]
         save(category, list(chain.from_iterable(all_rows)))
     (REPORT / "demo.json").write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False))

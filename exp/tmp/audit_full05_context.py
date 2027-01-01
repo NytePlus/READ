@@ -1,13 +1,14 @@
 # 实验目的：用同一句已缓存的历史、检索和复选结果核实 160 上限删掉了哪类内容以及各类净词错变化。
-# History | evidence | rule | extra model calls
-# ≤ 20    | train + public | evidence first, last 160 lexical units | 0
+# Errors, 160 minus full | LS-clean | LS-other | ASRU-test | TALCS-test
+# All rows               |      +47 |      +45 |       +48 |       +660
+# Only history shortened |      +30 |      +34 |         0 |       +621
 """Classify by input lengths only, before joining error counts. Descriptive, not a new policy."""
 
 import json
 import sys
 from collections import Counter, defaultdict
 
-from audit_full05_report import REPORT, ROOT, SIZES, by_dataset, save
+from audit_full05_report import REPORT, ROOT, SIZES, SOURCE_PAIRS, by_dataset, save
 
 LABELS = ("unchanged", "history_part", "history_all", "retrieval_only")
 
@@ -22,10 +23,31 @@ def category(h, r):
     return "history_part"
 
 
+def attribution(ds, records):
+    # Reuse the full set without selecting by the outcome or the presence of hits.
+    from audit_full05_eval import paired
+
+    if ds == "ASRU-test":
+        for r in records:
+            e = r["errors"]
+            assert e["history"] == e["none"] and e["full"] == e["retrieval"]
+    metrics = {r["method"]: r for r in by_dataset("metrics", ds)}
+    stats = paired(ds, records, SOURCE_PAIRS)
+    for row in stats:
+        for k in ("method", "control"):
+            m = metrics[row[k]]
+            row[k + "_errors"] = m["errors"]
+            row[k + "_rate"] = m["rate"]
+        assert row["method_errors"] - row["control_errors"] == row["difference"]
+    save(ds + "-sources", stats)
+    print("sources", ds, [r["difference"] for r in stats])
+
+
 def describe(ds):
     with (REPORT / (ds + ".jsonl")).open() as f:
         base = {r["id"]: r for r in map(json.loads, f)}
     assert len(base) == SIZES[ds]
+    attribution(ds, list(base.values()))
     bucket = defaultdict(Counter)
     total = Counter()
     for path in sorted((ROOT / "run").glob(ds + ".*-of-*.jsonl")):

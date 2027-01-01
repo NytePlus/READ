@@ -1,0 +1,17 @@
+﻿method,fifth_source,history_source,retrieval_source,budget,history_match,retrieval_match,n,units,errors,exact,positions,hits,rate,mean_tokens
+fff-160,full,full,full,160,0,5,22,606,26,5,23,10,4.29043,202.68
+ffd-160,full,full,development,160,1,21,22,606,20,10,23,17,3.30033,168.41
+fdf-160,full,development,full,160,0,5,22,606,26,5,23,10,4.29043,202.68
+fdd-160,full,development,development,160,0,21,22,606,20,10,23,17,3.30033,167.68
+dff-160,development,full,full,160,0,5,22,606,25,6,23,11,4.12541,202.68
+dfd-160,development,full,development,160,1,21,22,606,13,14,23,23,2.14521,168.41
+ddf-160,development,development,full,160,0,5,22,606,26,5,23,10,4.29043,202.68
+ddd-160,development,development,development,160,0,21,22,606,13,14,23,23,2.14521,167.68
+fff-all,full,full,full,all,1,5,22,606,26,6,23,10,4.29043,439.45
+ffd-all,full,full,development,all,1,21,22,606,21,9,23,16,3.46535,346.73
+fdf-all,full,development,full,all,0,5,22,606,26,6,23,10,4.29043,429.36
+fdd-all,full,development,development,all,0,21,22,606,20,10,23,17,3.30033,336.64
+dff-all,development,full,full,all,1,5,22,606,25,7,23,11,4.12541,439.45
+dfd-all,development,full,development,all,1,21,22,606,13,14,23,23,2.14521,346.73
+ddf-all,development,development,full,all,0,5,22,606,26,6,23,10,4.29043,429.36
+ddd-all,development,development,development,all,0,21,22,606,13,14,23,23,2.14521,336.64

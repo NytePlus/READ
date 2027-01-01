@@ -1,6 +1,6 @@
 # 实验目的：将全量四路输出投影成无参考转写并逐句缓存唯一的 Flash 初稿，供所有截断长度共用。
-# LS-clean | LS-other | ASRU-test | TALCS-test | outputs
-#     2620 |     2939 |     16152 |      15000 | 36711
+# Total  | normal stop | length | HTTP 400 | invalid usage | empty input
+# 36,711 |      36,612 |     61 |       10 |            11 |          17
 """Keep key-bearing requests on the cluster. Never log text, keys, URLs or raw responses."""
 
 import argparse

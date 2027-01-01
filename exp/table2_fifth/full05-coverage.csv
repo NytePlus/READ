@@ -1,0 +1,5 @@
+﻿dataset,rows,raw_asr_differences,raw_asr_utterances,local,web,requests,restricted,decisions,edited,tool_change,tool_changed_transcript,abstain,empty,draft_rejected,draft_ok,invalid_usage,bad_request,empty_result,cutoff,plan_fail,web_fail,integrated,integration_failed,segments,changed_by_cut,selected_steps,api_calls,input_tokens,output_tokens
+LS-clean,2620,2,2,2583,18,20,0,601,396,3,6,18,0,4,2612,0,4,2,4,0,0,18,0,7401,73,1284,3235,1458650,159551
+LS-other,2939,2,2,2869,33,40,0,820,652,5,10,10,0,4,2934,0,4,5,1,1,0,33,0,7679,133,1354,3787,1639320,180073
+ASRU-test,16152,0,0,15961,383,907,390,8248,7122,129,124,42,0,6,16126,4,2,56,20,78,0,372,11,30780,48,2937,24688,4529026,1175020
+TALCS-test,15000,3,2,14504,96,171,36,6070,5833,11,37,585,17,7,14940,7,0,12,36,103,0,96,0,36526,831,5609,21039,6277652,1244331

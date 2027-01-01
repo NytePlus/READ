@@ -84,10 +84,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,SFMo
 .tag{font-size:12px;color:var(--muted);white-space:nowrap}
 mark{background:var(--mint);color:var(--win);border-radius:4px;padding:1px 3px;font-weight:560}
 .bad{background:var(--warm);color:var(--warn)}
-.change{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:21px;margin:14px 0}
-.change svg{width:18px;color:var(--muted)}
+.change{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 14px;list-style:none;padding:0;margin:18px 0 14px}
+.change li{position:relative;overflow-wrap:anywhere;min-width:0}
+.change b{font-size:17px;line-height:1.35;font-weight:540}
+.change small{display:flex;align-items:center;min-height:20px;margin-bottom:5px}
+.change small span{margin-left:4px;font-weight:600}
+.change small svg{width:15px;height:15px;margin-left:auto}
+.change li:last-child b{font-weight:660}
+@media(max-width:680px){.change{grid-template-columns:repeat(2,minmax(0,1fr))}.change b{font-size:16px}.change li:nth-child(2) svg{transform:rotate(90deg)}}
 .output{font-size:17px;line-height:1.65;margin:11px 0}
-.source{display:inline-flex;align-items:center;gap:5px;border-radius:18px;padding:2px 10px;background:var(--side);font-size:12px;color:var(--muted)}
 .evidence{padding:4px 0 4px 13px;border-left:3px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0}
 .sub{font-size:14px;color:var(--muted);line-height:1.65}
 .scroller{overflow-x:auto;max-width:100%;margin:12px 0;scrollbar-width:thin}
@@ -96,9 +101,20 @@ th,td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
 th{font-size:12px;color:var(--muted);font-weight:500}
 th,td.num{white-space:nowrap}
 .num{text-align:right}
+.primary-row{background:var(--side);font-weight:560}
+.jump{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:2px 0 14px}
+.jump button{color:var(--link);font-size:14px;padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
+.jump button:hover{text-decoration-thickness:2px}
+#to-all{color:var(--link);font-size:13px;padding-inline:7px}
+@media(min-width:801px){body:not(.closed) #to-all{display:none}}
 .winner{background:color-mix(in srgb,var(--mint) 58%,transparent);color:var(--win)}
 .green{color:var(--win)}
 .orange{color:var(--warn)}
+.cross-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 14px;margin:14px 0 6px}
+.cross-controls label{display:flex;flex:1 1 115px;flex-direction:column;font-size:13px;gap:4px;color:var(--muted)}
+.cross-controls select{font:inherit;font-size:16px;color:var(--ink);padding:7px;min-height:44px;border-radius:9px;border:1px solid var(--strong);background:var(--bg);width:100%}
+#cross-output{margin:12px 0 16px;font-variant-numeric:tabular-nums}
+#sensitivity{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);padding:7px;min-height:44px;border-radius:8px;border:1px solid var(--strong);margin-left:5px}
 details.more{margin:12px 0;color:var(--muted);font-size:14px}
 details.more>div{color:var(--ink);padding:7px 0}
 .sep{height:1px;background:var(--line);margin:22px 0}
@@ -125,7 +141,6 @@ button:disabled{opacity:.35;cursor:default;background:none}
  .user{font-size:15px}
  .detail{margin-left:0}
  header{min-height:51px;gap:3px}
- .change{font-size:19px}
  table{font-size:13px}
  td,th{padding:8px 6px}
  .score .num{font-size:12px}
@@ -151,7 +166,7 @@ button:disabled{opacity:.35;cursor:default;background:none}
 <div class="bottom">本地回放 · 不会发起模型请求<br>24 段录音 · 13 个词项 · 25 个位置</div>
 </aside>
 <main>
-<header><button class="icon" data-icon="side" id="expand" aria-label="打开目录"></button><div id="heading" aria-live="polite"></div><button id="theme" class="icon" aria-label="切换明暗模式"></button></header>
+<header><button class="icon" data-icon="side" id="expand" aria-label="打开目录"></button><div id="heading" aria-live="polite"></div><button id="to-all" hidden>四套结果</button><button id="theme" class="icon" aria-label="切换明暗模式"></button></header>
 <div id="messages"><article id="turns"></article></div>
 <footer><div class="bar"><button id="prev"><i data-icon="left"></i>上一条</button><button id="counter" aria-label="查看回放目录"></button><button id="next">下一条<i data-icon="arrow"></i></button></div></footer>
 </main>
@@ -238,7 +253,7 @@ function steps(r,m){
   if(r.bookTitle)evidence=part('保留匹配到的公开书名',escape(r.bookTitle))
   if(r.quote)evidence=doc({site:'来自同章更早检索到的书目',title:'Project Gutenberg · 不同原句',url:r.quoteUrl,snippet:r.quote},m)
   const history=part('System · 直接修正',escape(p.direct))+part('Assistant · 同章或同通话的前文',escape(r.history||'没有更早的句子'))+
-    part('User · 当前四路转写',highlight(r.current,m.base,!m.base_hit))+part('Flash 初稿',highlight(r.initial,m.target))
+    part('User · 当前四路转写',highlight(r.current,m.stages[0].excerpt,!m.base_hit))+part('Flash 初稿',highlight(r.initial,m.target))
   const summary=Object.keys(r.verified).length?'引文核实了拼写，更新第五路':'采用直接纠错稿'
   return '<details class="trace" open><summary>'+icon('checkcircle')+'<span>已完成五路复选</span>'+icon('arrow')+'</summary><div class="calls">'+
     tool('读取转写与前文，生成 Flash 初稿',history,'edit')+
@@ -247,6 +262,17 @@ function steps(r,m){
     tool(summary,checked,'check')+
     tool('整理 0.5B 的检索上下文 · '+r.units+' 个单位',evidence+part('五路共用的实际输入 · '+r.tokens+' 个 Qwen token',highlight(r.context.text,m.target))+
     '<p class="quiet">最多 160 个英文词或汉字。检索证据优先保留，剩余空间取最近的历史。当前句内的共同前缀单独计入。</p>','stack')+'</div></details>'
+}
+function stages(points,target){
+  const labels=['四路原稿','Flash 初稿','第五路定稿','五路复选']
+  let note=''
+  if(!points[3].hit)note='参考拼写为 '+escape(target)+'。'
+  if(points.some(p=>p.excerpt!==p.word))note+='为便于核对，图中保留了相邻的错词。计分以参考位置的对齐为准。'
+  return '<ol class="change" aria-label="目标位置逐步变化">'+points.map((p,i)=>{
+    const c=p.hit?'green':'orange',status=p.hit?'命中':'未命中'
+    return '<li><small>'+labels[i]+'<span class="'+c+'" aria-label="'+status+'">'+(p.hit?'✓':'×')+'</span>'+
+      (i<3?icon('next'):'')+'</small><b class="'+c+'">'+escape(p.excerpt)+'</b></li>'
+  }).join('')+'</ol>'+(note?'<small>'+note+'</small>':'')
 }
 function scoreTable(r,m){
   let seg=r.segments[m.segment]
@@ -364,13 +390,15 @@ function gapLabel(m,v){
 function liveIntro(r,m,q,z){
   const p=full.prompts
   const history=part('System · 修正要求',escape(p.direct))+part('Assistant · 同章之前的四路转写',escape(q.history||'之前没有转写'))+
-    part('User · 当前四路转写',highlight(r.current,m.base,!m.base_hit))+part('Flash 初稿',highlight(q.initial,m.target))
+    part('User · 当前四路转写',highlight(r.current,m.stages[0].excerpt,!m.base_hit))+part('Flash 初稿',highlight(q.initial,m.target))
   const plan=q.decisionFailed?'工具决策请求未取得有效返回':!q.checked?'没有触发检索判断':!q.plan?'没有通过筛选的查询':!q.at?'查询被客户端过滤':'联网核查 · '+q.plan.query
   let reason=q.checked?part('工具选择提示词',escape(p.check)):''
   if(q.plan)reason+=part('Flash 工具参数',escape(JSON.stringify(q.plan,null,2)))
   reason+=q.at?'<small>'+escape(q.at.slice(0,19).replace('T',' '))+' UTC · DDGS</small>'+
     (q.pages.map(d=>doc(d,m)).join('')||'<p>检索未返回可用页面。</p>'):'<p>本句未发出网页检索请求。</p>'
-  if(q.webPrior)reason+=part('筛选后提供的网页证据',highlight(q.webPrior,m.target))
+  if(q.webSources?.length)reason+=details('核对 Flash 收到的工具返回',part('Tool · 公开来源与直接初稿',
+    escape(JSON.stringify({untrusted_sources:q.webSources,draft:q.initial},null,2))),'text')
+  if(q.webPrior)reason+=part('送入 LM 前文的网页片段 · 裁剪前',highlight(q.webPrior,m.target))
   if(q.integration||q.web==='integration_failed')reason+=part('复核提示词',escape(p.cite))
   const action=q.reason==='same'?'第五路保留原稿':q.reason!=='edit'?'格式或接口异常，保留原稿':q.integration?'第五路经网页复核':'第五路采用直接修正'
   return '<details class="trace" open><summary>'+icon('checkcircle')+'<span>全量流程 · 五路复选</span>'+icon('arrow')+'</summary><div class="calls">'+
@@ -378,16 +406,71 @@ function liveIntro(r,m,q,z){
     tool(plan,reason,'web')+
     tool(action,part('实际第五路',highlight(q.flash,m.target)),'check')+
     tool('裁剪前文 · '+q.examples.full.tokens+' → '+z.tokens+' 个 Qwen token',
-      '<p class="quiet">历史与检索共用 160 个英文词或汉字的预算，先保留检索末尾。两个版本使用完全相同的五条候选。</p>'+
+      '<p class="quiet">历史与检索共用 160 个英文词或汉字的预算，先保留检索末尾。三种前文使用完全相同的五条候选。</p>'+
       part('裁剪后 · 实际输入',highlight(z.context,m.target))+
       details('查看不裁剪的输入',part('历史和检索',highlight(q.examples.full.context,m.target)),'stack'),'stack')+
     '</div></details>'
 }
+function sourceField(name,label,value='f'){
+  const opts=name==='cap'?[['160','160 上限'],['all','不裁剪']]:[['f','全量'],['d','开发集']]
+  return '<label>'+label+'<select id="cross-'+name+'">'+opts.map(([key,text])=>
+    '<option value="'+key+'"'+(value===key?' selected':'')+'>'+text+'</option>').join('')+'</select></label>'
+}
+function crossControls(aggregate=false){
+  return '<div class="cross-controls">'+(aggregate?'':sourceField('fifth','第五路')+sourceField('evidence','检索材料','d'))+
+    sourceField('history','历史')+sourceField('cap','前文预算','160')+
+    '</div><div id="cross-output" aria-live="polite"></div>'
+}
+function bindCross(q,m,v){
+  const result=$('#cross-output')
+  const val=key=>$('#cross-'+key).value
+  function show(){
+    const key=(c,e)=>c+val('history')+e+'-'+val('cap')
+    const metric=(c,e)=>full.cross.find(row=>row.method===key(c,e))
+    if(!q){
+      result.innerHTML=grid(['第五路','检索材料','检索含词','命中位置','全文 WER','前文 token'],['f','d'].flatMap(c=>
+        ['f','d'].map(e=>{
+          const z=metric(c,e)
+          return row([c==='d'?'开发集':'全量',e==='d'?'开发集':'全量',z.retrieval_match+'/'+z.positions,'<b>'+z.hits+'/'+z.positions+'</b>',
+            fmt(z.rate,3)+'%',fmt(z.mean_tokens,1)],z.method==='fff-160'?'primary-row':'')
+        })))
+      return
+    }
+    const c=val('fifth'),e=val('evidence')
+    const z=q.cross[key(c,e)],totals=metric(c,e)
+    const mark=z.markers.find(t=>t.target===m.target)
+    const current=mark.hit?'✓ 命中':'× 未命中'
+    const word=mark.word||'∅'
+    const fifth=c==='f'?q.flash:trace.find(x=>x.r.number===q.number).r.flash
+    const [past,passage]=z.context.split('\n')
+    const contains=text=>highlight(text,m.target).includes('<mark>')?'有':'无'
+    const info='历史'+contains(past)+'目标拼写，检索材料'+contains(passage)+'目标拼写。'
+    result.innerHTML='<p><b class="'+(mark.hit?'green':'orange')+'">'+current+' · '+escape(word)+'</b>　'+
+      '同一组合共命中 '+totals.hits+'/23</p><p>'+highlight(z.text,word,!mark.hit)+'</p>'+
+      '<p class="quiet">'+info+escape(gapLabel(mark,c==='d'?{covered5:true}:v))+'</p>'+scoreTable(z,mark)+
+      details('查看当前组合的第五路和前文',part('第五路定稿',highlight(fifth,m.target))+
+        part('0.5B 的实际前文 · '+z.tokens+' 个 token',highlight(z.context,m.target)),'text')
+  }
+  for(const field of document.querySelectorAll('.cross-controls select'))field.onchange=show
+  show()
+}
+function crossEntry(q,m,v){
+  const alt=q.cross['ffd-160'].markers.find(t=>t.target===m.target)
+  const intro=v.hit_160?(alt.hit?'仍然命中':'由对变错'):(alt.hit?'由错变对':'仍未命中')
+  return details('交叉对照 · 只换检索材料，'+intro,
+    '<p class="quiet">初始只换成开发集的检索材料。试着再换第五路或历史，查看同一句在 16 组输入下的实测结果。这里只重放 0.5B 复选，Flash 定稿已冻结。切换第五路也会切换对应的分段和声学分。</p>'+
+    crossControls(),'stack')
+}
 function renderRetest(i){
   const {r,m,j}=trace[i],q=recorded(r),v=compareRow(r,m)
-  const z=q.examples['160'],u=q.examples.full
+  const z=q.examples['160'],u=q.examples.full,h=q.examples.half
   const loc=z.markers.find(x=>x.target===m.target),before=u.markers.find(x=>x.target===m.target)
+  const reduced=h.markers.find(x=>x.target===m.target)
   const alt=(a,b)=>b.segment==null?'':scoreTable(a,b)
+  const compare=(name,a,b)=>details(name+' · '+a.tokens+' token · '+(b.hit?'命中':'未命中'),
+    part('复选结果',highlight(a.text,b.word,!b.hit))+
+    '<p>'+escape(gapLabel(b,v))+'</p>'+alt(a,b)+
+    details('查看该条件的实际前文',part('历史和检索',highlight(a.context,m.target)),'text'),'stack')
   const method=loc.hit?'选中了目标词':'为什么没有选中'
   const change=(v.hit_160===v.hit_full?'裁剪前后这里都'+(loc.hit?'选对了':'没选对'):'裁剪前这里'+(v.hit_full?'选对了，裁剪后丢失':'选错了，裁剪后恢复'))+'。'
   const path=v.covered5?'五路完整候选中有正确拼写。':'五路完整候选中没有正确拼写。'
@@ -395,22 +478,21 @@ function renderRetest(i){
   $('#heading').innerHTML='<strong>'+escape(display(m.target))+'</strong><small>'+r.dataset+' · 全量复测</small>'
   $('#turns').innerHTML=modes(r,m)+listen(r,j)+'<div class="user">'+escape(full.prompts.direct)+'</div>'+
     '<div class="caption">和开发集共用同一句原音及直接修正提示词</div>'+
-    '<small>当前四路转写</small><p>'+highlight(r.current,m.base,!m.base_hit)+'</p>'+
+    '<small>当前四路转写</small><p>'+highlight(r.current,m.stages[0].excerpt,!m.base_hit)+'</p>'+
     liveIntro(r,m,q,z)+
-    '<div class="change"><span>'+escape(v.word_baseline)+'</span>'+icon('next')+'<mark'+(loc.hit?'':' class="bad"')+'>'+escape(loc.word)+'</mark>'+
-      '<span class="source">'+(loc.hit?icon('check')+'命中':'未命中 · 目标为 '+escape(m.target))+'</span></div>'+
+    stages(v.stages,m.target)+
     '<p class="output">'+highlight(z.text,loc.word,!loc.hit)+'</p>'+
     '<p class="sub">'+path+change+'</p>'+
     '<h2>'+method+'</h2><p>'+escape(gapLabel(loc,v))+'</p>'+
     '<p class="quiet">固定其他分段，逐路替换当前段并与参考位置重新对齐。总代价越低越好。✓ 表示实际入选。</p>'+
-    alt(z,loc)+details('不裁剪时的分数和转写',part('复选结果',highlight(u.text,before.word,!before.hit))+
-      '<p>'+escape(gapLabel(before,v))+'</p>'+alt(u,before),'stack')+
+    alt(z,loc)+crossEntry(q,m,v)+compare('不裁剪',u,before)+compare('历史完整，检索减半',h,reduced)+
     details('查看五份完整转写',all,'text')+
     details('查看主方案的全部分段',segments(z,loc),'stack')+
     details('核对参考答案 · 仅供评分',part('数据集参考转写',highlight(r.reference,m.target)),'check')+
     fullMatch(r,m)+'<p class="quiet">全量只让可疑的公开词组触发查询，历史来自同章前面的四路融合结果。开发集曾用同章已知前文并多次检索公开书目。两套流程同时改变了前文和取证方式。</p>'
   controls(r,j)
   bindModes(i)
+  bindCross(q,m,v)
 }
 function fullMatch(r,m){
   if(!full)return ''
@@ -424,20 +506,19 @@ function fullMatch(r,m){
 }
 function renderEntry(i){
   const {r,m,j}=trace[i]
-  const initial=m.base_hit?'四路已经选对':m.base
   $('#heading').innerHTML='<strong>'+escape(display(m.target))+'</strong><small>'+r.dataset+' · 开发集第 '+r.number+' 句</small>'
   const verified=Object.keys(r.verified).length
   const docHit=r.priorDocs.find(a=>highlight(a.title+' '+a.snippet,m.target).includes('<mark>'))||r.priorDocs[0]
   const evidence=r.quote||r.bookTitle||(docHit&&(highlight(docHit.title,m.target).includes('<mark>')?docHit.title:docHit.snippet||docHit.title))||''
   const info=r.quote?'同章公开书目':r.bookTitle?'匹配的书名':docHit?.site
   const all=systems.map(k=>part(title[k],highlight(r[k],m.target))).join('')
-  const raw=part('四路融合原稿',highlight(r.current,m.base,!m.base_hit))+all
+  const raw=part('四路融合原稿',highlight(r.current,m.stages[0].excerpt,!m.base_hit))+all
   const detail=fullMatch(r,m)
   $('#turns').innerHTML=modes(r,m)+listen(r,j)+'<div class="user">'+escape(data.prompts.direct)+'</div>'+
     '<div class="caption">实际纠错提示词 · 原声供试听，Flash 接收文字</div>'+
-    '<small>当前四路转写</small><p>'+highlight(r.current,m.base,!m.base_hit)+'</p>'+
+    '<small>当前四路转写</small><p>'+highlight(r.current,m.stages[0].excerpt,!m.base_hit)+'</p>'+
     steps(r,m)+
-    '<div class="change">'+(m.base_hit?'<span class="quiet">'+initial+'</span>':'<span>'+escape(initial)+'</span>')+icon('next')+'<mark>'+escape(m.selected)+'</mark><span class="source">'+icon('check')+'命中</span></div>'+
+    stages(m.stages,m.target)+
     '<p class="output">'+highlight(r.bayes,m.target)+'</p>'+
     '<div class="sub">目标段由 '+escape(title[m.selected_system])+' 提供 · 整句'+(r.errors?'还有 '+r.errors+' 处词错':'完全正确')+'</div>'+
     (evidence?'<div class="evidence"><small>'+escape(info)+' · '+(verified?'有改词经查证':'供语言模型参考')+'</small><br>'+highlight(evidence,m.target)+'</div>':'')+
@@ -454,9 +535,15 @@ const display = term=>term.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join
 function renderAll(){
   $('#heading').innerHTML='<strong>四套全量结果</strong><small>Table 2 · 0.5B · Bayes</small>'
   const visible=full.sets
+  const linked=trace.filter(({r,m})=>compareRow(r,m))
+  const compareStages=linked.map(({r,m})=>({a:m.stages,b:compareRow(r,m).stages,q:recorded(r)}))
+  const toolOnly=compareStages.filter(({a,b})=>a[2].hit&&!b[2].hit)
+  const lost=compareStages.filter(({b})=>b[2].hit&&!b[3].hit)
+  const sameFirst=compareStages.every(({a,b})=>a[1].hit===b[1].hit)
   const fmtRate=x=>fmt(x.rate,3)+'%'
   const diff=x=>'<span class="'+(x.pp>0?'orange':'green')+'">'+sign(x.pp,3)+'</span>'
   $('#turns').innerHTML='<h1>裁剪上下文之后</h1>'+
+    '<nav class="jump" aria-label="结果目录"><button data-jump="retitle">关键词复测</button><button data-jump="swap">交叉对照</button><button data-jump="paths">第五路和联网</button><button data-jump="sensitivity">语言分权重</button></nav>'+
     '<p>'+escape(full.summary)+'</p><p class="sub">两组五路均固定候选、分段、READ 与 λ=2.5。差值为 160 上限减去不裁剪，单位是百分点，负值表示改善。</p>'+
     grid(['数据集','句数','原四路','不裁剪','160 上限','差值'],visible.map(s=>row([
       escape(s.name)+'<br><small>'+s.metric+'</small>',s.n.toLocaleString('en-US'),fmtRate(s.scores.baseline),fmtRate(s.scores.full),
@@ -466,6 +553,20 @@ function renderAll(){
     '<p class="sub">保留同一份历史，只取检索末尾的一半，奇数向上取整。该补充对照在查看 LS-clean 初评后加入。差值按检索减半减去不裁剪计算。</p>'+
     grid(['数据集','不裁剪','仅检索减半','差值','少错句 / 多错句'],visible.map(s=>row([
       escape(s.name),fmtRate(s.scores.full),fmtRate(s.scores.half),diff(s.half_cut),s.half_cut.improved+' / '+s.half_cut.worse])))+
+    details('保留历史时，加检索能少错多少',
+      '<p class="quiet">同一批五路候选，只变动 0.5B 看到的前文。固定可用历史，分别不加检索、加末尾一半、加整份检索。ASRU 没有可用的历史，「只保留历史」相当于不加前文。</p>'+
+      grid(['数据集','只保留历史','加半份检索','加整份检索','整份减不加'],visible.map(s=>{
+        const a=s.sources.find(r=>r.method==='full'&&r.control==='history')
+        return row([escape(s.name),fmtRate(s.scores.history),fmtRate(s.scores.half),fmtRate(s.scores.full),
+          diff(a)+'<br><small>['+sign(a.low,3)+', '+sign(a.high,3)+']</small>'])
+      }))+
+      '<p class="quiet">末列为百分点差和 95% 配对区间。负数表示加入检索后错误减少。这里的检索包括训练集和可用网页。</p>','chart')+
+    details('漏词是因为选了空白片段吗',
+      '<p class="quiet">对照为同一句不裁剪的五路结果。「漏词差」按整句计算，其余各列是分段数。「选短」只统计从长转写变成较短但仍有字的分段。</p>'+
+      grid(['条件','漏词差','变空','选短','换回后少错','READ 支持换回'],visible.flatMap(s=>
+        s.lengths.filter(c=>c.control==='full'&&['160','half'].includes(c.method)).map(c=>row([
+          escape(s.name)+'<br><small>'+(c.method==='half'?'检索减半':'160 上限')+'</small>',sign(c.deletions_delta,0),c.to_empty,c.shorter_nonempty,c.longer_helps,c.helps_and_read_prefers_long]))))+
+      '<p class="quiet">固定其他段，只换回一个较长的片段，再计算整句错误。最右列统计换回后能少错，且 READ 原本就支持较长版本的次数。诊断用到了参考文本，预测过程没有使用。</p>','chart')+
     '<h2>160 上限实际保留了什么</h2>'+
     grid(['数据集','历史保留率','检索保留率','历史被挤掉的句数'],visible.map(s=>{
       const a=s.context.total
@@ -473,22 +574,71 @@ function renderAll(){
       return row([escape(s.name),ratio(a.kept_history,a.history),ratio(a.kept_retrieved,a.retrieved),s.context.history_all?.rows||0])
     }))+
     '<p class="quiet">保留率按汇总的英文词和汉字计算。先留检索证据，剩下的预算再给历史。原先就没有历史的句子不计入被挤掉的句数。</p>'+
-    '<h2>只增加一路 Flash 会怎样</h2>'+
+    '<h2 id="paths">只增加一路 Flash 会怎样</h2>'+
     grid(['数据集','Bayes 四路','Bayes 五路','差值','少错句 / 多错句'],visible.map(s=>row([escape(s.name),fmtRate(s.scores.four),fmtRate(s.scores['160']),diff(s.extra),s.extra.improved+' / '+s.extra.worse])))+
     '<p class="sub">四路和五路都用 160 上限、同一前文及纯 Bayes 分数。加入第五路后重新对齐，分段可能变化。差值按五路减四路计算。</p>'+
-    '<h2>同一句话，换一个上下文长度</h2>'+
+    details('加的是原稿还是纠错稿，有何区别',grid(['数据集','四路','原稿作第五路','纠错稿作第五路','纠错净差'],visible.map(s=>row([
+      escape(s.name),fmtRate(s.scores.four),fmtRate(s.scores.placebo),fmtRate(s.scores['160']),
+      diff(s.components.find(c=>c.method==='160'&&c.control==='placebo'))])))+
+      '<p class="quiet">三列共用 160 的前文。原稿作第五路时用原四路融合转写。纠错净差按纠错稿减原稿计算，包含重新分段的影响。</p>','text')+
+    details('关闭联网后，最终五路结果怎样变化',grid(['数据集','完全关闭','只改第五路','同时给 LM','联网净差'],visible.map(s=>row([
+      escape(s.name),fmtRate(s.scores.offline5),fmtRate(s.scores.no_web),fmtRate(s.scores['160']),
+      diff(s.components.find(c=>c.method==='160'&&c.control==='offline5'))])))+
+      '<p class="quiet">均保留历史与训练集检索。完全关闭使用直接修正初稿。中间一列只允许网页改变第五路，最后再将网页证据交给 0.5B。联网净差为同时使用减完全关闭，单位为百分点。</p>'+
+      grid(['数据集','少错句','多错句','95% 配对区间'],visible.map(s=>{
+        const c=s.components.find(c=>c.method==='160'&&c.control==='offline5')
+        return row([escape(s.name),c.improved,c.worse,'['+sign(c.low,4)+', '+sign(c.high,4)+']'])
+      })),'web')+
+    details('固定 160 前文，只改变语言模型的权重',
+      '<p class="sub">用开发阶段已试过的 29 个权重重算同一批五路分数。λ 越大，语言分对选择的影响越大。这里只做诊断，主结果和逐句回放固定 λ = 2.5。</p>'+
+      '<label>语言分权重 λ <select id="sensitivity">'+visible[0].weights.map(w=>
+        '<option value="'+w.weight+'"'+(w.weight===0.63?' selected':'')+'>'+w.weight+
+        (w.weight===2.5?'（主方案）':w.weight===0?'（仅 READ）':'')+'</option>').join('')+'</select></label>'+
+      '<div id="weight-output" aria-live="polite"></div>'+
+      '<p class="quiet">开发集显示八组设置中的最低命中数。重合位置来自两套英文全量实验。λ = 0.63 仅借用原规则的系数，仍按纯 Bayes 计分。</p>','chart')+
+    details('把 λ 固定为 0.63，裁剪还有影响吗',
+      grid(['数据集','仅历史','不裁剪','检索减半','160 上限','160 减不裁剪'],visible.map(s=>{
+        const a=s.cuts063.filter(r=>r.control==='full')
+        const cropped=a.find(r=>r.method==='160')
+        const halved=a.find(r=>r.method==='half')
+        const history=s.cuts063.find(r=>r.control==='history'&&r.method==='full')
+        return row([escape(s.name),fmt(history.control_rate,3)+'%',fmt(cropped.control_rate,3)+'%',fmt(halved.method_rate,3)+'%',
+          fmt(cropped.method_rate,3)+'%',diff(cropped)])
+      }))+
+      '<p class="quiet">五路候选和 READ 代价保持不变。差值为百分点，负值表示改善。</p>','chart')+
+    '<h2>五路不变，调整 0.5B 的前文</h2>'+
     grid(['LM 前文',...visible.map(s=>escape(s.name))],
-      full.methods.map(([k,name])=>row([escape(name),...visible.map(s=>fmtRate(s.scores[k]))],k==='160'?'winner':'')))+
+      full.methods.map(([k,name])=>row([escape(name),...visible.map(s=>fmtRate(s.scores[k]))],k==='160'?'primary-row':'')))+
     '<p class="quiet">ASRU 缺少可靠的跨句顺序，不提供历史。去网页或训练库只影响送入 0.5B 的前文，Flash 的第五路保持不变。</p>'+
     '<h2>上下文实际缩短了多少</h2>'+
     grid(['数据集','原平均 token','裁剪后','少用','少错句 / 多错句'],visible.map(s=>row([escape(s.name),fmt(s.scores.full.mean_tokens,1),fmt(s.scores['160'].mean_tokens,1),
       fmt(100*(1-s.scores['160'].mean_tokens/s.scores.full.mean_tokens),1)+'%',s.cut.improved+' / '+s.cut.worse])))+
-    '<p class="sub">预算按英文词或单个汉字计算，实际 Qwen token 数可超过 160。95% 配对区间按录音分组重抽，ASRU 以单句为单位。</p>'+
+    '<p class="sub">预算按英文词或单个汉字计算，实际 Qwen token 数可超过 160。95% 区间根据 10,000 次配对重抽计算。LS 按章节分组，TALCS 按录音分组，ASRU 按句重抽。</p>'+
     visible.map(s=>details(s.name+' · 计数、覆盖和配对区间',
       '<p>裁剪前后分别有 '+s.scores.full.errors+' 和 '+s.scores['160'].errors+' 个编辑错误，共 '+s.scores['160'].units+' 个参考单位。差值的 95% 区间为 ['+sign(s.cut.low,4)+', '+sign(s.cut.high,4)+'] 个百分点。</p>'+
-      '<p>仅检索减半有 '+s.scores.half.errors+' 个词错，平均前文 '+fmt(s.scores.half.mean_tokens,1)+' 个 token。与不裁剪相比，差值的 95% 区间为 ['+sign(s.half_cut.low,4)+', '+sign(s.half_cut.high,4)+'] 个百分点。</p>'+
+      '<p>仅检索减半有 '+s.scores.half.errors+' 个编辑错误，平均前文 '+fmt(s.scores.half.mean_tokens,1)+' 个 token。与不裁剪相比，差值的 95% 区间为 ['+sign(s.half_cut.low,4)+', '+sign(s.half_cut.high,4)+'] 个百分点。</p>'+
       '<p>本地检索返回可用片段 '+s.status.local+' 句，公开网页提供可用证据 '+s.status.web+' 句。'+s.status.abstain+' 句触发格式、接口或空输入回退，保留原稿并计入分母。</p>','chart')).join('')+
-    '<h2>开发集在全量中重现了吗</h2><p>'+escape(full.retest)+'</p>'+
+    details('Flash 如何生成第五路', (full.web?'<p>经审核的查询请求有 '+full.web.planned+' 条，去重后剩 '+full.web.distinct+' 条。公开检索客户端拦下 '+(full.web.restricted+full.web.blocked)+' 条，实际发出 '+full.web.sent+' 条。其中 '+full.web.ok+' 条返回网页，'+full.web.empty+' 条没有结果。</p>':'')+
+      grid(['数据集','判断是否查证','有网页证据','复核后改词','保留原稿¹'],visible.map(s=>row([
+        escape(s.name),s.status.decisions,s.status.web,s.status.tool_change,s.status.abstain])))+
+      '<p class="quiet">表内按句计数。¹ 只统计接口、格式、输入为空或截断等导致的回退。模型主动保留原句另计。参考答案和目标词表只用于离线评测。</p>','web')+
+    details('第五路单独输出和原规则对照',
+      grid(['数据集','Flash 初稿','Flash 最终稿','原规则四路','原规则五路'],visible.map(s=>row([
+        escape(s.name),...['draft','edited','baseline','guard5'].map(k=>fmtRate(s.scores[k]))])))+
+      '<p class="quiet">初稿和最终稿均执行格式检查。原规则使用 Table 2 的 guard6 和原有语言分，单独列出用于诊断。前面主实验的所有五路结果都使用纯 Bayes。</p>','chart')+
+    '<h2 id="retitle">开发集在全量中重现了吗</h2>'+
+    grid(['命中位置','四路原稿','Flash 初稿','第五路定稿','五路复选'],
+      [['开发集 · 25 处',trace.map(t=>t.m.stages)],['开发集 · 同 23 处',linked.map(t=>t.m.stages)],['全量 · 同 23 处',full.overlap.map(v=>v.stages)]].map(
+        ([name,items])=>row([name,...[0,1,2,3].map(i=>items.reduce((n,s)=>n+s[i].hit,0)+'/'+items.length)])))+
+    '<p class="quiet">开发集采用第 4 轮严格过滤的结果，这批样本参与过调试。全量复测改用同章四路转写历史、训练库检索和按需公开查询。<b>初稿</b>是 Flash 首次返回的转写。<b>第五路定稿</b>包含格式检查和实际触发的工具复核。</p>'+
+    '<p>'+(sameFirst?'两套流程的初稿命中了完全相同的 '+compareStages.filter(({a})=>a[1].hit).length+' 个位置。':'')+
+      '开发集第五路多命中 '+toolOnly.length+' 处，其中 '+toolOnly.filter(({q})=>!q.at).length+' 处在全量流程中没有发出搜索请求。全量复选又丢掉了第五路已经写对的 '+lost.length+' 处。</p>'+
+    details('查看全量复选的覆盖与命中', '<p>'+escape(full.retest)+'</p>','chart')+
+    '<p>'+escape(full.diagnostic)+'</p>'+
+    '<h2 id="swap">同 23 个位置，交换第五路和检索材料</h2>'+
+    '<p class="sub">初始保留全量流程的历史和 160 上限。交换检索材料时，五路仍相同。交换第五路时，使用对应的分段和声学分。所有组合都由同一个 0.5B 按 λ = 2.5 实测。</p>'+
+    crossControls(true)+
+    '<p class="quiet">每行统计相同的 22 句、606 个参考词。「检索含词」表示 0.5B 实际看到的检索材料中有完整目标拼写的次数，忽略大小写，英文所有格也计入。前文长度取每句平均。开发集检索经过调试，包含书目检索和同章补查。交叉对照只用于定位差异，未计入四套主结果。</p>'+
     '<p class="sub">开发集 25 个位置来自 24 句。另两句来自 SPGI-val，未纳入四套全量。点击下面的词可听原音、核对开发集检索过程，并查看全量复测结果。✓ 表示位置命中，× 表示没命中。</p>'+
     '<div class="scroller"><table><thead><tr><th>词项</th><th>四路</th><th>Flash</th><th>未裁剪</th><th>检索减半</th><th>160</th></tr></thead><tbody>'+
     full.overlap.map(v=>{
@@ -496,6 +646,29 @@ function renderAll(){
       return '<tr><td><button data-goto="'+index+'">'+digit(index+1)+' '+escape(v.target)+'</button></td>'+
       ['baseline','edited','full','half','160'].map(k=>'<td class="'+(v['hit_'+k]?'green':'orange')+'">'+(v['hit_'+k]?'✓ ':'× ')+escape(v['word_'+k])+'</td>').join('')+'</tr>'
     }).join('')+'</tbody></table></div>'
+  for(const btn of document.querySelectorAll('[data-jump]')){
+    btn.onclick=()=>{
+      const node=$('#'+btn.dataset.jump)
+      const detail=node.closest('details')
+      if(detail)detail.open=true
+      const destination=detail||node
+      destination.scrollIntoView({block:'start'})
+      if(detail)node.focus({preventScroll:true})
+    }
+  }
+  const selector=$('#sensitivity')
+  function compareWeight(){
+    const chosen=Number(selector.value)
+    const values=visible.map(s=>s.weights.find(w=>w.weight===chosen))
+    const total=k=>values.reduce((count,x)=>count+Number(x[k]),0)
+    $('#weight-output').innerHTML='<p>开发集最低命中 <b>'+values[0].dev_minimum+'/25</b>，全量重合位置命中 <b>'+total('hits')+'/'+total('target_count')+'</b>。</p>'+
+      grid(['数据集','主方案','λ = '+chosen,'主方案漏词','当前漏词'],visible.map((s,i)=>row([
+        escape(s.name),fmtRate(s.scores['160']),'<b>'+fmtRate(values[i])+'</b>',
+        s.scores['160'].delete.toLocaleString('en-US'),values[i].delete.toLocaleString('en-US')])))
+  }
+  bindCross()
+  selector.onchange=compareWeight
+  compareWeight()
   $('#turns').querySelectorAll('[data-goto]').forEach(el=>el.onclick=()=>go(+el.dataset.goto,true))
 }
 let pick=0,last=0,retest=false
@@ -540,6 +713,7 @@ function draw(i,fromTest=false){
   rail.querySelector('[aria-current]')?.removeAttribute('aria-current')
   if(active){active.setAttribute('aria-current','page');active.scrollIntoView({block:'nearest'})}
   $('#all').classList.toggle('active',i<0)
+  $('#to-all').hidden=i<0||!full
   $('#prev').disabled=i<1
   $('#next').disabled=i===trace.length-1
   $('#next').innerHTML=(i<0?'回到关键词':'下一条')+icon('arrow')
@@ -560,12 +734,12 @@ function fromHash(){
   draw(location.hash==='#all'&&full?-1:i,location.hash.startsWith('#retest-'))
 }
 $('#all').hidden=!full
-$('#all').onclick=()=>go(-1)
+$('#all').onclick=$('#to-all').onclick=()=>go(-1)
 $('#prev').onclick=()=>{if(pick>0)go(pick-1)}
 $('#next').onclick=()=>go(pick<0?last:pick+1)
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&mobile.matches)toggleSide(false)
-  if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey||pick<0)return
+  if(['INPUT','SELECT'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey||pick<0)return
   if(e.key==='ArrowLeft'&&pick>0)go(pick-1)
   if(e.key==='ArrowRight'&&pick<trace.length-1)go(pick+1)
 })

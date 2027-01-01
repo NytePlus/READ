@@ -1,6 +1,6 @@
 # 实验目的：在无模型密钥的外网客户端通过现有 DDGS 接口对公开短查询只检索一次，保留时间和失败情况。
-# Engines | worker bound | results per query | model calls
-# DDGS    |            2 |                 5 | 0
+# Client | unique | restricted | searched | hits | empty | errors
+# DDGS   |   1129 |        425 |      704 |  630 |    74 |      0
 """Public client. No corpus paths or model dependencies."""
 
 import hashlib
