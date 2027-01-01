@@ -1,5 +1,7 @@
 # Table 2 四系统 ASR → REFLECT 硬回退
 
+> 连续融合、纯 ASR 端点和强单系统之间的同候选对照见[重打分的统计学习分析](rescore-risk/README.md)。
+
 在实验分支 experiment/reflect-mi 运行。旧版 [READ 与 LM 的 KL](table2-kl-gate.md) 使用不同的参考分布与回退输出，不能用于解释本实验。
 
 ## 评分

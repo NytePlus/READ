@@ -1,5 +1,7 @@
 # 中文 NeMo 的概率能校准到什么程度？
 
+> 这里只分析 NeMo 的候选概率。有关四系统 Table 2 重打分的决策风险、可达下限和跨域验证，请见[统计学习分析](../rescore-risk/README.md)。
+
 研究报告　/　五个语料 · 九章方法
 
 [PDF 阅读版](report.pdf)　·　[离线 HTML](report.html)　·　[逐模型 CSV](metrics.csv)　·　[完整指标](results.json)　·　[复现实验](reproduce.md)
