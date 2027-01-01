@@ -1,0 +1,53 @@
+services:
+  search:
+    image: docker.io/searxng/searxng@sha256:3ff41d050c343b737391140544310d7b4f0a99a27a7d6c0ea49e826a06e51efc
+    restart: "no"
+    ports:
+      - "127.0.0.1::8080"
+    entrypoint: ["/bin/sh", "-ec", "cp /run/read-settings.yml /etc/searxng/settings.yml && exec /usr/local/searxng/entrypoint.sh"]
+    configs:
+      - source: settings
+        target: /run/read-settings.yml
+    tmpfs:
+      - /etc/searxng
+      - /var/cache/searxng
+    environment:
+      GRANIAN_WORKERS: "1"
+      GRANIAN_LOG_LEVEL: "warning"
+    logging:
+      driver: "none"
+configs:
+  settings:
+    content: |
+      use_default_settings:
+        engines:
+          keep_only: ["bing","mwmbl","brave","360search","wikisource"]
+      general:
+        debug: false
+        instance_name: "READ 6 local search"
+        enable_metrics: false
+      server:
+        secret_key: "${READ_LOCAL_SEARCH_SECRET:?ephemeral local secret required}"
+        limiter: false
+        public_instance: false
+        image_proxy: false
+        bind_address: "0.0.0.0"
+        port: 8080
+      search:
+        autocomplete: ""
+        formats: [html, json]
+      outgoing:
+        request_timeout: 12.0
+        max_request_timeout: 20.0
+      engines:
+        - name: bing
+          disabled: false
+          base_url: https://cn.bing.com
+        - name: mwmbl
+          disabled: false
+        - name: brave
+          disabled: false
+        - name: 360search
+          disabled: false
+        - name: wikisource
+          disabled: false

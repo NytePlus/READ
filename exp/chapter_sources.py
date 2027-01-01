@@ -27,11 +27,11 @@ def validate(books, stems):
         raise ValueError("Expected at most four cue prefixes")
 
 
-def project(dataset, rows):
+def project(dataset, rows, *, order=position):
     grouped = defaultdict(list)
     result = {}
     for uid, r in rows.items():
-        group, num = position(dataset, uid)
+        group, num = order(dataset, uid)
         m = r["chapter"]
         validate(m["books"], m["stems"])
         grouped[group].append((num, uid, m))
@@ -48,8 +48,8 @@ def project(dataset, rows):
     return result
 
 
-def citations(dataset, data, rows, cache):
-    manifest = project(dataset, rows)
+def citations(dataset, data, rows, cache, *, order=position):
+    manifest = project(dataset, rows, order=order)
     entries = {}
     if cache:
         with cache.open() as f:

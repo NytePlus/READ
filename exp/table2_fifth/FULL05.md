@@ -1,5 +1,7 @@
 # 全量 Table 2 实验
 
+[后续两套全量复测](DEVFULL.md)使用更早的真实转写和 Dev 工具规划。本页保留先前使用机器历史、训练库和按需联网的四套全量实验。
+
 [四套汇总](full05-overview.csv) · [全部方法](full05-metrics.csv) · [逐步关键词命中](full05-stages.csv) · [交换检索和第五路](full05-cross.csv) · [重放核对](full05-receipts.csv)
 
 ## 四套全量结果

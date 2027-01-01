@@ -1,5 +1,7 @@
 # Table 2 的第五路、Qwen2-0.5B 和纯 Bayes 复选
 
+[重新调用 Flash 和实时搜索的 24 句复测](DDGS25.md)使用相同音频和 GT 历史，记录新旧候选与检索上下文的交叉打分。下文八组使用先前的检索存档。
+
 [四套全量与裁剪对照](FULL05.md) · [开发集逐位置](bayes05-positions.csv) · [八组汇总](bayes05-summary.csv) · [长度对照](bayes05-crop.csv) · [权重对照](bayes05-sensitivity.csv)
 
 ## 24 句能告诉我们什么

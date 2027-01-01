@@ -1,5 +1,11 @@
 # Table 2 的第五路转写与复选
 
+[LS-clean、ASRU-test 按 Dev 流程复测](DEVFULL.md) · [25 个位置受控复测](DDGS25.md) · [逐词对照](ddgs25-compare.csv) · [固定候选与检索材料的交叉复测](ddgs25-cross-totals.csv)
+
+默认检索已切回 DDGS。固定同一批 24 句的 Flash 初稿和查询计划，SearXNG 五路命中 16/25，DDGS 命中 20/25。恢复原 Dev 计划重新检索后，Flash 单独命中 25/25，五路命中 23/25。完整 Dev 存档可复现 25/25。两套全量沿用启动时的 SearXNG。与同上下文四路相比，五路的 LS-clean WER 从 1.746% 降到 1.718%，ASRU-test MER 从 11.761% 升到 11.892%。两者均未超过原 Table 2。下文四套全量是更早使用机器历史、训练库和按需联网的实验。
+
+## 先前的四套全量对照
+
 [0.5B 纯 Bayes 与四套全量对照](FULL05.md) · [开发集 25 个关键词位置](BAYES05.md) · [早期 7B 与门限对照](LIVE24.md)
 
 当前方案使用一条 DeepSeek Flash 后修正稿、四路 ASR 以及 Qwen2-0.5B 基础模型。按 `READ + 2.5 × NLL` 逐段取最小值。四套全量中分别比较不裁剪、统一预算和仅减半检索，开发集与全量的历史及检索条件分列。

@@ -1,0 +1,9 @@
+﻿condition,n,errors,units,hits
+original,24,17,643,22
+current,24,19,643,20
+short_archive,24,17,643,22
+short_live,24,19,643,20
+equal_archive,24,18,643,21
+equal_live,24,22,643,18
+long_archive,24,18,643,21
+long_live,24,22,643,18

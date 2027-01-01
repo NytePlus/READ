@@ -205,6 +205,15 @@ class GroundedPostEditor(PublicPostEditor):
         plan = check.plan(hyp)
         other = self._source().plan(hyp)
         docs, stats = self.collect(hyp, text, plan, other)
+        return self.finish_collected(hyp, draft, plan, other, docs, stats)
+
+    def finish_collected(self, hyp, draft, plan, other, docs, stats):
+        """Finish the same statement after collect(), including on a separate gateway host."""
+        _, check = self._editors()
+        text = draft["generated"]
+        stats = dict(stats)
+        if "chapter" in stats:
+            stats["chapter"] = dict(stats["chapter"])
         eligible = grounded_cues(hyp, text, plan, docs)
         result = check.verify_edits(
             hyp, draft, plan, docs, extract=True, citation_only=True, eligible=eligible

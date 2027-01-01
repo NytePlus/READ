@@ -1,0 +1,6 @@
+engine,stage,unique_searches,first_errors,terminal_errors,publications,elapsed_s
+SearXNG,base,117,0,0,0,20.149
+SearXNG,ed,35,0,0,0,7.918
+DDGS,base,117,15,0,59,353.247
+DDGS,ed,25,5,0,67,140.448
+DDGS,chapter,0,0,0,12,65.988

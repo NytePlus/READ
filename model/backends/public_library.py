@@ -91,28 +91,39 @@ def requested_books(hits, prefixes, limit=10):
     return urls[:limit]
 
 
-def plain_chapter(link, keys):
+def chapter_text(link):
     """Fetch UTF-8 text only from a fixed public book endpoint, never forward cue text."""
     import httpx
 
     url = book_url(link)
-    if not url or not keys or len(keys) > 4 or not all(re.fullmatch("[a-z]{4}", key) for key in keys):
-        raise ValueError("Expected an approved public book and bounded cue prefixes")
+    if not url:
+        raise ValueError("Expected an approved public book")
     num = url.split("/")[-3]
     endpoint = f"{ROOT}/cache/epub/{num}/pg{num}.txt"
     data = bytearray()
     try:
         with httpx.stream("GET", endpoint, timeout=20, follow_redirects=False) as r:
             if r.status_code != 200 or "text/plain" not in r.headers.get("content-type", ""):
-                return []
+                return ""
             for block in r.iter_bytes(65536):
                 if len(data) + len(block) > 7_000_000:
                     break
                 data.extend(block)
     except httpx.HTTPError:
-        return []
-    text = data.decode("utf-8-sig", errors="replace")
+        return ""
+    return data.decode("utf-8-sig", errors="replace")
+
+
+def chapter_fragments(text, keys):
+    """Apply the same per-key extraction to many requests for a single public book."""
     samples = []
     for key in keys:
         samples.extend(fragments(text, [key]))
     return list(dict.fromkeys(samples))
+
+
+def plain_chapter(link, keys):
+    """Fetch and filter one approved chapter request."""
+    if not book_url(link) or not keys or len(keys) > 4 or not all(re.fullmatch("[a-z]{4}", key) for key in keys):
+        raise ValueError("Expected an approved public book and bounded cue prefixes")
+    return chapter_fragments(chapter_text(link), keys)

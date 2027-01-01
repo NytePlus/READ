@@ -1,0 +1,13 @@
+﻿dataset,metric,control,method,units,groups,improved,worse,difference,pp,low,high
+LS-clean,WER,official,bayes,53027,87,129,157,104,0.19613,0.06728,0.33946
+LS-clean,WER,four,bayes,53027,87,51,14,-15,-0.02829,-0.1065,0.07771
+LS-clean,WER,draft,bayes,53027,87,203,196,-420,-0.79205,-1.28787,-0.36515
+LS-clean,WER,flash,bayes,53027,87,206,195,-424,-0.79959,-1.29392,-0.37144
+LS-clean,WER,prior_sweep,bayes,53027,87,92,94,32,0.06035,-0.03764,0.17564
+LS-clean,WER,draft,flash,53027,87,1,5,4,0.00754,0.0,0.01686
+ASRU-test,MER,official,bayes,203878,16152,1349,6621,9625,4.72096,4.55556,4.88754
+ASRU-test,MER,four,bayes,203878,16152,438,606,266,0.13047,0.07365,0.18586
+ASRU-test,MER,draft,bayes,203878,16152,3560,5117,2396,1.17521,0.97872,1.37265
+ASRU-test,MER,flash,bayes,203878,16152,3561,5116,2393,1.17374,0.97712,1.37118
+ASRU-test,MER,prior_sweep,bayes,203878,16152,683,4316,6291,3.08567,2.9437,3.2231
+ASRU-test,MER,draft,flash,203878,16152,0,3,3,0.00147,0.0,0.00343

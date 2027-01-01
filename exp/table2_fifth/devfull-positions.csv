@@ -1,0 +1,26 @@
+﻿number,position,target,four_hit,four,draft_hit,draft,draft_bayes_hit,draft_bayes,flash_hit,flash,history_only_hit,history_only,bayes_hit,bayes,dev_hit,dev,prior_sweep_hit,prior_sweep,original_coverage,draft_coverage,coverage
+1,6,mingoes,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,0,mingos,1,mingoes,0,mingos,1,1,1
+2,33,treddleston,0,treadleston,1,treddleston,0,treadleston,1,treddleston,0,treadleston,1,treddleston,1,treddleston,0,treadleston,1,1,1
+3,11,abbe conti,0,abbey conti,1,abbe conti,0,abbey conte,1,abbe conti,0,abbey conte,0,abbey conti,1,abbe conti,0,abbey conti,1,1,1
+4,1,quinson,0,quincon,0,quincon,0,quincon,0,quincon,0,quincon,0,quincon,1,quinson,1,quinson,1,1,1
+5,22,rufus,0,ruffus,1,rufus,1,rufus,1,rufus,1,rufus,1,rufus,1,rufus,1,rufus,1,1,1
+6,13,horace,0,horrence,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,1,1
+7,10,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas,1,1,1
+8,7,wylder,0,wilder,0,wilder,0,wilder,1,wylder,0,wilder,0,wilder,1,wylder,0,wilder,0,0,1
+9,1,wylder,0,wilder,0,wilder,0,wilder,1,wylder,0,wilder,1,wylder,1,wylder,0,wilder,1,1,1
+10,6,wylder,0,wilder,0,had,0,wilder,0,had,0,wilder,0,wilder,1,wylder,0,wilder,1,1,1
+11,6,wylder,1,wylder,1,wylder,0,wilder,1,wylder,0,wilder,1,wylder,1,wylder,1,wylder,1,1,1
+12,2,wylder,1,wylder,1,wylder,0,wilder,1,wylder,0,wilder,1,wylder,1,wylder,1,wylder,1,1,1
+13,0,apomorphine,0,epimorphine,0,epimorphine,0,epimorphine,0,epimorphine,0,epimorphine,1,apomorphine,1,apomorphine,0,epimorphine,1,1,1
+14,20,invalides,0,invalide,1,invalides,0,invalid,1,invalides,0,invalid,0,invalid,1,invalides,0,invalid,1,1,1
+15,2,sharduris,0,shardouris,0,sargon,0,shardouris,0,sargon,0,shardouris,0,shardouris,1,sharduris,0,chandurus,0,0,0
+16,7,sharduris,0,shadurris,0,shadurris,0,chardoris,0,shadurris,0,chardoris,0,chardoris,1,sharduris,0,shadurris,0,0,0
+17,9,sharduris,0,shardouris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,sharduris,1,1,1
+18,0,wylder,0,wilder,0,wilder,0,wilder,1,wylder,0,wilder,1,wylder,1,wylder,0,wilder,1,1,1
+19,11,wylder,0,wilder,0,wilder,0,wilder,1,wylder,0,wilder,1,wylder,1,wylder,0,wilder,0,0,1
+20,29,peppino,0,pepino,1,peppino,0,pepino,1,peppino,0,pepino,0,pepino,1,peppino,0,pepino,1,1,1
+21,1,dumas,1,dumas,1,dumas,0,tumors,1,dumas,0,tumors,1,dumas,1,dumas,1,dumas,1,1,1
+21,3,zemstvos,0,zamstovs,1,zemstvos,0,gemstones,1,zemstvos,0,gemstones,1,zemstvos,1,zemstvos,1,zemstvos,0,1,1
+22,7,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,1,1,1
+23,3,apomorphine,0,apomorphin,0,opdivo,0,apomorphin,1,apomorphine,1,apomorphine,1,apomorphine,1,apomorphine,,,1,1,1
+24,16,horace,0,∅,1,horace,1,horace,1,horace,1,horace,1,horace,1,horace,,,0,1,1

@@ -1,0 +1,13 @@
+﻿number,position,target,covered4,covered5,dev_history_size,history_size,same_history,history_literal,evidence_literal,chapter,hit_official,word_official,hit_draft,word_draft,hit_flash,word_flash,hit_four,word_four,hit_bayes,word_bayes
+1,6,mingoes,1,1,20,20,1,0,1,1,0,mingos,0,mingos,0,mingos,1,mingoes,1,mingoes
+2,33,treddleston,1,1,9,9,1,0,0,0,0,treadleston,1,treddleston,1,treddleston,0,treadleston,1,treddleston
+3,11,abbe conti,1,1,2,2,1,0,0,0,0,abbey conti,1,abbe conti,1,abbe conti,0,abbey conti,0,abbey conti
+4,1,quinson,1,1,15,16,0,0,0,0,0,quincon,1,quinson,1,quinson,0,quincon,0,quincon
+5,22,rufus,1,1,2,2,1,0,0,0,0,ruffus,1,rufus,1,rufus,1,rufus,1,rufus
+6,13,horace,1,1,5,6,0,0,0,0,0,horrence,1,horace,1,horace,1,horace,1,horace
+7,10,dumas,1,1,0,0,1,0,1,0,1,dumas,1,dumas,1,dumas,1,dumas,1,dumas
+8,7,wylder,0,1,7,7,1,0,0,0,0,wilder,0,wilder,1,wylder,0,wilder,0,wilder
+9,1,wylder,1,1,11,12,0,1,0,0,0,wilder,1,wylder,1,wylder,1,wylder,1,wylder
+10,6,wylder,1,1,4,4,1,0,0,0,0,wilder,0,had,0,had,0,wilder,0,wilder
+11,6,wylder,1,1,13,13,1,0,1,0,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder
+12,2,wylder,1,1,16,17,0,1,0,0,1,wylder,1,wylder,1,wylder,1,wylder,1,wylder

@@ -46,6 +46,11 @@ def search_once(query: str, *, archive: bool = False, stage: str = "r1") -> list
         if str(exc) == "No results found.":
             return []
         raise OSError("DDGS lookup failed") from None
+    return public_hits(rows, archive=archive, library_mode=library_mode)
+
+
+def public_hits(rows, *, archive, library_mode):
+    """Apply the same URL, host, book, field size and hit limits to either engine."""
     results = []
     for row in rows:
         if not isinstance(row, dict):
