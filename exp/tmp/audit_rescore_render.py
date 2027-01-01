@@ -1,6 +1,6 @@
-# Typeset the reviewed Markdown and regenerate both quantitative figures from the released aggregates.
+# Typeset the reviewed Markdown and regenerate the three quantitative figures from the released aggregates.
 # report_pages  figures  datasets
-# 15            3        8
+# 8             3        8
 from pathlib import Path
 import json
 import re
@@ -152,23 +152,20 @@ tr:nth-child(even){background:#f8fafa}
 .eq{font-family:"Times New Roman","PingFang SC",serif;font-size:17px;text-align:center;line-height:1.48;color:#112f40;background:#f3f6f7;margin:13px 0;padding:9px 8px}
 sub,sup{font-size:.75em;line-height:0}
 svg{width:100%;height:auto;display:block;margin:12px 0}
-#p02 td,#p10 td,#p15 td{white-space:normal;text-align:left}
-#p02 td:first-child,#p10 td:first-child{white-space:nowrap}
-#p15 th:first-child{width:24%}
-#p15 th:nth-child(2){width:38%}
-#p15 td{vertical-align:top;padding:9px 8px}
-.dense{font-size:14.9px;line-height:1.62}
-.dense p{margin:9px 0}
-.dense h3{margin-top:14px}
-.dense table{font-size:13.25px;margin:11px 0}
-.dense td,.dense th{padding:5.5px 6px}
-.dense .eq{margin:9px 0;padding:7px 5px;font-size:16px}
-#p12 td,#p12 th{font-size:12.85px;padding:6px 5px}
-#p12 table:nth-of-type(2) th:last-child{white-space:normal}
-#p15 .eq{font-size:16.4px}
-#p10{font-size:14.55px}
-#p14 .eq{font-size:15.6px}
-#p12 table{font-size:13px}
+h1{font-size:25px;margin-bottom:4px}
+h2{font-size:21.7px;letter-spacing:-.005em;margin-bottom:16px}
+h3{margin:14px 0 9px}
+#p01 h2{font-size:21.5px;margin:14px 0 10px}
+#p01 p:has(>a:first-child){margin:3px 0 9px}
+.dense{font-size:15.15px;line-height:1.65}
+.dense p{margin:11px 0}
+.dense table{font-size:13.6px;margin:14px 0}
+.dense th,.dense td{padding:6.5px 6px}
+.dense .eq{margin:12px 0;padding:8px 4px;font-size:16.7px}
+#p01,#p03{font-size:14.8px}
+#p03 table,#p08 table{font-size:13px}
+#p03 th,#p03 td,#p08 th,#p08 td{padding:6px 5.5px}
+#p02 td:nth-child(2){text-align:left}
 @media print{html{background:white}section{margin:0;box-shadow:none}}
 @media screen and (max-width:805px){section{width:100%;height:auto;min-height:0;padding:24px 5vw}footer{position:static;margin-top:20px}table{display:block;overflow:auto}td,th{font-size:13px}body{font-size:16px}.dense{font-size:15px}h1,h2{font-size:23px}}
 """
@@ -239,7 +236,7 @@ def main():
     for k, v in figures.items():
         (HERE / k).write_text(v + "\n")
     source = (HERE / "README.md").read_text().strip().split("<!-- page -->")
-    assert len(source) == 15
+    assert len(source) == 8
     parser = MarkdownIt("commonmark", {"html": True}).enable("table")
     contents = []
     for i, raw in enumerate(source, 1):
@@ -261,14 +258,14 @@ def main():
             html,
         )
         assert "<img" not in html
-        cls = "dense" if i in [3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14] else ""
-        header = "<header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header>"
-        footer = f"<footer><span>实验分支　experiment/reflect-mi</span><b>{i:02d}　/　{len(source)}</b></footer>"
+        cls = "dense"
+        header = "<header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header>"
+        footer = f"<footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>{i:02d}　/　{len(source)}</b></footer>"
         contents.append(
             f'<section class="{cls}" id="p{i:02d}">{header}<main>{html}</main>{footer}</section>'
         )
     head = (
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFLECT 重打分的优化空间有多大？</title><style>'
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFLECT 重打分的八个实证结论</title><style>'
         + CSS
         + "</style></head><body>"
     )

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFLECT 重打分的优化空间有多大？</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REFLECT 重打分的八个实证结论</title><style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{background:#e6e9e9;color:#172d3a;font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -28,216 +28,26 @@ tr:nth-child(even){background:#f8fafa}
 .eq{font-family:"Times New Roman","PingFang SC",serif;font-size:17px;text-align:center;line-height:1.48;color:#112f40;background:#f3f6f7;margin:13px 0;padding:9px 8px}
 sub,sup{font-size:.75em;line-height:0}
 svg{width:100%;height:auto;display:block;margin:12px 0}
-#p02 td,#p10 td,#p15 td{white-space:normal;text-align:left}
-#p02 td:first-child,#p10 td:first-child{white-space:nowrap}
-#p15 th:first-child{width:24%}
-#p15 th:nth-child(2){width:38%}
-#p15 td{vertical-align:top;padding:9px 8px}
-.dense{font-size:14.9px;line-height:1.62}
-.dense p{margin:9px 0}
-.dense h3{margin-top:14px}
-.dense table{font-size:13.25px;margin:11px 0}
-.dense td,.dense th{padding:5.5px 6px}
-.dense .eq{margin:9px 0;padding:7px 5px;font-size:16px}
-#p12 td,#p12 th{font-size:12.85px;padding:6px 5px}
-#p12 table:nth-of-type(2) th:last-child{white-space:normal}
-#p15 .eq{font-size:16.4px}
-#p10{font-size:14.55px}
-#p14 .eq{font-size:15.6px}
-#p12 table{font-size:13px}
+h1{font-size:25px;margin-bottom:4px}
+h2{font-size:21.7px;letter-spacing:-.005em;margin-bottom:16px}
+h3{margin:14px 0 9px}
+#p01 h2{font-size:21.5px;margin:14px 0 10px}
+#p01 p:has(>a:first-child){margin:3px 0 9px}
+.dense{font-size:15.15px;line-height:1.65}
+.dense p{margin:11px 0}
+.dense table{font-size:13.6px;margin:14px 0}
+.dense th,.dense td{padding:6.5px 6px}
+.dense .eq{margin:12px 0;padding:8px 4px;font-size:16.7px}
+#p01,#p03{font-size:14.8px}
+#p03 table,#p08 table{font-size:13px}
+#p03 th,#p03 td,#p08 th,#p08 td{padding:6px 5.5px}
+#p02 td:nth-child(2){text-align:left}
 @media print{html{background:white}section{margin:0;box-shadow:none}}
 @media screen and (max-width:805px){section{width:100%;height:auto;min-height:0;padding:24px 5vw}footer{position:static;margin-top:20px}table{display:block;overflow:auto}td,th{font-size:13px}body{font-size:16px}.dense{font-size:15px}h1,h2{font-size:23px}}
-</style></head><body><section class="" id="p01"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h1>REFLECT 重打分的优化空间有多大？</h1>
-<p><a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/report.pdf">PDF 阅读版</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/report.html">离线网页</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/results.json">完整数据</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/metrics.csv">逐项对照</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/reproduce.md">复现说明</a></p>
-<p>Table 2 的四套语料共有 36,711 句，每句已有识别候选。我们要决定，下一轮实验应把精力放在调语言模型权重、改变可用分数，还是扩大候选集合。判断依据是每一步能够减少多少编辑错误，以及其中多少能靠开发集学到。</p>
-<p><strong>结论先行。</strong> 把开发集选出的全局 λ 换成事后最好的全局 λ，只能消化现有可纠正错误的 <strong>1.36% 至 5.13%</strong>。即使允许看着答案逐段调 λ，仍有 <strong>37.01% 至 44.36%</strong> 的空间触及不到。这里的分母是原 REFLECT 与固定对齐候选所能达到的最低错误数之差。</p>
-<h3>用同一批语音检验这个判断</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">原 REFLECT</th>
-<th style="text-align:right">事后调 λ 至多少错</th>
-<th style="text-align:right">引入 ASR 分数后少错</th>
-<th style="text-align:right">后者错误率</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">1.5351%</td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">58</td>
-<td style="text-align:right">1.4257%</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">3.1164%</td>
-<td style="text-align:right">41</td>
-<td style="text-align:right">171</td>
-<td style="text-align:right">2.7930%</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">7.1788%</td>
-<td style="text-align:right">223</td>
-<td style="text-align:right">870</td>
-<td style="text-align:right">6.7521%</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">9.0108%</td>
-<td style="text-align:right">106</td>
-<td style="text-align:right">1,003</td>
-<td style="text-align:right">8.7114%</td>
-</tr>
-</tbody>
-</table>
-<p>英文报告 WER，中英混合报告 MER。中间两列计编辑错误数。事后调 λ 看过测试答案，只用于界定上限。最后两列来自开发集选参的同一项干预，在原代价上加入四个 ASR 对候选整句的校准分数。它能选择原来无论怎样调全局 λ 都达不到的结果。</p>
-<h3>一条能改变决策的反例</h3>
-<p>TALCS 上四路联合打分比原 REFLECT 少 1,003 错，却比直接采用 Omni 原输出多 598 错，比只把 Omni 分数加回 REFLECT 多 1,390 错。前一个比较受少数超长输出影响，后一个差异在分组重采样下仍清楚。以原 REFLECT 为唯一对照会高估这套方案的实用价值。</p>
-<p><strong>建议先验证分数的增量价值。</strong> 英文和 ASRU 保留四路连续融合做候选方案。TALCS 必须同时比较 Omni 原输出、只加 Omni 分数、按域校准四路这三项。没有新留出集之前，保持默认系统不变。</p>
-<blockquote>
-<p>这是既有 Table 2 缓存上的探索性分析。报告区分使用答案的下限、固定规则的测试结果，以及看到结果后追加的机制检查。第 2 至 5 节界定空间，第 6 至 11 节检验可学习性，第 12 至 15 节讨论不确定性与下一轮实验。</p>
-</blockquote>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>01　/　15</b></footer></section>
-<section class="" id="p02"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>02　先定义学习问题，再谈误差来源</h2>
-<p>设 X 是音频和可用历史，Y 是参考转写，N 是参考长度，A(X) 是可选整句集合。Z 包含候选本身以及决策时能看到的分数、长度等信息。策略 π 从中选一句，损失 d 是拼好整句后的编辑距离。我们用测试域 P 下的风险评价策略。</p>
-<div class="eq">R(π) = E<sub>P</sub>[d(π(Z), Y)] / E<sub>P</sub>[N]　　　样本估计为　Σᵢ dᵢ / Σᵢ Nᵢ</div>
-<p>分母与策略无关。按总错误数做经验风险最小化，与按语料 WER 或 MER 选参等价。逐句平均 dᵢ/Nᵢ 会放大短句的影响。不同语料合并时，哪一类样本占了更多参考单元也会影响最优参数。</p>
-<h3>固定候选集后，还有三道限制</h3>
-<p>以下各项均省略相同分母 E[N]。决策信息 Z 包含候选，策略族 H 只能访问 Z。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">量</th>
-<th style="text-align:left">定义</th>
-<th style="text-align:left">允许看到的信息</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">C</td>
-<td style="text-align:left">E[min<sub>a∈A</sub> d(a,Y)]</td>
-<td style="text-align:left">已知参考，从候选中挑最优</td>
-</tr>
-<tr>
-<td style="text-align:left">V</td>
-<td style="text-align:left">E[min<sub>a∈A</sub> E[d(a,Y) ∣ Z]]</td>
-<td style="text-align:left">已知真实条件风险，决策只用 Z</td>
-</tr>
-<tr>
-<td style="text-align:left">H*</td>
-<td style="text-align:left">inf<sub>π∈H</sub> E[d(π(Z),Y)]</td>
-<td style="text-align:left">再受评分公式和共享参数限制</td>
-</tr>
-<tr>
-<td style="text-align:left">R<sub>fit</sub></td>
-<td style="text-align:left">E[d(π̂(Z),Y)]</td>
-<td style="text-align:left">用有限开发数据拟合后，在目标域使用</td>
-</tr>
-</tbody>
-</table>
-<div class="eq">R<sub>fit</sub> = C + (V − C) + (H* − V) + (R<sub>fit</sub> − H*)</div>
-<p>四项依次代表候选覆盖留下的错误、观测信息的限制、策略族的近似误差，以及有限样本拟合和跨域迁移的合计代价。因为先看答案再取最小值更有利，且受限规则是所有可测规则的子集，各差额非负。拟合后的规则视作已固定，期望取自目标域新样本。</p>
-<p><strong>可识别性的边界。</strong> 同一语音通常只有一条参考，无法仅凭这些缓存恢复真实条件风险 V。后文能精确计算的是样本上逐层放宽决策限制后的最低误差。它能排除没有足够空间的方向，无法把每个差额单独解释成模型偏差、估计方差或不可约噪声。</p>
-<blockquote>
-<p>项目中的“Bayes”是 R + λL 这一条既有打分规则的名称。统计决策论中的 Bayes 动作需最小化条件期望编辑损失，二者没有先验的等价关系。</p>
-</blockquote>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>02　/　15</b></footer></section>
-<section class="dense" id="p03"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>03　把候选、分数与评估单位固定下来</h2>
-<p>原实验把 Whisper large-v3、Whisper medium、NeMo、Qwen2.5-Omni-7B 的首选转写对齐成片段。对 LM 规范化后相同的片段只保留最低 READ 代价的表面文本。无分歧处固定。重复出现的次数不进入代价。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">数据集</th>
-<th style="text-align:right">句数</th>
-<th style="text-align:right">参考单元</th>
-<th style="text-align:right">分歧段</th>
-<th style="text-align:right">分组数</th>
-<th style="text-align:left">用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-dev-clean</td>
-<td style="text-align:right">2,703</td>
-<td style="text-align:right">54,798</td>
-<td style="text-align:right">1,604</td>
-<td style="text-align:right">40</td>
-<td style="text-align:left">英文主开发</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-dev-other</td>
-<td style="text-align:right">2,864</td>
-<td style="text-align:right">51,528</td>
-<td style="text-align:right">2,401</td>
-<td style="text-align:right">33</td>
-<td style="text-align:left">额外开发对照</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU-dev</td>
-<td style="text-align:right">16,123</td>
-<td style="text-align:right">203,378</td>
-<td style="text-align:right">23,043</td>
-<td style="text-align:right">105</td>
-<td style="text-align:left">混合开发</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS-dev</td>
-<td style="text-align:right">5,000</td>
-<td style="text-align:right">113,913</td>
-<td style="text-align:right">10,342</td>
-<td style="text-align:right">1,010</td>
-<td style="text-align:left">混合开发</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">2,620</td>
-<td style="text-align:right">53,027</td>
-<td style="text-align:right">1,721</td>
-<td style="text-align:right">40</td>
-<td style="text-align:left">测试</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">2,939</td>
-<td style="text-align:right">52,882</td>
-<td style="text-align:right">2,659</td>
-<td style="text-align:right">33</td>
-<td style="text-align:left">测试</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">16,152</td>
-<td style="text-align:right">203,878</td>
-<td style="text-align:right">22,993</td>
-<td style="text-align:right">16,152</td>
-<td style="text-align:left">测试</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">15,000</td>
-<td style="text-align:right">335,031</td>
-<td style="text-align:right">31,786</td>
-<td style="text-align:right">1,066</td>
-<td style="text-align:left">测试</td>
-</tr>
-</tbody>
-</table>
-<h3>原规则 B 如何选出转写</h3>
-<p>对第 i 句第 s 段，R 是 CosyVoice2 READ 代价，L 是 Qwen2-0.5B Base 语言模型代价。两者都越小越好。对齐和缓存历史固定，每段独立选择，再拼接成整句。</p>
-<div class="eq">a<sub>is</sub>(λ) = arg min<sub>j</sub> { R<sub>isj</sub> + λ L<sub>isj</sub> }，　λ ≥ 0</div>
-<p>英文在 LS-dev-clean 上选 λ = 1.01。ASRU-dev 与 TALCS-dev 合计编辑数选 λ = 0.48。除 ASRU 不跨句外，沿用已有识别历史。改选以后不重算后文 LM。英文按整句归一化后的词计错，混合语料按汉字和拉丁词计错。没有声学阈值、投票或运行时回退。</p>
-<h3>两个不同的决策集合</h3>
-<p><strong>全拼接集合 A。</strong> 每个分歧段任选一个保留项。用它回答原评分公式能到哪里。英文逐条拼接再规范化，混合语料用每个参考前缀的最短编辑距离做动态规划，保留跨段对齐能力。</p>
-<p><strong>已评分短名单 K。</strong> 四条对齐路径与 B 的拼接句去重，最多五句。只有这里具备四个系统对同一批整句的分数。比较新证据时，B 也在这份名单里，故其首选和原系统完全相同。没有为未评分拼接句补造似然。</p>
-<blockquote>
-<p><strong>核对方式。</strong> 在原始测试集逐句复算 B 与纯 READ，复核所有已评分候选的文本与编辑数。英文少量输出经规范化合并后发生变化，因此单系统基准重新从原始首选转写算分。TALCS 的 Omni 原输出与对齐路径逐句一致。</p>
-</blockquote>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>03　/　15</b></footer></section>
-<section class="dense" id="p04"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>04　把同一批可纠正错误逐层分开</h2>
-<p>先让评估者看见参考答案，逐步放宽可选规则。每个阶段都最小化整句编辑数，得到一列只能下降的数值。以下均为错误数，不是百分比。</p>
+</style></head><body><section class="dense" id="p01"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h1>REFLECT 重打分的八个实证结论</h1>
+<p><a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/report.pdf">PDF</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/report.html">离线网页</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/results.json">数据</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/reproduce.md">方法与复现</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/protocol.md">分析顺序</a></p>
+<h2>01　全局 λ 最多挽回 5.13% 的可纠正错误</h2>
+<p><strong>即使允许看测试答案，继续细调一个全局 λ 的收益也很小。</strong> Table 2 四套测试集共 36,711 句。固定四路识别的对齐片段、候选去重与 LM 历史，在每个测试集上单独穷尽所有非负 λ，最多挽回 8、41、223、106 个编辑错误。这里的分母是原规则与任意拼接下限的差额，5.13% 对应 LS-other 的 41/799。</p>
 <table>
 <thead>
 <tr>
@@ -246,8 +56,8 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <th style="text-align:right">全局 G</th>
 <th style="text-align:right">逐句 U</th>
 <th style="text-align:right">逐段 S</th>
-<th style="text-align:right">非支配 P</th>
-<th style="text-align:right">全拼接 O</th>
+<th style="text-align:right">任意拼接 O</th>
+<th style="text-align:right">可纠正 B−O</th>
 </tr>
 </thead>
 <tbody>
@@ -257,8 +67,8 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:right">806</td>
 <td style="text-align:right">597</td>
 <td style="text-align:right">592</td>
-<td style="text-align:right">591</td>
 <td style="text-align:right">415</td>
+<td style="text-align:right">399</td>
 </tr>
 <tr>
 <td style="text-align:left">LS-other</td>
@@ -266,8 +76,8 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:right">1,607</td>
 <td style="text-align:right">1,195</td>
 <td style="text-align:right">1,161</td>
-<td style="text-align:right">1,148</td>
 <td style="text-align:right">849</td>
+<td style="text-align:right">799</td>
 </tr>
 <tr>
 <td style="text-align:left">ASRU</td>
@@ -275,8 +85,8 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:right">14,413</td>
 <td style="text-align:right">11,038</td>
 <td style="text-align:right">10,868</td>
-<td style="text-align:right">10,296</td>
 <td style="text-align:right">8,654</td>
+<td style="text-align:right">5,982</td>
 </tr>
 <tr>
 <td style="text-align:left">TALCS</td>
@@ -284,552 +94,131 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:right">30,083</td>
 <td style="text-align:right">25,899</td>
 <td style="text-align:right">25,335</td>
-<td style="text-align:right">24,651</td>
 <td style="text-align:right">22,381</td>
-</tr>
-</tbody>
-</table>
-<p><strong>G</strong> 为整个测试语料选一个共同 λ。<strong>U</strong> 允许每句一个。<strong>S</strong> 允许每段一个。<strong>P</strong> 在 S 的可达项之外，再纳入所有没有被其他候选支配的项。<strong>O</strong> 放开到全部保留项。支配要求两项代价都不高且至少一项更低。若 λ = 0 恰有并列，P 也保留 S 的端点选择，确保集合嵌套。</p>
-<div class="eq">B − O = (B − G) + (G − U) + (U − S) + (S − P) + (P − O)</div>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">改全局值</th>
-<th style="text-align:right">改为逐句</th>
-<th style="text-align:right">再到逐段</th>
-<th style="text-align:right">放宽线性</th>
-<th style="text-align:right">放宽支配</th>
-<th style="text-align:right">合计</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">209</td>
-<td style="text-align:right">5</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">176</td>
-<td style="text-align:right">399</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">41</td>
-<td style="text-align:right">412</td>
-<td style="text-align:right">34</td>
-<td style="text-align:right">13</td>
-<td style="text-align:right">299</td>
-<td style="text-align:right">799</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">223</td>
-<td style="text-align:right">3,375</td>
-<td style="text-align:right">170</td>
-<td style="text-align:right">572</td>
-<td style="text-align:right">1,642</td>
-<td style="text-align:right">5,982</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">106</td>
-<td style="text-align:right">4,184</td>
-<td style="text-align:right">564</td>
-<td style="text-align:right">684</td>
-<td style="text-align:right">2,270</td>
 <td style="text-align:right">7,808</td>
 </tr>
 </tbody>
 </table>
+<p>B 在每段选取代价 R + λL 最低的候选。R 来自 CosyVoice2 READ，L 来自 Qwen2-0.5B Base。LS-dev-clean 选 λ = 1.01，ASRU-dev 和 TALCS-dev 合并选 0.48。G、U、S 依次允许评估者用参考答案为整库、每句、每段挑 λ。O 可任意选各段候选。每次都先拼好整句再计错。</p>
+<div class="eq">B − O　=　(B − G)　+　(G − U)　+　(U − S)　+　(S − O)</div>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 129" width="680" height="129" role="img" aria-label="按全局调参、逐句逐段选择和原评分不可达三部分拆分 B 减 O" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><title>按全局调参、逐句逐段选择和原评分不可达三部分拆分 B 减 O</title><text x="2" y="15" fill="#163044" font-size="12" font-weight="650" text-anchor="start">可纠正错误的构成</text><rect x="171" y="5" width="11" height="11" fill="#9e5424"/><text x="188" y="15" fill="#163044" font-size="12" font-weight="500" text-anchor="start">全局调参</text><rect x="295" y="5" width="11" height="11" fill="#116e6a"/><text x="312" y="15" fill="#163044" font-size="12" font-weight="500" text-anchor="start">逐句和逐段调参</text><rect x="487" y="5" width="11" height="11" fill="#163044"/><text x="504" y="15" fill="#163044" font-size="12" font-weight="500" text-anchor="start">原评分公式无法达到</text><text x="2" y="41" fill="#163044" font-size="12" font-weight="500" text-anchor="start">LS-clean</text><text x="137" y="41" fill="#9e5424" font-size="12" font-weight="600" text-anchor="end">2.01%</text><rect x="148" y="27" width="10.626566416040099" height="20" fill="#9e5424"/><rect x="158.6265664160401" y="27" width="284.26065162907264" height="20" fill="#116e6a"/><text x="300.75689223057645" y="41" fill="white" font-size="12" font-weight="600" text-anchor="middle">53.63%</text><rect x="442.8872180451127" y="27" width="235.1127819548872" height="20" fill="#163044"/><text x="560.4436090225563" y="41" fill="white" font-size="12" font-weight="600" text-anchor="middle">44.36%</text><text x="2" y="67" fill="#163044" font-size="12" font-weight="500" text-anchor="start">LS-other</text><text x="137" y="67" fill="#9e5424" font-size="12" font-weight="600" text-anchor="end">5.13%</text><rect x="148" y="53" width="27.196495619524406" height="20" fill="#9e5424"/><rect x="175.1964956195244" y="53" width="295.84480600750936" height="20" fill="#116e6a"/><text x="323.11889862327905" y="67" fill="white" font-size="12" font-weight="600" text-anchor="middle">55.82%</text><rect x="471.04130162703376" y="53" width="206.9586983729662" height="20" fill="#163044"/><text x="574.5206508135169" y="67" fill="white" font-size="12" font-weight="600" text-anchor="middle">39.05%</text><text x="2" y="93" fill="#163044" font-size="12" font-weight="500" text-anchor="start">ASRU</text><text x="137" y="93" fill="#9e5424" font-size="12" font-weight="600" text-anchor="end">3.73%</text><rect x="148" y="79" width="19.7576061517887" height="20" fill="#9e5424"/><rect x="167.7576061517887" y="79" width="314.0839184219325" height="20" fill="#116e6a"/><text x="324.79956536275495" y="93" fill="white" font-size="12" font-weight="600" text-anchor="middle">59.26%</text><rect x="481.8415245737212" y="79" width="196.15847542627884" height="20" fill="#163044"/><text x="579.9207622868606" y="93" fill="white" font-size="12" font-weight="600" text-anchor="middle">37.01%</text><text x="2" y="119" fill="#163044" font-size="12" font-weight="500" text-anchor="start">TALCS</text><text x="137" y="119" fill="#9e5424" font-size="12" font-weight="600" text-anchor="end">1.36%</text><rect x="148" y="105" width="7.195184426229508" height="20" fill="#9e5424"/><rect x="155.1951844262295" y="105" width="322.2899590163935" height="20" fill="#116e6a"/><text x="316.34016393442624" y="119" fill="white" font-size="12" font-weight="600" text-anchor="middle">60.81%</text><rect x="477.485143442623" y="105" width="200.51485655737704" height="20" fill="#163044"/><text x="577.7425717213115" y="119" fill="white" font-size="12" font-weight="600" text-anchor="middle">37.83%</text></svg>
-<p>以 ASRU 为例，14,636 − 8,654 = 5,982 个可纠正错误。全局调参至多挽回 223 个。知道每句最该用哪个 λ 可再挽回 3,375 个，进一步知道每个片段的 λ 只多 170 个。剩下 572 + 1,642 = 2,214 个需要突破原评分几何的限制。</p>
-<p><strong>如何读这个上限。</strong> G 到 U 的差最大，但 U 每句都已知参考答案。真正值得学习的是从可观测量预测哪种选择能降低期望损失。U 到 S 的差只衡量两种完美选参者的间距，不能用它给两个现实学习器的性能差设上限。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>04　/　15</b></footer></section>
-<section class="" id="p05"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>05　为什么原公式会错过更好的候选</h2>
-<p>比较一个片段中的候选 b 和当前选择 a。令 ΔR = R(b) − R(a)，ΔL 同理。若 ΔR 和 ΔL 都为正，b 对任何非负 λ 都更贵。即使一个完美的网络能预测此句的最佳 λ，也无法单靠它选中 b。</p>
-<h3>如何确认没有漏掉更好的 λ</h3>
-<p>每个候选对应一条关于 λ 的直线，代价最小的线形成下包络。两线只有在 λ = −ΔR/ΔL 处才可能交换顺序。依次合并全语料各段的有效交点，只更新发生变化的整句损失，即可检查所有非负 λ。交点并列时取较小截距，再取缓存顺序靠前者。</p>
-<p>例如 ASRU 的首个最优区间约为 (0.8338061, 0.8338109]。常规 0.01 网格很容易跳过它。即使把这些窄区间都算上，B 到 G 仍然只差 223 错。非支配候选也可能始终在下包络之上，这正是 S 与 P 之间的差距。</p>
-<h3>同一种翻转，两个相反结果</h3>
-<p>以下是 TALCS 两个只有一处分歧、两个候选的实例。每行都从原首选换到另一项。新增证据的抵扣量来自第 8 节的同一规则，最终差额为负时才换。</p>
+<p><strong>最大的差额在 G 到 U。</strong> ASRU 的 5,982 错中，换全局值只省 223，逐句知道答案可再省 3,375，细化到逐段只多 170。剩余 2,214 错触及了线性规则的边界。若一个候选的 R 和 L 都更高，任何非负 λ 都选不到它。先允许选所有未被支配的候选，少 572 错。再允许选受支配候选，才省下其余 1,642 错。四套语料中，即便看答案逐段调参，仍有 37.01% 至 44.36% 的空间无法触及。</p>
+<p><strong>网格粗细解释不了这个上限。</strong> 每条候选的代价随 λ 画出一条直线。只有两条线在最低处相交，首选才可能改变。ASRU 有 23,163 个全局区间，首个最优区间窄至约 0.0000048。本表逐一检查了这些区间。G 到 U 是知道答案的理想差距，能从可观测分数中学到多少，需要在开发集选参后另测。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>01　/　8</b></footer></section>
+<section class="dense" id="p02"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>02　分域调参后，ASRU 的动态权重优势由 148 错缩到 49 错</h2>
+<p><strong>比较基线的选择足以改变对方法的评价。</strong> ASRU 上，按混合开发集拟合的逐段权重为 14,488 错，按 ASRU 单独拟合的一个常数为 14,489 错。两者仅差一错，配对 MER 差的 95% 区间为 [−0.053, +0.051] 个百分点。要估计“让权重随片段变化”究竟带来什么，必须固定选择参数所用的数据。</p>
+<p>令 ΔR、ΔL 是同一片段内两项代价各自的极差。只加一个自由参数 t，检验“相对尺度能否预测应信任哪一项”。t = 0 退回常数。下表每列均在指定开发集重新选参。</p>
+<div class="eq">λ<sub>s</sub> = λ exp{t [log(1 + ΔR<sub>s</sub>) − log(1 + ΔL<sub>s</sub>)]}</div>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">例子</th>
-<th style="text-align:right">ΔR</th>
-<th style="text-align:right">ΔL</th>
-<th style="text-align:right">ΔR + 0.48ΔL</th>
-<th style="text-align:right">新证据抵扣</th>
-<th style="text-align:right">最终差额</th>
-<th style="text-align:right">编辑数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">改对</td>
-<td style="text-align:right">+0.644</td>
-<td style="text-align:right">+1.310</td>
-<td style="text-align:right">+1.273</td>
-<td style="text-align:right">2.354</td>
-<td style="text-align:right">−1.081</td>
-<td style="text-align:right">1 → 0</td>
-</tr>
-<tr>
-<td style="text-align:left">改错</td>
-<td style="text-align:right">+0.164</td>
-<td style="text-align:right">+0.794</td>
-<td style="text-align:right">+0.545</td>
-<td style="text-align:right">1.086</td>
-<td style="text-align:right">−0.541</td>
-<td style="text-align:right">0 → 1</td>
-</tr>
-</tbody>
-</table>
-<h3>另一条上限来自候选覆盖</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">四路径最低</th>
-<th style="text-align:right">短名单 K 最低</th>
-<th style="text-align:right">全拼接 O</th>
-<th style="text-align:right">K 之外尚可少错</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">448</td>
-<td style="text-align:right">436</td>
-<td style="text-align:right">415</td>
-<td style="text-align:right">21</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">945</td>
-<td style="text-align:right">916</td>
-<td style="text-align:right">849</td>
-<td style="text-align:right">67</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">9,371</td>
-<td style="text-align:right">9,090</td>
-<td style="text-align:right">8,654</td>
-<td style="text-align:right">436</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">23,903</td>
-<td style="text-align:right">23,474</td>
-<td style="text-align:right">22,381</td>
-<td style="text-align:right">1,093</td>
-</tr>
-</tbody>
-</table>
-<p>四条路径先加入 B，随后再允许任意片段拼接。以 TALCS 为例，第一步多出 429 错的理论空间，第二步再多 1,093 错。这条分解与第 4 节会覆盖同一批错误，<strong>不能相加</strong>。O 仅是现有对齐候选下的剩余错误。换解码器或纠正参考文本都可能改变它。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>05　/　15</b></footer></section>
-<section class="dense" id="p06"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>06　有逐句空间，就能学出动态 λ 吗？</h2>
-<p>要使逐句权重有效，首先要有一个在预测时可观测、能解释两类分数相对可靠性的量。令 Δ<sub>s</sub>R 为同一段中 READ 的极差，Δ<sub>s</sub>L 同理。以下对照只检验“相对分数尺度有用”这一个假设。</p>
-<div class="eq">z<sub>s</sub> = log(1 + Δ<sub>s</sub>R) − log(1 + Δ<sub>s</sub>L)　　 λ<sub>s</sub> = λ exp(t z<sub>s</sub>)</div>
-<p>逐句版本先对各段极差求平均，再做同样变换。t = 0 恢复常数模型，正值在 READ 尺度较大时补偿 LM，负值检验相反方向。它始终留在原可达集合内。作为对照，给代价增加 −γn，n 为候选片段的评估单元数。这一项可以改变两种原分数一致偏好的排序。</p>
-<h3>每次加一个参数，按原语言开发集选择</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">原 B 错误数</th>
-<th style="text-align:right">逐句尺度 Δ</th>
-<th style="text-align:right">逐段尺度 Δ</th>
-<th style="text-align:right">长度项 Δ</th>
-<th style="text-align:right">分域常数 Δ</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">814</td>
-<td style="text-align:right">−5</td>
-<td style="text-align:right">−3</td>
-<td style="text-align:right">+4</td>
-<td style="text-align:right">0</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">1,648</td>
-<td style="text-align:right">−8</td>
-<td style="text-align:right">−5</td>
-<td style="text-align:right">+12</td>
-<td style="text-align:right">−18</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">14,636</td>
-<td style="text-align:right">−146</td>
-<td style="text-align:right">−148</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">−147</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">30,189</td>
-<td style="text-align:right">+201</td>
-<td style="text-align:right">+128</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">+53</td>
-</tr>
-</tbody>
-</table>
-<p>Δ 为新方案减原 B，负值更好。前三项共用原开发口径，最后一项单独使用对应开发集，LS-other 因而额外使用 LS-dev-other。英文逐句和逐段均选 t = 0.125，λ 分别为 1.02、1.01。混合语种均选 t = 0.25、λ = 0.57。</p>
-<h3>用折外损失检查拟合是否稳定</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">开发集</th>
-<th style="text-align:right">全局</th>
-<th style="text-align:right">逐句</th>
+<th style="text-align:left">测试集</th>
+<th style="text-align:left">选参数据</th>
+<th style="text-align:right">常数</th>
 <th style="text-align:right">逐段</th>
-<th style="text-align:right">长度项</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">英文，拟合内</td>
-<td style="text-align:right">804</td>
-<td style="text-align:right">799</td>
-<td style="text-align:right">799</td>
-<td style="text-align:right">801</td>
-</tr>
-<tr>
-<td style="text-align:left">英文，五折折外</td>
-<td style="text-align:right">829</td>
-<td style="text-align:right">823</td>
-<td style="text-align:right">820</td>
-<td style="text-align:right">835</td>
-</tr>
-<tr>
-<td style="text-align:left">混合，拟合内</td>
-<td style="text-align:right">26,538</td>
-<td style="text-align:right">26,433</td>
-<td style="text-align:right">26,401</td>
-<td style="text-align:right">26,538</td>
-</tr>
-<tr>
-<td style="text-align:left">混合，五折折外</td>
-<td style="text-align:right">26,588</td>
-<td style="text-align:right">26,520</td>
-<td style="text-align:right">26,401</td>
-<td style="text-align:right">27,592</td>
-</tr>
-</tbody>
-</table>
-<p>每折按组留出，在另外四折上重新选全部参数。比较同一行才公平。混合逐段尺度在折外仍少 187 错，到了两个测试集合计却只少 20 错。交叉验证继承了开发集的混合比例，下一节量化它的影响。</p>
-<p><strong>稳定性也取决于比较对象。</strong> 英文开发组重采样 1,000 次，逐段 t 有 347 次为负、550 次为正、103 次为零。两套英文测试仅少 3 和 5 错，尚不足以支持稳定的尺度规律。这也无法推翻所有依赖语音内容的动态权重。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>06　/　15</b></footer></section>
-<section class="dense" id="p07"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>07　语料占比能解释多少收益衰减？</h2>
-<p>令 δ<sub>d</sub> 为域 d 内逐段尺度相对原 B 的错误率变化，w<sub>d</sub> 为该域参考单元数占比。总变化等于 Σ w<sub>d</sub> δ<sub>d</sub>。同一个拟合好的规则在开发集 D 和测试集 T 之间的差，可按下式精确展开。</p>
-<div class="eq">Δ<sub>T</sub> − Δ<sub>D</sub> = Σ (w<sub>T</sub> − w<sub>D</sub>) δ<sub>D</sub> + Σ w<sub>T</sub> (δ<sub>T</sub> − δ<sub>D</sub>)</div>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">开发占比</th>
-<th style="text-align:right">测试占比</th>
-<th style="text-align:right">开发增减错</th>
-<th style="text-align:right">测试增减错</th>
+<th style="text-align:right">逐段减常数</th>
+<th style="text-align:right">MER 差的 95% 区间</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">ASRU</td>
-<td style="text-align:right">64.10%</td>
-<td style="text-align:right">37.83%</td>
-<td style="text-align:right">−168</td>
+<td style="text-align:left">两域合并</td>
+<td style="text-align:right">14,636</td>
+<td style="text-align:right">14,488</td>
 <td style="text-align:right">−148</td>
+<td style="text-align:right">[−0.106, −0.040]</td>
 </tr>
 <tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">35.90%</td>
-<td style="text-align:right">62.17%</td>
-<td style="text-align:right">+31</td>
-<td style="text-align:right">+128</td>
-</tr>
-</tbody>
-</table>
-<p>开发集总体改善 0.0432 个百分点。固定各域开发表现，只换成测试占比，改善缩到 0.0143。再换成实测域内表现，只剩 0.0037。总衰减 0.0395 个百分点中，构成变化占 0.0288，约 <strong>73%</strong>。余下 0.0106 含拟合乐观偏差、域内样本变化等，无法逐项识别。换展开顺序，归属也会变。</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 151" width="680" height="151" role="img" aria-label="两个开发集对共享权重的敏感性，横轴取原网格的 0.1 到 1.0" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><title>两个开发集对共享权重的敏感性，横轴取原网格的 0.1 到 1.0</title><text x="0" y="14" fill="#163044" font-size="12" font-weight="650" text-anchor="start">相对本域最低 MER 的增量（百分点）</text><text x="34" y="130.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.0</text><rect x="46" y="126.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="107.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.4</text><rect x="46" y="103.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="84.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.8</text><rect x="46" y="80.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="61.000000000000014" fill="#163044" font-size="11" font-weight="500" text-anchor="end">1.2</text><rect x="46" y="57.000000000000014" width="596" height="1" fill="#d8e0df"/><text x="34" y="38.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">1.6</text><rect x="46" y="34.0" width="596" height="1" fill="#d8e0df"/><text x="47.0" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.1</text><text x="113.11111111111111" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.2</text><text x="179.2222222222222" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.3</text><text x="245.33333333333337" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.4</text><text x="311.44444444444446" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.5</text><text x="377.55555555555554" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.6</text><text x="443.66666666666663" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.7</text><text x="509.7777777777778" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.8</text><text x="575.8888888888889" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.9</text><text x="642.0" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">1.0</text><text x="668" y="144" fill="#163044" font-size="13" font-weight="500" text-anchor="middle">λ</text><path d="M298.2222222222222 31V126" stroke="#163044" stroke-dasharray="3 3"/><text x="298.2222222222222" y="27" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">合并选 0.48</text><polyline points="47.0,78.0 53.6,79.1 60.2,80.7 66.8,82.1 73.4,83.3 80.1,85.0 86.7,86.2 93.3,87.4 99.9,88.9 106.5,90.3 113.1,91.8 119.7,93.2 126.3,94.0 132.9,95.2 139.6,95.9 146.2,97.2 152.8,99.0 159.4,100.3 166.0,101.7 172.6,102.9 179.2,104.2 185.8,105.4 192.4,106.4 199.1,107.4 205.7,108.2 212.3,109.2 218.9,110.1 225.5,110.9 232.1,111.7 238.7,112.5 245.3,112.6 251.9,113.8 258.6,114.3 265.2,114.8 271.8,115.6 278.4,116.3 285.0,117.1 291.6,118.3 298.2,118.9 304.8,118.8 311.4,119.0 318.1,119.4 324.7,120.1 331.3,120.1 337.9,119.9 344.5,120.1 351.1,120.7 357.7,121.6 364.3,121.8 370.9,122.0 377.6,122.3 384.2,122.6 390.8,122.9 397.4,123.5 404.0,123.3 410.6,123.9 417.2,124.6 423.8,124.9 430.4,125.4 437.1,125.0 443.7,125.0 450.3,125.5 456.9,125.5 463.5,125.5 470.1,125.9 476.7,125.7 483.3,125.5 489.9,125.7 496.6,125.4 503.2,125.6 509.8,125.8 516.4,125.6 523.0,125.6 529.6,125.5 536.2,125.2 542.8,125.3 549.4,125.5 556.1,125.3 562.7,125.3 569.3,125.9 575.9,126.0 582.5,125.7 589.1,124.8 595.7,124.2 602.3,123.7 608.9,123.7 615.6,123.6 622.2,123.7 628.8,122.9 635.4,122.9 642.0,122.8" stroke="#116e6a" stroke-width="2.3" stroke-linejoin="round" fill="none"/><rect x="339" y="5" width="16" height="3" fill="#116e6a"/><text x="362" y="11" fill="#116e6a" font-size="11" font-weight="600" text-anchor="start">ASRU-dev  λ = 0.90</text><circle cx="575.8888888888889" cy="126" r="4" fill="#116e6a"/><polyline points="47.0,103.9 53.6,104.9 60.2,106.2 66.8,106.9 73.4,108.2 80.1,109.9 86.7,111.4 93.3,112.7 99.9,113.3 106.5,114.3 113.1,116.0 119.7,117.9 126.3,118.7 132.9,119.4 139.6,120.6 146.2,122.5 152.8,122.7 159.4,123.9 166.0,124.4 172.6,124.7 179.2,124.5 185.8,125.5 192.4,125.8 199.1,125.4 205.7,126.0 212.3,125.2 218.9,124.5 225.5,124.9 232.1,124.9 238.7,125.0 245.3,125.3 251.9,125.2 258.6,125.1 265.2,125.0 271.8,124.6 278.4,123.5 285.0,124.1 291.6,123.7 298.2,124.1 304.8,123.7 311.4,123.0 318.1,122.4 324.7,121.1 331.3,119.4 337.9,118.7 344.5,118.2 351.1,117.9 357.7,117.8 364.3,117.3 370.9,117.2 377.6,114.5 384.2,114.0 390.8,114.1 397.4,114.0 404.0,111.5 410.6,110.6 417.2,109.5 423.8,108.1 430.4,105.8 437.1,104.9 443.7,103.1 450.3,102.6 456.9,101.7 463.5,101.0 470.1,98.8 476.7,97.3 483.3,96.4 489.9,94.7 496.6,93.4 503.2,90.9 509.8,90.2 516.4,88.5 523.0,86.4 529.6,85.6 536.2,83.4 542.8,80.3 549.4,77.5 556.1,75.3 562.7,71.3 569.3,69.2 575.9,66.0 582.5,63.9 589.1,61.2 595.7,58.5 602.3,55.0 608.9,52.8 615.6,49.8 622.2,48.0 628.8,43.8 635.4,41.0 642.0,37.0" stroke="#9e5424" stroke-width="2.3" stroke-linejoin="round" fill="none"/><rect x="494" y="5" width="16" height="3" fill="#9e5424"/><text x="517" y="11" fill="#9e5424" font-size="11" font-weight="600" text-anchor="start">TALCS-dev  λ = 0.34</text><circle cx="205.66666666666669" cy="126" r="4" fill="#9e5424"/></svg>
-<h3>何时才值得加长度项</h3>
-<p>两个开发域的常数 λ 分别选 0.90 和 0.34。在 ASRU 上，单独调 λ 已从 14,636 降到 14,489 错。继续联合拟合 λ = 0.75、γ = −2，降到 14,312 错，低于任何单一 λ 的事后下限 14,413。把这一步与<strong>同域常数</strong>比较，才可看清增益。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">ASRU</th>
-<th style="text-align:right">替换</th>
-<th style="text-align:right">插入</th>
-<th style="text-align:right">删除</th>
-<th style="text-align:right">合计</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">同域 λ</td>
-<td style="text-align:right">10,613</td>
-<td style="text-align:right">2,498</td>
-<td style="text-align:right">1,378</td>
+<td style="text-align:left">ASRU</td>
+<td style="text-align:left">仅 ASRU</td>
 <td style="text-align:right">14,489</td>
-</tr>
-<tr>
-<td style="text-align:left">同域 λ 加长度项</td>
-<td style="text-align:right">10,578</td>
-<td style="text-align:right">2,092</td>
-<td style="text-align:right">1,642</td>
-<td style="text-align:right">14,312</td>
-</tr>
-</tbody>
-</table>
-<p>净少 177 错，插入少 406，删除多 264，替换少 35。并列最短对齐取替换最多者，插入减删除从 1,120 降到 450 不受并列影响。LS-other 反而选 γ = +1，TALCS 选 0。长度偏好有明确的错误代价，不能假定方向通用。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>07　/　15</b></footer></section>
-<section class="dense" id="p08"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>08　校准概率和降低编辑风险分别检验</h2>
-<p>把最终代价 C 都除以同一个正温度 T，softmax 后的概率会改变，最小代价的候选不会改变。对短名单 K，取所有编辑错误最少的候选构成 M。用 −log Σ<sub>j∈M</sub> p<sub>j</sub> 评价分给最优集合的概率质量。越低越好，所有候选同错时损失为零。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">B 原损失</th>
-<th style="text-align:right">B 调温后</th>
-<th style="text-align:right">首选改动</th>
-<th style="text-align:right">联合打分后损失</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">0.7188</td>
-<td style="text-align:right">0.2262</td>
-<td style="text-align:right">0 句</td>
-<td style="text-align:right">0.2028</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">1.3897</td>
-<td style="text-align:right">0.3891</td>
-<td style="text-align:right">0 句</td>
-<td style="text-align:right">0.3428</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">1.6648</td>
-<td style="text-align:right">0.5268</td>
-<td style="text-align:right">0 句</td>
-<td style="text-align:right">0.4754</td>
+<td style="text-align:right">14,440</td>
+<td style="text-align:right">−49</td>
+<td style="text-align:right">[−0.052, +0.004]</td>
 </tr>
 <tr>
 <td style="text-align:left">TALCS</td>
-<td style="text-align:right">1.5450</td>
-<td style="text-align:right">0.5433</td>
-<td style="text-align:right">0 句</td>
-<td style="text-align:right">0.4930</td>
-</tr>
-</tbody>
-</table>
-<p>英文和混合语种给最终 B 打分选出的温度分别为 10 和 7.94。损失大幅下降，编辑数完全不动。该损失衡量命中最优集合的代理目标，不能证明获得了真实转写后验。</p>
-<h3>为什么即便后验正确也可能选错</h3>
-<p>假设三个候选是“甲”“甲乙”“甲乙丙”，参考只可能是其中一个，概率依次为 0.40、0.35、0.25。选概率最高的第一项，期望编辑数是 0.35 + 2 × 0.25 = 0.85。选第二项却只有 0.40 + 0.25 = 0.65。即便完全知道概率，选众数也未必最小化编辑距离。</p>
-<h3>让四个模型提供可以改变排序的证据</h3>
-<p>令 C<sub>B</sub> 为原片段代价之和，同一句有多种切分时取最低值。每个系统 m 对相同整句 y 重新给出序列对数分数 ℓ<sub>m</sub>。在固定 K 上，选择下式代价最小者。</p>
-<div class="eq">A(y) = ¼ Σ<sub>m</sub> ℓ<sub>m</sub>(y) / T<sub>m</sub>　　 C<sub>F</sub>(y) = C<sub>B</sub>(y) − α A(y)</div>
-<p>各系统用开发集最优集合损失分别拟合 T<sub>m</sub>，再按总编辑数选 α。原 λ 固定。等权几何平均作用于调温后的四路，原始分数的相对系数实际正比于 1/T<sub>m</sub>。因此分别调温可以翻转排序。该式是判别式打分，同一段音频被多个系统观察，不能据此声称各路独立。</p>
-<p>四个模型沿用各自分词和文本预处理。Whisper 长音频分窗有近似，中文 NeMo 的目标串还受词表过滤影响。这些分数不保证对应完全相同的文本事件。</p>
-<p>交叉对照还按最优集合损失选 α，对每个 α 再拟合一个最终温度。两种目标在同一网格上都选英文 32、混合 22.63。此处没有观察到更换训练目标带来额外收益。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>08　/　15</b></footer></section>
-<section class="dense" id="p09"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>09　四路证据究竟增加了什么？</h2>
-<p>主对照 F 使用上一节的连续打分。α = 0 保留原 B，纯 ASR 端点只用 A。早期 KL 对照按 D<sub>KL</sub>(P<sub>ASR</sub> ∥ P<sub>B</sub>) 决定是否回退到 ASR，英文预算 0.005 nat，混合语种不回退。下表所有行内的候选集和参考完全一样，数字为编辑错误数。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">原 B</th>
-<th style="text-align:right">纯 ASR 未调温</th>
-<th style="text-align:right">纯 ASR 调温后</th>
-<th style="text-align:right">历史 KL 回退</th>
-<th style="text-align:right">连续 F</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">814</td>
-<td style="text-align:right">850</td>
-<td style="text-align:right">799</td>
-<td style="text-align:right">801</td>
-<td style="text-align:right">756</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">1,648</td>
-<td style="text-align:right">1,657</td>
-<td style="text-align:right">1,580</td>
-<td style="text-align:right">1,581</td>
-<td style="text-align:right">1,477</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">14,636</td>
-<td style="text-align:right">41,372</td>
-<td style="text-align:right">16,379</td>
-<td style="text-align:right">14,636</td>
-<td style="text-align:right">13,766</td>
+<td style="text-align:left">两域合并</td>
+<td style="text-align:right">30,189</td>
+<td style="text-align:right">30,317</td>
+<td style="text-align:right">+128</td>
+<td style="text-align:right">[+0.006, +0.071]</td>
 </tr>
 <tr>
 <td style="text-align:left">TALCS</td>
-<td style="text-align:right">30,189</td>
-<td style="text-align:right">115,753</td>
-<td style="text-align:right">48,659</td>
-<td style="text-align:right">30,189</td>
-<td style="text-align:right">29,186</td>
-</tr>
-</tbody>
-</table>
-<p>ASRU 的纯 ASR 端点比 B 多 1,743 错，两者联合却比 B 少 870 错。弱端点依然可能在 B 拿不准的样本上提供有用证据。把 F 的改动按最终选择拆开，四个测试集因改选 ASR 首选分别少 59、148、787、794 错。选中两端以外的候选分别多 1、少 23、少 83、少 209 错。大部分净收益出现在两端已有的答案上。</p>
-<h3>只知道候选来源，能解释多少改进？</h3>
-<p>两种语言的开发集都选出 Omni 作为最强单路。先比较其原始输出，再给 B 单独加入一项。路径标记只给 Omni 对齐路径一个常数奖励，检验知道来源能解释多少。它不按系统出现次数计分。另两项分别加入 Omni 的整句分数或未调温的四路均分。每项的强度都独立在原语言开发集选择。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">Omni 原输出</th>
-<th style="text-align:right">B 加路径标记</th>
-<th style="text-align:right">B 加 Omni 分数</th>
-<th style="text-align:right">B 加原均分</th>
-<th style="text-align:right">F</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">922</td>
-<td style="text-align:right">771</td>
-<td style="text-align:right">797</td>
-<td style="text-align:right">790</td>
-<td style="text-align:right">756</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">1,822</td>
-<td style="text-align:right">1,554</td>
-<td style="text-align:right">1,561</td>
-<td style="text-align:right">1,561</td>
-<td style="text-align:right">1,477</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">17,331</td>
-<td style="text-align:right">14,152</td>
-<td style="text-align:right">14,155</td>
-<td style="text-align:right">14,636</td>
-<td style="text-align:right">13,766</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">28,588</td>
-<td style="text-align:right">28,033</td>
-<td style="text-align:right">27,796</td>
-<td style="text-align:right">30,189</td>
-<td style="text-align:right">29,186</td>
-</tr>
-</tbody>
-</table>
-<p>TALCS 仅用路径来源已经达到 28,033 错。加入 Omni 的整句分数再少 237 错，而 F 比后者多 1,390 错。其他三套语料，F 比只加 Omni 分数分别少 41、84、389 错。综合四路的价值具有域依赖性。混合语种未调温的四路均分在开发集选出零权重。</p>
-<h3>候选改变能否解释主收益</h3>
-<p>只留四条对齐路径，固定权重重做 B 与 F 的比较。四套语料分别少 55、163、717、430 错。TALCS 加入 B 的拼接句后，B 自身多 717 错，F 多 144 错，故相对差扩大到 1,003。<strong>更大的候选集降低了理想下限，却可能使实际规则犯更多错。</strong></p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>09　/　15</b></footer></section>
-<section class="dense" id="p10"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>10　新增分数在哪里挽回错误，又在哪里伤害原判断？</h2>
-<p>若只看均值，无法区分改对少数难句和误改大量简单句。用原 B、逐句可达下限 U 和全拼接下限 O 将每句分到三个互斥组。它们只用于事后解释，识别时看不到这些标签。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">组别</th>
-<th style="text-align:left">判定条件</th>
-<th style="text-align:left">该句还有什么机会</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">已达下限</td>
-<td style="text-align:left">Bᵢ = Oᵢ</td>
-<td style="text-align:left">在现有对齐集合内，任何改动至多持平</td>
-</tr>
-<tr>
-<td style="text-align:left">λ 能改善</td>
-<td style="text-align:left">Bᵢ &gt; Uᵢ</td>
-<td style="text-align:left">至少有一个逐句 λ 能减少错误</td>
-</tr>
-<tr>
-<td style="text-align:left">λ 无法改善</td>
-<td style="text-align:left">Bᵢ = Uᵢ &gt; Oᵢ</td>
-<td style="text-align:left">候选中有更好的句子，但逐句调 λ 选不到</td>
-</tr>
-</tbody>
-</table>
-<h3>三组相对 B 的净增减错恰好相加</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">已达下限</th>
-<th style="text-align:right">λ 能改善</th>
-<th style="text-align:right">λ 无法改善</th>
-<th style="text-align:right">合计</th>
-<th style="text-align:right">下限组占句比</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">+53</td>
+<td style="text-align:left">仅 TALCS</td>
+<td style="text-align:right">30,242</td>
+<td style="text-align:right">30,149</td>
 <td style="text-align:right">−93</td>
-<td style="text-align:right">−18</td>
-<td style="text-align:right">−58</td>
-<td style="text-align:right">89.5%</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">+106</td>
-<td style="text-align:right">−215</td>
-<td style="text-align:right">−62</td>
-<td style="text-align:right">−171</td>
-<td style="text-align:right">81.3%</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">+915</td>
-<td style="text-align:right">−1,420</td>
-<td style="text-align:right">−365</td>
-<td style="text-align:right">−870</td>
-<td style="text-align:right">76.3%</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">+1,675</td>
-<td style="text-align:right">−2,203</td>
-<td style="text-align:right">−475</td>
-<td style="text-align:right">−1,003</td>
-<td style="text-align:right">71.7%</td>
+<td style="text-align:right">[−0.051, −0.004]</td>
 </tr>
 </tbody>
 </table>
-<p>ASRU 中 12,331 句已经达到候选下限。F 将其中 595 句改差，新增 915 错。逐句 λ 能改善的 2,368 句净少 1,420 错，另有 1,453 句在所有逐句 λ 下均无法改善，F 在这组仍净少 365 错。收益与损害同时存在。用“选中更多不同文本”评价方法会漏掉这种不对称。</p>
-<h3>更严格的反事实检验</h3>
-<p>即便允许每一段使用不同的 λ，F 在一些句子上仍能得到更低的编辑数。下面只数 F 错误数严格低于各句 Sᵢ 的情况，其他句的损失另计。</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 151" width="680" height="151" role="img" aria-label="两个开发集对共享权重的敏感性，横轴取原网格的 0.1 到 1.0" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><title>两个开发集对共享权重的敏感性，横轴取原网格的 0.1 到 1.0</title><text x="0" y="14" fill="#163044" font-size="12" font-weight="650" text-anchor="start">相对本域最低 MER 的增量（百分点）</text><text x="34" y="130.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.0</text><rect x="46" y="126.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="107.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.4</text><rect x="46" y="103.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="84.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.8</text><rect x="46" y="80.0" width="596" height="1" fill="#d8e0df"/><text x="34" y="61.000000000000014" fill="#163044" font-size="11" font-weight="500" text-anchor="end">1.2</text><rect x="46" y="57.000000000000014" width="596" height="1" fill="#d8e0df"/><text x="34" y="38.0" fill="#163044" font-size="11" font-weight="500" text-anchor="end">1.6</text><rect x="46" y="34.0" width="596" height="1" fill="#d8e0df"/><text x="47.0" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.1</text><text x="113.11111111111111" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.2</text><text x="179.2222222222222" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.3</text><text x="245.33333333333337" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.4</text><text x="311.44444444444446" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.5</text><text x="377.55555555555554" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.6</text><text x="443.66666666666663" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.7</text><text x="509.7777777777778" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.8</text><text x="575.8888888888889" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0.9</text><text x="642.0" y="144" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">1.0</text><text x="668" y="144" fill="#163044" font-size="13" font-weight="500" text-anchor="middle">λ</text><path d="M298.2222222222222 31V126" stroke="#163044" stroke-dasharray="3 3"/><text x="298.2222222222222" y="27" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">合并选 0.48</text><polyline points="47.0,78.0 53.6,79.1 60.2,80.7 66.8,82.1 73.4,83.3 80.1,85.0 86.7,86.2 93.3,87.4 99.9,88.9 106.5,90.3 113.1,91.8 119.7,93.2 126.3,94.0 132.9,95.2 139.6,95.9 146.2,97.2 152.8,99.0 159.4,100.3 166.0,101.7 172.6,102.9 179.2,104.2 185.8,105.4 192.4,106.4 199.1,107.4 205.7,108.2 212.3,109.2 218.9,110.1 225.5,110.9 232.1,111.7 238.7,112.5 245.3,112.6 251.9,113.8 258.6,114.3 265.2,114.8 271.8,115.6 278.4,116.3 285.0,117.1 291.6,118.3 298.2,118.9 304.8,118.8 311.4,119.0 318.1,119.4 324.7,120.1 331.3,120.1 337.9,119.9 344.5,120.1 351.1,120.7 357.7,121.6 364.3,121.8 370.9,122.0 377.6,122.3 384.2,122.6 390.8,122.9 397.4,123.5 404.0,123.3 410.6,123.9 417.2,124.6 423.8,124.9 430.4,125.4 437.1,125.0 443.7,125.0 450.3,125.5 456.9,125.5 463.5,125.5 470.1,125.9 476.7,125.7 483.3,125.5 489.9,125.7 496.6,125.4 503.2,125.6 509.8,125.8 516.4,125.6 523.0,125.6 529.6,125.5 536.2,125.2 542.8,125.3 549.4,125.5 556.1,125.3 562.7,125.3 569.3,125.9 575.9,126.0 582.5,125.7 589.1,124.8 595.7,124.2 602.3,123.7 608.9,123.7 615.6,123.6 622.2,123.7 628.8,122.9 635.4,122.9 642.0,122.8" stroke="#116e6a" stroke-width="2.3" stroke-linejoin="round" fill="none"/><rect x="339" y="5" width="16" height="3" fill="#116e6a"/><text x="362" y="11" fill="#116e6a" font-size="11" font-weight="600" text-anchor="start">ASRU-dev  λ = 0.90</text><circle cx="575.8888888888889" cy="126" r="4" fill="#116e6a"/><polyline points="47.0,103.9 53.6,104.9 60.2,106.2 66.8,106.9 73.4,108.2 80.1,109.9 86.7,111.4 93.3,112.7 99.9,113.3 106.5,114.3 113.1,116.0 119.7,117.9 126.3,118.7 132.9,119.4 139.6,120.6 146.2,122.5 152.8,122.7 159.4,123.9 166.0,124.4 172.6,124.7 179.2,124.5 185.8,125.5 192.4,125.8 199.1,125.4 205.7,126.0 212.3,125.2 218.9,124.5 225.5,124.9 232.1,124.9 238.7,125.0 245.3,125.3 251.9,125.2 258.6,125.1 265.2,125.0 271.8,124.6 278.4,123.5 285.0,124.1 291.6,123.7 298.2,124.1 304.8,123.7 311.4,123.0 318.1,122.4 324.7,121.1 331.3,119.4 337.9,118.7 344.5,118.2 351.1,117.9 357.7,117.8 364.3,117.3 370.9,117.2 377.6,114.5 384.2,114.0 390.8,114.1 397.4,114.0 404.0,111.5 410.6,110.6 417.2,109.5 423.8,108.1 430.4,105.8 437.1,104.9 443.7,103.1 450.3,102.6 456.9,101.7 463.5,101.0 470.1,98.8 476.7,97.3 483.3,96.4 489.9,94.7 496.6,93.4 503.2,90.9 509.8,90.2 516.4,88.5 523.0,86.4 529.6,85.6 536.2,83.4 542.8,80.3 549.4,77.5 556.1,75.3 562.7,71.3 569.3,69.2 575.9,66.0 582.5,63.9 589.1,61.2 595.7,58.5 602.3,55.0 608.9,52.8 615.6,49.8 622.2,48.0 628.8,43.8 635.4,41.0 642.0,37.0" stroke="#9e5424" stroke-width="2.3" stroke-linejoin="round" fill="none"/><rect x="494" y="5" width="16" height="3" fill="#9e5424"/><text x="517" y="11" fill="#9e5424" font-size="11" font-weight="600" text-anchor="start">TALCS-dev  λ = 0.34</text><circle cx="205.66666666666669" cy="126" r="4" fill="#9e5424"/></svg>
+<p><strong>TALCS 上甚至反向。</strong> 同一个函数族在合并选参时多 128 错，独立选参时少 93 错。两次增量相差 −221 错，配对区间为 [−0.106, −0.026] 个百分点。ASRU 的对应差为 +99 错。两域对尺度修正的响应不同，合并后净少 20 错会掩盖这种差异。</p>
+<p><strong>稳定性的两种检验。</strong> 表内区间固定参数，按组重采样测试样本 10,000 次，单位为百分点。另固定测试集，对各域开发组重抽 1,000 次并重新拟合。逐段减常数的中间 95% 在 ASRU 为 [−74, +51] 错，在 TALCS 为 [−214, +38] 错。两者都跨零。固定最优参数时看得到的 TALCS 增益，换一批开发样本后未必保留。两套英文测试在原开发口径下也只少 3、5 错。现有证据不足以把这条尺度公式设为通用默认项。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>02　/　8</b></footer></section>
+<section class="dense" id="p03"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>03　四路融合胜过原规则，在 TALCS 却比单路加分多 1,390 错</h2>
+<p><strong>四路都参与生成候选。这里比较重算四路序列分数比只重算一路多带来多少收益。</strong> 在每句固定的短名单上，联合打分 F 相比原规则 B 少 58、171、870、1,003 错。把对照换成 B 加 Omni 的序列分数 J，前三套优势缩至 41、84、389 错，TALCS 反而多 1,390 错。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">F 优于 S 的句数</th>
-<th style="text-align:right">这些句比 S 少错</th>
-<th style="text-align:right">其余句比 S 多错</th>
-<th style="text-align:right">F 比 S 净多错</th>
+<th style="text-align:left">测试集</th>
+<th style="text-align:right">原 B</th>
+<th style="text-align:right">纯校准 ASR</th>
+<th style="text-align:right">B 加 Omni 的 J</th>
+<th style="text-align:right">四路 F</th>
+<th style="text-align:right">F−J 的 95% 区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">LS-clean</td>
+<td style="text-align:right">1.5351</td>
+<td style="text-align:right">1.5068</td>
+<td style="text-align:right">1.5030</td>
+<td style="text-align:right"><strong>1.4257</strong></td>
+<td style="text-align:right">[−0.127, −0.027]</td>
+</tr>
+<tr>
+<td style="text-align:left">LS-other</td>
+<td style="text-align:right">3.1164</td>
+<td style="text-align:right">2.9878</td>
+<td style="text-align:right">2.9519</td>
+<td style="text-align:right"><strong>2.7930</strong></td>
+<td style="text-align:right">[−0.256, −0.060]</td>
+</tr>
+<tr>
+<td style="text-align:left">ASRU</td>
+<td style="text-align:right">7.1788</td>
+<td style="text-align:right">8.0337</td>
+<td style="text-align:right">6.9429</td>
+<td style="text-align:right"><strong>6.7521</strong></td>
+<td style="text-align:right">[−0.256, −0.125]</td>
+</tr>
+<tr>
+<td style="text-align:left">TALCS</td>
+<td style="text-align:right">9.0108</td>
+<td style="text-align:right">14.5237</td>
+<td style="text-align:right"><strong>8.2965</strong></td>
+<td style="text-align:right">8.7114</td>
+<td style="text-align:right">[+0.354, +0.479]</td>
+</tr>
+</tbody>
+</table>
+<p>英文为 WER%，混合为 MER%，区间单位为百分点。短名单由四条对齐路径和 B 的拼接句去重得到，最多五句。Whisper large-v3、medium、NeMo、Qwen2.5-Omni-7B 逐一给同批候选打序列对数分数 ℓ。C<sub>B</sub> 为 R + λL 的分段代价之和。保持原 λ，各方案独立在开发集按语言选择强度，均取总代价最低者，无投票、声学门槛或运行时回退。</p>
+<div class="eq">C<sub>F</sub> = C<sub>B</sub> − α · ¼ Σ<sub>m</sub> ℓ<sub>m</sub> / T<sub>m</sub>　　　 C<sub>J</sub> = C<sub>B</sub> − η · ℓ<sub>Omni</sub></div>
+<p>T<sub>m</sub> 是每路单独拟合的正温度。英文 α = 32、η = 1.414，混合 α = 22.627、η = 0.707。Omni 由开发集原始首选错误数选出。纯校准 ASR 只用四路均分。J 仍使用 REFLECT，须与直接采用 Omni 的首选文本区分。</p>
+<h3>新增序列分数确实突破了原公式的选择限制</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">测试集</th>
+<th style="text-align:right">F 优于逐段下限 S 的句数</th>
+<th style="text-align:right">这些句上少错</th>
+<th style="text-align:right">F 挽回原 B 错误</th>
+<th style="text-align:right">F 新增错误</th>
 </tr>
 </thead>
 <tbody>
@@ -837,42 +226,206 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:left">LS-clean</td>
 <td style="text-align:right">21</td>
 <td style="text-align:right">26</td>
-<td style="text-align:right">190</td>
-<td style="text-align:right">164</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">60</td>
 </tr>
 <tr>
 <td style="text-align:left">LS-other</td>
 <td style="text-align:right">51</td>
 <td style="text-align:right">68</td>
-<td style="text-align:right">384</td>
-<td style="text-align:right">316</td>
+<td style="text-align:right">291</td>
+<td style="text-align:right">120</td>
 </tr>
 <tr>
 <td style="text-align:left">ASRU</td>
 <td style="text-align:right">355</td>
 <td style="text-align:right">473</td>
-<td style="text-align:right">3,371</td>
-<td style="text-align:right">2,898</td>
+<td style="text-align:right">1,928</td>
+<td style="text-align:right">1,058</td>
 </tr>
 <tr>
 <td style="text-align:left">TALCS</td>
 <td style="text-align:right">501</td>
 <td style="text-align:right">756</td>
-<td style="text-align:right">4,607</td>
-<td style="text-align:right">3,851</td>
+<td style="text-align:right">3,045</td>
+<td style="text-align:right">2,042</td>
 </tr>
 </tbody>
 </table>
-<p>这给出了新增分数越过原规则限制的直接证据。另一方面，F 在四套语料上都远未追平逐段先知的总错误数。不能把“局部能做到旧方法做不到的事”引申成“覆盖了全部可改空间”。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>10　/　15</b></footer></section>
-<section class="dense" id="p11"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>11　分域校准改变了总强度，还是相对权重？</h2>
-<p>看到 TALCS 的排序反转后，追加一次受控实验。在同一份 K 上保持 B 固定，先分别用两域开发集估温。把每套新逆温度的和缩放回原共享值，避免把四个分数同时乘一个常数误当作相对权重变化。</p>
-<div class="eq">相对权重 w<sub>m</sub> = (1/T<sub>m</sub>) / Σ<sub>k</sub> (1/T<sub>k</sub>)　　　Σ<sub>m</sub> w<sub>m</sub> = 1</div>
+<p>F 在 928 句上比任何逐段 λ 都好，因而不能把它等同于重调 λ。反过来，ASRU 新增的 1,058 错中有 915 个发生在 B 已达到候选下限的句子。<strong>额外证据的净价值取决于改对的收益能否抵消误改的代价。</strong></p>
+<p><strong>控制来源偏好。</strong> 若只给 Omni 的对齐路径加一个固定奖励，LS-clean 为 771 错，F 为 756 错。两者的 WER 差区间 [−0.114, +0.063] 跨零。F 胜过 J，并未证明它在干净英文上值得额外计算四套似然。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>03　/　8</b></footer></section>
+<section class="dense" id="p04"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>04　加入拼接句后，ASRU 少 221 错，TALCS 多 144 错</h2>
+<p><strong>两域的选择损失都增加了。ASRU 的覆盖收益足以抵消这笔损失，TALCS 则净增错。</strong> 记四条去重对齐路径为 K₄，加入原 B 首选拼接句后为 K₅。保持所有原候选代价及破平局顺序不变，用同一个四路评分器 F 重排。新候选若与已有文本相同，集合不变。</p>
+<p>令 O(K) 是看参考答案时能选到的最低总错，E(K) 是评分器实测总错，E(K) − O(K) 是选择损失。定义覆盖收益 H = O(K₄) − O(K₅)，选择损失增量 ΔA = [E(K₅) − O(K₅)] − [E(K₄) − O(K₄)]。</p>
+<div class="eq">增加拼接句后的净增错　E(K₅) − E(K₄) = ΔA − H</div>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">测试集</th>
+<th style="text-align:right">扩充句数</th>
+<th style="text-align:right">下限改善句数</th>
+<th style="text-align:right">理论 H</th>
+<th style="text-align:right">兑现 H</th>
+<th style="text-align:right">补救旧错</th>
+<th style="text-align:right">新增错</th>
+<th style="text-align:right">净增错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">LS-clean</td>
+<td style="text-align:right">68</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−11</td>
+</tr>
+<tr>
+<td style="text-align:left">LS-other</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">−8</td>
+</tr>
+<tr>
+<td style="text-align:left">ASRU</td>
+<td style="text-align:right">1,636</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">281</td>
+<td style="text-align:right">217</td>
+<td style="text-align:right">279</td>
+<td style="text-align:right">275</td>
+<td style="text-align:right">−221</td>
+</tr>
+<tr>
+<td style="text-align:left">TALCS</td>
+<td style="text-align:right">3,456</td>
+<td style="text-align:right">349</td>
+<td style="text-align:right">429</td>
+<td style="text-align:right">209</td>
+<td style="text-align:right">249</td>
+<td style="text-align:right">602</td>
+<td style="text-align:right">+144</td>
+</tr>
+</tbody>
+</table>
+<p>当 F 选中新增项且它低于旧下限时，低于旧下限的部分计入“兑现 H”。其余正收益计入“补救旧错”。净增错等于新增错减去这两项。ASRU 兑现 217/281 = 77.2%，TALCS 只兑现 209/429 = 48.7%，且新增错超过前者两倍。</p>
+<p><strong>选择损失在 ASRU 增加 60 错，在 TALCS 增加 573 错。</strong> 原 B 在四路径上为 29,472 错，增加拼接句后变为 30,189 错。F 在两种集合上分别为 29,042 和 29,186 错。F 相对 B 的优势因此从 430 扩大到 1,003 错，尽管 F 本身多错了 144 次。用两者的相对差评价扩候选会得出相反结论。</p>
+<h3>改变来自哪些编辑操作</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">测试集</th>
+<th style="text-align:right">F 改选拼接句</th>
+<th style="text-align:right">替换变化</th>
+<th style="text-align:right">插入变化</th>
+<th style="text-align:right">删除变化</th>
+<th style="text-align:right">MER 差的 95% 区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ASRU</td>
+<td style="text-align:right">756</td>
+<td style="text-align:right">−116</td>
+<td style="text-align:right">−70</td>
+<td style="text-align:right">−35</td>
+<td style="text-align:right">[−0.144, −0.072]</td>
+</tr>
+<tr>
+<td style="text-align:left">TALCS</td>
+<td style="text-align:right">917</td>
+<td style="text-align:right">+37</td>
+<td style="text-align:right">−27</td>
+<td style="text-align:right">+134</td>
+<td style="text-align:right">[+0.015, +0.071]</td>
+</tr>
+</tbody>
+</table>
+<p>并列最短对齐取替换最多的方案。TALCS 的净长度变化为 −161 个单元，即插入减删除，换并列对齐也不变。对 K₄ 和 K₅ 分别用对应开发候选重估温度及强度，ASRU 仍少 206 错，TALCS 多 410 错。这里评估的是加入这一条特定拼接路径，不能外推到任意扩充 N-best 的方法。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>04　/　8</b></footer></section>
+<section class="dense" id="p05"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>05　按命中率选融合强度，混合测试集多出 629 个编辑错误</h2>
+<p><strong>融合强度的选择取决于如何计算选错的代价。</strong> 保持 F 的候选、原 λ 和四路温度一致，用同一网格的 35 个强度比较两种准则。第一种尽量多选中每句编辑数最少的候选，并列者都算命中。第二种直接最小化全库编辑数。混合开发集前者选 α = 32，后者选 22.627。</p>
+<h3>同一批候选，命中更多句也可能付出更大代价</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">混合开发集五折组外</th>
+<th style="text-align:right">ASRU 未命中</th>
+<th style="text-align:right">TALCS 未命中</th>
+<th style="text-align:right">合计未命中</th>
+<th style="text-align:right">总编辑数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">按命中率选</td>
+<td style="text-align:right">3,068</td>
+<td style="text-align:right">966</td>
+<td style="text-align:right"><strong>4,034</strong></td>
+<td style="text-align:right">25,240</td>
+</tr>
+<tr>
+<td style="text-align:left">按总编辑数选</td>
+<td style="text-align:right">3,105</td>
+<td style="text-align:right">944</td>
+<td style="text-align:right">4,049</td>
+<td style="text-align:right"><strong>25,171</strong></td>
+</tr>
+</tbody>
+</table>
+<p>每折仅在其余四折重估温度和强度，原 B 与候选固定。上表这次划分中，多命中 15 句却多错 69 次。<strong>换用 50 次分组五折，命中率准则每次都多命中 5 至 71 句，其中 49 次总错增加。</strong> 总错差的中位数为 +37，范围为 −6 至 +107。划分共享同一批句子，只反映分折敏感性。</p>
+<p>令 gᵢ 为实选文本比本句最少错误多出的编辑数。gᵢ 为非负整数，因而总错可精确拆为下面三项。相同候选上的第一项固定，命中率只约束第二项。</p>
+<div class="eq">总编辑数 = Σᵢ min<sub>a∈Kᵢ</sub> d(a,Yᵢ) + Σᵢ 1[gᵢ &gt; 0] + Σᵢ max(gᵢ − 1, 0)</div>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">测试集</th>
+<th style="text-align:right">按命中率选</th>
+<th style="text-align:right">按总错选</th>
+<th style="text-align:right">多未命中句数</th>
+<th style="text-align:right">首错外增量</th>
+<th style="text-align:right">多出的总错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ASRU</td>
+<td style="text-align:right">13,826</td>
+<td style="text-align:right">13,766</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td style="text-align:left">TALCS</td>
+<td style="text-align:right">29,755</td>
+<td style="text-align:right">29,186</td>
+<td style="text-align:right">94</td>
+<td style="text-align:right">475</td>
+<td style="text-align:right">569</td>
+</tr>
+</tbody>
+</table>
+<p>TALCS 的 569 错中，<strong>83.5% 来自每个未命中句首错以外的部分</strong>。MER 差为 +0.170 个百分点，配对 95% 区间 [+0.126, +0.217]。ASRU 的区间 [−0.004, +0.063] 跨零。用完整开发集选参时，两种准则在英文 F 上都选 32，在 J 上也各自一致。</p>
+<p><strong>为什么会不一致。</strong> 比较候选 b 和 a，令 D 为换成 b 后的编辑增量。给定决策信息 Z，若 E[D ∣ Z] &lt; 0 就应换成 b。等价地，改对概率乘平均减错数，要大于改错概率乘平均增错数。</p>
+<p><strong>对目标函数的判断。</strong> 若业务指标是语料 WER 或 MER，就应按总编辑风险选参。预测哪个候选最可能成为第一名，缺少选错代价这一项。当前结果只验证了相同评分族内的模型选择，尚未比较不同神经网络训练损失。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>05　/　8</b></footer></section>
+<section class="dense" id="p06"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>06　TALCS 调整相对权重少 1,276 错，调总强度只少 123 错</h2>
+<p><strong>把最终分布调平能改变概率质量，却无法改变最小代价的候选。</strong> 对原 B 用一个正温度校准后，ASRU 分给最优候选集合的平均负对数损失从 1.665 降至 0.527，TALCS 从 1.545 降至 0.543。四个测试集共 36,711 句，首选变动为零。</p>
+<p>最优集合 M 包含本句编辑数最低的所有候选。每路在开发集最小化 −Σᵢ log ∑<sub>a∈Mᵢ</sub> p<sub>T</sub>(a∣i)，p<sub>T</sub> 为同句候选分数除以温度后的 softmax。该损失衡量命中最优集合的概率，不能证明真实转写后验准确。逐个校准会改变原序列分数的相对系数。比较不同温度时，将四项逆温度之和固定为原混合开发集的值，再单独改变总强度 α。这样可以把四路之间的重新分配与整项放大分开。</p>
+<div class="eq">w<sub>m</sub> = (1/T<sub>m</sub>) / Σ<sub>k</sub> (1/T<sub>k</sub>)　　　 Σ<sub>m</sub> w<sub>m</sub> = 1</div>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">温度拟合数据</th>
-<th style="text-align:right">large-v3</th>
+<th style="text-align:right">Whisper large-v3</th>
 <th style="text-align:right">medium</th>
 <th style="text-align:right">NeMo</th>
 <th style="text-align:right">Omni</th>
@@ -887,14 +440,14 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 <td style="text-align:right">45.10%</td>
 </tr>
 <tr>
-<td style="text-align:left">ASRU-dev</td>
+<td style="text-align:left">仅 ASRU</td>
 <td style="text-align:right">38.52%</td>
 <td style="text-align:right">30.60%</td>
 <td style="text-align:right">0.27%</td>
 <td style="text-align:right">30.60%</td>
 </tr>
 <tr>
-<td style="text-align:left">TALCS-dev</td>
+<td style="text-align:left">仅 TALCS</td>
 <td style="text-align:right">16.32%</td>
 <td style="text-align:right">10.30%</td>
 <td style="text-align:right">0.46%</td>
@@ -902,49 +455,48 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 </tr>
 </tbody>
 </table>
-<p>这些是原始对数分数的乘数占比。实际贡献还取决于每路的分差。中文 NeMo 在三次拟合中 T 都触及 1,000 的搜索上界，不能据此判定它在所有中文任务上都没有用。</p>
-<h3>第三行固定原强度，只改变相对权重</h3>
+<h3>在同一短名单上一次只改变一项</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">设定</th>
-<th style="text-align:right">ASRU 的 α</th>
-<th style="text-align:right">ASRU 错误</th>
-<th style="text-align:right">TALCS 的 α</th>
-<th style="text-align:right">TALCS 错误</th>
+<th style="text-align:left">校准规则</th>
+<th style="text-align:right">ASRU α</th>
+<th style="text-align:right">ASRU 错数</th>
+<th style="text-align:right">TALCS α</th>
+<th style="text-align:right">TALCS 错数</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">全部共享 F</td>
+<td style="text-align:left">共享温度与强度</td>
 <td style="text-align:right">22.63</td>
-<td style="text-align:right">13,766</td>
+<td style="text-align:right"><strong>13,766</strong></td>
 <td style="text-align:right">22.63</td>
 <td style="text-align:right">29,186</td>
 </tr>
 <tr>
-<td style="text-align:left">只分开调 α</td>
+<td style="text-align:left">只分域调强度</td>
 <td style="text-align:right">32</td>
 <td style="text-align:right">13,826</td>
 <td style="text-align:right">16</td>
 <td style="text-align:right">29,063</td>
 </tr>
 <tr>
-<td style="text-align:left">只换相对权重</td>
+<td style="text-align:left">只分域估相对权重</td>
 <td style="text-align:right">22.63</td>
 <td style="text-align:right">13,953</td>
 <td style="text-align:right">22.63</td>
-<td style="text-align:right">27,910</td>
+<td style="text-align:right"><strong>27,910</strong></td>
 </tr>
 <tr>
-<td style="text-align:left">两者都分域</td>
+<td style="text-align:left">两项都分域</td>
 <td style="text-align:right">32</td>
 <td style="text-align:right">13,962</td>
 <td style="text-align:right">22.63</td>
-<td style="text-align:right">27,910</td>
+<td style="text-align:right"><strong>27,910</strong></td>
 </tr>
 <tr>
-<td style="text-align:left">对调两套分域参数</td>
+<td style="text-align:left">两域整套参数对调</td>
 <td style="text-align:right">22.63</td>
 <td style="text-align:right">14,189</td>
 <td style="text-align:right">32</td>
@@ -952,178 +504,27 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 </tr>
 </tbody>
 </table>
-<p>TALCS 只改总强度少 123 错，只改相对权重少 1,276 错，后者相对 F 的 MER 改变量为 −0.381 个百分点，配对 95% 区间为 [−0.437, −0.327]。相同操作在 ASRU 多 187 错，区间为 [+0.046, +0.138]。调一个总系数不能修复分数方向之间的冲突。</p>
-<p><strong>证据的边界。</strong> 单独用 TALCS-dev 选 Omni 分数的强度，B 加 Omni 达到 27,546 错，比四路分域再少 364 错。相对 Omni 原输出少 1,042 错，但 MER 差的 95% 区间为 [−0.793, +0.019] 个百分点，仍包含零。两套分域参数互换也变差。它们支持相对尺度因域而异，无法区分录音环境、文本规范、模型训练分布和标签风格各自的因果作用。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>11　/　15</b></footer></section>
-<section class="dense" id="p12"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>12　两种不确定性需要分开计算</h2>
-<h3>换一批测试样本，固定系统的差距有多稳？</h3>
-<p>对同一组中的两套输出配对重采样 10,000 次，每次用重新抽到的总编辑数差除以重新抽到的总参考单元数。以下为 F 减 B，单位是百分点。挽回和新增分别汇总错误减少量和增加量。</p>
+<p>只换相对权重，TALCS 少 1,276 错，MER 差的 95% 区间为 [−0.437, −0.327] 个百分点。ASRU 反而多 187 错，区间为 [+0.046, +0.138]。同一干预方向相反，分域校准也需要用开发集决定是否采用。</p>
+<p><strong>系数占比不等于贡献率。</strong> 单路对候选排序的影响取决于权重与原始分差的乘积。中文 NeMo 三次温度都触及 1,000 的网格上界，且目标串受词表过滤影响。现有证据支持检查分数尺度与目标文本的一致性，无法据此断言中文 NeMo 在其他任务上无用。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>06　/　8</b></footer></section>
+<section class="dense" id="p07"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>07　两域内部排名没变，改变参考单元占比就能反转总排名</h2>
+<p><strong>开发集上四路 F 比单加 Omni 的 J 少 56 错，测试集合计却多 1,001 错。</strong> 两套方案都固定为按语言选出的参数。ASRU 一直偏向 F，TALCS 一直偏向 J。合并指标的变化不足以证明模型在某个域内失效。</p>
+<p>记 ρ 为 ASRU 在两域参考单元中的占比，δ<sub>A</sub>、δ<sub>T</sub> 为各域 F 减 J 的 MER 差。正值表示 J 更优。若域内差值保持不变，令下式为零就能算出排序反转的分界。</p>
+<div class="eq">Δ(ρ) = ρδ<sub>A</sub> + (1 − ρ)δ<sub>T</sub>　　　 ρ* = δ<sub>T</sub> / (δ<sub>T</sub> − δ<sub>A</sub>)</div>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">挽回</th>
-<th style="text-align:right">新增</th>
-<th style="text-align:right">净变化</th>
-<th style="text-align:right">95% 区间</th>
-<th style="text-align:right">98.75% 区间</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">118</td>
-<td style="text-align:right">60</td>
-<td style="text-align:right">−0.109</td>
-<td style="text-align:right">−0.184 至 −0.037</td>
-<td style="text-align:right">−0.207 至 −0.015</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">291</td>
-<td style="text-align:right">120</td>
-<td style="text-align:right">−0.323</td>
-<td style="text-align:right">−0.407 至 −0.245</td>
-<td style="text-align:right">−0.429 至 −0.222</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">1,928</td>
-<td style="text-align:right">1,058</td>
-<td style="text-align:right">−0.427</td>
-<td style="text-align:right">−0.502 至 −0.354</td>
-<td style="text-align:right">−0.523 至 −0.336</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">3,045</td>
-<td style="text-align:right">2,042</td>
-<td style="text-align:right">−0.299</td>
-<td style="text-align:right">−0.378 至 −0.222</td>
-<td style="text-align:right">−0.401 至 −0.200</td>
-</tr>
-</tbody>
-</table>
-<p>LS 按说话人，TALCS 按 ID 前两个字段。ASRU 测试无法恢复说话人，按句抽样可能偏乐观。改按编号连续 200 句成块，ASRU 的 95% 区间为 [−0.503, −0.350]。这些编号块只作敏感性检查。98.75% 区间仅对四个 F 与 B 的主比较作 Bonferroni 调整，不覆盖所有追加探索。</p>
-<h3>换一批开发样本，选出来的规则还可靠吗？</h3>
-<p>按开发组有放回抽样 1,000 次，固定原 B 与 K，每次重估四个温度和 α，在同一测试集计分。区间取复算结果的 2.5% 与 97.5% 分位数，<strong>不能当作测试抽样置信区间</strong>。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">语料</th>
-<th style="text-align:right">F 减 B 的重拟合范围</th>
-<th style="text-align:right">优于 B 的次数</th>
-<th style="text-align:right">F 减 Omni 原输出的 95% 区间</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">LS-clean</td>
-<td style="text-align:right">−0.123 至 −0.030</td>
-<td style="text-align:right">998</td>
-<td style="text-align:right">−0.456 至 −0.165</td>
-</tr>
-<tr>
-<td style="text-align:left">LS-other</td>
-<td style="text-align:right">−0.354 至 −0.110</td>
-<td style="text-align:right">1,000</td>
-<td style="text-align:right">−0.918 至 −0.416</td>
-</tr>
-<tr>
-<td style="text-align:left">ASRU</td>
-<td style="text-align:right">−0.430 至 −0.393</td>
-<td style="text-align:right">1,000</td>
-<td style="text-align:right">−2.338 至 −1.405</td>
-</tr>
-<tr>
-<td style="text-align:left">TALCS</td>
-<td style="text-align:right">−0.336 至 −0.130</td>
-<td style="text-align:right">1,000</td>
-<td style="text-align:right">−0.305 至 +0.525</td>
-</tr>
-</tbody>
-</table>
-<p>英文 α 的中间 95% 落在 5.66 到 256，混合语种为 16 到 32。参数变化很大时决策仍可稳定，因为有限候选只有跨过交点才会改选。该检验没有重采样上游生成模型、候选或历史。</p>
-<p>相对纯校准 ASR，F 在 LS-clean 少 43 错，95% 区间为 [−0.170, +0.008] 个百分点。这个对照尚不能排除持平。</p>
-<p><strong>TALCS 的排名也有不确定性。</strong> F 比原 Omni 多 598 错，但区间跨零。Omni 有两句合计 1,016 错，两句的单句差合计就使 F 少 1,005 错。逐次删去任意一个前缀组，F 仍多 571 至 1,107 错。组重采样可能反复抽到极端组，故两种检查给出的信息不同。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>12　/　15</b></footer></section>
-<section class="dense" id="p13"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>13　TALCS 的组重叠会不会推翻结论？</h2>
-<p>开发集与测试集不存在相同句 ID 或已记录的相同音频哈希。但两侧前两个字段构成的前缀有 1,004 个共享值，开发集共 1,010 个。第四字段有 256 个共享值。它们可能标识相关样本，我们无法核实其身份含义。</p>
-<h3>同时隔离编号与保留训练配比</h3>
-<p>先把前缀相同的样本留在同一折，仅按前缀隔离，分域四路为 27,934 错。再将第二和第四字段的取值放进同一个五折划分，按测试句所在的一对折去掉开发样本，并排除第六、第七字段重合值。共 15 批，每条测试句只预测一次。每批 TALCS 开发样本剩 1,546 至 3,329 句。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">固定原短名单，重估四路温度和强度</th>
-<th style="text-align:right">共享配置</th>
-<th style="text-align:right">分域配置</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">原开发集</td>
-<td style="text-align:right">29,186</td>
-<td style="text-align:right">27,910</td>
-</tr>
-<tr>
-<td style="text-align:left">隔离前缀</td>
-<td style="text-align:right">29,574</td>
-<td style="text-align:right">27,934</td>
-</tr>
-<tr>
-<td style="text-align:left">双字段隔离</td>
-<td style="text-align:right">30,189</td>
-<td style="text-align:right">27,990</td>
-</tr>
-<tr>
-<td style="text-align:left">双字段隔离并恢复原开发占比</td>
-<td style="text-align:right">29,225</td>
-<td style="text-align:right">—</td>
-</tr>
-</tbody>
-</table>
-<p>双字段隔离后共享配置与 B 的总错误数恰好相同，逐句却有 2,748 句错误数不同，挽回与新增各 2,735 错。隔离操作还减少了 TALCS 在混合开发集中的权重。保持隔离，对温度损失恢复原句数占比，对编辑损失恢复原参考单元占比，重新挽回 964 错。</p>
-<p>另做 100 次等量随机删样，保留每一批的开发样本量。共享配置的错误数中位数从 30,061 降到恢复占比后的约 29,186。由此可见，<strong>训练配比足以解释大部分变化</strong>。随机删样和按组隔离仍可能改变样本难度，无法断言不存在其他相关性。</p>
-<h3>再去掉原开发集选出的拼接句</h3>
-<p>固定短名单仍沿用了原 λ 产生的 B。为解除这一依赖，双字段隔离后只保留四条对齐路径，按候选文本排序破平局，重新选 λ、温度和强度。下表不恢复原占比，与上表的候选空间不同。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:right">四路径基线</th>
-<th style="text-align:right">共享四路</th>
-<th style="text-align:right">分域四路</th>
-<th style="text-align:right">分域只加 Omni</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:right">30,070</td>
-<td style="text-align:right">30,712</td>
-<td style="text-align:right">28,431</td>
-<td style="text-align:right">27,767</td>
-</tr>
-</tbody>
-</table>
-<p>共享方案甚至落后四路径基线。分域方案仍改善，单加 Omni 再少 664 错。改按第四字段分组，后者相对分域四路的 MER 差 95% 区间为 [−0.256, −0.144] 个百分点。它回答的是在已有缓存内的组隔离问题，不能替代新录音上的独立复验。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>13　/　15</b></footer></section>
-<section class="dense" id="p14"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>14　仅仅知道语料来源，值多少错误？</h2>
-<p>若只能选一套方案，原混合开发集倾向四路 F，测试集合计却倾向 B 加 Omni 整句分数。把后者记作 J。两个方案的参数都按语言拟合，J 在混合语种的系数固定为 0.7071。本节计算两条固定规则的选择风险，不在识别时切换策略。</p>
-<h3>先看占比在什么位置会让选择反转</h3>
-<p>设 ρ 是 ASRU 占两域总参考单元的比例，δ 是 F 减 J 的域内错误率差。假定域内表现不变，部署时的差为 ρδ<sub>A</sub> + (1 − ρ)δ<sub>T</sub>。令它等于零，得到选择分界 ρ* = δ<sub>T</sub> / (δ<sub>T</sub> − δ<sub>A</sub>)。当 ρ 高于分界时 F 更好。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">数据</th>
+<th style="text-align:left">数据来源</th>
 <th style="text-align:right">ASRU 差值</th>
 <th style="text-align:right">TALCS 差值</th>
 <th style="text-align:right">分界 ρ*</th>
 <th style="text-align:right">实际 ρ</th>
-<th style="text-align:right">合计错数差</th>
+<th style="text-align:right">合计增错</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">开发集拟合内</td>
+<td style="text-align:left">开发拟合内</td>
 <td style="text-align:right">−0.220</td>
 <td style="text-align:right">+0.344</td>
 <td style="text-align:right">60.97%</td>
@@ -1149,51 +550,98 @@ svg{width:100%;height:auto;display:block;margin:12px 0}
 </tbody>
 </table>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 146" width="680" height="146" role="img" aria-label="在域内差值固定时按 ASRU 占比换算的 F 与 J 相对风险，零线上方 J 更优，零线下方 F 更优" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><title>在域内差值固定时按 ASRU 占比换算的 F 与 J 相对风险，零线上方 J 更优，零线下方 F 更优</title><text x="1" y="13" fill="#163044" font-size="12" font-weight="650" text-anchor="start">F 减 J 的错误率（百分点）</text><rect x="50" y="100.8" width="601" height="1" fill="#dde4e3"/><text x="36" y="103.8" fill="#163044" font-size="11" font-weight="500" text-anchor="end">-0.2</text><rect x="50" y="78" width="601" height="1" fill="#85959f"/><text x="36" y="81" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.0</text><rect x="50" y="55.2" width="601" height="1" fill="#dde4e3"/><text x="36" y="58.2" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.2</text><rect x="50" y="32.4" width="601" height="1" fill="#dde4e3"/><text x="36" y="35.4" fill="#163044" font-size="11" font-weight="500" text-anchor="end">0.4</text><text x="50.0" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">0%</text><text x="170.2" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">20%</text><text x="290.4" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">40%</text><text x="410.59999999999997" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">60%</text><text x="530.8" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">80%</text><text x="651.0" y="124" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">100%</text><text x="350" y="141" fill="#163044" font-size="11" font-weight="500" text-anchor="middle">ASRU 占参考单元的比例</text><rect x="333" y="6" width="14" height="3" fill="#116e6a"/><text x="355" y="12" fill="#116e6a" font-size="11.5" font-weight="500" text-anchor="start">开发拟合　分界 60.97%</text><path d="M50 38.77006136261884 L651 103.11186067322916" stroke="#116e6a" stroke-width="2.3"/><circle cx="435.23052339965517" cy="80.01203311786341" r="4.1" fill="#116e6a"/><text x="428.23052339965517" y="95.01203311786341" fill="#116e6a" font-size="11.5" font-weight="600" text-anchor="end">开发占比 64.1%</text><rect x="504" y="6" width="14" height="3" fill="#9e5424"/><text x="526" y="12" fill="#9e5424" font-size="11.5" font-weight="500" text-anchor="start">测试描述　分界 68.50%</text><path d="M50 30.702884210714835 L651 99.75124339065519" stroke="#9e5424" stroke-width="2.3"/><circle cx="277.3680305951469" cy="56.82499642796836" r="4.1" fill="#9e5424"/><text x="284.3680305951469" y="52.82499642796836" fill="#9e5424" font-size="11.5" font-weight="600" text-anchor="start">测试占比 37.8%</text></svg>
-<p>域内差值单位为百分点，零线上方 J 更好，零线下方 F 更好。开发五折每折重估 T 与两个强度，保留原 λ 和短名单。每一折留出部分的两个域都保持相反方向。另做 1,000 次开发组重拟合，域内方向始终一致，合并后 F 赢 736 次、平 6 次。分界的中间 95% 为 49.1% 至 71.1%。不应把 60.97% 当成已验证常数。</p>
-<h3>区分可观测信息的价值与逐句知道答案的价值</h3>
-<p>令 Dᵢ 为第 i 句 F 减 J 的编辑数，按域求和得 D<sub>d</sub>。利用 min(0,x) = (x − |x|)/2，可将“相对最佳统一选择最多能少多少错”写成两式。</p>
-<div class="eq">知道域　(Σ<sub>d</sub> |D<sub>d</sub>| − |Σᵢ Dᵢ|) / 2　　　知道逐句答案　(Σᵢ |Dᵢ| − |Σᵢ Dᵢ|) / 2</div>
-<p>在测试集，两个域相差 −389 与 +1,390 错。最佳统一选择是 J。仅知道域并在每域选较好规则，可少 (389 + 1,390 − 1,001)/2 = <strong>389 错</strong>。逐句看答案则可少 (4,933 − 1,001)/2 = <strong>1,966 错</strong>。已知域覆盖了这里约 19.8% 的空间。</p>
-<p>两域的选择方向在开发集已有体现。这是限定在 F、J 两条规则之间的样本信息价值，和全拼接下限的分母不同。两条规则的比较由已见结果启发，泛化仍需新留出集确认。</p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>14　/　15</b></footer></section>
-<section class="" id="p15"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　统计学习分析</span></header><main><h2>15　下一轮应优先检验什么？</h2>
-<p>把问题缩小到两个候选 a 和 b。设 D = d(b,Y) − d(a,Y)。决策时有用的是 E[D ∣ Z] 的符号和大小。如果改对通常只省一错，改错时却可能多出几十错，最高正确率的二分类器也可能提高总错误数。</p>
-<div class="eq">E[D ∣ Z] = P(D &gt; 0 ∣ Z) E[D ∣ D &gt; 0, Z] − P(D &lt; 0 ∣ Z) E[−D ∣ D &lt; 0, Z]</div>
-<p>现有缓存给出了每个候选相对参考的编辑损失，能分别构造改错概率和损失幅度的训练标签。下一步应检验某条新增分数在已有信息之外，能否预测损失差。对多候选情形可直接估计每个候选的条件编辑成本，以期望成本最低者为首选。这个想法尚未在独立留出集上验证。</p>
-<h3>依据当前证据分配实验预算</h3>
+<p><strong>只替换占比即可复现反转。</strong> 保留开发集的两个域内差值，将 ASRU 占比从 64.10% 换成 37.83%，合计差就从 −0.018 变成 +0.131 个百分点。再代入实测域内差值才到 +0.186。开发组重拟合 1,000 次，两域方向始终相反，但 F 总体只赢 736 次。分界的中间 95% 为 49.1% 至 71.1%，不能把 60.97% 当作固定阈值。</p>
+<p><strong>分折会改变合并胜者。</strong> 第 5 章所用的 50 次分组五折中，ASRU 每次都是 F 占优，TALCS 每次都是 J 占优。合并后 F 赢 39 次，总错差范围为 −56 至 +34。表中的 +6 只代表一次划分。</p>
+<p><strong>知道语料来源值多少。</strong> 相对测试集统一用 J，按语料选可少 389 错，逐句看答案选可少 1,966 错。语料身份覆盖 19.8% 的理想空间，余下 1,577 错来自同域不同句子偏好的差异。</p>
+<h3>编号隔离也会改变训练配比</h3>
+<p>TALCS 的开发与测试样本有 1,004 个共享前缀。按两个重复编号字段同时隔离，每批仅余 1,546 至 3,329 条开发样本。固定候选重估共享参数，测试从 29,186 升至 30,189 错。保持隔离，只恢复原开发集的句数与参考单元权重，错误又降到 29,225。等量随机删样的两组中位数也从 30,061 降至约 29,186。若不控制训练配比，无法把退化归因于分组泄漏。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>07　/　8</b></footer></section>
+<section class="dense" id="p08"><header><b>REFLECT　/　TABLE 2</b><span>语音识别重打分　·　实证分析</span></header><main><h2>08　TALCS 相对原 Omni 的 1,042 错收益，有 1,005 错来自两句</h2>
+<p><strong>按 TALCS 开发集单独调强度，J 的 MER 为 8.2219%，原生 Omni 为 8.5329%。两条重复输出贡献了净收益的 96.4%。</strong> 直接检查 15,000 句原始输出，发现两句各自把同一个评估单元重复 512 次。两条参考合计只有 12 个单元。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">研究决策</th>
-<th style="text-align:left">建议</th>
-<th style="text-align:left">使建议失效的证据</th>
+<th style="text-align:left">记录</th>
+<th style="text-align:right">参考长度</th>
+<th style="text-align:right">输出长度</th>
+<th style="text-align:right">不同单元</th>
+<th style="text-align:right">替换</th>
+<th style="text-align:right">插入</th>
+<th style="text-align:right">删除</th>
+<th style="text-align:right">原 Omni 总错</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">是否继续细扫全局 λ</td>
-<td style="text-align:left">降低优先级。四个样本上的全局空间均小</td>
-<td style="text-align:left">候选、历史或打分单位变化后，重新计算的空间明显扩大</td>
+<td style="text-align:left">第一句</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">501</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">504</td>
 </tr>
 <tr>
-<td style="text-align:left">是否继续研究自适应权重</td>
-<td style="text-align:left">保留逐句假设，先验证可观测分差的预测力</td>
-<td style="text-align:left">开发组折外有优势，但独立域反复反向，应撤回共享规律</td>
-</tr>
-<tr>
-<td style="text-align:left">是否保留四路分数</td>
-<td style="text-align:left">英文和 ASRU 做增量检验，TALCS 把只加 Omni 设为强对照</td>
-<td style="text-align:left">无法稳定超过强对照，或新增计算成本超过预算</td>
-</tr>
-<tr>
-<td style="text-align:left">是否先扩大候选集</td>
-<td style="text-align:left">先用现有短名单验证排序，再评估新路径</td>
-<td style="text-align:left">新增路径不仅降低理论下限，冻结评分器后也能稳定少错</td>
+<td style="text-align:left">第二句</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">511</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">512</td>
 </tr>
 </tbody>
 </table>
-<h3>一个可以推翻当前推荐的验证方案</h3>
-<p>先确定部署时能否知道语料来源，以及各域在目标流量中的占比。按录音组隔离新的开发与测试数据。只在训练折重建依赖 λ 的候选、拟合温度和权重，用整句总编辑数选参。固定候选、固定预处理，分别比较原 B、最强单路输出、B 加该路分数和四路联合。</p>
-<p>预先确定可接受的最小改善与推理成本，记录新增错误、插入与删除、极端长输出和分组区间。若四路相对只加 Omni 的优势不能复现，优先选择计算更省的方案。若新增分数在固定候选上已没有收益，再测扩展候选和改变历史。当前分析没有测量推理延时，也没有更改默认系统。</p>
-<p><a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/protocol.md">实验口径与追加分析顺序</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/rescore-risk/reproduce.md">复现说明与课程方法对应</a>　·　<a href="https://github.com/NytePlus/READ/blob/experiment/reflect-mi/docs/table2-asr-kl.md">原四路 KL 对照</a></p>
-</main><footer><span>实验分支　experiment/reflect-mi</span><b>15　/　15</b></footer></section></body></html>
+<p>下表以原生 Omni 的 28,588 错为基线。主结果保留所有句子。另用“规范化后仅一种单元且长度至少 100”标记重复输出，只为定位影响来源。区间为其余 14,998 句按前缀分组的配对 MER 差，单位为百分点。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">TALCS 评分规则</th>
+<th style="text-align:right">全量错误数</th>
+<th style="text-align:right">相对原 Omni</th>
+<th style="text-align:right">两句贡献</th>
+<th style="text-align:right">其余句增错</th>
+<th style="text-align:right">其余句 95% 区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">四路 F，共享</td>
+<td style="text-align:right">29,186</td>
+<td style="text-align:right">+598</td>
+<td style="text-align:right">−1,005</td>
+<td style="text-align:right">+1,603</td>
+<td style="text-align:right">[+0.389, +0.569]</td>
+</tr>
+<tr>
+<td style="text-align:left">四路 F，分域</td>
+<td style="text-align:right">27,910</td>
+<td style="text-align:right">−678</td>
+<td style="text-align:right">−1,005</td>
+<td style="text-align:right">+327</td>
+<td style="text-align:right">[+0.026, +0.167]</td>
+</tr>
+<tr>
+<td style="text-align:left">单路 J，共享</td>
+<td style="text-align:right">27,796</td>
+<td style="text-align:right">−792</td>
+<td style="text-align:right">−1,005</td>
+<td style="text-align:right">+213</td>
+<td style="text-align:right">[−0.008, +0.133]</td>
+</tr>
+<tr>
+<td style="text-align:left">单路 J，分域</td>
+<td style="text-align:right">27,546</td>
+<td style="text-align:right">−1,042</td>
+<td style="text-align:right">−1,005</td>
+<td style="text-align:right">−37</td>
+<td style="text-align:right">[−0.073, +0.050]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>相对排名与绝对收益要分开。</strong> 分域 J 相比原 Omni 全量少 1,042 错，配对 95% 区间仍为 [−0.781, +0.017] 个百分点。四种评分都将两条重复样本的合计错误从 1,016 降到 11。它们彼此的差距全部来自其余句子。极端值改变的是相对原生 Omni 的收益。</p>
+<p><strong>两个对照限制了结论。</strong> 第一，从开发集也排除同型重复输出再拟合，分域 J 的系数仍为 1.414。其余测试句中，J 改善 476 句、损害 658 句，净少 37 错，区间跨零。第二，ASRU 也出现一条同型记录，但单列它之后，共享 F 相对原 Omni 仍少 3,053 错，区间 [−1.618, −1.377]。TALCS 的现象不能推到全部混合语料。</p>
+<p><strong>决策。</strong> 在这批数据上，TALCS 有避免重复的实际收益，尚无稳定改善其余句排序的证据。建议在 TALCS 上以原生 Omni 为强对照，分别报告重复发生率和其余句的 MER。英文与 ASRU 保留 F 做独立复验。该标记来自事后观察，未用于识别时筛选。全部对照为既有 Table 2 缓存上的探索性分析，默认系统保持不变。</p>
+</main><footer><span>Table 2　/　36,711 句　·　644,818 个参考单元</span><b>08　/　8</b></footer></section></body></html>

@@ -27,12 +27,14 @@ KEYS = [
     "balance",
     "checks",
     "value",
+    "contrasts",
+    "repetition",
 ]
 
 
 def main():
     result = {k: load(k + ".json") for k in KEYS}
-    result["format"] = 1
+    result["format"] = 2
     result["grid"] = Risk(TEST[0]).grid.tolist()
     result["surfaces"] = {d: Risk(d).surface[0].tolist() for d in ALL}
     result["provenance"] = {ds: load(f"provenance-{ds}.json") for ds in ALL}

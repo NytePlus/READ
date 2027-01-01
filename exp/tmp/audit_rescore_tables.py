@@ -1,168 +1,268 @@
-# Check every numerical table in the report and all CSV error totals against the public JSON without private caches.
-# Table type  Tables  Test sets
-# Numerical   22      4
-import json
+# Recompute every numerical table and the headline contrasts from public aggregates without model or transcript access.
+# Report     Chapters   Numeric tables   Test corpora
+# REFLECT    8          13               4
+
 import csv
-from pathlib import Path
+import json
 import re
+from pathlib import Path
+from statistics import median
 
 PAPER = Path("docs/rescore-risk")
 DS = ["LS-clean", "LS-other", "ASRU-test", "TALCS-test"]
 
 
 def main():
+    raw = (PAPER / "README.md").read_text()
     r = json.loads((PAPER / "results.json").read_text())
-    tables = [
-        block.splitlines()[2:]
-        for block in (PAPER / "README.md").read_text().split("\n\n")
-        if block.startswith("|")
-    ]
+    assert len(raw.split("<!-- page -->")) == 8
+    tables = [s.splitlines()[2:] for s in raw.split("\n\n") if s.startswith("|")]
+    assert len(tables) == 13
     checked = set()
-    count = 0
+    numbers = 0
 
-    def row(index, number, expected, offset=1):
-        nonlocal count
-        cells = tables[index][number].strip("|").split("|")[offset:]
-        actual = re.findall(
-            r"[-+]?\d+(?:\.\d+)?", " ".join(cells).replace(",", "").replace("−", "-")
-        )
-        assert len(expected) == len(actual), (index, number, expected, actual)
-        for s, v in zip(actual, expected, strict=True):
-            digits = len(s.split(".")[1]) if "." in s else 0
-            assert abs(float(s) - v) < 0.500001 * 10 ** (-digits), (index, number, s, v)
-            count += 1
-        checked.add((index, number))
+    def row(ix, num, expected, start=1):
+        nonlocal numbers
+        cells = tables[ix][num].strip("|").split("|")[start:]
+        text = " ".join(cells).replace(",", "").replace("−", "-")
+        found = re.findall(r"[-+]?\d+(?:\.\d+)?", text)
+        assert len(found) == len(expected), (ix, num, found, expected)
+        for s, v in zip(found, expected, strict=True):
+            n = len(s.split(".")[1]) if "." in s else 0
+            assert abs(float(s) - v) < 0.500001 * 10 ** (-n), (ix, num, s, v)
+            numbers += 1
+        checked.add((ix, num))
 
-    for i, line in enumerate(tables[2]):
-        ds = line.split("|")[1].strip()
-        if ds in ("ASRU", "TALCS"):
-            ds += "-test"
-        info = r["provenance"][ds]
-        row(2, i, [info[k] for k in ("n", "units", "disputed", "groups")])
-    for j, n in enumerate(DS):
-        lg = "en" if j < 2 else "zh-en"
-        v = r["summary"][n]
-        s = v["scores"]
-        g = v["geom"]
-        b = g["bayes"]
-        u = g["units"]
-        row(0, j, [100 * b / u, b - g["opt"], b - s["mix"], 100 * s["mix"] / u])
-        seq = [g[k] for k in ("bayes", "opt", "sentence", "segment", "pareto", "full")]
-        row(3, j, seq)
-        row(4, j, [a - z for a, z in zip(seq, seq[1:])] + [b - g["full"]])
-        row(6, j, [g["four"], g["short"], g["full"], g["short"] - g["full"]])
-        row(
-            7,
-            j,
-            [b]
-            + [
-                s[k] - b
-                for k in (
-                    "original_utterance",
-                    "original_segment",
-                    "original_length",
-                    "domain_constant",
-                )
-            ],
+    def headline(value, precision=0):
+        text = f"{value:,.{precision}f}"
+        assert text in raw, text
+
+    results = r["summary"]
+    contrasts = r["contrasts"]
+    area = []
+    locked = []
+    for j, ds in enumerate(DS):
+        a = results[ds]
+        g = a["geom"]
+        x = a["scores"]
+        p = a["paired"]
+        h = contrasts[ds]
+        values = [g[k] for k in ("bayes", "opt", "sentence", "segment", "full")]
+        limit = values[0] - values[-1]
+        row(0, j, [*values, limit])
+        area.append(100 * (g["bayes"] - g["opt"]) / limit)
+        locked.append(100 * (g["segment"] - g["full"]) / limit)
+        assert (
+            g["bayes"]
+            >= g["opt"]
+            >= g["sentence"]
+            >= g["segment"]
+            >= g["pareto"]
+            >= g["full"]
         )
-        w = r["evidence"][lg]["sets"][n]
-        row(11, j, [w["bayes"]["raw_nll"], w["bayes"]["nll"], 0, w["edit"]["nll"]])
-        row(12, j, [b, s["raw_asr"], s["asr"], r["checks"][n]["historical"], s["mix"]])
-        row(13, j, [s[k] for k in ("native", "identity", "single", "raw", "mix")])
-        wh = v["where"]
+        assert sum(r["checks"][ds]["parts"]) == limit
         row(
-            15,
+            2,
             j,
-            [wh[k]["diff"] for k in ("no_room", "scalar", "blocked")]
-            + [s["mix"] - b, 100 * wh["no_room"]["n"] / g["n"]],
+            [100 * x[k] / g["units"] for k in ("B", "asr", "single", "mix")]
+            + p["mix_vs_single"]["ci95"],
         )
         row(
-            16,
-            j,
-            [v["mix_vs_segment"][k] for k in ("better", "saved", "added", "diff")],
-        )
-        p = v["paired"]["mix"]
-        row(19, j, [p["saved"], p["added"], p["pp"], *p["ci95"], *p["ci9875"]])
-        m = r["fit-fusion-" + lg]["estimates"][n]
-        row(
-            20,
+            3,
             j,
             [
-                m["diff_pp"][0],
-                m["diff_pp"][-1],
-                m["improved"],
-                *v["paired"]["mix_vs_native"]["ci95"],
+                a["mix_vs_segment"]["better"],
+                a["mix_vs_segment"]["saved"],
+                p["mix"]["saved"],
+                p["mix"]["added"],
             ],
         )
-    for j, label in enumerate(["help", "harm"]):
-        ex = r["diagnostics"]["TALCS-test"]["illustrations"][label]
+        z = h["splice"]
         row(
-            5,
+            4,
             j,
-            [ex[k] for k in ["delta_R", "delta_L", "delta_B", "credit", "delta_mix"]]
-            + ex["errors"],
+            [
+                z[k]
+                for k in [
+                    "new",
+                    "real_gain",
+                    "coverage",
+                    "used_coverage",
+                    "corrected_old_gap",
+                    "damage",
+                ]
+            ]
+            + [z["F"]["diff"]],
         )
-    for j, (lg, kind) in enumerate(
-        [("en", "train"), ("en", "oof"), ("zh-en", "train"), ("zh-en", "oof")]
-    ):
-        z = r["refit"][lg]["result"]
-        row(8, j, [z[k][kind] for k in ["constant", "utterance", "segment", "length"]])
-    domains = r["shift"]["segment"]["rows"]
-    for j, z in enumerate(domains):
-        row(
-            9,
-            j,
-            [100 * z[k] / sum(y[k] for y in domains) for k in ("u", "v")]
-            + [z["train"], z["held"]],
+        assert (
+            z["F"]["diff"] == z["damage"] - z["used_coverage"] - z["corrected_old_gap"]
         )
-    for j, m in enumerate(("domain_constant", "domain_length")):
-        d = r["diagnostics"]["ASRU-test"]["edits"][m]
-        row(10, j, d[1:4] + [d[0]])
-    tr = r["transfer"]
-    for j, shares in enumerate(tr["model"]["shares"]):
-        row(17, j, [100 * t for t in shares])
-    for j, k in enumerate(["SS", "SD", "fixed", "DD", "swap"]):
-        items = []
+        assert z["coverage"] + z["F"]["diff"] == z["F"]["regret5"] - z["F"]["regret4"]
+        assert z["F"]["K5"] == x["mix"] and z["F"]["K4"] == x["mix4"]
+        assert z["used_coverage"] <= z["coverage"]
+    headline(max(area), 2)
+    headline(min(locked), 2)
+    headline(max(locked), 2)
+    headline(sum(results[n]["mix_vs_segment"]["better"] for n in DS))
+    headline(sum(results[n]["geom"]["n"] for n in DS))
+    differences = []
+    for j, ds in enumerate(DS[2:]):
+        h = contrasts[ds]
+        a, b, c, d = h["factorial"]
+        for pos, (base, adapt, key) in enumerate(
+            [(a, b, "shared_dynamic"), (c, d, "local_dynamic")]
+        ):
+            row(1, j * 2 + pos, [base, adapt, adapt - base, *h["ci"][key]["ci95"]], 2)
+        assert h["ci"]["interaction"]["diff"] == (d - c) - (b - a)
+        z = h["splice"]
+        ops = z["edits"]["F"]
+        row(5, j, [ops["switches"], *ops["delta"][1:4], *h["ci"]["F_expand"]["ci95"]])
+        assert sum(ops["delta"][1:4]) == z["F"]["diff"]
+        assert z["used_coverage"] <= z["coverage"]
+        headline(100 * z["used_coverage"] / z["coverage"], 1)
+        hit, edit = h["F_loss"]["hit"], h["F_loss"]["edit"]
+        extra = hit["errors"] - edit["errors"]
+        misses = hit["miss"] - edit["miss"]
+        bites = hit["severity"] - edit["severity"]
+        row(7, j, [hit["errors"], edit["errors"], misses, bites, extra])
+        assert extra == misses + bites
+        differences.append(extra)
+    headline(sum(differences))
+    headline(100 * bites / extra, 1)
+    cf = contrasts["zh-en"]["oof"]["F"]["totals"]
+    for k, mode in enumerate([1, 0]):
+        aa, tt = [cf[n][mode] for n in ("ASRU-dev", "TALCS-dev")]
+        row(6, k, [aa[1], tt[1], aa[1] + tt[1], aa[0] + tt[0]])
+    repeated = contrasts["zh-en"]["repeated"]
+    trials = repeated["records"]
+    seed, edits, misses, asru, talcs, pooled = zip(*trials, strict=True)
+    assert list(seed) == list(range(700, 750)) and repeated["n"] == len(seed)
+    assert all(a + b == t for a, b, t in zip(asru, talcs, pooled, strict=True))
+    assert all(m < 0 for m in misses) and repeated["more_hits"] == len(seed)
+    assert repeated["conflict"] == repeated["worse_edits"] == sum(e > 0 for e in edits)
+    assert (
+        repeated["opposite"]
+        == sum(a < 0 < b for a, b in zip(asru, talcs, strict=True))
+        == len(seed)
+    )
+    assert repeated["F_wins"] == sum(t < 0 for t in pooled)
+    assert repeated["ties"] == sum(t == 0 for t in pooled)
+    assert list(trials[seed.index(704)][3:5]) == r["value"]["oof"]["delta"]
+    assert list(trials[seed.index(727)][1:3]) == [
+        sum(w[1][j] - w[0][j] for w in cf.values()) for j in [0, 1]
+    ]
+    for phrase in [
+        f"{len(seed)} 次分组五折",
+        f"多命中 {-max(misses)} 至 {-min(misses)} 句，其中 {repeated['conflict']} 次总错增加",
+        f"中位数为 +{median(edits):g}，范围为 −{-min(edits)} 至 +{max(edits)}",
+        f"F 赢 {repeated['F_wins']} 次，总错差范围为 −{-min(pooled)} 至 +{max(pooled)}",
+    ]:
+        assert phrase in raw, phrase
+    for j, shares in enumerate(r["transfer"]["model"]["shares"]):
+        row(8, j, [v * 100 for v in shares])
+    for j, key in enumerate(["SS", "SD", "fixed", "DD", "swap"]):
+        cols = []
         for i, n in enumerate(DS[2:]):
-            if k == "fixed":
-                q = r["decompose"][n]["fixed"]
-                items.extend([q["alpha"], q["domain"]])
+            if key == "fixed":
+                a = r["decompose"][n]["fixed"]
+                cols.extend([a["alpha"], a["domain"]])
             else:
-                items.extend(
-                    [tr["model"]["params"][k][i]["alpha"], tr["test"][n]["errors"][k]]
+                cols.extend(
+                    [
+                        r["transfer"]["model"]["params"][key][i]["alpha"],
+                        r["transfer"]["test"][n]["errors"][key],
+                    ]
                 )
-        row(18, j, items)
-    for j, v in enumerate([tr["test"]["TALCS-test"], tr["disjoint"]]):
-        row(21, j, [v["errors"][k] for k in ("SS", "DD")])
-    a = r["isolate"]["errors"]
-    row(21, 2, [a["five_SS"], a["five_DD"]])
-    row(21, 3, [r["balance"]["restored"]["grouped"]])
-    row(22, 0, [a["four_" + k] for k in ("base", "SS", "DD", "single_d")], 0)
-    for j, label in enumerate(("dev", "oof", "test")):
-        v = r["value"][label]
-        row(23, j, [*v["pp"], 100 * v["boundary"], 100 * v["proportion"], v["pooled"]])
-    assert len(tables) == 25
-    assert checked == {
-        (i, j)
-        for i, rows in enumerate(tables)
-        if i not in (1, 14, 24)
-        for j in range(len(rows))
-    }
+        row(9, j, cols)
+    for key in ["relative_only", "strength_only"]:
+        headline(-r["decompose"]["TALCS-test"]["ci"][key]["diff"])
+    for i, name in enumerate(["dev", "oof", "test"]):
+        s = r["value"][name]
+        row(10, i, [*s["pp"], s["boundary"] * 100, s["proportion"] * 100, s["pooled"]])
+    dev = r["value"]["dev"]
+    headline(
+        sum(
+            w * v
+            for w, v in zip(
+                [s["proportion"], 1 - s["proportion"]], dev["pp"], strict=True
+            )
+        ),
+        3,
+    )
+    headline(s["domain_gain"])
+    headline(s["oracle_gain"])
+    headline(100 * s["fraction"], 1)
+    v = r["repetition"]["TALCS-test"]
+    for j, q in enumerate(v["severe"]):
+        e, s, i, d = q["esid"]
+        assert q["flag"] and s + i + d == e
+        row(11, j, [q["reference"], q["hypothesis"], q["distinct"], s, i, d, e])
+    for j, method in enumerate(["F", "local_F", "J", "local_J"]):
+        all_, tail, rest = [
+            v["comparison"][t][method] for t in ["all", "flagged", "rest"]
+        ]
+        assert all_["diff"] == tail["diff"] + rest["diff"]
+        row(
+            12,
+            j,
+            [
+                v["native_total"] + all_["diff"],
+                all_["diff"],
+                tail["diff"],
+                rest["diff"],
+                *rest["ci95"],
+            ],
+        )
+    headline(100 * tail["diff"] / all_["diff"], 1)
+    headings = re.findall(r"^## (.+)$", raw, flags=re.M)
+    assert len(headings) == 8
+    a = contrasts["ASRU-test"]["ci"]
+    t = contrasts["TALCS-test"]["ci"]
+    dd = r["decompose"]["TALCS-test"]["ci"]
+    vv = r["value"]
+    assert vv["dev"]["pooled"] < 0 < vv["test"]["pooled"]
+    assert all(x["pp"][0] < 0 < x["pp"][1] for x in (vv["dev"], vv["oof"], vv["test"]))
+    assert vv["dev"]["proportion"] > vv["dev"]["boundary"] > vv["test"]["proportion"]
+    for title, nums in zip(
+        headings,
+        [
+            [f"{max(area):.2f}%"],
+            [-a["shared_dynamic"]["diff"], -a["local_dynamic"]["diff"]],
+            [results["TALCS-test"]["paired"]["mix_vs_single"]["diff"]],
+            [-a["F_expand"]["diff"], t["F_expand"]["diff"]],
+            [sum(differences)],
+            [-dd["relative_only"]["diff"], -dd["strength_only"]["diff"]],
+            [],
+            [-all_["diff"], -tail["diff"]],
+        ],
+        strict=True,
+    ):
+        for number in nums:
+            expected = number if isinstance(number, str) else f"{number:,}"
+            assert expected in title, (title, number)
+    assert all(
+        r["repetition"]["TALCS-test"]["comparison"]["flagged"][k]["diff"]
+        == tail["diff"]
+        for k in ("F", "J", "local_F", "local_J")
+    )
+    assert checked == {(i, j) for i, t in enumerate(tables) for j in range(len(t))}
     with (PAPER / "metrics.csv").open() as f:
         lines = list(csv.DictReader(f))
-    assert len(lines) == sum(len(r["summary"][d]["scores"]) for d in DS)
-    for line in lines:
-        v = r["summary"][line["dataset"]]
-        e = v["scores"][line["method"]]
-        assert int(line["errors"]) == e
-        assert abs(float(line["rate_percent"]) - 100 * e / v["geom"]["units"]) < 1e-7
+    assert len(lines) == sum(len(results[n]["scores"]) for n in DS)
+    for item in lines:
+        a = results[item["dataset"]]
+        e = a["scores"][item["method"]]
+        assert (
+            e == int(item["errors"])
+            and abs(100 * e / a["geom"]["units"] - float(item["rate_percent"])) < 1.0e-7
+        )
     print(
         "Tables",
-        len({i for i, _ in checked}),
+        len(tables),
         "rows",
         len(checked),
-        "numbers",
-        count,
+        "values",
+        numbers,
         "CSV",
         len(lines),
     )

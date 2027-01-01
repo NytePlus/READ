@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the fixed-candidate Table 2 audit and optionally compare a clean rerun against the released aggregates.
 # Test sets  Utterances  Reference units  Report pages
-# 4          36711       644818           15
+# 4          36711       644818           8
 set -euo pipefail
 work=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 root=${READ_ROOT:-$(cd "$work/../.." && pwd)}
@@ -13,7 +13,7 @@ case "${1:---verify}" in
   --render) exec "$python_bin" -m exp.tmp.audit_rescore_render ;;
   --tables) exec "$python_bin" -m exp.tmp.audit_rescore_tables ;;
   --synthetic) exec "$python_bin" -m exp.tmp.audit_rescore_check --synthetic ;;
-  --verify)
+  --verify|--verify-data)
     mkdir -p exp/results/rescore-risk
     stage=$(mktemp -d "$work/exp/results/rescore-risk/repeat.XXXXXXXX")
     printf 'Replaying under %s\n' "$stage"
@@ -24,18 +24,21 @@ case "${1:---verify}" in
     cp "$work/docs/rescore-risk/README.md" docs/rescore-risk/
     ;;
   --refresh) ;;
-  *) echo "Use --verify, --refresh, --render, --tables or --synthetic" >&2; exit 2 ;;
+  *) echo "Use --verify, --verify-data, --refresh, --render, --tables or --synthetic" >&2; exit 2 ;;
 esac
-for step in data geo class evidence sources eval refit transfer stability diagnostics isolate balance value check publish tables render; do
+for step in data geo class evidence sources eval refit transfer stability diagnostics isolate balance value check contrasts repetition publish tables render; do
+    if [[ "$step" == tables && "${1:-}" == --verify-data ]]; then break; fi
     printf '\n===== %s =====\n' "$step"
     args=()
     case "$step" in
-        data|class|sources) args=("$root") ;;
+        data|class|sources|repetition) args=("$root") ;;
     esac
     "$python_bin" -u -m "exp.tmp.audit_rescore_$step" "${args[@]}"
 done
-if [[ "${1:---verify}" == '--verify' ]]; then
-    for file in results.json metrics.csv headroom.svg lambda.svg domain.svg report.html; do
+if [[ "${1:---verify}" == --verify* ]]; then
+    files=(results.json metrics.csv)
+    if [[ "${1:---verify}" == --verify ]]; then files+=(headroom.svg lambda.svg domain.svg report.html); fi
+    for file in "${files[@]}"; do
         cmp "$work/docs/rescore-risk/$file" "docs/rescore-risk/$file"
         printf 'Verified %s\n' "$file"
     done
