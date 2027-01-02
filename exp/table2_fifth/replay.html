@@ -57,38 +57,11 @@ header{height:52px;gap:6px;padding:0 10px 0 18px}
 details>summary{list-style:none;display:flex;align-items:center;width:fit-content;max-width:100%;min-height:31px;gap:8px;border-radius:6px;padding:2px 4px;margin-left:-4px}
 summary::-webkit-details-marker{display:none}
 summary>svg{width:17px;height:17px}
-summary .arrow{height:14px;width:14px;transition:transform .18s ease}
-details[open]>summary .arrow{transform:rotate(90deg)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:7px 0}
-.prompt{padding:8px 0;border-bottom:1px solid var(--line)}
-.prompt:last-child{border:0}
+
 .doc{border-bottom:1px solid var(--line);padding:8px 0 10px;font-size:14px}
 .doc:last-child{border-bottom:0}
 .doc small{display:block;margin-top:5px}
 mark{background:var(--bubble);color:var(--link);border-radius:4px;padding:1px 3px;font-weight:560}
-.change{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 14px;list-style:none;padding:0;margin:18px 0 14px}
-.change li{position:relative;overflow-wrap:anywhere;min-width:0}
-.change b{font-size:17px;line-height:1.35;font-weight:540}
-.change small{display:flex;align-items:center;min-height:20px;margin-bottom:5px}
-.change small svg{width:15px;height:15px;margin-left:auto}
-.change li:last-child b{font-weight:660}
-@media(max-width:680px){.change{grid-template-columns:repeat(2,minmax(0,1fr))}.change b{font-size:16px}.change li:nth-child(2) svg{transform:rotate(90deg)}}
-.sub{font-size:14px;color:var(--muted);line-height:1.65}
-.scroller{overflow-x:auto;max-width:100%;margin:12px 0;scrollbar-width:thin}
-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:left;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:500}
-th,td.num{white-space:nowrap}
-.num{text-align:right}
-.score th:nth-child(2){text-align:left}
-.score td:nth-child(2){text-align:left;white-space:normal;min-width:12em;overflow-wrap:anywhere}
-.score td:first-child{min-width:7.5em}
-.score .winner td:first-child{font-weight:600}
-.score .winner small{display:block;color:inherit}
-.change li:last-child b{color:var(--win)}
-.score .winner td:not(:nth-child(2)){color:var(--win)}
-details.more{margin:12px 0;color:var(--muted);font-size:14px}
-details.more>div{color:var(--ink);padding:7px 0}
 footer{flex:none;width:min(var(--width),calc(100% - 28px));padding:11px 0 max(14px,env(safe-area-inset-bottom));margin:0 auto}
 .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),0 2px 9px #0001,0 4px 38px #00000008;border-radius:28px;padding:7px 11px;justify-content:space-between}
 .bar button{border-radius:25px;font-weight:520}
@@ -101,28 +74,11 @@ button:disabled{opacity:.35;cursor:default;background:none}
  header{padding-inline:10px}
  #messages{padding:14px 19px 30px}
 }
-@media(max-width:620px){
- .score,.score tbody{display:block}
- .score thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .score tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 8px;gap:4px 6px;border-bottom:1px solid var(--line)}
- .score td,.score td.num{border:0;padding:0;white-space:normal;min-width:0;text-align:left}
- .score td:first-child,.score td:nth-child(2){grid-column:1/-1}
- .score td:first-child{font-weight:600}
- .score .winner small{display:inline;margin-left:8px}
- .score td:nth-child(n+3){font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
- .score td:nth-child(n+3)::before{display:block;font-size:11px;color:var(--muted)}
- .score td:nth-child(3)::before{content:'READ'}
- .score td:nth-child(4)::before{content:'NLL'}
- .score td:nth-child(5)::before{content:'Bayes 代价'}
-}
 @media(max-width:500px){
  #heading small,#printLabel,.hide-sm{display:none}
  .bar{gap:1px;padding:4px}
  .bar button{padding-inline:7px;font-size:13px}
  header{min-height:51px;gap:3px}
- table{font-size:13px}
- td,th{padding:8px 6px}
- .score .num{font-size:12px}
  .player{padding:9px 10px}
  #messages{padding-inline:14px}
 }
@@ -136,7 +92,7 @@ button:disabled{opacity:.35;cursor:default;background:none}
 :root{--strong:var(--edge);--win:#076454;--mint:#dff5ec}
 :root.dark{--win:#91e8cc;--mint:#153f39}
 body{height:100vh;height:100dvh}
-small,.quiet{font-size:13px;line-height:1.55;color:var(--muted)}
+small{font-size:13px;line-height:1.55;color:var(--muted)}
 strong,b{font-weight:600}
 a{color:var(--blue);text-underline-offset:3px;text-decoration:underline}
 p{margin:7px 0 12px}
@@ -233,11 +189,11 @@ svg.material{display:inline-block;vertical-align:middle;user-select:none;pointer
 .trace .calls details[open]>summary{color:var(--ink)}
 .trace .callDetail{padding:11px 14px 12px;line-height:1.65}
 .trace .hyp{display:block;color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.hyp mark,.score mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 2px 2px;font-weight:560}
-.hyp mark.gap,.score mark.gap{padding:0;margin:0 2px}
+.hyp mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 2px 2px;font-weight:560}
+.hyp mark.gap{padding:0;margin:0 2px}
 mark.gap::before{content:'∅';display:inline-block;font-size:.8em;line-height:1;padding:0 2px}
 .trace .hyp mark::after{content:attr(data-number);font-size:10px;line-height:1;vertical-align:super;margin:0 2px;font-weight:650}
-.hyp mark.chosen,.score mark.chosen,.trace .noteIndex.chosen{background:var(--mint);color:var(--win)}
+.hyp mark.chosen,.trace .noteIndex.chosen{background:var(--mint);color:var(--win)}
 .trace .scoreNotes{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;display:grid;gap:6px}
 .trace .scoreNote{display:grid;grid-template-columns:18px 9em 8em minmax(0,1fr);align-items:baseline;gap:6px 14px;line-height:19px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .trace .scoreNote b{font-weight:500;color:var(--ink)}
@@ -254,12 +210,6 @@ mark.gap::before{content:'∅';display:inline-block;font-size:.8em;line-height:1
 }
 @media(max-width:355px){.trace .scoreNote{font-size:11.5px;gap:4px}}
 @media(pointer:coarse){#messages .trace summary{min-height:36px}}
-#scorePanel{padding:0;background:var(--bg);color:var(--ink);width:min(800px,calc(100vw - 24px));max-height:86dvh;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-#scorePanel::backdrop{background:#0005}
-#scorePanel .bar{display:flex;align-items:center;position:sticky;top:0;border-radius:0;background:var(--bg);box-shadow:none;border-bottom:1px solid var(--line);padding:9px 14px 9px 22px;z-index:1}
-#support{padding:0 22px 16px;overflow-wrap:anywhere}
-#support .quiet{margin-top:14px}
-details.more>summary:hover{color:var(--ink)}
 footer .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 #counter{font-variant-numeric:tabular-nums}
 @media(max-width:800px){
@@ -270,7 +220,6 @@ footer .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 @media(max-width:500px){
  .bubble.user{max-width:94%}
  .section{margin-top:10px}
- #support{padding:0 14px 16px}
 }
 </style>
 </head>
@@ -281,7 +230,7 @@ footer .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 <div id="list" aria-label="25 个关键词位置"></div>
 </aside>
 <main>
-<header><button class="icon" data-icon="side" id="expand" aria-label="打开目录"></button><div id="heading" aria-live="polite"></div><button class="icon" id="viewScores" data-icon="stack" aria-label="五路复选" aria-haspopup="dialog"></button><button id="theme" class="icon" aria-label="切换明暗模式"></button></header>
+<header><button class="icon" data-icon="side" id="expand" aria-label="打开目录"></button><div id="heading" aria-live="polite"></div><button id="theme" class="icon" aria-label="切换明暗模式"></button></header>
 <section id="home" aria-label="对话">
   <div id="messages">
     <div id="conditions"></div>
@@ -291,10 +240,6 @@ footer .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 </section>
 <footer><div class="bar"><button id="prev"><i data-icon="left"></i>上一条</button><button id="counter" aria-label="查看回放目录"></button><button id="next">下一条<i data-icon="arrow"></i></button></div></footer>
 </main>
-<dialog id="scorePanel" aria-labelledby="scoreTitle">
-  <div class="bar"><strong id="scoreTitle">五路复选</strong><button class="icon" id="closeScores" data-icon="close" aria-label="关闭"></button></div>
-  <div id="support"></div>
-</dialog>
 <audio id="audio" preload="metadata"></audio>
 <script type="application/json" id="favicons">__REPLAY_FAVICONS__</script>
 <script type="application/json" id="payload">__TRACE_PAYLOAD__</script>
@@ -312,17 +257,13 @@ const fmt=(x,d=2)=>Number(x).toFixed(d)
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const paths={
   term:'M20 4H4c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.89-2-2-2m0 14H4V8h16zm-2-1h-6v-2h6zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4z',
-  close:'M6 6l12 12M6 18 18 6',
   side:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM9 4v16',
   wave:'M3 10v4M7.5 5v14M12 2v20M16.5 6v12M21 9v6',
   arrow:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',
-  next:'M4 12h15m-6-6 6 6-6 6',
   play:'M7 4.5 19 12 7 19.5Z',pause:'M8 5v14M16 5v14',
   search:'M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 0 1 13 0Zm-2 5 5 5',
   web:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z',
   edit:'m15 5 4 4M4 20l4.2-1L21 6.2 17.8 3 5 15.8ZM4 20h16',
-  stack:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
-  text:'M4 6h16M4 12h16M4 18h9',
   check:'m5 12 4.5 4.5L19 7',
   moon:'M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z',
   sun:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
@@ -348,21 +289,10 @@ function highlight(s,term){
   }
   return text+escape(s.slice(i))
 }
-function details(name,content,kind='',open=false,css='more'){
-  return '<details class="'+css+'"'+(open?' open':'')+'><summary>'+(kind?icon(kind):'')+'<span>'+escape(name)+'</span>'+icon('arrow')+'</summary><div>'+content+'</div></details>'
-}
-const part=(label,body)=>'<div class="prompt"><small>'+escape(label)+'</small><pre><span>'+body+'</span></pre></div>'
-function grid(labels,lines,css=''){
-  return '<div class="scroller"><table class="'+css+'"><thead><tr>'+labels.map((s,i)=>'<th class="'+(i?'num':'')+'">'+escape(s)+'</th>').join('')+'</tr></thead><tbody>'+lines.join('')+'</tbody></table></div>'
-}
-function row(cells,style=''){
-  return '<tr class="'+style+'">'+cells.map((s,j)=>'<td class="'+(j?'num':'')+'">'+s+'</td>').join('')+'</tr>'
-}
-function doc(d,m,showSite=true){
-  const site=showSite?'<small>'+escape(d.site)+'</small>':''
+function doc(d,m){
   const label=highlight(d.title,m.target)
   const url=/^https:\/\//i.test(d.url)?d.url:null
-  return '<div class="doc">'+site+(url?'<a target="_blank" rel="noreferrer noopener" href="'+escape(url)+'">'+label+'</a>':label)+(d.snippet?'<small>'+highlight(d.snippet,m.target)+'</small>':'')+'</div>'
+  return '<div class="doc">'+(url?'<a target="_blank" rel="noreferrer noopener" href="'+escape(url)+'">'+label+'</a>':label)+(d.snippet?'<small>'+highlight(d.snippet,m.target)+'</small>':'')+'</div>'
 }
 // Keep input and output roles explicit. Each search has its own inline reply.
 const el=(tag,t)=>{let n=document.createElement(tag);n.textContent=t;return n};
@@ -466,7 +396,7 @@ function toolCall({call:c,marker,provider,index}){
     docs.className='siteDocs'
     docs.id='results-'+index+'-'+sites.childElementCount
     docs.hidden=true
-    docs.innerHTML=hits.map(d=>doc(d,marker,false)).join('')
+    docs.innerHTML=hits.map(d=>doc(d,marker)).join('')
     chip.setAttribute('aria-controls',docs.id)
     chip.setAttribute('aria-expanded','false')
     chip.onclick=()=>{
@@ -535,11 +465,9 @@ function appendWords(out,text,seg,i,note){
       mark.classList.add('gap')
       mark.setAttribute('aria-label','此处无词')
     }
-    if(note){
-      mark.dataset.number=note.dataset.number
-      mark.setAttribute('aria-describedby',note.id)
-      mark.title=(start===end?'此处无词 · ':'')+note.title
-    }
+    mark.dataset.number=note.dataset.number
+    mark.setAttribute('aria-describedby',note.id)
+    mark.title=(start===end?'此处无词 · ':'')+note.title
     out.append(text.slice(cursor,start),mark)
     cursor=end
   }
@@ -581,8 +509,8 @@ function transcript(raw,segs,i,notes){
     const start=pos,end=Math.min(raw.length,start+part.length)
     pos=part?end+1:pos
     if(!wordRanges(seg)[i].length)continue
-    const note=notes&&scoreNote(seg,i,j)
-    if(note)notes.append(note)
+    const note=scoreNote(seg,i,j)
+    notes.append(note)
     hyp.append(raw.slice(printed,start))
     appendWords(hyp,raw.slice(start,end),seg,i,note)
     printed=end
@@ -645,41 +573,6 @@ function dialogue(r,q,m,p,legacy){
   turns.push({role:'assistant',stage:'final',text:q.text,highlight:m.stages[3],
     rescore:{entry:r,run:q,marker:m}})
   return turns
-}
-function contextDetails(r,m){
-  const label='0.5B 打分上下文 · '+r.tokens+' 个 Qwen token'
-  if(r.before){
-    const source=r.webPrior?part('检索片段 · 裁剪前',highlight(r.webPrior,m.target)):''
-    return details(label,part('实际输入',highlight(r.context,m.target))+source+
-      details('裁剪前 · '+r.before.tokens+' 个 Qwen token',part('历史和检索',highlight(r.before.context,m.target))),'stack')
-  }
-  let evidence=r.priorDocs.map(d=>doc(d,m)).join('')
-  if(r.bookTitle)evidence=part('保留的公开书名',escape(r.bookTitle))
-  if(r.quote)evidence=doc({site:'同章先前检索到的书目',title:'Project Gutenberg · 引文',url:r.quoteUrl,snippet:r.quote},m)
-  return details(label,part('五路共用的实际输入 · '+r.units+' 个单位',highlight(r.context.text,m.target))+evidence,'stack')
-}
-function stages(words){
-  const labels=['四路原稿','Flash 初稿','第五路定稿','五路复选']
-  return '<ol class="change" aria-label="各阶段转写">'+words.map((word,i)=>
-    '<li><small>'+labels[i]+(i<3?icon('next'):'')+'</small><b>'+escape(word)+'</b></li>'
-  ).join('')+'</ol>'
-}
-function scoreTable(seg){
-  function candidate(i){
-    const fragment=el('span','')
-    appendWords(fragment,seg.texts[i],seg,i)
-    return fragment.innerHTML||'∅'
-  }
-  return grid(['系统','候选片段','READ','NLL','Bayes 代价'],systems.map((k,i)=>
-    row([escape(title[k])+(i===seg.index?'<small>入选</small>':''),
-      candidate(i),fmt(seg.reads[i],4),fmt(seg.losses[i],4),
-      '<b>'+fmt(seg.costs[i],4)+'</b>'],i===seg.index?'winner':'')
-  ),'score')
-}
-function segments(run){
-  return run.segments.map((seg,k)=>
-    details('第 '+(k+1)+' 段 · '+title[systems[seg.index]],scoreTable(seg))
-  ).join('')
 }
 function listen(r,j){
   const a=r.audio,span=a.spans[j]
@@ -746,16 +639,6 @@ function modes(r){
     '<button aria-pressed="'+(!retest)+'" id="show-dev">开发集</button>'+
     '<button aria-pressed="'+retest+'" id="show-test">全量复测</button></div>'
 }
-function scoring(r,run,m){
-  const seg=run.segments[m.segment]
-  const raw=systems.map((k,i)=>part(title[k],transcript(run[k]??r[k],run.segments,i).outerHTML)).join('')
-  const detail=stages(m.stages)+
-    '<p class="sub">第 '+(m.segment+1)+' / '+run.segments.length+' 段 · '+escape(title[systems[seg.index]])+' 入选</p>'+
-    scoreTable(seg)+contextDetails(run,m)+
-    details('查看五份完整转写',raw,'text')+details('展开全部分段和原始分数',segments(run),'stack')+
-    '<p class="quiet">'+escape(r.id)+'</p>'
-  return detail
-}
 function renderEntry(i){
   const {r,j}=trace[i]
   const q=retest?recorded(r):r, m=q.markers[j]
@@ -765,20 +648,11 @@ function renderEntry(i){
   $('#attachment').innerHTML=listen(r,j)
   const turns=$('#turns')
   turns.replaceChildren(...dialogue(r,q,m,p,retest&&!full.paired).map(renderTurn))
-  $('#support').innerHTML=scoring(r,q,m)
   controls(r,j)
   if($('#show-test')){
     $('#show-dev').onclick=()=>go(i,false)
     $('#show-test').onclick=()=>go(i,true)
   }
-}
-const scorePanel=$('#scorePanel')
-$('#viewScores').onclick=()=>{scorePanel.showModal();scorePanel.scrollTop=0}
-$('#closeScores').onclick=()=>scorePanel.close()
-scorePanel.onclick=e=>{
-  if(e.target!==scorePanel)return
-  const b=scorePanel.getBoundingClientRect()
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)scorePanel.close()
 }
 const display = term=>term.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')
 let pick=0,retest=false
@@ -842,7 +716,6 @@ function fromHash(){
 $('#prev').onclick=()=>{if(pick>0)go(pick-1)}
 $('#next').onclick=()=>go(pick+1)
 document.addEventListener('keydown',e=>{
-  if(scorePanel.open)return
   if(e.key==='Escape'&&mobile.matches)toggleSide(false)
   if(['INPUT','SELECT'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return
   if(e.key==='ArrowLeft'&&pick>0)go(pick-1)
