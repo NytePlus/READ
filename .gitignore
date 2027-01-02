@@ -12,3 +12,15 @@ __pycache__/
 /exp/runs/
 /model/vendor/
 /weights/
+
+# Keep local experiments, exported runs and replay data outside Git.
+/exp/table2_fifth/
+/exp/qwen_recall_history/
+/exp/qwen2_strict_*.json
+/exp/qwen2_open_recall_questions.json
+/exp/*_results*.json*
+/exp/tmp/*.csv
+/exp/tmp/*.json*
+/exp/tmp/*.html
+/exp/tmp/*.log
+/table2_*_demo.html

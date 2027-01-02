@@ -1,7 +1,7 @@
 """Segment-level REFLECT (Table 2) combining NextFrameGivenText (READ) + NextTokenPrior (LM).
 
 Strictly controls variables with Table 2 (READ Seg.):
-- Same 4 ASR systems: large-v3, medium, nemo, omni
+- Same 4 ASR systems: large-v3, medium, nemo, omni. Optional --llm-dir adds a post-edit.
 - Same CosyVoice2 frame-level NLL + monotonic attention alignment + segment boundaries
 - Same corpus-level base system selection (min corpus READ NLL)
 - LM default scores p(x|c), with c constructed identically to Table 1
@@ -22,7 +22,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from data.corpora import CORPUS_SIZES, DATASET_LANGUAGES, load_corpus
+from data.corpora import DATASET_LANGUAGES, load_corpus
+from eval.postedit import export_hypotheses, load_candidates, stage_name
 from eval.scoring import READScore
 from eval.segments import extract_segments, word_spans
 from eval.wer import edits, wer, words
@@ -200,11 +201,15 @@ def run_asr(args):
 def run_segments(args):
     from model.probability.cosyvoice import CosyVoice2AudioGivenText
 
+    llm_dir = getattr(args, "llm_dir", None)
     model = CosyVoice2AudioGivenText(args.cosyvoice_dir, device=args.device)
     scorer = READScore(model)
     for dataset in args.datasets:
         sources = _load_asr_rows(args.run_dir, args.pred_dir, dataset)
-        out_path, seen = _stage_writer(args.run_dir, dataset, "segments", args.shard_index, args.num_shards)
+        if llm_dir:
+            sources.append(load_candidates(llm_dir, dataset, sources))
+        stage = stage_name("segments", llm_dir, dataset)
+        out_path, seen = _stage_writer(args.run_dir, dataset, stage, args.shard_index, args.num_shards)
         done = 0
         with out_path.open("a", encoding="utf-8") as fh:
             for uid, wav, sr, _ in _iter_audio(args.data, dataset, args.shard_index, args.num_shards, seen):
@@ -236,6 +241,7 @@ def run_segments(args):
 
 
 def _select_base_system(seg_rows: dict[str, dict]) -> int:
+    # Only original recognizers can receive the corpus-level base discount.
     return min(range(len(SYSTEMS)), key=lambda i: math.fsum(r["totals"][i] for r in seg_rows.values()))
 
 
@@ -257,13 +263,14 @@ def _read_seg_text(row: dict, base_idx: int, gamma: float = 0.05) -> str:
 def run_lm(args):
     from model.probability.qwen import Qwen2BaseTextPrior
 
+    llm_dir = getattr(args, "llm_dir", None)
     prior = Qwen2BaseTextPrior(model_name=args.qwen_dir, device=args.device)
-    lm_stage = args.lm_stage
     use_raw = args.raw_text
 
     for dataset in args.datasets:
         lang = _lang_for(dataset)
-        seg_rows = rows_at(args.run_dir, dataset, "segments")
+        lm_stage = stage_name(args.lm_stage, llm_dir, dataset)
+        seg_rows = rows_at(args.run_dir, dataset, stage_name("segments", llm_dir, dataset))
         if not seg_rows:
             print(f"[lm] {dataset}: no segments found, skipping", flush=True)
             continue
@@ -305,7 +312,7 @@ def run_lm(args):
                     cand_norm = [t if use_raw else _normalize_for_lm(t, lang) for t in seg["texts"]]
                     uniq_norm = list(dict.fromkeys(cand_norm))
                     if len(uniq_norm) <= 1:
-                        continue  # All 4 systems agree on this segment after normalization
+                        continue  # All systems agree on this segment after normalization
 
                     prefix_str = " ".join(t for t in draft_norm[:m] if t)
                     suffix_str = " ".join(t for t in draft_norm[m + 1:] if t)
@@ -349,7 +356,7 @@ def run_lm(args):
                         }
                         scored_cands += 1
 
-                    # Map back to 4 system indices
+                    # Map back to the input system indices
                     seg_scores[str(m)] = {
                         "nll_full": [by_norm[cn]["nll_full"] for cn in cand_norm],
                         "len_full": [by_norm[cn]["len_full"] for cn in cand_norm],
@@ -462,11 +469,13 @@ def _eval_dataset_wer(
 
 
 def run_evaluate(args):
+    llm_dir = getattr(args, "llm_dir", None)
+    export_hyp_dir = getattr(args, "export_hyp_dir", None)
     gamma = args.gamma
     scope = args.scope
     mode = args.mode
 
-    # Load merged dev sets
+    # Always tune on the original four-way dev caches, including for a five-way test.
     dev_bundles = []
     for ds in DEV_DATASETS:
         seg_rows = rows_at(args.run_dir, ds, "segments")
@@ -481,7 +490,7 @@ def run_evaluate(args):
     total_dev_words = 0
     const_dev_err = 0
     active_dev: list[tuple[dict, dict, int, list[str], dict[str, int]]] = []
-    for ds, refs, seg_rows, lm_rows, base_idx in dev_bundles:
+    for _ds, refs, seg_rows, lm_rows, base_idx in dev_bundles:
         for uid, row in seg_rows.items():
             rw = words(refs[uid], "en")
             total_dev_words += len(rw)
@@ -541,21 +550,32 @@ def run_evaluate(args):
     ]
     eval_ds = tuple(args.datasets) if args.datasets else TABLE2_TEST_DATASETS
     for ds in eval_ds:
-        seg_rows = rows_at(args.run_dir, ds, "segments")
-        lm_rows = rows_at(args.run_dir, ds, args.lm_stage)
+        seg_rows = rows_at(args.run_dir, ds, stage_name("segments", llm_dir, ds))
+        lm_rows = rows_at(args.run_dir, ds, stage_name(args.lm_stage, llm_dir, ds))
         if not seg_rows or not lm_rows or len(lm_rows) < len(seg_rows):
             lines.append(f"| {ds} | — | — |")
             continue
         lang = _lang_for(ds)
         refs = _load_refs(args.run_dir, args.pred_dir, args.data, ds)
-        read_w, ref_w, _ = _eval_dataset_wer(
+        read_w, ref_w, base_idx = _eval_dataset_wer(
             refs, seg_rows, lm_rows,
             lang=lang, gamma=gamma, tau=best_tau, alpha=best_alpha,
             scope=scope, mode=mode, lam=best_lam,
         )
+        if export_hyp_dir:
+            export_hypotheses(export_hyp_dir, ds, {
+                uid: _decode_utterance(
+                    row, lm_rows[uid], base_idx=base_idx, gamma=gamma, tau=best_tau,
+                    alpha=best_alpha, scope=scope, mode=mode, lam=best_lam,
+                )
+                for uid, row in seg_rows.items()
+            })
         lines.append(f"| {ds} | {read_w:.2f} | {ref_w:.2f} |")
 
-    out_path = args.run_dir / f"report_table2_{args.lm_stage}_{mode}_{scope}.md"
+    suffix = "_llm" if llm_dir else ""
+    if llm_dir:
+        lines.insert(2, "Test streams include the LLM post-edit. Dev tuning uses four streams.\n")
+    out_path = args.run_dir / f"report_table2_{args.lm_stage}_{mode}_{scope}{suffix}.md"
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(out_path.read_text(encoding="utf-8"))
 
@@ -566,6 +586,7 @@ def main():
     parser.add_argument("--pred-dir", type=Path, default=DEFAULT_PRED_DIR)
     parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN_DIR)
     parser.add_argument("--dataset", action="append", dest="datasets", choices=ALL_DATASETS)
+    parser.add_argument("--llm-dir", type=Path, help="Add the cached exp.postedit stream for test scoring")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--num-shards", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
@@ -590,11 +611,14 @@ def main():
 
     p_ev = sub.add_parser("evaluate")
     p_ev.add_argument("--lm-stage", default="lm_qwen25_7b")
+    p_ev.add_argument("--export-hyp-dir", type=Path, help="Export four-way id/hyp JSONL for exp.postedit")
     p_ev.add_argument("--gamma", type=float, default=0.05)
     p_ev.add_argument("--scope", choices=("from_seg", "full", "seg"), default="from_seg")
     p_ev.add_argument("--mode", choices=("gated", "gated-bayesian"), default="gated-bayesian")
 
     args = parser.parse_args()
+    if args.llm_dir and (args.command == "asr" or getattr(args, "export_hyp_dir", None)):
+        parser.error("--llm-dir is for rescoring only. Export hypotheses from the four-way run.")
     if args.command != "evaluate":
         args.datasets = args.datasets or list(DEV_DATASETS)
     if args.command == "asr":
@@ -609,4 +633,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

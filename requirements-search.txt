@@ -1,0 +1,2 @@
+# Optional public post-editing only. The model and scorer work offline without this group.
+ddgs==9.16.3
