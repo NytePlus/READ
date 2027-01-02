@@ -162,17 +162,13 @@ body.closed #expand{display:inline-flex}
 #turns .bubble.user>[data-source]{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 #turns .bubble[data-stage=spelling]:not(.user){margin-bottom:12px;font-weight:550}
 #turns .bubble[data-stage=final]{margin-bottom:20px}
-.sentQuote:before{content:'';width:3px;flex:none;border-radius:5px;background:var(--edge);align-self:stretch;margin:6px 0}
-.sentQuote{color:var(--muted);height:auto;padding:5px 6px;white-space:normal;text-align:left;justify-content:flex-start;min-width:0;flex:1;overflow:hidden;line-height:20px;font-size:14px;border-radius:8px}
-.sentQuote span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
 .user:has(.sentQuote){padding-top:12px}
-.sentQuote{display:flex;width:100%;margin:0 0 7px;padding:3px 0;gap:9px;border-radius:4px;color:color-mix(in srgb,var(--link) 43%,var(--muted))}
-.sentQuote:before{margin:0;background:currentColor;opacity:.55}
-.sentQuote:hover{background:transparent;color:var(--link)}
+.sentQuote{display:flex;width:100%;height:auto;min-width:0;margin:0 0 7px;padding:3px 0;gap:9px;border-radius:4px;color:color-mix(in srgb,var(--link) 74%,var(--muted));text-align:left;justify-content:flex-start;font-size:14px;line-height:20px}
+.sentQuote:before{content:'';width:3px;flex:none;border-radius:5px;align-self:stretch;background:currentColor;opacity:.55}
+.sentQuote span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .sentQuote:last-child{margin-bottom:0}
-.sentQuote[aria-expanded=true] span{display:block;overflow:visible}
-.sentQuote[aria-expanded=true]{overflow:visible}
-.sentQuote{color:color-mix(in srgb,var(--link) 74%,var(--muted))}
+button.sentQuote:hover{background:transparent;color:var(--link)}
+button.sentQuote[aria-expanded=false] span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #attachment .player{width:min(414px,100%);margin-bottom:10px}
 #attachment .audioMeta button{height:auto;min-height:28px}
 .audioMeta{padding-top:1px}
@@ -205,6 +201,38 @@ body.closed #expand{display:inline-flex}
  #messages .trace>summary{min-height:36px;padding:6px 0}
  .trace .callDetail{margin-top:3px}
  .siteChip{min-height:31px}
+}
+/* REFLECT uses a separate candidate selection for each aligned segment. */
+.reflect>summary>.stack{width:16px;height:16px;margin-top:3.5px}
+.reflect .callDetail{padding-top:0}
+.reflect .segmentBar,.reflect .lane>summary{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:5px 0}
+.reflect .segmentBar{color:var(--muted);font-size:12px}
+.segmentPicker{display:flex;align-items:center;gap:4px}
+.segmentPicker button{width:26px;height:26px;border-radius:50%;padding:0}
+.segmentPicker svg{width:15px;height:15px}
+.segmentPicker button:disabled{opacity:.3}
+.segmentPicker output{font-variant-numeric:tabular-nums}
+.reflect .lane{border-top:1px solid var(--line);color:var(--ink);font-size:14px}
+.reflect .lane>summary{min-height:38px;cursor:pointer;line-height:20px}
+.reflect .lane>summary:hover{color:var(--blue)}
+.lane .arrow{color:var(--muted)}
+.lane .cost{margin-left:auto;font-variant-numeric:tabular-nums}
+.lane .selected{color:var(--win);font-size:12px;font-weight:550}
+.lane.chosen .cost{margin-left:0;color:var(--win);font-weight:600}
+.lane .hyp{line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;margin:1px 0 10px}
+.lane .hyp mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 0}
+.lane .scores{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;background:var(--hover);border-radius:12px;margin:0 0 14px;padding:9px 12px}
+.lane dt{color:var(--muted);font-size:12px}
+.lane dd{margin:0;font-variant-numeric:tabular-nums;line-height:1.5}
+.lane .scores>div:last-child dd{font-weight:600}
+@media(max-width:485px){
+ .reflect .lane>summary{gap:5px;font-size:13px}
+ .reflect .lane .scores{grid-template-columns:repeat(2,1fr)}
+ .lane .selected{font-size:11px}
+}
+@media(pointer:coarse){
+ .segmentPicker button{width:36px;height:36px}
+ .reflect .lane>summary{min-height:44px}
 }
 #scorePanel{padding:0;background:var(--bg);color:var(--ink);width:min(800px,calc(100vw - 24px));max-height:86dvh;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 #scorePanel::backdrop{background:#0005}
@@ -316,16 +344,19 @@ function doc(d,m,showSite=true){
 }
 // Keep input and output roles explicit. Each search has its own inline reply.
 const el=(tag,t)=>{let n=document.createElement(tag);n.textContent=t;return n};
-function quoteLink(text){
-  const link=el('button','')
-  link.type='button'
-  link.className='sentQuote'
-  link.setAttribute('aria-expanded','false')
-  link.append(el('span',text))
-  link.onclick=()=>link.setAttribute('aria-expanded',String(link.getAttribute('aria-expanded')!=='true'))
-  return link
+function renderQuote(text,collapsible){
+  const quote=el(collapsible?'button':'blockquote','')
+  quote.className='sentQuote'
+  quote.append(el('span',text))
+  if(collapsible){
+    quote.type='button'
+    quote.setAttribute('aria-expanded','false')
+    quote.onclick=()=>quote.setAttribute('aria-expanded',String(quote.getAttribute('aria-expanded')!=='true'))
+  }
+  return quote
 }
 function renderTurn(turn,index){
+  if(turn.stage==='rescore')return reflectCall(turn)
   if(turn.role==='tool')return toolCall(turn)
   const user=turn.role==='user'
   const bubble=el('div','')
@@ -333,7 +364,7 @@ function renderTurn(turn,index){
   bubble.className=user?'bubble user':'bubble'
   bubble.dataset.role=turn.role
   bubble.dataset.stage=turn.stage
-  for(const q of turn.quotes||[])bubble.append(quoteLink(q))
+  for(const q of turn.quotes||[])bubble.append(renderQuote(q,turn.stage==='spelling'))
   const message=el('span','')
   message.dataset.source=String(index)
   if(turn.highlight)message.innerHTML=highlight(turn.text,turn.highlight)
@@ -359,11 +390,13 @@ function siteLogo(host){
   }
   return badge
 }
+const caret='<svg class="caret" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>'
 const scopes={archive:'公开文库',general:'综合搜索',phrase:'短语搜索',source_archive:'出处检索 · 文库',source_general:'出处检索 · 综合',edition:'版本补查',term:'专名补查'}
 function toolCall({call:c,marker,provider,index}){
   const row=el('details','')
   row.className='trace activity'
   row.dataset.role='tool'
+  row.dataset.tool='web_search'
   row.dataset.call=String(index)
   const heading=el('summary','')
   const terms=el('span','搜索 ')
@@ -373,7 +406,7 @@ function toolCall({call:c,marker,provider,index}){
   const query=el('span',c.query)
   query.dataset.source=String(index)
   terms.append(query)
-  terms.insertAdjacentHTML('beforeend','<svg class="caret" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>')
+  terms.insertAdjacentHTML('beforeend',caret)
   const status=c.failed?'连接失败':c.hits.length+' 条结果'
   const labels={ok:'有结果',empty:'无匹配条目',upstream_error:'引擎不可用',transport_error:'连接异常',malformed:'返回格式异常'}
   const attempts=(c.attempts||[]).map(a=>a.engine+' · '+(labels[a.status]||a.status))
@@ -429,6 +462,64 @@ function toolCall({call:c,marker,provider,index}){
   }
   return row
 }
+// Alignment sometimes adds terminal punctuation. Keep the stored hyp verbatim.
+function markedHyp(text,parts,at){
+  const aligned=parts.join(' ')
+  if(aligned!==text&&aligned!==text+'.')return escape(text)
+  const start=parts.slice(0,at).reduce((n,t)=>n+t.length+1,0)
+  const end=start+parts[at].length
+  return escape(text.slice(0,start))+'<mark>'+escape(text.slice(start,end))+'</mark>'+escape(text.slice(end))
+}
+function reflectCall({entry,run,marker}){
+  const tool=el('details','')
+  tool.className='trace activity reflect'
+  tool.dataset.role='tool'
+  tool.dataset.stage='rescore'
+  tool.dataset.tool='reflect_rescore'
+  tool.innerHTML='<summary>'+icon('stack')+'<span>REFLECT rescore'+caret+'</span></summary>'
+  const block=el('div','')
+  block.className='callDetail'
+  block.innerHTML='<div class="segmentBar"><div class="segmentPicker">'+
+    '<button aria-label="上一段">'+icon('left')+'</button><output></output>'+
+    '<button aria-label="下一段">'+icon('arrow')+'</button></div>'+
+    '<span class="end">Bayes 代价 ↓</span></div>'
+  tool.append(block)
+  const [prev,next]=block.querySelectorAll('button')
+  const position=block.querySelector('output')
+  const lanes=systems.map((key,i)=>{
+    const lane=el('details','')
+    lane.className='lane'
+    lane.dataset.system=key
+    lane.innerHTML='<summary>'+icon('arrow')+'<span>'+escape(title[key])+'</span>'+
+      '<span class="end selected">入选</span><span class="cost"></span></summary>'+
+      '<p class="hyp" aria-label="Hyp"></p><dl class="scores"></dl>'
+    block.append(lane)
+    const hyp=run[key]??entry[key]
+    const parts=run.segments.map(seg=>seg.texts[i])
+    return (seg,j)=>{
+      const chosen=i===seg.index
+      lane.classList.toggle('chosen',chosen)
+      lane.querySelector('.selected').hidden=!chosen
+      lane.querySelector('.cost').textContent=fmt(seg.costs[i],4)
+      lane.querySelector('.hyp').innerHTML=markedHyp(hyp,parts,j)
+      const values=[['READ',seg.reads[i]],['NLL',seg.losses[i]],['2.5 × NLL',2.5*seg.losses[i]],['Bayes 代价',seg.costs[i]]]
+      lane.querySelector('.scores').innerHTML=values.map(([name,value])=>
+        '<div><dt>'+name+'</dt><dd>'+fmt(value,4)+'</dd></div>').join('')
+    }
+  })
+  let at=marker.segment
+  function update(j){
+    at=j
+    prev.disabled=j===0
+    next.disabled=j===run.segments.length-1
+    position.textContent='第 '+(j+1)+' / '+run.segments.length+' 段'
+    for(const render of lanes)render(run.segments[j],j)
+  }
+  prev.onclick=()=>update(at-1)
+  next.onclick=()=>update(at+1)
+  update(at)
+  return tool
+}
 function dialogue(r,q,m,p,legacy){
   const turns=[]
   const user=(stage,text,quotes=[])=>turns.push({role:'user',stage,text,quotes})
@@ -457,6 +548,7 @@ function dialogue(r,q,m,p,legacy){
       assistant('spelling',edits.map(([a,b])=>(a||'∅')+' → '+(b||'∅')).join('\n')||'—')
     }
   }
+  turns.push({role:'tool',stage:'rescore',entry:r,run:q,marker:m})
   assistant('final',q.text,m.stages[3])
   return turns
 }
@@ -558,7 +650,7 @@ function modes(r){
 }
 function scoring(r,run,m){
   const seg=run.segments[m.segment]
-  const raw=systems.map(k=>part(title[k],escape(k==='flash'?run.flash:r[k]))).join('')
+  const raw=systems.map(k=>part(title[k],escape(run[k]??r[k]))).join('')
   const detail=stages(m.stages)+
     '<p class="sub">第 '+(m.segment+1)+' / '+run.segments.length+' 段 · '+escape(title[systems[seg.index]])+' 入选</p>'+
     '<small>Bayes 代价 = READ + 2.5 × NLL</small>'+scoreTable(seg)+contextDetails(run,m)+
