@@ -86,7 +86,7 @@ th,td.num{white-space:nowrap}
 .score .winner td:first-child{font-weight:600}
 .score .winner small{display:block;color:inherit}
 .change li:last-child b{color:var(--win)}
-.winner{background:color-mix(in srgb,var(--mint) 58%,transparent);color:var(--win)}
+.score .winner td:not(:nth-child(2)){color:var(--win)}
 details.more{margin:12px 0;color:var(--muted);font-size:14px}
 details.more>div{color:var(--ink);padding:7px 0}
 footer{flex:none;width:min(var(--width),calc(100% - 28px));padding:11px 0 max(14px,env(safe-area-inset-bottom));margin:0 auto}
@@ -232,10 +232,12 @@ svg.material{display:inline-block;vertical-align:middle;user-select:none;pointer
 .trace .calls summary>.caret{opacity:.85}
 .trace .calls details[open]>summary{color:var(--ink)}
 .trace .callDetail{padding:11px 14px 12px;line-height:1.65}
-.trace .hyp{color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.trace .hyp mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 0 2px;font-weight:500}
+.trace .hyp{display:block;color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.hyp mark,.score mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 2px 2px;font-weight:560}
+.hyp mark.gap,.score mark.gap{padding:0;margin:0 2px}
+mark.gap::before{content:'∅';display:inline-block;font-size:.8em;line-height:1;padding:0 2px}
 .trace .hyp mark::after{content:attr(data-number);font-size:10px;line-height:1;vertical-align:super;margin:0 2px;font-weight:650}
-.trace .hyp mark.chosen,.trace .noteIndex.chosen{background:var(--mint);color:var(--win)}
+.hyp mark.chosen,.score mark.chosen,.trace .noteIndex.chosen{background:var(--mint);color:var(--win)}
 .trace .scoreNotes{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;display:grid;gap:6px}
 .trace .scoreNote{display:grid;grid-template-columns:18px 9em 8em minmax(0,1fr);align-items:baseline;gap:6px 14px;line-height:19px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .trace .scoreNote b{font-weight:500;color:var(--ink)}
@@ -482,11 +484,66 @@ function toolCall({call:c,marker,provider,index}){
   }
   return row
 }
-// Equality under bayes05.normalize uses the same alphabet and word boundaries.
-// Keep punctuation and letter case intact in the transcripts themselves.
-function differs(seg){
-  const key=t=>t.replace(/[^\u4e00-\u9fffA-Za-z0-9'\s]/g,' ').toLowerCase().trim().replace(/\s+/g,' ')
-  return new Set(seg.texts.map(key)).size>1
+// Text differences and REFLECT scoring have different boundaries. Align words
+// across all hypotheses, without using the winner, a reference or a keyword.
+const wordDiffs=new WeakMap()
+function wordRanges(seg){
+  if(wordDiffs.has(seg))return wordDiffs.get(seg)
+  const pattern=/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu
+  const words=seg.texts.map(text=>Array.from(text.matchAll(pattern)))
+  const keys=words.map(row=>row.map(m=>m[0].normalize().toLowerCase().replaceAll('’',"'")))
+  const lengths=keys.map(row=>row.length)
+  // A longest common subsequence keeps unchanged words between separate
+  // edits. For each possible next word its earliest match leaves most room.
+  const memo=new Map()
+  function common(from){
+    const state=from.join(',')
+    if(memo.has(state))return memo.get(state)
+    let best=[]
+    for(let j=from[0];j<lengths[0]-best.length;j++){
+      const match=keys.map((row,i)=>i===0?j:row.indexOf(keys[0][j],from[i]))
+      if(match.includes(-1))continue
+      const tail=common(match.map(n=>n+1))
+      if(tail.length>=best.length)best=[match,...tail]
+    }
+    memo.set(state,best)
+    return best
+  }
+  // Keep original offsets. A missing word gets a zero-width marker, never
+  // the neighbouring word. All edits in one segment share its score.
+  const changes=words.map(()=>[])
+  let from=words.map(()=>0)
+  for(const to of [...common(from),lengths]){
+    if(to.some((end,i)=>end>from[i])){
+      words.forEach((row,i)=>{
+        const first=from[i],last=to[i]-1
+        const end=last<0?0:row[last].index+row[last][0].length
+        changes[i].push([first>last?end:row[first].index,end])
+      })
+    }
+    from=to.map(n=>n+1)
+  }
+  wordDiffs.set(seg,changes)
+  return changes
+}
+function appendWords(out,text,seg,i,note){
+  let cursor=0
+  for(const [start,end] of wordRanges(seg)[i]){
+    const mark=el('mark',text.slice(start,end))
+    mark.classList.toggle('chosen',i===seg.index)
+    if(start===end){
+      mark.classList.add('gap')
+      mark.setAttribute('aria-label','此处无词')
+    }
+    if(note){
+      mark.dataset.number=note.dataset.number
+      mark.setAttribute('aria-describedby',note.id)
+      mark.title=(start===end?'此处无词 · ':'')+note.title
+    }
+    out.append(text.slice(cursor,start),mark)
+    cursor=end
+  }
+  out.append(text.slice(cursor))
 }
 function activity(label,k,open){
   const d=el('details',''),heading=el('summary','')
@@ -498,42 +555,46 @@ function activity(label,k,open){
   d.open=open
   return d
 }
-function modelDetail(raw,segs,disputes,i){
-  const card=el('div',''),hyp=el('p',''),notes=el('div','')
-  card.className='callDetail'
+function scoreNote(seg,i,j){
+  const chosen=i===seg.index
+  const note=el('div','')
+  note.className='scoreNote'+(chosen?' chosen':'')
+  note.id='model-'+i+'-seg-'+j
+  note.dataset.number=String(j+1)
+  const tick=chosen?icon('check'):''
+  const label='第 '+(j+1)+' 段'+(chosen?' · 入选':'')
+  note.title=label+' · READ '+fmt(seg.reads[i],4)+' · NLL '+fmt(seg.losses[i],4)+' · Bayes '+fmt(seg.costs[i],4)
+  note.innerHTML='<span class="noteIndex'+(chosen?' chosen':'')+'">'+(j+1)+'</span>'+
+    '<span>READ <b>'+fmt(seg.reads[i],4)+'</b></span>'+
+    '<span>NLL <b>'+fmt(seg.losses[i],4)+'</b></span>'+
+    '<span class="bayes">Bayes'+tick+' <b>'+fmt(seg.costs[i],4)+'</b></span>'
+  note.firstElementChild.setAttribute('aria-label',label)
+  return note
+}
+function transcript(raw,segs,i,notes){
+  const hyp=el('span','')
   hyp.className='hyp'
-  notes.className='scoreNotes'
   let pos=0,printed=0
   for(const [j,seg] of segs.entries()){
     const part=seg.texts[i]
     // The final aligned segment may include a period appended by the aligner.
     const start=pos,end=Math.min(raw.length,start+part.length)
     pos=part?end+1:pos
-    if(!disputes[j])continue
-    const chosen=i===seg.index
-    const key='model-'+i+'-seg-'+j
-    const note=el('div','')
-    note.className='scoreNote'+(chosen?' chosen':'')
-    note.id=key
-    note.dataset.number=String(j+1)
-    const tick=chosen?icon('check'):''
-    note.innerHTML='<span class="noteIndex'+(chosen?' chosen':'')+'">'+(j+1)+'</span>'+
-      '<span>READ <b>'+fmt(seg.reads[i],4)+'</b></span>'+
-      '<span>NLL <b>'+fmt(seg.losses[i],4)+'</b></span>'+
-      '<span class="bayes">Bayes'+tick+' <b>'+fmt(seg.costs[i],4)+'</b></span>'
-    const mark=el('mark',raw.slice(start,end))
-    mark.dataset.number=String(j+1)
-    mark.classList.toggle('chosen',chosen)
-    mark.setAttribute('aria-describedby',key)
-    note.title='第 '+(j+1)+' 段'+(chosen?' · 入选':'')
-    note.firstElementChild.setAttribute('aria-label',note.title)
-    mark.title=note.title+' · READ '+fmt(seg.reads[i],4)+' · NLL '+fmt(seg.losses[i],4)+' · Bayes '+fmt(seg.costs[i],4)
-    hyp.append(raw.slice(printed,start),mark)
+    if(!wordRanges(seg)[i].length)continue
+    const note=notes&&scoreNote(seg,i,j)
+    if(note)notes.append(note)
+    hyp.append(raw.slice(printed,start))
+    appendWords(hyp,raw.slice(start,end),seg,i,note)
     printed=end
-    notes.append(note)
   }
   hyp.append(raw.slice(printed))
-  card.append(hyp)
+  return hyp
+}
+function modelDetail(raw,segs,i){
+  const card=el('div',''),notes=el('div','')
+  card.className='callDetail'
+  notes.className='scoreNotes'
+  card.append(transcript(raw,segs,i,notes))
   if(notes.childElementCount)card.append(notes)
   return card
 }
@@ -544,11 +605,10 @@ function reflectCall({entry,run,marker}){
   log.dataset.tool='reflect_rescore'
   const list=el('div','')
   list.className='calls'
-  const disputes=run.segments.map(differs)
   systems.forEach((key,i)=>{
     const model=activity(title[key],'wave',i===run.segments[marker.segment].index)
     model.dataset.system=key
-    model.append(modelDetail(run[key]??entry[key],run.segments,disputes,i))
+    model.append(modelDetail(run[key]??entry[key],run.segments,i))
     list.append(model)
   })
   log.append(list)
@@ -605,9 +665,14 @@ function stages(words){
   ).join('')+'</ol>'
 }
 function scoreTable(seg){
+  function candidate(i){
+    const fragment=el('span','')
+    appendWords(fragment,seg.texts[i],seg,i)
+    return fragment.innerHTML||'∅'
+  }
   return grid(['系统','候选片段','READ','NLL','Bayes 代价'],systems.map((k,i)=>
     row([escape(title[k])+(i===seg.index?'<small>入选</small>':''),
-      escape(seg.texts[i]||'∅'),fmt(seg.reads[i],4),fmt(seg.losses[i],4),
+      candidate(i),fmt(seg.reads[i],4),fmt(seg.losses[i],4),
       '<b>'+fmt(seg.costs[i],4)+'</b>'],i===seg.index?'winner':'')
   ),'score')
 }
@@ -683,7 +748,7 @@ function modes(r){
 }
 function scoring(r,run,m){
   const seg=run.segments[m.segment]
-  const raw=systems.map(k=>part(title[k],escape(run[k]??r[k]))).join('')
+  const raw=systems.map((k,i)=>part(title[k],transcript(run[k]??r[k],run.segments,i).outerHTML)).join('')
   const detail=stages(m.stages)+
     '<p class="sub">第 '+(m.segment+1)+' / '+run.segments.length+' 段 · '+escape(title[systems[seg.index]])+' 入选</p>'+
     scoreTable(seg)+contextDetails(run,m)+
