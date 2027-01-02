@@ -1,5 +1,0 @@
-﻿dataset,metric,control,method,units,groups,improved,worse,difference,pp,low,high
-LS-clean,WER,full,half,53027,87,25,25,6,0.01131,-0.02504,0.04768
-LS-other,WER,full,half,52882,90,48,50,11,0.0208,-0.02898,0.07493
-ASRU-test,MER,full,half,203878,16152,541,1054,931,0.45665,0.38504,0.5288
-TALCS-test,MER,full,half,335031,1143,669,672,32,0.00955,-0.11854,0.12697

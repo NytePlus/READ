@@ -1,9 +1,0 @@
-﻿snapshot,strict,supplement_source,eligible,queries,actual_calls,nonempty,used,book_pairs,evidence,ref_overlap,linked_overlap
-1,0,live3,13,23,32,16,0,106,86,1,1
-1,1,live3,13,23,32,16,0,106,86,0,0
-2,0,live3,13,23,32,16,0,105,92,1,1
-2,1,live3,13,23,32,16,0,105,91,0,0
-3,0,live3,15,27,36,20,2,117,98,1,1
-3,1,live3,15,27,36,20,2,117,98,0,0
-4,0,fresh4,16,29,47,20,3,113,96,1,1
-4,1,fresh4,16,29,47,20,3,113,95,0,0

@@ -46,9 +46,6 @@ prepare_fifth() {
     done
 }
 case "${1:-}" in
-    check)
-        "$PY" -Bu "$dir/audit_fifth_checks.py"
-        ;;
     prepare) prepare_fifth ;;
     dev)
         for d in devA devB devC; do submit_fifth "$d" generate dev "${dev[@]}"; done
@@ -79,5 +76,5 @@ case "${1:-}" in
         run_py runC effects
         "$PY" -Bu "$dir/audit_fifth_compare.py" "$out"
         ;;
-    *) echo "usage: $0 {check|prepare|dev|dev-report|generate A|generate C|score C|score A|report}" >&2; exit 2 ;;
+    *) echo "usage: $0 {prepare|dev|dev-report|generate A|generate C|score C|score A|report}" >&2; exit 2 ;;
 esac

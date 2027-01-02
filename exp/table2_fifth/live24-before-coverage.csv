@@ -1,9 +1,0 @@
-﻿snapshot,extra_hit,coverage,extra_errors,extra_perfect,min_errors
-first,25,25,10,15,7
-second,25,25,10,15,7
-distinct1,25,25,11,14,8
-distinct2,25,25,11,14,8
-third,23,23,12,14,9
-distinct3,23,23,13,13,10
-fourth,22,23,13,14,9
-distinct4,22,23,14,13,10

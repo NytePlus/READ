@@ -1,5 +1,0 @@
-﻿snapshot,started,calls,logical,nonempty,books,body,excerpts,pairs,link_count,link_rows,edits,number_edits,source_plans,base_plans,evidence,ref_overlap,ref_overlap_linked,filtered_overlaps,changed_vs_first
-1,2026-12-31T11:04:44.352501+00:00,167,119,101,61,48,36,66,12,12,11,1,23,23,86,1,1,0,0
-2,2026-12-31T16:13:11.707962+00:00,160,119,106,61,50,39,66,13,12,11,1,23,23,92,1,1,0,43
-3,2026-12-31T16:39:03.746866+00:00,163,119,103,55,44,37,60,13,12,12,1,23,23,106,1,1,0,78
-4,2026-12-31T16:57:05.863753+00:00,162,119,101,56,46,37,59,12,11,11,1,23,23,106,1,1,0,81
