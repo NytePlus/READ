@@ -131,10 +131,6 @@ button.sentQuote[aria-expanded=false] span{display:-webkit-box;-webkit-box-orien
 .dark .audioMeta .hear,.dark a{color:#a9cbff}
 #turns .bubble[data-lookup]{margin-bottom:12px}
 #turns .bubble[data-lookup] [data-source]{font-weight:500}
-.lookupArgs{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;line-height:20px;color:var(--ink);margin:4px 0 0}
-.lookupArgs>div{display:flex;align-items:baseline;gap:7px;min-width:0}
-.lookupArgs dt{color:var(--muted);font:12px/20px ui-monospace,SFMono-Regular,Menlo,monospace}
-.lookupArgs dd{min-width:0;margin:0}
 #turns .bubble[data-lookup=unavailable] [data-source]{font-size:14px;font-weight:400;color:var(--muted)}
 #messages .webTrace{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:23px}
 #messages .webTrace+.user,#messages .webTrace+[data-stage=final]{margin-top:28px}
@@ -328,21 +324,12 @@ function renderTurn(turn,index){
   else message.textContent=turn.text
   bubble.append(message)
   if('lookup' in turn){
-    // Present the saved search_web fields without reconstructing the gateway response.
     const plan=turn.lookup
     bubble.dataset.lookup=plan?'search_web':'unavailable'
     if(!plan)message.setAttribute('role','status')
     else{
       message.dataset.field='query'
       message.title='search_web · query'
-      const args=el('dl','')
-      args.className='lookupArgs'
-      for(const key of ['cue','kind']){
-        const pair=el('div','')
-        pair.append(el('dt',key),el('dd',plan[key]))
-        args.append(pair)
-      }
-      bubble.append(args)
     }
   }
   return bubble
