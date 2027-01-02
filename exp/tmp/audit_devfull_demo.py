@@ -142,7 +142,7 @@ def build():
         records.append(point)
         original.append({k: v for k, v in live.items() if k != "audio"})
     assert len(records) == 24 and sum(len(r["markers"]) for r in records) == 25
-    filename = "table2_devfull6_demo.html"
+    filename = "table2_chatgpt_demo.html"
     label = "原 Dev · DDGS"
     paired = DX.parent.parent / "repeat25" / "report" / "paths.json"
     if ENGINE == "ddgs" and DX.parent.name == "ddgs" and paired.is_file():

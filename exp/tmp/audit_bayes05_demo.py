@@ -300,6 +300,10 @@ def write_page(template_name, destination, payload):
     safe_data = content.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     template = Path(__file__).resolve().parents[1] / "table2_fifth" / template_name
     html = template.read_text()
+    if "__REPLAY_FAVICONS__" in html:
+        # Keep public site icons offline, separate from the immutable run payload.
+        icons = template.with_name("replay_favicons.json").read_text()
+        html = html.replace("__REPLAY_FAVICONS__", icons.replace("<", "\\u003c"))
     assert html.count("__TRACE_PAYLOAD__") == 1
     dest = PRIVATE / destination
     dest.write_text(html.replace("__TRACE_PAYLOAD__", safe_data))
