@@ -154,11 +154,37 @@ def evaluate():
 
 def render():
     """Pair the frozen paths with their new contexts after both decodes have finished."""
-    from audit_bayes05_demo import PRIVATE, read, safe, stages, verbatim, write_page
+    from audit_bayes05_demo import PRIVATE, read, write_page
+    from model.backends.llm_postedit import CHECK_PROMPT
+    from model.backends.public_sources import SOURCE_CHECK
+
+    archive = read(PRIVATE / "playback.json")
+    prompts = archive["prompts"]
+    # Only offline playback uses the recorded instructions to validate the frozen tool plans.
+    with (
+        patch("model.backends.llm_postedit.CHECK_PROMPT", prompts["check"]),
+        patch("model.backends.grounded_postedit.SOURCE_CHECK", prompts["source"]),
+    ):
+        entries, paths = replay_entries(archive)
+    payload = dict(entries=entries, prompts=prompts, searches=sum(len(r["calls"]) for r in entries))
+    full = dict(
+        paired=True, primaryLabel="DDGS · 前 10 条", label="DDGS · 前 5 条", prompts=prompts, cases=paths
+    )
+    write_page("replay.html", OUT / f"table2_{DX.parent.name}_rank10_demo.html", dict(payload, full=full))
+
+    if DX.parent.name == "oldplan":
+        # The main page shows only the search clauses of the original two instructions.
+        short = dict(check=CHECK_PROMPT, source=SOURCE_CHECK)
+        assert all(prompts[k].startswith(v.removesuffix("。")) for k, v in short.items())
+        assert all(r["provider"] == "DDGS" for r in entries)
+        write_page("replay.html", OUT / "table2_chatgpt_demo.html", dict(payload, prompts=prompts | short))
+
+
+def replay_entries(archive):
+    from audit_bayes05_demo import read, safe, stages, verbatim
     from audit_devfull_demo import position
     from model.backends.grounded_postedit import passages
 
-    archive = read(PRIVATE / "playback.json")
     paths = read(DX / "report" / "paths.json")
     predictions = rows(OUT / "result.jsonl")
     prompts = rows(OUT / "contexts.jsonl")
@@ -203,14 +229,7 @@ def render():
         )
         entries.append(item)
     assert len(entries) == 24 and sum(len(r["markers"]) for r in entries) == 25
-    prompts = archive["prompts"]
-    full = dict(
-        paired=True, primaryLabel="DDGS · 前 10 条", label="DDGS · 前 5 条", prompts=prompts, cases=paths
-    )
-    payload = dict(
-        entries=entries, prompts=prompts, full=full, searches=sum(len(r["calls"]) for r in entries)
-    )
-    write_page("replay.html", OUT / f"table2_{DX.parent.name}_rank10_demo.html", payload)
+    return entries, paths
 
 
 if __name__ == "__main__":

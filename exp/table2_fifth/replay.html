@@ -239,7 +239,6 @@ footer .bar{background:var(--bg);box-shadow:0 0 0 1px var(--line),var(--shadow)}
 <header><button class="icon" data-icon="side" id="expand" aria-label="打开目录"></button><div id="heading" aria-live="polite"></div><button id="theme" class="icon" aria-label="切换明暗模式"></button></header>
 <section id="home" aria-label="对话">
   <div id="messages">
-    <div id="conditions"></div>
     <div id="attachment"></div>
     <article id="turns" aria-label="转写对话"></article>
   </div>
@@ -677,8 +676,7 @@ function renderEntry(i){
   const q=retest?recorded(r):r, m=q.markers[j]
   const p=retest?full.prompts:data.prompts
   $('#heading').innerHTML='<strong>'+escape(display(m.target))+'</strong><small>'+escape(r.dataset)+' · 第 '+r.number+' 句</small>'
-  $('#conditions').innerHTML=modes(r)
-  $('#attachment').innerHTML=listen(r,j)
+  $('#attachment').innerHTML=modes(r)+listen(r,j)
   const turns=$('#turns')
   turns.replaceChildren(...dialogue(r,q,m,p,retest&&!full.paired).map(renderTurn))
   controls(r,j)
@@ -744,7 +742,9 @@ function fromHash(){
   const match=location.hash.match(/^#(?:position|retest)-(\d+)$/)
   let i=match?Number(match[1])-1:0
   if(i>=trace.length||i<0)i=0
-  draw(i,location.hash.startsWith('#retest-'))
+  const alternate=location.hash.startsWith('#retest-')
+  if(alternate&&!full)history.replaceState(null,'','#position-'+digit(i+1))
+  draw(i,alternate&&!!full)
 }
 $('#prev').onclick=()=>{if(pick>0)go(pick-1)}
 $('#next').onclick=()=>go(pick+1)

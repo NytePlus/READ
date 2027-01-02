@@ -142,7 +142,8 @@ def build():
         records.append(point)
         original.append({k: v for k, v in live.items() if k != "audio"})
     assert len(records) == 24 and sum(len(r["markers"]) for r in records) == 25
-    filename = "table2_chatgpt_demo.html"
+    series = "oldplan" if DX.parent.name == "oldplan" else ENGINE
+    filename = f"table2_{series}25_demo.html"
     label = "原 Dev · DDGS"
     paired = DX.parent.parent / "repeat25" / "report" / "paths.json"
     if ENGINE == "ddgs" and DX.parent.name == "ddgs" and paired.is_file():
@@ -155,7 +156,6 @@ def build():
             assert all(a[k] == b[k] for k in ("id", "current", "history", "initial", "plans"))
             assert frozen(a) == frozen(b)
         label = "对照 · SearXNG"
-        filename = "table2_ddgs25_demo.html"
     paths = [{k: v for k, v in r.items() if k != "audio"} for r in records]
     (DX / "report" / "paths.json").write_text(json.dumps(paths, ensure_ascii=False))
     payload = dict(

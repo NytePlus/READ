@@ -265,6 +265,13 @@ class TestGrounded(unittest.TestCase):
             result = editor.generate(HYP)
             network.assert_not_called()
         self.assertEqual(calls, ["archive", "general", "phrase", "source_archive", "source_general"])
+        plans = [call.args[0] for call in post.call_args_list[1:3]]
+        self.assertEqual([p["messages"][0]["content"] for p in plans], [api.CHECK_PROMPT, SOURCE_CHECK])
+        self.assertEqual(plans[0]["messages"][1:], plans[1]["messages"][1:])
+        for p in plans:
+            self.assertEqual(p["tool_choice"]["function"]["name"], "search_web")
+            self.assertFalse(p["parallel_tool_calls"])
+            self.assertNotRegex(p["messages"][0]["content"], "当前句|纠正转写|输出")
         self.assertEqual(result["generated"], HYP.replace("Wester", "Wyster"))
         self.assertEqual((result["requests"], result["searches"], result["verified_count"]), (4, 5, 1))
         self.assertNotIn("public_prior", result)

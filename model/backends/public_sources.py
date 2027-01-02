@@ -8,7 +8,7 @@ from model.backends.public_library import book_url, requested_books
 from model.backends.spelling import evidence, link_sources, phrase_query, tokens
 from model.backends.web_search import public_query_text
 
-SOURCE_CHECK = "先辨出处，用英文书名和独特人物或事件检索核实近音错词，只输出当前句。"
+SOURCE_CHECK = "先辨出处，用英文书名和独特人物或事件检索。"
 
 
 def source_query(hyp, draft, plan, source_plan):
