@@ -129,7 +129,13 @@ button.sentQuote[aria-expanded=false] span{display:-webkit-box;-webkit-box-orien
 .audioMeta{padding-top:1px}
 .audioMeta .hear{color:var(--blue)}
 .dark .audioMeta .hear,.dark a{color:#a9cbff}
-/* Search activity: the query and its tool share a single summary. */
+#turns .bubble[data-lookup]{margin-bottom:12px}
+#turns .bubble[data-lookup] [data-source]{font-weight:500}
+.lookupArgs{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;line-height:20px;color:var(--ink);margin:4px 0 0}
+.lookupArgs>div{display:flex;align-items:baseline;gap:7px;min-width:0}
+.lookupArgs dt{color:var(--muted);font:12px/20px ui-monospace,SFMono-Regular,Menlo,monospace}
+.lookupArgs dd{min-width:0;margin:0}
+#turns .bubble[data-lookup=unavailable] [data-source]{font-size:14px;font-weight:400;color:var(--muted)}
 #messages .webTrace{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:23px}
 #messages .webTrace+.user,#messages .webTrace+[data-stage=final]{margin-top:28px}
 #messages .webTrace>summary{align-items:flex-start;margin:0;padding:2px 0;gap:10px;cursor:pointer;min-height:27px}
@@ -322,6 +328,24 @@ function renderTurn(turn,index){
   if(turn.highlight)message.innerHTML=highlight(turn.text,turn.highlight)
   else message.textContent=turn.text
   bubble.append(message)
+  if('lookup' in turn){
+    // Present the saved search_web fields without reconstructing the gateway response.
+    const plan=turn.lookup
+    bubble.dataset.lookup=plan?'search_web':'unavailable'
+    if(!plan)message.setAttribute('role','status')
+    else{
+      message.dataset.field='query'
+      message.title='search_web · query'
+      const args=el('dl','')
+      args.className='lookupArgs'
+      for(const key of ['cue','kind']){
+        const pair=el('div','')
+        pair.append(el('dt',key),el('dd',plan[key]))
+        args.append(pair)
+      }
+      bubble.append(args)
+    }
+  }
   return bubble
 }
 // Use archived domains only. Opening a replay never contacts a favicon provider.
@@ -350,11 +374,10 @@ function toolCall({call:c,marker,provider,index}){
   row.dataset.role='tool'
   row.dataset.tool='web_search'
   row.dataset.call=String(index)
+  row.dataset.scope=c.scope
   const heading=el('summary','')
   const terms=el('span','搜索 ')
   terms.className='query'
-  terms.dataset.role='assistant'
-  terms.dataset.stage='query'
   const query=el('span',c.query)
   query.dataset.source=String(index)
   terms.append(query)
@@ -548,20 +571,30 @@ function dialogue(r,q,m,p,legacy){
   const assistant=(stage,text,highlight)=>turns.push({role:'assistant',stage,text,highlight})
   user('correct',p.direct,[r.current])
   assistant('correct',q.initial,m.stages[1])
-  if(!legacy||q.checked){
-    user('search',[p.check,p.source].filter(Boolean).join('\n'))
-    const calls=legacy?(q.at?[{query:q.plan.query,scope:'联网核查',at:q.at,hits:q.pages}]:[]):q.calls
-    calls.forEach((call,i)=>{
-      turns.push({role:'tool',call,marker:m,provider:q.provider||'DDGS',index:i+1})
-    })
-    if(!calls.length)assistant('no-search',q.plan?.query||'—')
+  let searchIndex=0
+  function lookup(stage,prompt,plan,calls,missing='未获得有效检索参数'){
+    user(stage,prompt)
+    turns.push({role:'assistant',stage,lookup:plan,text:plan?.query||missing})
+    for(const call of calls){
+      turns.push({role:'tool',call,marker:m,provider:q.provider||'DDGS',index:++searchIndex})
+    }
   }
   if(legacy){
+    if(q.checked){
+      const calls=q.at?[{query:q.plan.query,scope:'联网核查',at:q.at,hits:q.pages}]:[]
+      lookup('search',p.check,q.plan,calls,q.decisionFailed?'未获得有效检索参数':'—')
+    }
     if(q.integration||q.web==='integration_failed'){
       user('spelling',p.cite,q.webSources.map(d=>[d.title,d.snippet].filter(Boolean).join('\n')))
       assistant('spelling',q.web==='integration_failed'?'—':q.flash)
     }
   }else{
+    // Two independent model requests. Keep repeated and programmatic queries
+    // as tool rows, in recorded order, even when a plan failed validation.
+    const split=q.calls.findIndex(c=>!['archive','general','phrase'].includes(c.scope))
+    const end=split<0?q.calls.length:split
+    lookup('search',p.check,q.plans[0],q.calls.slice(0,end))
+    lookup('source',p.source,q.plans[1],q.calls.slice(end))
     const sources=Object.entries(q.verification)
     if(sources.length){
       user('spelling',q.cite,sources.map(([word,d])=>[word+' · '+d.title,d.snippet].filter(Boolean).join('\n')))
