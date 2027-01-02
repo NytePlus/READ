@@ -93,7 +93,7 @@ def request(f):
 def call_one(q, old):
     hyp = q["hyp"]
     e = editor(q)
-    row = dict(id=q["id"], sha=e.fingerprint(hyp))
+    row = dict(id=q["id"], sha=e.plan_fingerprint(hyp))
     if not hyp.strip():
         return dict(row, draft=None, reused=False, skip="empty")
     direct, check = e._editors()
@@ -116,7 +116,7 @@ def plans(ds, data):
     result = {}
     if path(ds).is_file():
         for u, v in zip(data, rows(path(ds))):
-            if v["id"] != u or v["sha"] != editor(data[u]).fingerprint(data[u]["hyp"]):
+            if v["id"] != u or v["sha"] != editor(data[u]).plan_fingerprint(data[u]["hyp"]):
                 raise ValueError("Unexpected or stale model response")
             result[u] = v
     return result

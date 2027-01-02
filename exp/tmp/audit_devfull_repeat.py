@@ -63,7 +63,7 @@ def prepare():
         done = list(rows(path))
         for i, r in enumerate(done):
             q = list(data.values())[i]
-            assert q["id"] == r["id"] and r["sha"] == editor(q).fingerprint(q["hyp"]) and not r["reused"]
+            assert q["id"] == r["id"] and r["sha"] == editor(q).plan_fingerprint(q["hyp"]) and not r["reused"]
         with ThreadPoolExecutor(12) as pool:
             for row in pool.map(lambda q: call_one(q, {}), list(data.values())[len(done) :]):
                 fp.write(line(row))
@@ -99,7 +99,7 @@ def archive_plan():
         records.append(
             dict(
                 id=q["id"],
-                sha=e.fingerprint(q["hyp"]),
+                sha=e.plan_fingerprint(q["hyp"]),
                 reused=True,
                 draft=draft,
                 spell=spell,
@@ -117,7 +117,7 @@ def cases():
     assert [r["id"] for r in cache] == list(data)
     for r in cache:
         q = data[r["id"]]
-        assert r["sha"] == editor(q).fingerprint(q["hyp"])
+        assert r["sha"] == editor(q).plan_fingerprint(q["hyp"])
         assert r["reused"] == (DX.parent.name == "oldplan")
         yield q, r
 

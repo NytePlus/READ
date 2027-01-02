@@ -25,6 +25,7 @@ from model.backends.chapter_sources import excerpt
 from model.backends.live_search import archive_host
 from model.backends.llm_postedit import CHECK_PROMPT, CITE_PROMPT, EDIT_PROMPT
 from model.backends.public_sources import SOURCE_CHECK
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT
 
 PRIVATE = LIVE / "bayes05"
 AUDIO = LIVE.parent / "audio-phone24"
@@ -124,7 +125,7 @@ def gather():
             verified=raw["verified"],
             verification=verification,
             cite=CITE_PROMPT if len(linked) == 1 else EDIT_PROMPT if linked else "",
-            priorDocs=[safe(d, True) for d in docs[:5]],
+            priorDocs=[safe(d, True) for d in docs[:RANKED_DOCUMENT_LIMIT]],
             bookTitle=title,
             quote=quote,
             quoteUrl=url,

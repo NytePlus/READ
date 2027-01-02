@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 
+# Per-query limits apply before merging. This bound applies to the ranked, deduplicated pool.
+RANKED_DOCUMENT_LIMIT = 10
+
 _WORD = re.compile(r"[a-z]+(?:['-][a-z]+)*")
 _BLOCK = re.compile(
     r"librispeech|test[-_ ](other|clean)|\.jsonl|spgi-val|asr dataset|huggingface|openslr|"
@@ -47,7 +50,7 @@ def similar(a: str, b: str) -> float:
 
 
 def evidence(hyp, draft, history, hits):
-    """Return up to five short citations, removing overlapping utterance fragments."""
+    """Rank unique citations and remove overlapping utterance fragments."""
     # Score the spelling of proper names independently of the possessive suffix.
     original = set(tokens(re.sub(r"['’]s\b", "", hyp)))
     fixed = set(tokens(re.sub(r"[\x27’]s\b", "", draft)))
@@ -92,7 +95,7 @@ def evidence(hyp, draft, history, hits):
             continue
         used.add(key)
         result.append(doc)
-        if len(result) == 5:
+        if len(result) == RANKED_DOCUMENT_LIMIT:
             break
     return result
 
@@ -134,7 +137,7 @@ def focus(hyp, draft, docs):
     for _, doc in links.values():
         if doc not in result:
             result.append(doc)
-    return result[:5]
+    return result[:RANKED_DOCUMENT_LIMIT]
 
 
 def link_sources(hyp, draft, docs):

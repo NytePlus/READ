@@ -14,6 +14,7 @@ import re
 import ssl
 from dataclasses import dataclass
 
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT
 from model.backends.web_search import (
     TOOL,
     VERIFY_TOOL,
@@ -299,7 +300,7 @@ class DeepSeekPostEditor:
         draft = direct["generated"]
         docs = [
             {k: str(hit[k])[:size] for k, size in (("site", 100), ("title", 160), ("snippet", 360))}
-            for hit in results[:5]
+            for hit in results[:RANKED_DOCUMENT_LIMIT]
         ]
         payload = self.request(hyp)
         payload["messages"][0]["content"] = FOCUS_PROMPT if focused else SOURCE_PROMPT

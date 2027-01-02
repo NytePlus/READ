@@ -22,7 +22,7 @@ from model.backends.chapter_sources import excerpt
 from model.backends.live_search import archive_host
 from model.backends.llm_postedit import CITE_PROMPT, EDIT_PROMPT
 from model.backends.public_sources import grounded_cues
-from model.backends.spelling import link_sources
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT, link_sources
 
 
 def position(seq, out, ref, marker):
@@ -90,7 +90,7 @@ def linked_data(q, plan, resolved, base, extra):
         initial=draft,
         flash=resolved["candidate"]["texts"][0],
         cite=CITE_PROMPT if len(links) == 1 else EDIT_PROMPT if links else "",
-        priorDocs=[safe(d, True) for d in items[:5]],
+        priorDocs=[safe(d, True) for d in items[:RANKED_DOCUMENT_LIMIT]],
         bookTitle=title,
         quote="",
         quoteUrl="",

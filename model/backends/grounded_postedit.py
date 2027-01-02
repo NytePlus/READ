@@ -27,13 +27,13 @@ from model.backends.public_sources import (
     source_query,
 )
 from model.backends.source_number import NUMBER_PROMPT, check_number
-from model.backends.spelling import link_sources
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT, link_sources
 
 
 def passages(documents, links):
     """A common, candidate-independent LM context, with the best hit last."""
-    docs = list(links.values()) or documents
-    return "\n".join(dict.fromkeys((d["title"] + ". " + d["snippet"]).strip() for d in reversed(docs[:5])))
+    docs = (list(links.values()) or documents)[:RANKED_DOCUMENT_LIMIT]
+    return "\n".join(dict.fromkeys((d["title"] + ". " + d["snippet"]).strip() for d in reversed(docs)))
 
 
 @dataclass(frozen=True)
@@ -64,10 +64,10 @@ class GroundedPostEditor(PublicPostEditor):
             web="check", key_env=self.key_env, system_prompt=SOURCE_CHECK, history=self.history
         )
 
-    def fingerprint(self, hyp):
+    def plan_fingerprint(self, hyp):
         payload = [
             "public-source-v2",
-            super().fingerprint(hyp),
+            super().plan_fingerprint(hyp),
             self._source().fingerprint(hyp),
             CITE_PROMPT,
             NUMBER_PROMPT,

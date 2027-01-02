@@ -15,7 +15,7 @@ from model.backends.llm_postedit import (
     DeepSeekPostEditor,
 )
 from model.backends.live_search import SEARCH_ID
-from model.backends.spelling import evidence, phrase_query
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT, evidence, phrase_query
 from model.backends.web_search import public_query_text, search_web
 
 DRAFT_PROMPT = "结合前文和世界知识纠正转写中的同音或近音错误，只输出修正后的当前句。"
@@ -50,6 +50,12 @@ class PublicPostEditor:
         )
 
     def fingerprint(self, hyp):
+        """Changing the shortlist invalidates the edited candidate, even for identical queries."""
+        payload = [self.plan_fingerprint(hyp), RANKED_DOCUMENT_LIMIT]
+        return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
+
+    def plan_fingerprint(self, hyp):
+        """Draft and tool plans precede ranking and can reuse their original cache keys."""
         direct, check = self._editors()
         payload = [
             VERSION,

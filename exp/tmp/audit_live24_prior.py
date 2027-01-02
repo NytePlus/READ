@@ -13,6 +13,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from audit_fifth_base import LM, R, line, read, rows
 from audit_fifth_score import Engine
 from audit_short24 import ROOT, SIZES, cohort, queries_for
+from model.backends.grounded_postedit import passages as public_passages
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT
 from utils.normalizer import lm
 
 LIVE = ROOT.parent / "live24"
@@ -53,8 +55,7 @@ def corpus(folder=PAIRED):
 
 
 def passages(proof):
-    docs = list(proof["links"].values()) or proof["evidence"]
-    return "\n".join(dict.fromkeys((d["title"] + ". " + d["snippet"]).strip() for d in reversed(docs[:5])))
+    return public_passages(proof["evidence"], proof["links"])
 
 
 def contexts(model, q, hist, proof, extra=False):
@@ -73,8 +74,8 @@ def contexts(model, q, hist, proof, extra=False):
         "source": add(hist, "\nSource material:\n" + text + "\nTranscript:\n"),
     }
     if extra:
-        docs = list(proof["links"].values()) or proof["evidence"]
-        titles = lm("\n".join(dict.fromkeys(d["title"] for d in reversed(docs[:5]))), "en")
+        docs = (list(proof["links"].values()) or proof["evidence"])[:RANKED_DOCUMENT_LIMIT]
+        titles = lm("\n".join(dict.fromkeys(d["title"] for d in reversed(docs))), "en")
         variants.update(
             tail=add([], prev + "\n" + book + "\n"),
             heading=add([], titles + "\n" + prev + "\n"),

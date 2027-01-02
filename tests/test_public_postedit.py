@@ -160,6 +160,71 @@ BOOK = dict(DOC, site="www.gutenberg.org", url="https://www.gutenberg.org/ebooks
 
 
 class TestGrounded(unittest.TestCase):
+    def test_rank_ten_before_overlap_filter_and_context(self):
+        from model.backends.chapter_sources import citation
+        from model.backends.public_sources import close_passages
+        from model.probability.bayes05 import UNIT, context
+
+        # Deduplicate the strongest hit before truncation, then reject its near-copy title.
+        hits = [dict(BOOK, title=f"garden {n}", snippet="") for n in range(1, 13)]
+        hits[0]["title"] = "visitor from Wester wandered"
+        hits.insert(1, dict(hits[0]))
+        ranked = evidence(HYP, HYP, "", hits)
+        self.assertEqual(len(ranked), 10)
+        self.assertEqual(ranked[-1]["title"], "garden 10")
+
+        filtered = close_passages(HYP, HYP, ranked)
+        self.assertEqual([d["title"] for d in filtered], [f"garden {n}" for n in range(2, 11)])
+        prior = citation(filtered, {})
+        self.assertEqual(prior.splitlines(), [f"garden {n}." for n in range(10, 1, -1)])
+        prompt = context("history " * 210, prior)
+        self.assertEqual(len(UNIT.findall(prompt)), 160)
+        self.assertIn("Garden 10", prompt.splitlines()[1])
+
+    @patch.object(api, "_post")
+    def test_merge_keeps_ten_but_each_query_still_contributes_at_most_five(self, post):
+        post.side_effect = [answer(HYP), answer(call=lookup()), answer(call=lookup())]
+
+        def search(query, scope):
+            return [
+                dict(site="en.wikisource.org", title=f"garden {scope} {i}", snippet="") for i in range(1, 8)
+            ]
+
+        editor = GroundedPostEditor(
+            lookup=search,
+            provider_id="fixture",
+            save_public_prior=True,
+            distinct_excerpts=True,
+            save_chapter_sources=True,
+        )
+        result = editor.generate(HYP)
+        self.assertEqual(result["searches"], 5)
+        self.assertEqual(result["results"], 10)
+        self.assertEqual(
+            result["public_prior"].splitlines(),
+            [f"garden {scope} {i}." for scope in ("archive", "source_archive") for i in range(5, 0, -1)],
+        )
+        self.assertEqual(post.call_count, 3)
+
+    def test_seventh_ranked_library_hit_reaches_the_context(self):
+        from model.backends.chapter_sources import citation
+        from model.backends.public_sources import ranked_sources
+
+        news = [dict(DOC, title=f"garden visitor {i}", snippet="") for i in range(6)]
+        book = dict(BOOK, title="garden stories", snippet="")
+        docs = ranked_sources(
+            HYP, HYP, "", {"archive": [book], "general": news[:5]}, {"general": news[5:]}, [], self.fail
+        )
+        self.assertEqual(docs[6], book)
+        self.assertEqual(citation(docs, {}), "garden stories.")
+
+    def test_rank_limit_only_invalidates_the_finished_candidate(self):
+        editor = GroundedPostEditor(provider_id="fixture", save_public_prior=True)
+        key, plan = editor.fingerprint(HYP), editor.plan_fingerprint(HYP)
+        with patch("model.backends.public_postedit.RANKED_DOCUMENT_LIMIT", 5):
+            self.assertEqual(editor.plan_fingerprint(HYP), plan)
+            self.assertNotEqual(editor.fingerprint(HYP), key)
+
     def test_only_numeric_published_books(self):
         canonical = "https://www.gutenberg.org/files/112/112-h/112-h.htm"
         for url in (BOOK["url"], canonical, "https://gutenberg.org/cache/epub/112/pg112-images.html"):

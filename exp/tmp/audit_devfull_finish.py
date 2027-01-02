@@ -19,7 +19,7 @@ from exp.postedit import candidate
 from model.backends.chapter_sources import citation
 from model.backends.live_search import archive_host
 from model.backends.public_sources import grounded_cues
-from model.backends.spelling import link_sources
+from model.backends.spelling import RANKED_DOCUMENT_LIMIT, link_sources
 
 
 def lang(ds):
@@ -75,7 +75,7 @@ def resolve(ds, q, row, primary, additional):
 
 
 def batch_sha(ds, lo, hi, data, cache):
-    h = hashlib.sha256()
+    h = hashlib.sha256(f"ranked-documents={RANKED_DOCUMENT_LIMIT}\n".encode())
     for u in list(data)[lo:hi]:
         h.update(line(cache[u]).encode())
     for key in ("base", "ed"):
