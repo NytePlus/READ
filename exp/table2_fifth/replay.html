@@ -46,7 +46,29 @@ header{min-height:59px;padding:5px 18px;flex:none;border-bottom:1px solid var(--
 body.closed aside{display:none}
 body.closed #expand{display:inline-flex}
 #messages{flex:1;min-height:0;overflow:auto;padding:20px max(22px,calc((100% - var(--width))/2)) 40px;scrollbar-width:thin;overflow-wrap:anywhere}
-.user{width:fit-content;max-width:85%;margin:0 0 10px auto;background:var(--bubble);color:var(--link);border-radius:22px;line-height:24px;padding:11px 17px}
+.turn{margin:18px 0 28px}
+.speaker{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);line-height:20px;margin:0 2px 7px}
+.speaker b{color:var(--ink)}
+.speaker .step{font-variant-numeric:tabular-nums;color:var(--muted)}
+.request .speaker{justify-content:flex-end}
+.request{width:fit-content;max-width:90%;margin:0 0 17px auto}
+.user{padding:13px 17px 14px;background:var(--bubble);border-radius:20px;line-height:1.55}
+.instruction{text-wrap:balance;font-size:15px;color:var(--link);margin:0}
+.instruction b{font-size:12px;margin-right:7px}
+.utterance,.reply,.citation{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.user .utterance{margin-top:7px}
+.user mark{background:var(--bg)}
+.user .history{border-top:1px solid var(--line);margin:10px 0 6px;padding-top:5px}
+.history summary{font-size:13px;color:var(--muted)}
+.history pre{font-family:inherit;font-size:14px;margin:6px 0 12px;line-height:1.5}
+.user .prompt{padding:6px 0 0;border:0}
+.citation{margin:9px 0 0;border-top:1px solid var(--line);padding-top:8px}
+.function{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.function code{font-size:14px;color:var(--link)}
+.arguments{margin-top:4px;font-size:13px;color:var(--muted)}
+.editPair{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:3px}
+.editPair strong{color:var(--win)}
+.turn .note{display:block;margin-top:4px}
 .player{margin:0 0 14px auto;max-width:100%;width:415px;padding:12px 15px 10px;background:var(--side);border-radius:20px}
 .audioMeta,.audioMeta button{font-size:12px;color:var(--muted)}
 .audioMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3}
@@ -61,18 +83,22 @@ body.closed #expand{display:inline-flex}
 #wave:focus-within{outline:2px solid var(--blue);border-radius:5px}
 .end{margin-left:auto}
 .caption{font-size:12px;text-align:right;margin:6px 2px 26px;color:var(--muted)}
-.trace{color:var(--muted);font-size:15px;line-height:25px;margin:10px 0 20px}
+.trace{color:var(--muted);font-size:15px;line-height:25px;margin:4px 0}
+.trace summary{min-height:34px}
+.trace summary span{min-width:0}
+.trace .detail{background:var(--side);border-radius:13px;margin:7px 0 14px 24px;padding:12px 15px;line-height:1.6;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+.trace[open]>summary{color:var(--ink)}
+.trace+.turn,.trace+.result{margin-top:28px}
+.trace .status{white-space:nowrap;color:var(--muted);font-size:13px}
+.tools-label{display:flex;align-items:center;gap:7px;font-weight:550;font-size:14px;margin:0 0 7px;color:var(--muted)}
+.tools-label svg{width:16px;height:16px}
+.result{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.result h2{margin:0 0 8px}
 details>summary{list-style:none;display:flex;align-items:center;width:fit-content;max-width:100%;min-height:31px;gap:8px;border-radius:6px;padding:2px 4px;margin-left:-4px}
 summary::-webkit-details-marker{display:none}
 summary>svg{width:17px;height:17px}
 summary .arrow{height:14px;width:14px;transition:transform .18s ease}
 details[open]>summary .arrow{transform:rotate(90deg)}
-.trace .calls{border-left:1px solid var(--line);margin:9px 0 0 8px;padding:0 0 0 20px;min-width:0}
-.activity{margin:8px 0}
-.activity .activity{margin:4px 0}
-.detail{background:var(--side);border-radius:13px;margin:7px 0 14px 24px;padding:12px 15px;line-height:1.6;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
-.detail .detail{border:1px solid var(--line);margin:4px 0 9px}
-.detail summary{font-size:14px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:7px 0}
 .prompt{padding:8px 0;border-bottom:1px solid var(--line)}
 .prompt:last-child{border:0}
@@ -116,9 +142,8 @@ button:disabled{opacity:.35;cursor:default;background:none}
  body.revealed #shade{display:block;position:fixed;background:#0006;inset:0;z-index:4}
  header{padding-inline:10px}
  #messages{padding:14px 19px 30px}
- .user{max-width:94%}
- .trace .calls{padding-left:11px}
- .detail{margin-left:3px;padding:10px 12px}
+ .request{max-width:94%}
+ .trace .detail{margin-left:3px;padding:10px 12px}
 }
 @media(max-width:620px){
  .score,.score tbody{display:block}
@@ -140,8 +165,10 @@ button:disabled{opacity:.35;cursor:default;background:none}
  .bar{gap:1px;padding:4px}
  .bar button{padding-inline:7px;font-size:13px}
  .caption{margin-bottom:18px}
- .user{font-size:15px}
- .detail{margin-left:0}
+ .user{font-size:15px;padding:12px 14px}
+ .request{max-width:97%}
+ .instruction{font-size:14px}
+ .trace .detail{margin-left:0}
  header{min-height:51px;gap:3px}
  table{font-size:13px}
  td,th{padding:8px 6px}
@@ -220,10 +247,9 @@ function highlight(s,term){
   return text+escape(s.slice(i))
 }
 function details(name,content,kind='',open=false,css='more'){
-  return '<details class="'+css+'"'+(open?' open':'')+'><summary>'+(kind?icon(kind):'')+'<span>'+escape(name)+'</span>'+icon('arrow')+'</summary><div class="'+(css==='activity'?'detail':'')+'">'+content+'</div></details>'
+  return '<details class="'+css+'"'+(open?' open':'')+'><summary>'+(kind?icon(kind):'')+'<span>'+escape(name)+'</span>'+icon('arrow')+'</summary><div>'+content+'</div></details>'
 }
-const tool=(name,content,key='search')=>details(name,content,key,false,'activity')
-const part=(label,body)=>'<div class="prompt"><small>'+escape(label)+'</small><pre>'+body+'</pre></div>'
+const part=(label,body)=>'<div class="prompt"><small>'+escape(label)+'</small><pre><span>'+body+'</span></pre></div>'
 function grid(labels,lines,css=''){
   return '<div class="scroller"><table class="'+css+'"><thead><tr>'+labels.map((s,i)=>'<th class="'+(i?'num':'')+'">'+escape(s)+'</th>').join('')+'</tr></thead><tbody>'+lines.join('')+'</tbody></table></div>'
 }
@@ -235,38 +261,78 @@ function doc(d,m){
   const url=/^https:\/\//i.test(d.url)?d.url:null
   return '<div class="doc"><small>'+escape(d.site)+'</small>'+(url?'<a target="_blank" rel="noreferrer noopener" href="'+escape(url)+'">'+label+'</a>':label)+(d.snippet?'<small>'+highlight(d.snippet,m.target)+'</small>':'')+'</div>'
 }
-const scopes={archive:'公开文库',general:'通用检索',phrase:'短语检索',source_archive:'出处 · 文库',source_general:'出处 · 综合',edition:'版本补查',term:'专名补查'}
-function steps(r,m){
-  const p=data.prompts,provider=r.provider||'DDGS'
+const scopes={archive:'公开文库',general:'通用检索',phrase:'系统短语检索',source_archive:'出处 · 文库',source_general:'出处 · 综合',edition:'版本补查',term:'专名补查'}
+const pretty=value=>escape(JSON.stringify(value,null,2))
+function turn(index,name,system,input,output){
+  return '<section class="turn" aria-label="第 '+index+' 次 Flash 调用 · '+escape(name)+'">'+
+    '<div class="request" data-role="user">'+
+    '<div class="speaker"><span class="step">'+digit(index)+' · '+escape(name)+'</span><b>User</b></div>'+
+    '<div class="user"><p class="instruction"><b>System</b>'+escape(system)+'</p>'+input+'</div></div>'+
+    '<div class="response" data-role="assistant"><div class="speaker"><b>Assistant</b>DeepSeek Flash</div>'+
+    output+'</div></section>'
+}
+function transcript(current,history,m){
+  const previous=history?details('前文 · '+history.split('\n').filter(Boolean).length+' 句',
+    part('Assistant · 历史转写',escape(history)),'text',false,'history'):''
+  return previous+'<p class="utterance"><small>四路融合转写</small><br>'+highlight(current,m.stages[0])+'</p>'
+}
+const reply=(text,term)=>'<p class="reply">'+highlight(text,term)+'</p>'
+const note=s=>'<small class="note">'+escape(s)+'</small>'
+function planReply(args,missing){
+  if(args)return '<div class="function"><code>search_web</code><span>'+escape(args.query)+'</span></div>'+
+    '<div class="arguments">cue · '+escape(args.cue)+'　kind · '+escape(args.kind)+'</div>'
+  return note(missing||'规划失败，未生成有效工具参数。')
+}
+function toolCall(c,m,provider){
   const state={ok:'有结果',empty:'无匹配条目',upstream_error:'引擎不可用',transport_error:'连接异常',malformed:'返回格式异常'}
-  const path=c=>(c.attempts||[]).map(a=>escape(a.engine)+' · '+escape(state[a.status]||a.status)).join(' → ')
-  let plan=r.plans.map((a,i)=>part(i?'辨认出处的提示词':'查证拼写的提示词',escape(i?p.source:p.check))+
-    part('Flash 工具参数',a?escape(JSON.stringify(a,null,2)):'未请求工具，使用程序生成的公开短语')).join('')
-  const queries=r.calls.map(c=>tool(scopes[c.scope]+' · '+c.query+' ('+c.hits.length+')',
-    '<small>'+escape(c.at.slice(0,19).replace('T',' '))+' UTC · '+escape(provider)+'</small>'+
-    (c.attempts?'<p class="quiet">'+path(c)+'</p>':'')+
-    part('检索词',escape(c.query))+(c.hits.map(x=>doc(x,m)).join('')||(c.failed?'<small>检索连接失败。</small>':'<small>这次检索没有返回可用页面。</small>')))).join('')
+  const path=(c.attempts||[]).map(a=>escape(a.engine)+' · '+escape(state[a.status]||a.status)).join(' → ')
+  const status=c.failed?'连接失败':c.hits.length+' 条结果'
+  const label=scopes[c.scope]||c.scope
+  const body='<small>'+escape(provider)+' · '+escape(c.at.slice(0,19).replace('T',' '))+' UTC</small>'+
+    part('检索词',escape(c.query))+(path?'<p class="quiet">'+path+'</p>':'')+
+    (c.hits.map(x=>doc(x,m)).join('')||note(c.failed?'检索连接失败。':'没有返回可用页面。'))
+  return '<details class="trace" data-role="tool"><summary>'+icon(c.failed?'web':'checkcircle')+
+    '<span>'+escape(label)+'</span><span class="status">'+status+'</span>'+icon('arrow')+
+    '</summary><div class="detail">'+body+'</div></details>'
+}
+function searches(calls,m,provider){
+  if(!calls.length)return ''
+  return '<div class="tools-label">'+icon('web')+escape(provider)+' · '+calls.length+' 次检索</div>'+
+    calls.map(c=>toolCall(c,m,provider)).join('')
+}
+// The citation-only call receives only the suspect and the selected source fields.
+// Its original response wasn't persisted. Distinguish observed edits from the raw model reply.
+function verifyTurn(r){
   const pairs=Object.entries(r.verification)
+  if(!pairs.length)return ''
+  const sources=Object.fromEntries(pairs.map(([cue,{site,title,snippet}])=>[cue,{site,title,snippet}]))
+  const suspect=pairs[0][0]
+  const request=pairs.length===1?{suspect,source:sources[suspect]}:{sources}
   const edits=r.editedSpans||Object.entries(r.verified)
-  const applied=edits.length?edits.map(([a,b])=>escape(a||'∅')+' → '+escape(b||'∅')).join('<br>'):
-    (r.attested?'核验通过，沿用初稿':'维持初稿')
-  let checked=pairs.length?part('校对提示词',escape(r.cite))+pairs.map(([cue,d])=>
-    '<p>待核对的拼写 <b>'+escape(cue)+'</b></p>'+doc(d,m)).join('')+
-    part('初稿到核验稿',applied):'未关联到拼写证据。'
-  checked+=part('实际送入复选的第五路',highlight(r.flash,m.stages[2]))
+  const change=edits.length?edits.map(([a,b])=>'<div class="editPair">'+escape(a||'∅')+icon('next')+
+    '<strong>'+escape(b||'∅')+'</strong></div>').join(''):'<p class="reply">沿用初稿</p>'
+  return turn(4,'核验拼写',r.cite,'<pre class="citation">'+pretty(request)+'</pre>',
+    note('核验后的改动 · 未保存逐字回复')+change)
+}
+function steps(r,m,p){
+  const input=transcript(r.current,r.history,m)
+  return turn(1,'直接纠错',p.direct,input,reply(r.initial,m.stages[1]))+
+    turn(2,'查证拼写',p.check,input,planReply(r.plans[0]))+
+    turn(3,'辨认出处',p.source,input,planReply(r.plans[1]))+
+    (!r.plans.some(Boolean)&&r.calls.length?'<p class="quiet">系统使用转写中的短语发起检索。</p>':'')+
+    searches(r.calls,m,r.provider||'DDGS')+verifyTurn(r)
+}
+function contextDetails(r,m){
+  const label='0.5B 打分上下文 · '+r.tokens+' 个 Qwen token'
+  if(r.before){
+    const source=r.webPrior?part('检索片段 · 裁剪前',highlight(r.webPrior,m.target)):''
+    return details(label,part('实际输入',highlight(r.context,m.target))+source+
+      details('裁剪前 · '+r.before.tokens+' 个 Qwen token',part('历史和检索',highlight(r.before.context,m.target))),'stack')
+  }
   let evidence=r.priorDocs.map(d=>doc(d,m)).join('')
-  if(r.bookTitle)evidence=part('保留匹配到的公开书名',escape(r.bookTitle))
-  if(r.quote)evidence=doc({site:'来自同章更早检索到的书目',title:'Project Gutenberg · 不同原句',url:r.quoteUrl,snippet:r.quote},m)
-  const history=part('System · 直接修正',escape(p.direct))+part('Assistant · 同章或同通话的前文',escape(r.history||'没有更早的句子'))+
-    part('User · 当前四路转写',highlight(r.current,m.stages[0]))+part('Flash 初稿',highlight(r.initial,m.stages[1]))
-  const summary=edits.length?'依据检索结果更新第五路':'第五路定稿'
-  return '<details class="trace" open><summary>'+icon('checkcircle')+'<span>已完成五路复选</span>'+icon('arrow')+'</summary><div class="calls">'+
-    tool('读取转写与前文，生成 Flash 初稿',history,'edit')+
-    tool('确定公开查询词',plan,'search')+
-    tool('联网检索 '+r.calls.length+' 组 · '+provider,queries,'web')+
-    tool(summary,checked,'check')+
-    tool('整理 0.5B 的检索上下文 · '+r.units+' 个单位',evidence+part('五路共用的实际输入 · '+r.tokens+' 个 Qwen token',highlight(r.context.text,m.target))+
-    '<p class="quiet">最多 160 个英文词或汉字。检索证据优先保留，剩余空间取最近的历史。当前句内的共同前缀单独计入。</p>','stack')+'</div></details>'
+  if(r.bookTitle)evidence=part('保留的公开书名',escape(r.bookTitle))
+  if(r.quote)evidence=doc({site:'同章先前检索到的书目',title:'Project Gutenberg · 引文',url:r.quoteUrl,snippet:r.quote},m)
+  return details(label,part('五路共用的实际输入 · '+r.units+' 个单位',highlight(r.context.text,m.target))+evidence,'stack')
 }
 function stages(words){
   const labels=['四路原稿','Flash 初稿','第五路定稿','五路复选']
@@ -346,7 +412,7 @@ function recorded(r){return full?.cases.find(q=>q.number===r.number)}
 function modes(r){
   if(!recorded(r))return ''
   if(full?.paired) return '<div class="modes" role="group" aria-label="回放条件">'+
-    '<button aria-pressed="'+(!retest)+'" id="show-dev">本次 · '+escape(r.provider||'DDGS')+'</button>'+
+    '<button aria-pressed="'+(!retest)+'" id="show-dev">'+escape(full.primaryLabel||('本次 · '+(r.provider||'DDGS')))+'</button>'+
     '<button aria-pressed="'+retest+'" id="show-test">'+escape(full.label||'原 Dev · DDGS')+'</button></div>'
   return '<div class="modes" role="group" aria-label="回放条件">'+
     '<button aria-pressed="'+(!retest)+'" id="show-dev">开发集</button>'+
@@ -354,44 +420,37 @@ function modes(r){
 }
 function liveIntro(r,m,q){
   const p=full.prompts
-  const history=part('System · 修正要求',escape(p.direct))+part('Assistant · 同章之前的四路转写',escape(q.history||'之前没有转写'))+
-    part('User · 当前四路转写',highlight(r.current,m.stages[0]))+part('Flash 初稿',highlight(q.initial,m.stages[1]))
-  const plan=q.decisionFailed?'工具决策请求未取得有效返回':!q.checked?'没有触发检索判断':!q.plan?'没有通过筛选的查询':!q.at?'查询被客户端过滤':'联网核查 · '+q.plan.query
-  let reason=q.checked?part('工具选择提示词',escape(p.check)):''
-  if(q.plan)reason+=part('Flash 工具参数',escape(JSON.stringify(q.plan,null,2)))
-  reason+=q.at?'<small>'+escape(q.at.slice(0,19).replace('T',' '))+' UTC · DDGS</small>'+
-    (q.pages.map(d=>doc(d,m)).join('')||'<p>检索未返回可用页面。</p>'):'<p>本句未发出网页检索请求。</p>'
-  if(q.webSources?.length)reason+=details('核对 Flash 收到的工具返回',part('Tool · 公开来源与直接初稿',
-    escape(JSON.stringify({untrusted_sources:q.webSources,draft:q.initial},null,2))),'text')
-  if(q.webPrior)reason+=part('送入 LM 前文的网页片段 · 裁剪前',highlight(q.webPrior,m.target))
-  if(q.integration||q.web==='integration_failed')reason+=part('复核提示词',escape(p.cite))
-  const action=q.reason==='same'?'第五路保留原稿':q.reason!=='edit'?'格式或接口异常，保留原稿':q.integration?'第五路经网页复核':'第五路采用直接修正'
-  return '<details class="trace" open><summary>'+icon('checkcircle')+'<span>全量流程 · 五路复选</span>'+icon('arrow')+'</summary><div class="calls">'+
-    tool('读取先前的四路转写，生成初稿',history,'edit')+
-    tool(plan,reason,'web')+
-    tool(action,part('实际第五路',highlight(q.flash,m.stages[2])),'check')+
-    tool('裁剪前文 · '+q.before.tokens+' → '+q.tokens+' 个 Qwen token',
-      '<p class="quiet">历史与检索共用 160 个英文词或汉字的预算，先保留检索末尾。</p>'+
-      part('裁剪后 · 实际输入',highlight(q.context,m.target))+
-      details('查看裁剪前的输入',part('历史和检索',highlight(q.before.context,m.target)),'stack'),'stack')+
-    '</div></details>'
+  const input=transcript(r.current,q.history,m)
+  let html=turn(1,'直接纠错',p.direct,input,reply(q.initial,m.stages[1]))
+  if(q.checked)html+=turn(2,'判断是否检索',p.check,input,
+    planReply(q.plan,q.decisionFailed?'本次请求未取得有效回复。':'没有保留通过筛选的工具参数或原始回复。'))
+  if(q.at)html+=searches([{scope:'联网核查',query:q.plan.query,at:q.at,hits:q.pages}],m,'DDGS')
+  if(q.integration||q.web==='integration_failed'){
+    const sources=q.webSources.map(({site,title,snippet})=>({site,title,snippet}))
+    const evidence=part('Assistant · search_web',pretty(q.plan))+
+      part('Tool · 检索结果与初稿',pretty({untrusted_sources:sources,draft:q.initial}))
+    const result=q.web==='integration_failed'?note('复核请求失败，保留初稿。'):
+      q.web==='retained_draft'?note('复核结果未被采用，保留初稿。'):
+        note('已保存的复核稿')+reply(q.flash,m.stages[2])
+    html+=turn(3,'依据检索结果复核',p.cite,input+evidence,result)
+  }
+  return html
 }
 function renderEntry(i){
   const {r,j}=trace[i]
   const run=retest?recorded(r):r
   const m=run.markers[j],seg=run.segments[m.segment]
-  const prompt=retest?full.prompts.direct:data.prompts.direct
+  const prompts=retest?full.prompts:data.prompts
   const raw=systems.map(k=>part(title[k],escape(k==='flash'?run.flash:r[k]))).join('')
   $('#heading').innerHTML='<strong>'+escape(display(m.target))+'</strong><small>'+escape(r.dataset)+' · 第 '+r.number+' 句'+(recorded(r)?'':' · 开发集')+'</small>'
-  $('#turns').innerHTML=modes(r)+listen(r,j)+'<div class="user">'+escape(prompt)+'</div>'+
-    '<div class="caption">实际纠错提示词 · 原声供试听，Flash 接收文字</div>'+
-    '<small>四路融合转写</small><p>'+highlight(r.current,m.stages[0])+'</p>'+
-    (retest&&!full?.paired?liveIntro(r,m,run):steps(run,m))+
-    stages(m.stages)+
-    '<h2>最终转写</h2><p class="output">'+highlight(run.text,m.stages[3])+'</p>'+
+  $('#turns').innerHTML=modes(r)+listen(r,j)+
+    '<div class="caption">原声供试听，Flash 接收文字</div>'+
+    (retest&&!full?.paired?liveIntro(r,m,run):steps(run,m,prompts))+
+    '<div class="result"><h2>第五路定稿</h2>'+reply(run.flash,m.stages[2])+stages(m.stages)+
+    '<h2>最终转写</h2><p class="output">'+highlight(run.text,m.stages[3])+'</p></div>'+
     '<h2>五路复选</h2><p class="sub">第 '+(m.segment+1)+' / '+run.segments.length+' 段 · '+escape(title[systems[seg.index]])+' 入选</p>'+
     '<small>Bayes 代价 = READ + 2.5 × NLL</small>'+
-    scoreTable(seg)+details('查看五份完整转写',raw,'text')+
+    scoreTable(seg)+contextDetails(run,m)+details('查看五份完整转写',raw,'text')+
     details('展开全部分段和原始分数',segments(run),'stack')+
     '<p class="quiet">'+escape(r.id)+'</p>'
   controls(r,j)

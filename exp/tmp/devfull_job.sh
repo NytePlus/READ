@@ -39,6 +39,17 @@ case "$mode" in
         use_pr6
         "$PY" -Bu "$here/audit_devfull_repeat_score.py" "$mode"
         ;;
+    rank10)
+        use_pr6
+        export FIFTH_FORMAT=D FIFTH_RUN="$FIFTH_RUN/verify24" DEVFULL_SEARCH=ddgs
+        root="$DEVFULL"
+        for plan in ddgs oldplan; do
+            export DEVFULL="$root/$plan/repeat25"
+            for stage in prepare score evaluate render; do
+                "$PY" -Bu "$here/audit_devfull_top10.py" "$stage"
+            done
+        done
+        ;;
     read)
         FULL05="$DEVFULL" "$PY" -Bu "$here/audit_full05_read.py" "$@"
         ;;
