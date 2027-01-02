@@ -3,28 +3,11 @@
 from __future__ import annotations
 
 import json
-import math
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
-DEFAULT_WINDOW = "prev20"
-WINDOWS = (
-    "none",
-    "prev5",
-    "prev20",
-    "full",
-    "related",
-    "prev1",
-    "prev3",
-    "prev8",
-    "prev12",
-    "related3",
-    "related8",
-    "edges",
-    "paragraph",
-)
-TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
+HISTORY_SENTENCES = 20
 
 
 def position(dataset: str, uid: str) -> tuple[str, int]:
@@ -67,30 +50,8 @@ def load_prior(path: Path, dataset: str, current_ids) -> dict[str, str]:
     return prior
 
 
-def related(lines, hyp, count):
-    """Rank only earlier lines by BM25 on the uncorrected input. Reassemble in time order."""
-    terms = set(TOKEN.findall(hyp.casefold()))
-    bags = [Counter(TOKEN.findall(s.casefold())) for _, s in lines]
-    lengths = [sum(b.values()) for b in bags]
-    mean = sum(lengths) / len(lines) or 1
-    df = Counter(t for bag in bags for t in bag if t in terms)
-
-    def score(i):
-        scale = 1.2 * (0.25 + 0.75 * lengths[i] / mean)
-        return sum(
-            math.log1p((len(lines) - df[t] + 0.5) / (df[t] + 0.5)) * freq * 2.2 / (freq + scale)
-            for t, freq in bags[i].items()
-            if t in terms
-        )
-
-    best = sorted(range(len(lines)), key=lambda i: (score(i), i), reverse=True)[:count]
-    return [lines[i] for i in sorted(best)]
-
-
-def contexts(dataset, hyps, prior_path, window):
-    """Return source IDs and actual text for each input. Never feed generated text back."""
-    if window not in WINDOWS:
-        raise ValueError("Unsupported context window")
+def contexts(dataset, hyps, prior_path):
+    """Return the IDs and text of up to 20 previous transcripts in recording order."""
     prior = load_prior(prior_path, dataset, hyps)
     groups = defaultdict(list)
     for uid in prior:
@@ -99,51 +60,8 @@ def contexts(dataset, hyps, prior_path, window):
     for group in groups.values():
         group.sort()
     result = {}
-    for uid, hyp in hyps.items():
+    for uid in hyps:
         group, index = position(dataset, uid)
-        lines = [(p, prior[p]) for ix, p in groups[group] if ix < index]
-        if window == "none":
-            lines = []
-        elif window.startswith("prev"):
-            lines = lines[-int(window[4:]) :]
-        elif window.startswith("related"):
-            n = int(window[7:] or "5")
-            if len(lines) > n:
-                lines = related(lines, hyp, n)
-        elif window == "edges" and len(lines) > 6:
-            lines = lines[:3] + lines[-3:]
-        separator = " " if window == "paragraph" else "\n"
-        result[uid] = ([p for p, _ in lines], separator.join(s for _, s in lines))
+        ids = [p for ix, p in groups[group] if ix < index][-HISTORY_SENTENCES:]
+        result[uid] = (ids, "\n".join(prior[p] for p in ids))
     return result
-
-
-def causal_history(dataset, hyps, count=20):
-    """Previous frozen four-way hypotheses only. ASRU has no reliable session order."""
-    if not isinstance(count, int) or not 0 <= count <= 20:
-        raise ValueError("Expected at most 20 earlier utterances")
-    if dataset == "ASRU-test":
-        return {uid: ([], "") for uid in hyps}
-    groups = defaultdict(dict)
-    for uid, text in hyps.items():
-        if dataset == "TALCS-test":
-            match = re.fullmatch(r"([0-9_]+)_(\d+)", uid)
-            if not match:
-                raise ValueError("Invalid recording ID")
-            group, index = match[1], int(match[2])
-        else:
-            group, index = position(dataset, uid)
-        if index in groups[group]:
-            raise ValueError("Duplicate current position")
-        if text:
-            validate_line(text)
-        groups[group][index] = (uid, text)
-    prev = {}
-    for group in groups.values():
-        before = []
-        for i in sorted(group):
-            uid, text = group[i]
-            prev[uid] = ([k for k, _ in before], "\n".join(t for _, t in before))
-            if text and text.strip() and count:
-                before.append((uid, text))
-                before = before[-count:]
-    return prev

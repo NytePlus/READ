@@ -20,24 +20,6 @@ def tokens(text):
     return _WORD.findall(text.lower().replace("’", "'"))
 
 
-def phrase_query(hyp: str, draft: str) -> str:
-    """Two stable disjoint bigrams. Only for explicitly public English audio."""
-    words = tokens(hyp)
-    if len(words) < 6:
-        return ""
-    other = " " + " ".join(tokens(draft)) + " "
-    pairs = [
-        (len(a) * len(b), i, a + " " + b)
-        for i, (a, b) in enumerate(zip(words, words[1:]))
-        if f" {a} {b} " in other
-    ]
-    if not pairs:
-        return ""
-    _, j, phrase = max(pairs)
-    _, _, extra = max((p for p in pairs if abs(p[1] - j) > 1 and p[2] != phrase), default=(0, -1, ""))
-    return f'"{phrase}" {extra}'.strip()
-
-
 def grams(text, n=4):
     w = tokens(text)
     return {tuple(w[i : i + n]) for i in range(len(w) - n + 1)}
@@ -100,73 +82,45 @@ def evidence(hyp, draft, history, hits):
     return result
 
 
-def near_names(hyp, draft, docs):
-    """Keep only public spellings close to an input token, discounting possessives."""
+def close_passages(hyp, draft, docs):
+    """Drop a four-word excerpt if any three aligned words already occur in an input window.
 
-    def stems(text):
-        return tokens(re.sub(r"['’]s\b", "", text))
+    Keep an independently retrieved book title when its snippet is too close.
+    Never inspect a reference or a term list when applying this test.
+    """
+    def masks(text):
+        return {(j, seq[:j] + seq[j + 1 :]) for seq in grams(text) for j in range(4)}
 
-    raw, direct = set(stems(hyp)), set(stems(draft))
-    words = {w for w in raw if len(w) >= 5}
+    blocked = masks(hyp) | masks(draft)
+    result = []
     seen = set()
     for doc in docs:
-        for field in ("title", "snippet"):
-            line = re.sub(r"['’]s\b", "", doc[field])
-            for match in re.finditer(r"\b[A-Z][a-zA-Z]{3,}\b", line):
-                name = match[0].lower()
-                if name in raw or name in seen:
-                    continue
-                score, old = max(((similar(t, name), t) for t in words), default=(0.0, ""))
-                if not old or not (old[-1] == name[-1] or name == old + "e" or name in direct):
-                    continue
-                if old == name + "s" or name == old + "s" and name not in direct:
-                    continue
-                if score >= 0.80 and (name in direct or field == "title" or score >= 0.84):
-                    seen.add(name)
-                    yield old, name, doc
-
-
-def focus(hyp, draft, docs):
-    """Prefer the closest attested alternative per surface form; return citations, never options."""
-    links = {}
-    for old, name, doc in near_names(hyp, draft, docs):
-        weight = similar(old, name)
-        if old not in links or weight > links[old][0]:
-            links[old] = (weight, doc)
-    result = []
-    for _, doc in links.values():
-        if doc not in result:
+        title = doc["title"]
+        if blocked & masks(title):
+            continue
+        if blocked & masks(title + " " + doc["snippet"]):
+            doc = dict(doc, snippet="")
+        key = (doc["title"].casefold(), doc["snippet"].casefold())
+        if key not in seen:
             result.append(doc)
-    return result[:RANKED_DOCUMENT_LIMIT]
+            seen.add(key)
+    return result
 
 
-def link_sources(hyp, draft, docs):
-    """Associate each ambiguous ASR spelling with at most one document, without answers."""
-    links = {}
-    for old, name, doc in near_names(hyp, draft, docs):
-        if old.startswith(name) and len(old) > len(name) + 1:
-            continue
-        weight = similar(old, name)
-        if old not in links or weight > links[old][0]:
-            links[old] = (weight, doc)
-    return {old: doc for old, (_, doc) in links.items()}
-
-
-def authorized_edits(hyp, draft, links, mapping):
-    """Accept only model-written spellings that occur in the associated source."""
-    if not isinstance(mapping, dict):
-        return {}
-    accepted = {}
-    for key, word in mapping.items():
-        if not isinstance(word, str) or not re.fullmatch("[A-Za-z]{3,32}", word):
-            continue
-        old = key.casefold()
-        if old not in links or old == word.lower():
-            continue
-        names = near_names(hyp, draft, [links[old]])
-        if any((token, name) == (old, word.lower()) for token, name, _ in names):
-            accepted[old] = word
-    return accepted
+def cited_edits(hyp, sources, proposal):
+    """After inference, require literal words in the ASR and any citation. No similarity gate."""
+    words = {w.lower() for w in re.findall("[a-zA-Z]+", hyp)}
+    cited = {
+        w.lower()
+        for doc in sources
+        for key in ("title", "snippet")
+        for w in re.findall("[a-zA-Z]+", doc[key])
+    }
+    return {
+        old.lower(): word
+        for old, word in proposal.items()
+        if old.lower() in words and word.lower() in cited and old.lower() != word.lower()
+    }
 
 
 def apply_edits(hyp, draft, changes):

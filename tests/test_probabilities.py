@@ -11,7 +11,6 @@ from eval.scoring import READScore
 from model.audio import audio_16k
 from model.probability.cosyvoice import CosyVoice2AudioGivenText
 from model.audio import Audio
-from model.text_normalize import identity_normalizer
 
 
 class AudioTests(unittest.TestCase):
@@ -44,10 +43,6 @@ class CosyVoiceProbabilityTests(unittest.TestCase):
         self.backbone = Qwen2Model(config).eval()
         self.model = CosyVoice2AudioGivenText.__new__(CosyVoice2AudioGivenText)
         self.model.device = torch.device('cpu')
-        # __new__ bypasses the text front end normally configured in __init__.
-        self.model.text_normalizer = identity_normalizer
-        self.model.text_frontend = False
-        self.model._text_frontend = None
         self.model.alignment_heads = ()
         self.model.llm = SimpleNamespace(
             llm=SimpleNamespace(model=SimpleNamespace(model=self.backbone)),

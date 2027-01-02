@@ -4,15 +4,20 @@ from __future__ import annotations
 
 import torch
 
+from model.probability.bayes05 import HISTORY_TOKENS
 from model.probability.qwen import Qwen2BaseTextPrior
 
 
 class SegmentPrior(Qwen2BaseTextPrior):
     """Teacher-force each distinct prefix/continuation pair. No EOS or chat template."""
 
+    def history_ids(self, context):
+        """Keep the most recent history tokens, before the shared BOS and current segments."""
+        return self.tokenizer.encode(context, add_special_tokens=False)[-HISTORY_TOKENS:]
+
     @torch.inference_mode()
     def losses(self, context: str, segments: list[dict], normalize, *, draft_texts=None) -> list[list[float]]:
-        history = [self.bos_id] + self.tokenizer.encode(context, add_special_tokens=False)[-4096:]
+        history = [self.bos_id] + self.history_ids(context)
         device = self.model.get_input_embeddings().weight.device
         cache = last = None
         assigned = {}

@@ -12,7 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from eval.postedit import parse
-from exp.postedit_context import DEFAULT_WINDOW, WINDOWS, contexts
+from exp.postedit_context import contexts
 from model.backends.grounded_postedit import GroundedPostEditor
 from model.backends.llm_postedit import KEY_ENV, DeepSeekPostEditor, PostEditError
 
@@ -58,27 +58,13 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
                 "verified_count",
                 "verification_model",
                 "verification_status",
-                "public_books",
-                "edition_queries",
-                "edition_used",
-                "number_checked",
-                "number_accepted",
-                "public_prior",
-                "chapter",
             )
             if k in raw
         }
     else:
         text, reason = hyp, "empty"
         metadata = {"requests": 0, "searches": 0, "failed_searches": 0}
-    if getattr(editor, "save_chapter_sources", False):
-        metadata.setdefault("chapter", dict(books=[], stems=[]))
-    if getattr(editor, "edition_retry", False):
-        metadata["edition_retry"] = True
-    if getattr(editor, "distinct_excerpts", False):
-        metadata["distinct_excerpts"] = True
-    if getattr(editor, "save_public_prior", False):
-        metadata.setdefault("public_prior", "")
+    if editor.web == "public":
         metadata.setdefault("search_provider", editor.provider_id)
     return dict(
         dataset=dataset,
@@ -88,6 +74,7 @@ def candidate(editor, dataset: str, uid: str, hyp: str, language: str, raw: dict
         request_sha256=editor.fingerprint(hyp),
         language=language,
         web=editor.web,
+        thinking=getattr(editor, "thinking", "disabled"),
         **metadata,
     )
 
@@ -100,19 +87,12 @@ def generate(
     language: str,
     *,
     prior: Path | None = None,
-    window: str | None = None,
 ):
     """Append completed rows under a lock. Publish only a complete, matching file."""
     if not dataset or Path(dataset).name != dataset or dataset in {".", ".."}:
         raise ValueError("Invalid dataset name")
     data = hypotheses(src)
-    if window is not None and prior is None:
-        raise ValueError("A context window requires a prior transcript file")
-    histories = (
-        contexts(dataset, data, prior, DEFAULT_WINDOW if window is None else window)
-        if prior is not None
-        else None
-    )
+    histories = contexts(dataset, data, prior) if prior is not None else None
 
     def for_row(uid):
         return replace(editor, history=histories[uid][1]) if histories is not None else editor
@@ -174,9 +154,6 @@ def main():
         type=Path,
         help="Disjoint prior-only JSONL with id and text, grouped by chapter or call",
     )
-    parser.add_argument(
-        "--context-window", choices=WINDOWS, help=f"With prior transcripts, {DEFAULT_WINDOW} by default"
-    )
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--language", choices=("en", "zh-en"), required=True)
@@ -191,54 +168,18 @@ def main():
         "--web",
         choices=("off", "auto", "verify", "check", "public"),
         default="off",
-        help="auto checks recent terms, verify checks public names, check requests a lookup per input, public uses DDGS and book excerpts (public English only)",
-    )
-    parser.add_argument(
-        "--save-public-prior",
-        action="store_true",
-        help="With --web public only. Keep filtered titles and snippets for a shared LM context.",
-    )
-    parser.add_argument(
-        "--distinct-excerpts",
-        action="store_true",
-        help="Drop snippets with even a three-of-four aligned match against the input or draft",
-    )
-    parser.add_argument(
-        "--edition-retry",
-        action="store_true",
-        help="For public inputs without a verified book link, search an edition by the validated query or its first name",
-    )
-    parser.add_argument(
-        "--save-chapter-sources",
-        action="store_true",
-        help="Keep canonical public book IDs and cue prefixes for causal offline Bayes scoring",
+        help="auto checks recent terms, verify checks public names, check requests a lookup per input, public checks the ranked DDGS results (public English only)",
     )
     args = parser.parse_args()
-    if args.save_chapter_sources and not args.save_public_prior:
-        parser.error("--save-chapter-sources requires --save-public-prior")
-    if args.edition_retry and args.web != "public":
-        parser.error("--edition-retry requires --web public")
-    if args.distinct_excerpts and args.web != "public":
-        parser.error("--distinct-excerpts requires --web public")
-    if args.save_public_prior and args.web != "public":
-        parser.error("--save-public-prior requires --web public")
     os.umask(0o077)
     os.environ.pop("SSLKEYLOGFILE", None)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     if args.web != "off" and args.thinking != "disabled":
         parser.error("Web lookup requires --thinking disabled")
-    if args.context_window and args.prior_transcripts is None:
-        parser.error("--context-window requires --prior-transcripts")
     if args.web == "public":
         if args.language != "en":
-            parser.error("Public phrase searches require public English audio")
-        editor = GroundedPostEditor(
-            key_env=args.key_env,
-            save_public_prior=args.save_public_prior,
-            save_chapter_sources=args.save_chapter_sources,
-            distinct_excerpts=args.distinct_excerpts,
-            edition_retry=args.edition_retry,
-        )
+            parser.error("Public search requires public English audio")
+        editor = GroundedPostEditor(key_env=args.key_env)
     else:
         editor = DeepSeekPostEditor(web=args.web, key_env=args.key_env, thinking=args.thinking)
     try:
@@ -250,7 +191,6 @@ def main():
                 args.dataset,
                 args.language,
                 prior=args.prior_transcripts,
-                window=args.context_window,
             )
         )
     except PostEditError as exc:

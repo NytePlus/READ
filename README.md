@@ -33,11 +33,25 @@ READ_GPU=1 ./scripts/run_reproduction.sh all
 `READ_RUNTIME=cluster` 使用项目内验证过的集群 Python 环境。默认用 `.whisper312/bin/python`。NeMo 优先使用已构建的容器镜像，集群 Python 环境为 `.nemo312/bin/python`。可以用 `READ_PYTHON`、`READ_NEMO_PYTHON` 和 `READ_OMNI_PYTHON` 指定解释器。可通过 `READ_NEMO_DEVICE`、`READ_OMNI_DEVICE` 和 `READ_OMNI_SHARDS` 设置设备和分片数。续跑时使用相同的分片数。`python -m exp.reproduce --help` 列出单阶段运行、数据集、分片和输出目录选项。
 
 Table 1 用 HyPoradise 规范化后的候选给 CosyVoice2 打分，只将 Whisper 第 1 候选的 NLL 乘以 0.95，取最小分数对应的原始候选计算 WER。Table 2 使用 NVIDIA FastConformer Transducer Large 和 Qwen2.5-Omni-7B。Qwen 使用官方英语 ASR 提示词、贪心解码和消融实验中的 512 token 上限。CosyVoice2 默认平均全部注意力头。片段合并按语料上最低平均 READ 选择基础系统，再对该系统的帧级 NLL 乘以 0.95。WER 使用 Whisper 的英语文本归一化。
-## 可选的 Table 2 纠错候选
 
-用 `--export-hyp-dir` 导出四路融合的当前句，再由 `python -m exp.postedit` 生成独立候选。READ 和 REFLECT 指定 `--llm-dir` 后将这一路送入原来的分段和复选。默认四路路径不发起 API 请求。
+## 可选的 Table 2 第五路
 
-[接入命令、检索范围和 24 句对照](exp/table2_fifth/DEEPSEEK.md) 说明如何仅用模型知识、如何按需核实近期名称，以及如何检查改写被复选采纳的比例。
+四路复选后用 `--export-hyp-dir` 导出每句的 `id` 和 `hyp`。以下示例复用四路的 ASR 缓存和运行目录，在公开英文数据上调用 Flash 和 DDGS。先安装 `requirements-search.txt` 中的依赖并设置 `GUXIAOYU_AISPEECH_AIP_KEY`。历史文件每行只含 `id` 和 `text`，与待测 ID 互斥。
+
+```bash
+run=exp/results/reflect-table2
+out=exp/results/fifth
+ds=LS-clean
+python -m exp.postedit --dataset "$ds" --language en --web public \
+  --input "$out/input/$ds.jsonl" --prior-transcripts "$out/prior/$ds.jsonl" \
+  --out-dir "$out/final"
+python -m exp.reflect_table2 --dataset "$ds" --run-dir "$run" --llm-dir "$out/final" segments
+python -m exp.reflect_bayes05 --dataset "$ds" --run-dir "$run" --llm-dir "$out/final" \
+  --input "$out/input/$ds.jsonl" --prior-transcripts "$out/prior/$ds.jsonl" \
+  --qwen-dir weights/Qwen2-0.5B --out "$out/$ds.jsonl"
+```
+
+`--web public` 让 Flash 规划一次查询，向两个检索范围发送同一组词。筛选、去重后最多保留 10 条结果供 Flash 核实拼写。Qwen2-0.5B 只使用同一录音内此前最多 20 句的真实转写，保留最近 4096 个历史 token。复选按 READ + 2.5 × NLL 取最小代价。省略 `--llm-dir` 的原四路流程不调用 Flash。
 
 ## 概率接口
 
